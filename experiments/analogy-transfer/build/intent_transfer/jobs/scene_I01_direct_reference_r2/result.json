@@ -1,0 +1,47 @@
+{
+  "target_id": "oil_stock",
+  "title": "Regional Oil Stocks",
+  "decision": "reconstruct",
+  "task_summary": "Compare regional stock using a shared zero-based fill-height scale.",
+  "vehicle_name": "oil barrel",
+  "analogy_summary": "The supplied tree concept contributes one object per region and greater visible extent for greater stock. The new oil barrel replaces tree size with interior fill height while keeping barrel outlines identical. No hierarchy is implied; borrowing is based on the textual concept.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M17 18 C17 7 83 7 83 18 L83 82 C83 93 17 93 17 82 Z\" fill=\"#E8ECEF\"/><rect id=\"stock-fill\" x=\"24\" y=\"24\" width=\"52\" height=\"58\" fill=\"#A9692E\"/><path d=\"M17 18 L17 82 C17 93 83 93 83 82 L83 18\" fill=\"none\" stroke=\"#263942\" stroke-width=\"2.5\"/><ellipse cx=\"50\" cy=\"18\" rx=\"33\" ry=\"8\" fill=\"none\" stroke=\"#263942\" stroke-width=\"2.5\"/><ellipse cx=\"65\" cy=\"17\" rx=\"4\" ry=\"2\" fill=\"#263942\"/><path d=\"M17 35 Q50 43 83 35 M17 67 Q50 75 83 67\" fill=\"none\" stroke=\"#263942\" stroke-width=\"3\"/><path d=\"M50 44 C47 49 43 54 43 58 C43 67 57 67 57 58 C57 54 53 49 50 44 Z\" fill=\"none\" stroke=\"#263942\" stroke-width=\"2\"/><line x1=\"24\" y1=\"82\" x2=\"76\" y2=\"82\" stroke=\"#263942\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "stock-fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 58
+    }
+  ],
+  "palette": [
+    "#E8ECEF",
+    "#A9692E",
+    "#263942"
+  ],
+  "annotations": [
+    "Fill height: stock on a shared 0–100 million barrels scale.",
+    "The bottom line marks zero; barrel outlines do not represent actual capacity."
+  ]
+}

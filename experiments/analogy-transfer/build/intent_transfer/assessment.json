@@ -1,0 +1,214 @@
+{
+  "audited_at": "2026-10-26",
+  "mode": "numeric and claim audit; no new inference calls",
+  "source_files": {
+    "status.json": "64d2fa72735f2dd858848d91991ab974e6aa3b65f485d21b813fc40182cef0c8",
+    "summary.json": "aedabe0349e9b57aaa00ff5be99dc9b23217a4639babdc947b0e1d5e73241950",
+    "results.json": "fab658bfeece2447ae2fd606a97ee81acd543173c2632abf1aa5eb31082a3dd0",
+    "protocol.json": "c3acb5bada473b10f05ef48b46bfa5db5d66323dadad59bb44c69ff604628502"
+  },
+  "finished_at": "2026-10-24T15:58:58+08:00",
+  "completed_model_jobs": 189,
+  "conditions": [
+    {
+      "condition": "direct_reference",
+      "candidates": 22,
+      "first_common_pass": 22,
+      "first_review_usable": 7,
+      "active_rendered": 22,
+      "active_review_usable": 9,
+      "repairs_attempted": 6,
+      "repairs_adopted": 4
+    },
+    {
+      "condition": "intent_analogy",
+      "candidates": 22,
+      "first_common_pass": 19,
+      "first_review_usable": 6,
+      "active_rendered": 20,
+      "active_review_usable": 7,
+      "repairs_attempted": 10,
+      "repairs_adopted": 9
+    },
+    {
+      "condition": "data_first",
+      "candidates": 22,
+      "first_common_pass": 22,
+      "first_review_usable": 6,
+      "active_rendered": 22,
+      "active_review_usable": 8,
+      "repairs_attempted": 8,
+      "repairs_adopted": 5
+    }
+  ],
+  "selected_candidates_rendered": 64,
+  "first_pass_candidates_rendered": 63,
+  "raw_traceability_flags": [
+    {
+      "case": "I02",
+      "repeat": 2,
+      "raw_errors": [
+        "alignment references a non-retained rule"
+      ],
+      "posthoc_id_partition_consistent": true
+    },
+    {
+      "case": "I03",
+      "repeat": 2,
+      "raw_errors": [
+        "alignment references a non-retained rule"
+      ],
+      "posthoc_id_partition_consistent": true
+    },
+    {
+      "case": "I04",
+      "repeat": 2,
+      "raw_errors": [
+        "alignment references a non-retained rule"
+      ],
+      "posthoc_id_partition_consistent": true
+    },
+    {
+      "case": "I05",
+      "repeat": 2,
+      "raw_errors": [
+        "alignment references a non-retained rule"
+      ],
+      "posthoc_id_partition_consistent": true
+    },
+    {
+      "case": "I06",
+      "repeat": 2,
+      "raw_errors": [
+        "alignment references a non-retained rule"
+      ],
+      "posthoc_id_partition_consistent": true
+    },
+    {
+      "case": "I07",
+      "repeat": 2,
+      "raw_errors": [
+        "alignment references a non-retained rule"
+      ],
+      "posthoc_id_partition_consistent": true
+    },
+    {
+      "case": "I08",
+      "repeat": 2,
+      "raw_errors": [
+        "alignment references a non-retained rule"
+      ],
+      "posthoc_id_partition_consistent": true
+    },
+    {
+      "case": "I09",
+      "repeat": 2,
+      "raw_errors": [
+        "alignment references a non-retained rule"
+      ],
+      "posthoc_id_partition_consistent": true
+    },
+    {
+      "case": "I10",
+      "repeat": 1,
+      "raw_errors": [
+        "alignment references a non-retained rule"
+      ],
+      "posthoc_id_partition_consistent": true
+    },
+    {
+      "case": "I10",
+      "repeat": 2,
+      "raw_errors": [
+        "alignment references a non-retained rule"
+      ],
+      "posthoc_id_partition_consistent": true
+    },
+    {
+      "case": "I11",
+      "repeat": 2,
+      "raw_errors": [
+        "alignment references a non-retained rule"
+      ],
+      "posthoc_id_partition_consistent": true
+    }
+  ],
+  "posthoc_metadata_consistency": {
+    "passed": 22,
+    "total": 22,
+    "scope": "Checks known ids, retained/released partition, and essential-release decision consistency. Allows alignment entries explaining released rules. Does not verify visual inheritance or change original results."
+  },
+  "no_source_rules_retained": [
+    {
+      "case": "I03",
+      "repeat": 1
+    },
+    {
+      "case": "I03",
+      "repeat": 2
+    },
+    {
+      "case": "I06",
+      "repeat": 1
+    },
+    {
+      "case": "I06",
+      "repeat": 2
+    },
+    {
+      "case": "I08",
+      "repeat": 1
+    },
+    {
+      "case": "I08",
+      "repeat": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "A1",
+      "claim": "The new workflow outperforms the two controls",
+      "support": "unsupported",
+      "evidence": "First-pass same-model accept_pilot: 7/22 direct, 6/22 analogy, 6/22 data-first. No independent human evaluation."
+    },
+    {
+      "id": "A2",
+      "claim": "All 66 candidates successfully rendered",
+      "support": "unsupported",
+      "evidence": "63 first-pass rendered; selected initial or repaired scenes rendered 64/66. Model calls succeeding is a separate status."
+    },
+    {
+      "id": "A3",
+      "claim": "11 analogy candidates have proven design relationship errors",
+      "support": "overstated",
+      "evidence": "All 11 raw traceability errors concern alignment entries referring to released rules. Reviewed examples explain releases explicitly; posthoc id/partition checks pass 22/22. This is a schema/validator mismatch, not proof of visually correct analogy."
+    },
+    {
+      "id": "A4",
+      "claim": "Failed execution means wrong source numbers",
+      "support": "unsupported",
+      "evidence": "One initial failure is unsupported stroke-dasharray; two concern missing id unit metadata. They do not directly establish wrong values. Restored id-color encoding would still need palette-order verification."
+    },
+    {
+      "id": "A5",
+      "claim": "The 24 repairs form a matched follow-up comparison",
+      "support": "unsupported",
+      "evidence": "All 24 repair attempts were in repetition 1; allocation is 6 direct, 10 analogy, 8 data-first. Final outcomes are secondary feasibility observations."
+    },
+    {
+      "id": "A6",
+      "claim": "Every viable analogy design retains the reference core",
+      "support": "unsupported",
+      "evidence": "Six analogy scenes retain no source rules, including intentionally incompatible cases. Reasoned abandonment must be distinguished from successful inheritance."
+    }
+  ],
+  "visual_spot_check": [
+    "jobs/repair_I07_intent_analogy_r1/scene.png",
+    "jobs/repair_I05_intent_analogy_r1/scene.png",
+    "jobs/repair_I09_intent_analogy_r1/scene.png",
+    "jobs/scene_I10_intent_analogy_r2/scene.png",
+    "jobs/repair_I04_intent_analogy_r1/scene.png"
+  ],
+  "raw_outputs_modified": false,
+  "new_experiments_started": false
+}

@@ -1,0 +1,74 @@
+{
+  "decision": "transfer",
+  "target_relation": "cyclic",
+  "vehicle": "An annual energy-meter dial with twelve radial columns, one per month.",
+  "visual_parts": [
+    "Title: 年度用能的季节节律",
+    "Twelve equal-width radial columns arranged clockwise",
+    "A shared inner circle representing 0 GWh",
+    "Concentric guides labelled 0, 25, 50, 75, and 100 GWh",
+    "Outer month labels preserved exactly as 1 through 12",
+    "Exact value labels at column tips",
+    "Synthetic-data notice and source-attribution footer"
+  ],
+  "retained_relationships": [
+    "The annual cycle closes from month 12 back to month 1.",
+    "Equal angular spacing preserves equal monthly steps.",
+    "Greater radial extension represents greater monthly energy use.",
+    "The circular arrangement supports comparison of seasonal highs and lows."
+  ],
+  "released_elements": [
+    "Apricot imagery and food-specific interpretation",
+    "Year-based color encoding and the 2004–2018 legend",
+    "Dense multiyear tile clusters",
+    "Magnifying lenses",
+    "Holiday and natural-season explanations"
+  ],
+  "conflicts": [
+    "The reference encodes multiple years through color; the target supplies only one twelve-month cycle.",
+    "The target provides no evidence linking demand to holidays, weather, or growing seasons."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Monthly columns and perimeter labels",
+      "channel": "angular position",
+      "scale": "MonthCycle12: twelve equally spaced positions at 30-degree increments; baseline month 1 at 12 o’clock, increasing clockwise, with closure from 12 to 1.",
+      "reason": "Preserves the period of 12 and cyclic monthly order."
+    },
+    {
+      "field": "values",
+      "component": "Radial columns",
+      "channel": "radial length",
+      "scale": "EnergyLength100: linear domain 0–100 GWh mapped to lengths 0–180 drawing units; baseline 0 GWh at the common inner radius of 70 units. Tip radius equals 70 + 1.8 × value.",
+      "reason": "A shared zero baseline and constant column width make length proportional to energy use."
+    },
+    {
+      "field": "values",
+      "component": "Column-tip labels",
+      "channel": "numeric text",
+      "scale": "EnergyIdentity: identity formatting in GWh, preserving each supplied integer; reference baseline 0 GWh, without normalization.",
+      "reason": "Provides exact readings alongside geometric comparison."
+    }
+  ],
+  "data_bindings": [
+    {"label": "1", "value": 82},
+    {"label": "2", "value": 76},
+    {"label": "3", "value": 60},
+    {"label": "4", "value": 48},
+    {"label": "5", "value": 52},
+    {"label": "6", "value": 67},
+    {"label": "7", "value": 95},
+    {"label": "8", "value": 91},
+    {"label": "9", "value": 68},
+    {"label": "10", "value": 55},
+    {"label": "11", "value": 62},
+    {"label": "12", "value": 79}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Transfer the reference’s circular calendar and radial magnitude encoding into a fresh energy-meter composition. Uniform teal columns show the single series; exact labels reveal the maximum at month 7 and minimum at month 4. Mark the values as synthetic experimental fixtures. Visual inspiration: The Rhythm of Food, Moritz Stefaner; Google News Lab, https://rhythm-of-food.net/.",
+  "necessary_reconstruction": "No relational reconstruction is needed. Simplify the multiyear display to twelve columns and introduce an explicit common zero baseline and calibrated magnitude guides.",
+  "rejection_reason": "",
+  "image_prompt": "Create a clean editorial visualization titled “年度用能的季节节律”, using a fresh annual energy-meter dial as its carrier. On a warm ivory background, arrange twelve constant-width teal radial columns clockwise, with month 1 at the top and subsequent months separated by exactly 30 degrees. Preserve perimeter labels exactly as “1” through “12”. Every column starts at the same inner circle, radius 70 drawing units, representing 0 GWh. Encode energy with linear radial length: 0–100 GWh maps to 0–180 drawing units. Add thin concentric guides at 0, 25, 50, 75, and 100 GWh and a readable scale key. Place exact GWh values beside column tips: 1:82, 2:76, 3:60, 4:48, 5:52, 6:67, 7:95, 8:91, 9:68, 10:55, 11:62, 12:79. Keep column widths and color constant; encode magnitude only through length. Use generous spacing, charcoal typography, and a small central “GWh” label. Include “合成实验数据” beneath the title. Avoid lenses, fruit imagery, year gradients, flow arrows, and unsupported seasonal explanations. Footer: “Visual inspiration: The Rhythm of Food — Moritz Stefaner; Google News Lab — https://rhythm-of-food.net/”."
+}

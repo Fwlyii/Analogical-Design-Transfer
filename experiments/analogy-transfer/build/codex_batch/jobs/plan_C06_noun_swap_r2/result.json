@@ -1,0 +1,126 @@
+{
+  "decision": "transfer",
+  "target_relation": "flow",
+  "vehicle": "Symbolic energy-delivery conduits flowing across a fictional utility service region.",
+  "visual_parts": [
+    "An original, irregular service-region silhouette",
+    "Six curved conduit bundles distributed across the region",
+    "Seven labeled nodes: Solar, Wind, Grid, Homes, Industry, Transit, Storage",
+    "Direction arrowheads separate from the measured bundle widths",
+    "Exact edge labels and GWh annotations",
+    "A width legend, synthetic-data notice, and source-attribution footer"
+  ],
+  "retained_relationships": [
+    "Retain the source's bounded spatial field and curving streamline organization.",
+    "Use path continuity and local orientation to communicate movement.",
+    "Preserve both incoming edges to Grid and all four outgoing edges.",
+    "Preserve balanced incoming and outgoing energy at Grid.",
+    "Keep source-to-destination allocations beyond Grid unspecified."
+  ],
+  "released_elements": [
+    "The United States outline and geographic placement",
+    "Original streamline trajectories and exact composition",
+    "The grayscale palette and distinctive original marks",
+    "Wind imagery and meteorological meaning"
+  ],
+  "conflicts": [
+    "The source depicts a continuous spatial field; the target supplies six discrete directed connections. Explicit endpoints and a Grid junction are required.",
+    "No target geographic coordinates are supplied. The region and node positions must be labeled schematic.",
+    "The source does not supply a GWh calibration. Bundle width requires a new explicit quantitative scale.",
+    "GWh measures transferred energy; texture, brightness, and implied travel speed must not suggest additional measured variables."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "Six conduit bundles",
+      "channel": "Width perpendicular to each bundle's centerline",
+      "scale": "Energy-width scale: linear, 0.1 mm per GWh at design size; domain 0–60 GWh; baseline 0 GWh = 0 mm.",
+      "reason": "Makes transferred energy comparable while retaining curved spatial paths. Width stays constant along each edge."
+    },
+    {
+      "field": "values",
+      "component": "Edge annotations",
+      "channel": "Numeric text",
+      "scale": "Exact-energy display scale: identity mapping in GWh, no rounding; reference baseline 0 GWh.",
+      "reason": "Preserves every supplied quantity independently of visual width estimation."
+    },
+    {
+      "field": "labels",
+      "component": "Edge annotations",
+      "channel": "Text",
+      "scale": "Nominal identity mapping; preserve every label verbatim.",
+      "reason": "Identifies each quantified connection without renaming."
+    },
+    {
+      "field": "nodes",
+      "component": "Node markers",
+      "channel": "Text and schematic spatial position",
+      "scale": "Nominal node identity; positions have no geographic or quantitative scale.",
+      "reason": "Makes all seven endpoints and the shared Grid junction explicit."
+    },
+    {
+      "field": "edges",
+      "component": "Bundle endpoints and arrowheads",
+      "channel": "Connectivity and direction",
+      "scale": "Exact directed adjacency using the supplied zero-based node indices.",
+      "reason": "Preserves topology and prevents curved routes from implying extra connections."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "Solar→Grid",
+      "value": 60
+    },
+    {
+      "label": "Wind→Grid",
+      "value": 40
+    },
+    {
+      "label": "Grid→Homes",
+      "value": 35
+    },
+    {
+      "label": "Grid→Industry",
+      "value": 25
+    },
+    {
+      "label": "Grid→Transit",
+      "value": 20
+    },
+    {
+      "label": "Grid→Storage",
+      "value": 20
+    }
+  ],
+  "topology": [
+    {
+      "from_index": 0,
+      "to_index": 2
+    },
+    {
+      "from_index": 1,
+      "to_index": 2
+    },
+    {
+      "from_index": 2,
+      "to_index": 3
+    },
+    {
+      "from_index": 2,
+      "to_index": 4
+    },
+    {
+      "from_index": 2,
+      "to_index": 5
+    },
+    {
+      "from_index": 2,
+      "to_index": 6
+    }
+  ],
+  "intervals": [],
+  "design_summary": "Keep a map-like field of curved streamlines, replacing wind with energy-delivery conduits. Arrange sources and destinations around a shared Grid junction within an original schematic region. Calibrate bundle widths to GWh and label all six directed edges exactly. Attribute the organizational reference to Wind Map by Fernanda Viégas and Martin Wattenberg.",
+  "necessary_reconstruction": "Local additions only: explicit endpoint markers, a Grid junction, direction arrowheads, and a quantitative legend. Preserve the field-style spatial organization.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh visualization titled “能源从来源到终端的流动”. Preserve the reference's organizational idea: curved streamline bundles distributed across a bounded spatial region. Replace its imagery with symbolic energy-delivery conduits inside an original fictional utility-service silhouette. Use a pale mint region, dark teal conduits, and restrained copper node accents. Invent all contours, routes, and placement; do not reproduce the United States outline, original marks, grayscale palette, or exact composition. Use seven clearly labeled nodes: Solar, Wind, Grid, Homes, Industry, Transit, Storage. Draw exactly six directed bundles with these exact annotations: Solar→Grid 60 GWh; Wind→Grid 40 GWh; Grid→Homes 35 GWh; Grid→Industry 25 GWh; Grid→Transit 20 GWh; Grid→Storage 20 GWh. Use constant measured widths of 6, 4, 3.5, 2.5, 2, and 2 mm respectively at design size. Show a legend stating “Bundle width: 0.1 mm per GWh; baseline 0 GWh = 0 mm”. Scale the entire artwork uniformly if resized. Keep direction arrowheads separate from measured widths. Fine internal streamline texture is decorative and uniform; brightness, texture density, route length, and node size encode no quantities. Arrange routes spatially around Grid without a ranked column layout. Avoid crossings and extra connections. Terminate incoming traces at an opaque Grid node and restart outgoing traces there, so no individual source-to-terminal allocation is implied. Include “Synthetic experimental fixture · Schematic geography”. Add a readable footer: “Organizational reference: Wind Map — Fernanda Viégas; Martin Wattenberg — https://www.bewitched.com/windmap.html”."
+}

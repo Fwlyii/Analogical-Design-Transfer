@@ -1,0 +1,96 @@
+{
+  "decision": "transfer",
+  "target_relation": "interval",
+  "vehicle": "以风机转子为完工标记、弧形建设轨迹为项目区间的风电建设图",
+  "visual_parts": [
+    "横向年份轴与纵向建设时长轴",
+    "位于年份轴上的开工空心圆",
+    "连接开工点与完工中心点的细弧线",
+    "带三叶片图案的转子扫掠圆",
+    "项目编号与容量标签",
+    "面积图例、合成数据说明与来源署名"
+  ],
+  "retained_relationships": [
+    "每个项目对应一条独立轨迹和一个终点符号。",
+    "轨迹起点横坐标表示开工年份，终点中心横坐标表示完工年份。",
+    "终点中心距零基线的高度表示 end − start 的建设时长。",
+    "终点符号面积表示项目容量，保留数量比较关系。"
+  ],
+  "released_elements": [
+    "罂粟花形、战争纪念语义与死亡人数编码",
+    "地域花瓣配色和多色全球类别",
+    "原图的对数时长刻度",
+    "原图的背景渐变、布局密度与重点战争标注"
+  ],
+  "conflicts": [
+    "目标没有地域字段，因此统一使用青蓝色，不赋予颜色额外的数据含义。",
+    "部分项目同年开工，允许起点重合；轨迹立即分开，不能移动真实年份或暗示项目合并。",
+    "转子半径必须随容量平方根变化，避免把容量错误地映射为半径。",
+    "弧线只连接区间端点，其曲率不表示施工进度；终点中心才是精确读数位置。"
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "start",
+      "component": "开工空心圆",
+      "channel": "x-position",
+      "scale": "CalendarYearLinear：线性年份尺度，范围2020–2026；坐标参考原点为2020年，起点位于时长0年基线。",
+      "reason": "准确保留每个项目的开工年份。"
+    },
+    {
+      "field": "end",
+      "component": "转子中心标记",
+      "channel": "x-position",
+      "scale": "CalendarYearLinear：与开工点共用线性年份尺度，范围2020–2026；坐标参考原点为2020年。",
+      "reason": "准确保留完工年份，使轨迹横向跨度表达建设区间。"
+    },
+    {
+      "field": "end − start",
+      "component": "转子中心标记",
+      "channel": "y-position",
+      "scale": "DurationLinear：线性时长尺度，范围0–6年；零基线为0年，向上增加。",
+      "reason": "通过已给年份直接派生建设时长，不额外增加首尾年份。"
+    },
+    {
+      "field": "values",
+      "component": "浅色转子扫掠圆",
+      "channel": "area",
+      "scale": "CapacityArea：面积线性尺度，范围0–150 MW；零基线为0 MW、对应面积0。面积A=k×容量，半径r=√(k×容量/π)，所有项目共用常数k。",
+      "reason": "让风机扫掠圆面积准确表达容量，同时保持叶片数量和形状一致。"
+    },
+    {
+      "field": "labels",
+      "component": "各转子旁的项目编号",
+      "channel": "text",
+      "scale": "ProjectIdentity：名义尺度，逐字保留P1–P6；无数量基线。",
+      "reason": "直接识别项目，无需额外颜色分类。"
+    },
+    {
+      "field": "values",
+      "component": "项目编号下的容量文字",
+      "channel": "text",
+      "scale": "CapacityLiteral：原值文字映射，统一附加MW；数量参考零点为0 MW，字号固定。",
+      "reason": "提供精确容量，补充面积比较。"
+    }
+  ],
+  "data_bindings": [
+    {"label": "P1", "value": 45},
+    {"label": "P2", "value": 120},
+    {"label": "P3", "value": 80},
+    {"label": "P4", "value": 150},
+    {"label": "P5", "value": 65},
+    {"label": "P6", "value": 100}
+  ],
+  "topology": [],
+  "intervals": [
+    {"label": "P1", "start": 2020, "end": 2022},
+    {"label": "P2", "start": 2021, "end": 2024},
+    {"label": "P3", "start": 2022, "end": 2023},
+    {"label": "P4", "start": 2020, "end": 2025},
+    {"label": "P5", "start": 2023, "end": 2025},
+    {"label": "P6", "start": 2022, "end": 2026}
+  ],
+  "design_summary": "将原图的“起点—轨迹—终点”区间结构迁移到风电项目：开工年份为轨迹根部，完工年份与建设时长共同定位风机中心，扫掠圆面积表示MW容量。采用留白充足的浅米白背景、青蓝色转子与细灰轨迹，形成新的视觉表达。图中明确标注“合成实验数据”。灵感来源署名：Poppy Field — Valentina D'Efilippo; Nicolas Pigelet，https://apostrophe.one/case-studies/poppy-field。",
+  "necessary_reconstruction": "无需改变区间关系结构。将花朵替换为风机转子，将时长轴改为从0开始的线性尺度，并为同年开工轨迹和直接标签安排独立路径与空间。",
+  "rejection_reason": "",
+  "image_prompt": "设计一张清晰的中文风电项目区间信息图，标题严格为“风电项目建设区间”，副标题“合成实验数据”。使用浅米白背景、青蓝色风机转子和细灰色建设轨迹，平面绘制。横轴为年份，使用CalendarYearLinear线性尺度2020–2026，参考原点2020；纵轴为“建设时长（年）”，使用DurationLinear线性尺度0–6，零基线0。每条轨迹从(start,0)的空心圆连接到(end,end−start)的转子中心。严格绘制：P1，2020→2022，45 MW；P2，2021→2024，120 MW；P3，2022→2023，80 MW；P4，2020→2025，150 MW；P5，2023→2025，65 MW；P6，2022→2026，100 MW。转子中心用固定大小的深色点标出精确位置。每个转子包含浅色扫掠圆和相同的三叶片图案；CapacityArea尺度以0 MW对应面积0，扫掠圆面积正比于容量，半径正比于容量平方根，所有符号使用同一比例常数。统一颜色不编码类别。选择足够小的符号尺寸并保留边缘留白，确保圆形和标签不遮挡。同年开工点保持相同横坐标，独立轨迹随即分开，不改变年份。弧线曲率仅用于连接，不表达施工进度或项目间依赖。各项目直接标注编号与准确MW值，文字字号固定。加入容量面积图例和简短读图说明，注明端点中心用于读取年份与时长。页脚保留灵感署名：Poppy Field — Valentina D'Efilippo; Nicolas Pigelet；https://apostrophe.one/case-studies/poppy-field。采用新的构图与风机视觉语言。"
+}

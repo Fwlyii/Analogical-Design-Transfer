@@ -1,0 +1,62 @@
+{
+  "options": [
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Annual power-station turbine",
+      "family": "Polar length chart",
+      "composition": "Twelve straight turbine blades surround a central demand label. Months advance clockwise, with December adjacent to January. Concentric guides support comparison; an outer annotation marks July's peak. Footer: Synthetic development data.",
+      "mapping": [
+        "Turbine revolution → annual cycle.",
+        "Blade position → month order.",
+        "Blade length beyond the hub → monthly demand in GWh.",
+        "December–January adjacency → continuity into the next year."
+      ],
+      "encoding_plan": [
+        "Place month i at angle −90° + 30° × (i−1), measured clockwise on screen.",
+        "Use a zero-demand hub radius of 60 px. Each blade is a constant-width 12 px rectangle extending outward by demand × 1 px/GWh.",
+        "Draw labeled reference circles at radii 60, 85, 110, 135 and 160 px for 0, 25, 50, 75 and 100 GWh.",
+        "Place month labels at radius 180 px and numeric demand labels beside blade tips.",
+        "Use one blue fill for all demand marks; color carries no additional variable.",
+        "Add a clockwise direction arrow across December–January and label July: Peak, 88 GWh."
+      ],
+      "rationale": "Transfers the reference's annual circular ordering, radial magnitude and seasonal emphasis into a turbine composition. Equal-width blades make demand proportional to length.",
+      "conflicts": [
+        "The target contains no year field, so the reference's year-color encoding is omitted.",
+        "Holiday causes and natural-season explanations are unsupported by these synthetic values.",
+        "Radial comparisons are less precise than aligned bars; numeric labels provide exact readings."
+      ]
+    },
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Recirculating reservoir canal",
+      "family": "Aligned column chart with explicit cycle closure",
+      "composition": "Twelve equally sized reservoir gauges stand in a horizontal January–December sequence on one baseline. A canal below connects successive months; a separate return channel loops from December to the next January. A shared vertical scale occupies the left margin. Footer: Synthetic development data.",
+      "mapping": [
+        "Reservoir sequence → ordered months.",
+        "Water height → monthly demand in GWh.",
+        "Forward canal arrows → progression through the year.",
+        "Return channel → December connects to next year's January."
+      ],
+      "encoding_plan": [
+        "Position month i at x = 48 + 56 × (i−1) px; use identical 32 px-wide gauges.",
+        "Set the shared baseline at y = 200 px and gauge tops at y = 50 px, representing 0–100 GWh.",
+        "Fill each gauge from y = 200 − 1.5 × demand to y = 200; height is exactly 1.5 px/GWh.",
+        "Draw shared horizontal guides at 0, 25, 50, 75 and 100 GWh. Print each supplied demand above its fill and its month below the baseline.",
+        "Use one blue fill throughout. Keep connector width constant and independent of demand.",
+        "Draw forward arrows beneath the month labels and a lower return arrow labeled December → next January; draw no additional data marks on the return.",
+        "Annotate July's 88 GWh maximum and January's 38 GWh minimum without enlarging either gauge."
+      ],
+      "rationale": "Retains the reference's seasonal sequence and cycle continuity while reorganizing magnitude into aligned heights for direct monthly comparison.",
+      "conflicts": [
+        "Cycle closure is explicit rather than spatial adjacency, so the return arrow must remain visible.",
+        "Canal connections encode order only; they do not represent energy transfers or cumulative demand.",
+        "No year colors, holiday attribution or magnified values are supported by the target."
+      ]
+    }
+  ],
+  "selection_explanation": "The turbine foregrounds annual recurrence; the reservoir row prioritizes precise monthly comparison while preserving December–January continuity. Both partially adapt the supplied image; no extracted mechanism card is available."
+}

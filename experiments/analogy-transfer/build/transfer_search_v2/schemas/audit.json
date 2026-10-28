@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "properties": {
+    "inheritance": {
+      "type": "string",
+      "enum": [
+        "clear",
+        "partial",
+        "absent",
+        "not_applicable",
+        "uncertain"
+      ]
+    },
+    "expression_reuse": {
+      "type": "string",
+      "enum": [
+        "low_visible_overlap",
+        "some_overlap",
+        "concerning",
+        "not_applicable",
+        "uncertain"
+      ]
+    },
+    "source_specific_details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "new_expression": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "judgment_limits": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "inheritance",
+    "expression_reuse",
+    "source_specific_details",
+    "new_expression",
+    "problems",
+    "judgment_limits"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,66 @@
+{
+  "title": "A year on the measurement bench",
+  "subtitle": "Monthly electricity demand · two calendar windows within one shared profile",
+  "carrier": "A seasonal measurement bench with two brass-clipped evidence tags",
+  "family": "Cartesian lollipop profile with paired interpretive framing",
+  "description": "Equal evidence tags identify the annual boundary and midyear window. Their leaders locate both windows within a shared monthly demand profile.",
+  "background": "#F3EFE5",
+  "art_svg": "<g font-family=\"sans-serif\"><rect x=\"95\" y=\"385\" width=\"1400\" height=\"493\" rx=\"12\" fill=\"#FFFDF7\" stroke=\"#C9C6B8\" stroke-width=\"1.5\"/><path d=\"M110 878 H1480 M125 879 V891 H157 M1433 891 H1465 V879\" fill=\"none\" stroke=\"#A99D86\" stroke-width=\"3\"/><path d=\"M660 180 V160 H1466 V380 H1442 M300 310 V380 M1090 310 V346 H852 V380\" fill=\"none\" stroke=\"#A5824D\" stroke-width=\"1.8\"/><path d=\"M150 394 V380 H322 V394 M1382 394 V380 H1442 V394 M710 394 V380 H994 V394\" fill=\"none\" stroke=\"#A5824D\" stroke-width=\"2\"/><rect x=\"150\" y=\"180\" width=\"535\" height=\"130\" rx=\"8\" fill=\"#FFFDF7\" stroke=\"#A5824D\" stroke-width=\"1.5\"/><rect x=\"830\" y=\"180\" width=\"535\" height=\"130\" rx=\"8\" fill=\"#FFFDF7\" stroke=\"#A5824D\" stroke-width=\"1.5\"/><rect x=\"171\" y=\"173\" width=\"32\" height=\"13\" rx=\"3\" fill=\"#B99A66\"/><rect x=\"851\" y=\"173\" width=\"32\" height=\"13\" rx=\"3\" fill=\"#B99A66\"/><text x=\"175\" y=\"211\" font-size=\"14\" font-weight=\"700\" letter-spacing=\"1.4\" fill=\"#65563F\">YEAR BOUNDARY</text><text x=\"855\" y=\"211\" font-size=\"14\" font-weight=\"700\" letter-spacing=\"1.4\" fill=\"#65563F\">MIDYEAR WINDOW</text><g text-anchor=\"middle\" font-size=\"15\" font-weight=\"600\" fill=\"#334B4D\"><text x=\"235\" y=\"239\">M12</text><text x=\"390\" y=\"239\">M01</text><text x=\"545\" y=\"239\">M02</text><text x=\"915\" y=\"239\">M06</text><text x=\"1070\" y=\"239\">M07</text><text x=\"1225\" y=\"239\">M08</text></g><g text-anchor=\"middle\" font-size=\"15\" fill=\"#8A8274\"><text x=\"235\" y=\"265\">missing</text><text x=\"390\" y=\"265\">missing</text><text x=\"545\" y=\"265\">missing</text><text x=\"915\" y=\"265\">missing</text><text x=\"1070\" y=\"265\">missing</text><text x=\"1225\" y=\"265\">missing</text></g><text x=\"175\" y=\"294\" font-size=\"15\" fill=\"#657174\">Read demand across the annual join.</text><text x=\"855\" y=\"294\" font-size=\"15\" fill=\"#657174\">Compare the three central calendar readings.</text><text x=\"105\" y=\"355\" font-size=\"18\" font-weight=\"600\" fill=\"#334B4D\">Demand (GWh)</text><text y=\"834\" text-anchor=\"middle\" font-size=\"18\" fill=\"#334B4D\"><tspan x=\"180\">M01</tspan><tspan x=\"292\">M02</tspan><tspan x=\"404\">M03</tspan><tspan x=\"516\">M04</tspan><tspan x=\"628\">M05</tspan><tspan x=\"740\">M06</tspan><tspan x=\"852\">M07</tspan><tspan x=\"964\">M08</tspan><tspan x=\"1076\">M09</tspan><tspan x=\"1188\">M10</tspan><tspan x=\"1300\">M11</tspan><tspan x=\"1412\">M12</tspan></text><text y=\"854\" text-anchor=\"middle\" font-size=\"13\" fill=\"#8A8274\"><tspan x=\"180\">missing</tspan><tspan x=\"292\">missing</tspan><tspan x=\"404\">missing</tspan><tspan x=\"516\">missing</tspan><tspan x=\"628\">missing</tspan><tspan x=\"740\">missing</tspan><tspan x=\"852\">missing</tspan><tspan x=\"964\">missing</tspan><tspan x=\"1076\">missing</tspan><tspan x=\"1188\">missing</tspan><tspan x=\"1300\">missing</tspan><tspan x=\"1412\">missing</tspan></text><path d=\"M1412 868 V898 Q1412 912 1398 912 H194 Q180 912 180 898 V874\" fill=\"none\" stroke=\"#687D7C\" stroke-width=\"1.8\"/><path d=\"M174 882 L180 872 L186 882\" fill=\"none\" stroke=\"#687D7C\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"540\" y=\"894\" width=\"515\" height=\"29\" rx=\"14\" fill=\"#F3EFE5\"/><text x=\"797\" y=\"914\" text-anchor=\"middle\" font-size=\"16\" fill=\"#405C5E\">M12 → next-year M01: calendar continuation</text><text x=\"105\" y=\"947\" font-size=\"14\" fill=\"#77796F\">Synthetic development data</text></g>",
+  "layers": [
+    {
+      "id": "shared_scale",
+      "selector": "all",
+      "x": "0",
+      "y": "0",
+      "template_svg": "<g font-family=\"sans-serif\"><path d=\"M150 450 H1460 M150 625 H1460\" fill=\"none\" stroke=\"#E3E6DE\" stroke-width=\"1\"/><path d=\"M150 800 H1460\" fill=\"none\" stroke=\"#586F70\" stroke-width=\"2\"/><g text-anchor=\"end\" font-size=\"16\" fill=\"#617172\"><text x=\"138\" y=\"456\">{{max_demand}}</text><text x=\"138\" y=\"631\">{{= max_demand/2}}</text><text x=\"138\" y=\"806\">0</text></g></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "monthly_gauges",
+      "selector": "all",
+      "x": "180+(order-1)*112",
+      "y": "800",
+      "template_svg": "<g font-family=\"sans-serif\"><rect id=\"demand_stem\" x=\"-1.75\" y=\"-350\" width=\"3.5\" height=\"350\" fill=\"#28666A\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"#586F70\" stroke-width=\"1.5\"/><rect x=\"-52\" y=\"15\" width=\"104\" height=\"51\" fill=\"#FFFDF7\"/><text x=\"0\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#334B4D\">{{id}}</text></g>",
+      "bindings": [
+        {
+          "field": "demand",
+          "second_field": "",
+          "unit": "GWh",
+          "element_id": "demand_stem",
+          "channel": "fill_height",
+          "domain_mode": "auto",
+          "domain_min": 0,
+          "domain_max": 1,
+          "extent": 350,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "gauge_heads",
+      "selector": "all",
+      "x": "180+(order-1)*112",
+      "y": "800-350*demand/max(max_demand,0.000001)",
+      "template_svg": "<g font-family=\"sans-serif\"><rect x=\"-53\" y=\"-40\" width=\"106\" height=\"27\" rx=\"4\" fill=\"#FFFDF7\"/><text x=\"0\" y=\"-20\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"600\" fill=\"#234B4F\">{{demand}}</text><circle cx=\"0\" cy=\"0\" r=\"6.5\" fill=\"#28666A\" stroke=\"#FFFDF7\" stroke-width=\"1.5\"/></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "window_readings",
+      "selector": "all",
+      "x": "235+155*(order%3)+680*min(1,max(0,order-2))*min(1,max(0,11-order))",
+      "y": "265",
+      "template_svg": "<g font-family=\"sans-serif\" opacity=\"{{= max(0,1-abs(order-12))+max(0,1-abs(order-1))+max(0,1-abs(order-2))+max(0,1-abs(order-6))+max(0,1-abs(order-7))+max(0,1-abs(order-8))}}\"><rect x=\"-61\" y=\"-20\" width=\"122\" height=\"27\" fill=\"#FFFDF7\"/><text x=\"0\" y=\"0\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"600\" fill=\"#234B4F\">{{demand}}</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "Demand uses a shared zero-to-maximum scale; guide values and marker positions adapt with the data.",
+    "Calendar positions follow order. Missing observations remain labeled in their calendar slots and selected evidence tags.",
+    "Neutral window headings accompany current individual readings without assuming that either window contains an annual extremum.",
+    "The return arrow expresses calendar succession without adding future demand."
+  ]
+}

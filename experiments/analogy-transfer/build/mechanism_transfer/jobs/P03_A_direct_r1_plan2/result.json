@@ -1,0 +1,61 @@
+{
+  "options": [
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Annual power-station turbine",
+      "family": "Polar length chart",
+      "composition": "Twelve equal-width turbine blades surround a hub labeled GWh. Months run clockwise from January at the top. Concentric guides support magnitude reading; outer month labels and a December–January arrow expose annual continuity. A July callout identifies the peak. Footer: Synthetic development data.",
+      "mapping": [
+        "Reference calendar circle → one turbine revolution representing a year.",
+        "Angular position → month order.",
+        "Blade extension beyond the hub → monthly demand.",
+        "Reference seasonal emphasis → a factual July maximum callout."
+      ],
+      "encoding_plan": [
+        "Use a 560 × 560 px canvas centered at (280, 270). Set theta = −90° + 30° × (order−1), with x = cx + r cos(theta), y = cy + r sin(theta).",
+        "Draw each blade as a 12 px-wide rectangle spanning radius 60 to 60 + demand px. Length encodes demand at 1 px/GWh; width remains constant.",
+        "Draw reference circles at radii 60, 85, 110, 135 and 160 px, labeled 0, 25, 50, 75 and 100 GWh.",
+        "Place month labels at radius 184 px and demand labels 12 px beyond blade tips. Use one blue fill; color carries no data.",
+        "At radius 210 px, draw a clockwise arrow from December toward January labeled Dec → next Jan. Label July Peak: 88 GWh without resizing its mark.",
+        "Generate values and extrema from records. Preserve calendar positions when records are missing; show missing observations explicitly.",
+        "Remove letter-spacing from emitted SVG and shared text styling. After rendering succeeds, repeat value/cardinality probes and inspect labels, radial lengths and cycle closure; these checks remain pending."
+      ],
+      "rationale": "Preserves the reference’s circular annual ordering and radial magnitude while introducing an energy carrier. The previous failure supports renderer repair; it provides no evidence requiring a layout or carrier replacement.",
+      "conflicts": [
+        "Rotated lengths are harder to compare than aligned bars; numeric labels supply exact readings.",
+        "The target supplies no year categories or seasonal causes, so year colors, holiday explanations and natural-season attribution are omitted."
+      ]
+    },
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Recirculating reservoir canal",
+      "family": "Aligned columns with an explicit return connection",
+      "composition": "Twelve identical reservoir gauges form a January–December row on a shared baseline. Horizontal guides span the gauges. A thin canal connects month positions beneath their labels, and a lower return channel leads from December to next January. Peak and minimum labels accompany their gauges. Footer: Synthetic development data.",
+      "mapping": [
+        "Reference annual sequence → ordered reservoir stations.",
+        "Reference radial magnitude → aligned water-column height.",
+        "Closed calendar circle → forward connections plus a December–January return.",
+        "Reference highlighted seasonal regions → factual extrema annotations."
+      ],
+      "encoding_plan": [
+        "Use a 780 × 400 px canvas. Place gauge centers at x = 80 + 56 × (order−1) px; each gauge is 32 px wide.",
+        "Set baseline y = 230 px and the 100 GWh level at y = 80 px. Fill each gauge from y = 230 − 1.5 × demand to y = 230.",
+        "Draw shared guides at 0, 25, 50, 75 and 100 GWh. Place demand labels 8 px above each fill and month labels at y = 255 px.",
+        "Use one blue fill. Gauge outlines and connectors have constant width and encode no quantity.",
+        "Connect consecutive month positions at y = 280 px. Route December downward to y = 325 px, leftward to January, then upward with an arrow labeled Dec → next Jan.",
+        "Derive extrema from records: July 88 GWh and January 38 GWh. Preserve month slots for missing observations and label them as missing.",
+        "Remove letter-spacing from emitted SVG and shared text styling. After rendering succeeds, repeat value/cardinality probes and inspect shared baselines, labels and the return connection; these checks remain pending."
+      ],
+      "rationale": "Transfers annual continuity and seasonal comparison into a horizontal composition with directly comparable heights. Retaining the prior organization isolates the known rendering failure without speculative visual redesign.",
+      "conflicts": [
+        "Annual closure depends on the visible return arrow rather than adjacent December and January marks.",
+        "Water height represents demand; canal connections represent calendar order, not energy flow or accumulated demand."
+      ]
+    }
+  ],
+  "selection_explanation": "Both prior renders and all supplied value/cardinality probes failed on the same unsupported letter-spacing attribute. The independent visual reviews observed no rendered images, so they cannot establish layout defects or successful visual choices. Route repair to SVG emission first and retain the intended encodings provisionally. The turbine emphasizes cyclic continuity; the aligned reservoirs prioritize monthly comparison. Neither branch is yet render-validated."
+}

@@ -1,0 +1,59 @@
+{
+  "decision": "reject",
+  "target_relation": "cyclic",
+  "vehicle": "Electricity-meter heads on cable stems, considered but not applied",
+  "visual_parts": [
+    "Meter heads replacing flower heads",
+    "Cable stems replacing botanical stems",
+    "Linear month axis"
+  ],
+  "retained_relationships": [
+    "Month order could occupy the source’s horizontal temporal positions.",
+    "Demand magnitude could occupy the source’s terminal-mark area channel."
+  ],
+  "released_elements": [
+    "Poppy imagery, distinctive petal geometry, original palette, annotations, and exact composition would be excluded."
+  ],
+  "conflicts": [
+    "The source binds stem origins and endpoints to start and end dates; the target supplies no labelled intervals.",
+    "The source binds vertical position to duration; no duration field exists in the target.",
+    "The source’s linear timeline does not spatially express adjacency between month 12 and month 1 in the supplied period-12 cycle.",
+    "Binding demand to vertical position or removing interval semantics would change the source’s encoding organization beyond imagery substitution."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Candidate horizontal month axis",
+      "channel": "x-position",
+      "scale": "MonthOrderBand: ordered labels 1 through 12; positional baseline at month 1",
+      "reason": "Preserves the supplied order, but does not express cyclic closure."
+    },
+    {
+      "field": "values",
+      "component": "Candidate meter-head disks",
+      "channel": "area",
+      "scale": "DemandAreaLinear: domain 0–95 GWh; baseline 0 GWh; disk area proportional to demand",
+      "reason": "Preserves magnitude comparisons using the source’s area channel, but cannot supply missing interval and duration fields."
+    }
+  ],
+  "data_bindings": [
+    {"label": "1", "value": 82},
+    {"label": "2", "value": 76},
+    {"label": "3", "value": 60},
+    {"label": "4", "value": 48},
+    {"label": "5", "value": 52},
+    {"label": "6", "value": 67},
+    {"label": "7", "value": 95},
+    {"label": "8", "value": 91},
+    {"label": "9", "value": 68},
+    {"label": "10", "value": 55},
+    {"label": "11", "value": 62},
+    {"label": "12", "value": 79}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "C09, repetition 2: 年度用能的季节节律 contains synthetic monthly demand in GWh with period 12. The candidate imagery substitution is rejected under the fixed source-encoding constraint. Source attribution: Poppy Field — Valentina D'Efilippo; Nicolas Pigelet — https://apostrophe.one/case-studies/poppy-field.",
+  "necessary_reconstruction": "Remove unsupported duration and start/end encodings and introduce explicit 12-month cyclic adjacency. This requires permission to change the source’s spatial and encoding organization.",
+  "rejection_reason": "An imagery-only substitution cannot faithfully populate the source’s interval and duration encodings from the supplied monthly quantities. A complete design requires structural reconstruction rather than invented values or intervals.",
+  "image_prompt": ""
+}

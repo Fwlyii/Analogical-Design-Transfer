@@ -1,0 +1,91 @@
+{
+  "title": "The annual current",
+  "subtitle": "Monthly energy demand · one annual circuit, two connected survey windows",
+  "carrier": "Annual energy navigation atlas",
+  "family": "Rectangular overview–detail triptych",
+  "description": "Monthly observations occupy their calendar angles. Demand determines radial distance and disc area. Two connected windows magnify the midyear and year-turn regions uniformly by 2×.",
+  "background": "#F5F3EC",
+  "art_svg": "<g font-family=\"sans-serif\" fill=\"#203E49\"><defs><clipPath id=\"midyear-window\"><rect x=\"972\" y=\"260\" width=\"506\" height=\"240\"/></clipPath><clipPath id=\"turn-window\"><polygon points=\"972,650 1478,650 1478,727 1315,890 1135,890 972,727\"/></clipPath><marker id=\"calendar-arrow\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#B45D3D\" stroke-width=\"1.5\"/></marker></defs><text x=\"88\" y=\"175\" font-size=\"15\" letter-spacing=\"2\">ANNUAL SURVEY</text><text x=\"88\" y=\"198\" font-size=\"12\" fill=\"#61747A\">Farther out and larger · greater demand</text><circle cx=\"445\" cy=\"550\" r=\"280\" fill=\"none\" stroke=\"#BCCAC6\" stroke-width=\"2\"/><circle cx=\"445\" cy=\"550\" r=\"289\" fill=\"none\" stroke=\"#DCE2D9\"/><path d=\"M293 287 A304 304 0 0 1 429 246\" fill=\"none\" stroke=\"#B45D3D\" stroke-width=\"2\" marker-end=\"url(#calendar-arrow)\"/><text x=\"88\" y=\"245\" font-size=\"13\" fill=\"#B45D3D\">Annual wrap</text><text x=\"88\" y=\"264\" font-size=\"11\">Next-year demand</text><text x=\"88\" y=\"280\" font-size=\"11\">unobserved</text><rect x=\"318.5\" y=\"690\" width=\"253\" height=\"120\" rx=\"8\" fill=\"none\" stroke=\"#B45D3D\" stroke-dasharray=\"5 5\"/><path d=\"M318.5 385 H571.5 V423.5 L490 505 H400 L318.5 423.5 Z\" fill=\"none\" stroke=\"#557C91\" stroke-dasharray=\"5 5\"/><text x=\"584\" y=\"798\" font-size=\"18\" fill=\"#B45D3D\">A</text><text x=\"584\" y=\"400\" font-size=\"18\" fill=\"#557C91\">B</text><path d=\"M571.5 750 H825 V460 M825 436 V235 H950\" fill=\"none\" stroke=\"#B45D3D\" stroke-width=\"1.5\"/><path d=\"M571.5 423.5 L625 448 H875 V615 H950\" fill=\"none\" stroke=\"#557C91\" stroke-width=\"1.5\"/><rect x=\"950\" y=\"190\" width=\"550\" height=\"330\" rx=\"12\" fill=\"#FFFEF9\" stroke=\"#D9DCD2\"/><rect x=\"950\" y=\"580\" width=\"550\" height=\"330\" rx=\"12\" fill=\"#FFFEF9\" stroke=\"#D9DCD2\"/><rect x=\"972\" y=\"260\" width=\"506\" height=\"240\" fill=\"#EDF3ED\"/><polygon points=\"972,650 1478,650 1478,727 1315,890 1135,890 972,727\" fill=\"#EDF2F4\"/><text x=\"976\" y=\"225\" font-size=\"19\" fill=\"#B45D3D\">A</text><text x=\"1010\" y=\"225\" font-size=\"20\">Midyear lens</text><text x=\"1458\" y=\"225\" text-anchor=\"end\" font-size=\"13\">2× view</text><text x=\"1010\" y=\"246\" font-size=\"12\" fill=\"#61747A\">Original orientation · shared demand scale</text><text x=\"976\" y=\"615\" font-size=\"19\" fill=\"#557C91\">B</text><text x=\"1010\" y=\"615\" font-size=\"20\">Year-turn lens</text><text x=\"1458\" y=\"615\" text-anchor=\"end\" font-size=\"13\">2× view</text><text x=\"1010\" y=\"636\" font-size=\"12\" fill=\"#61747A\">Adjacent calendar months across the annual seam</text><circle cx=\"965\" cy=\"939\" r=\"5\" fill=\"#167B78\"/><text x=\"979\" y=\"944\" font-size=\"12\">Year unspecified</text><text x=\"1490\" y=\"944\" text-anchor=\"end\" font-size=\"12\" fill=\"#61747A\">Synthetic development data</text></g>",
+  "layers": [
+    {
+      "id": "shared-reference",
+      "selector": "all",
+      "x": "0",
+      "y": "0",
+      "template_svg": "<g font-family=\"sans-serif\" font-size=\"12\" fill=\"#61747A\"><g fill=\"none\" stroke=\"#D3DDD7\"><circle cx=\"445\" cy=\"550\" r=\"112.5\"/><circle cx=\"445\" cy=\"550\" r=\"225\"/></g><path d=\"M437 550 H453 M445 542 V558\" stroke=\"#203E49\"/><text x=\"445\" y=\"576\" text-anchor=\"middle\">0 GWh</text><text x=\"332.5\" y=\"574\" text-anchor=\"middle\">{{=max_demand/2}}</text><text x=\"220\" y=\"574\" text-anchor=\"middle\">{{max_demand}} GWh</text><g clip-path=\"url(#midyear-window)\" fill=\"none\" stroke=\"#CBD8D1\"><circle cx=\"1225\" cy=\"-20\" r=\"360\"/><circle cx=\"1225\" cy=\"-20\" r=\"405\"/><circle cx=\"1225\" cy=\"-20\" r=\"450\"/><path d=\"M1225 260 V500\" stroke-dasharray=\"3 5\"/></g><g clip-path=\"url(#turn-window)\" fill=\"none\" stroke=\"#C8D6DE\"><circle cx=\"1225\" cy=\"980\" r=\"180\"/><circle cx=\"1225\" cy=\"980\" r=\"225\"/><circle cx=\"1225\" cy=\"980\" r=\"270\"/><path d=\"M1225 650 V890\" stroke-dasharray=\"3 5\"/></g><text x=\"88\" y=\"939\" font-size=\"14\" fill=\"#203E49\">Maximum · {{argmax_demand}} / {{max_demand}} GWh</text><text x=\"490\" y=\"939\" font-size=\"14\" fill=\"#203E49\">Minimum · {{argmin_demand}} / {{min_demand}} GWh</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "annual-observations",
+      "selector": "all",
+      "x": "0",
+      "y": "0",
+      "template_svg": "<g font-family=\"sans-serif\"><line x1=\"445\" y1=\"550\" x2=\"{{=445+225*demand/max_demand*cos((order-1)*pi/6-pi/2)}}\" y2=\"{{=550+225*demand/max_demand*sin((order-1)*pi/6-pi/2)}}\" stroke=\"#99BCB4\" stroke-width=\"1.2\"/><circle id=\"annual-demand\" cx=\"{{=445+225*demand/max_demand*cos((order-1)*pi/6-pi/2)}}\" cy=\"{{=550+225*demand/max_demand*sin((order-1)*pi/6-pi/2)}}\" r=\"7\" fill=\"#167B78\" stroke=\"#FFFEF9\" stroke-width=\"2\"/><text x=\"{{=445+330*cos((order-1)*pi/6-pi/2)}}\" y=\"{{=547+330*sin((order-1)*pi/6-pi/2)}}\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"600\" fill=\"#203E49\">{{id}}</text><text x=\"{{=445+330*cos((order-1)*pi/6-pi/2)}}\" y=\"{{=566+330*sin((order-1)*pi/6-pi/2)}}\" text-anchor=\"middle\" font-size=\"14\" fill=\"#167B78\">{{demand}} GWh</text></g>",
+      "bindings": [
+        {
+          "field": "demand",
+          "second_field": "",
+          "unit": "GWh",
+          "element_id": "annual-demand",
+          "channel": "area",
+          "domain_mode": "auto",
+          "domain_min": 0,
+          "domain_max": 1,
+          "extent": 7,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "midyear-magnification",
+      "selector": "all",
+      "x": "0",
+      "y": "0",
+      "template_svg": "<g clip-path=\"url(#midyear-window)\" font-family=\"sans-serif\"><circle id=\"midyear-demand\" cx=\"{{=1225+450*demand/max_demand*cos((order-1)*pi/6-pi/2)}}\" cy=\"{{=-20+450*demand/max_demand*sin((order-1)*pi/6-pi/2)}}\" r=\"14\" fill=\"#167B78\" stroke=\"#FFFEF9\" stroke-width=\"4\"/><text x=\"{{=1225+450*demand/max_demand*cos((order-1)*pi/6-pi/2)}}\" y=\"{{=6+450*demand/max_demand*sin((order-1)*pi/6-pi/2)}}\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#203E49\">{{id}}</text><text x=\"{{=1225+450*demand/max_demand*cos((order-1)*pi/6-pi/2)}}\" y=\"{{=25+450*demand/max_demand*sin((order-1)*pi/6-pi/2)}}\" text-anchor=\"middle\" font-size=\"16\" fill=\"#167B78\">{{demand}} GWh</text></g>",
+      "bindings": [
+        {
+          "field": "demand",
+          "second_field": "",
+          "unit": "GWh",
+          "element_id": "midyear-demand",
+          "channel": "area",
+          "domain_mode": "auto",
+          "domain_min": 0,
+          "domain_max": 1,
+          "extent": 14,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "year-turn-magnification",
+      "selector": "all",
+      "x": "0",
+      "y": "0",
+      "template_svg": "<g clip-path=\"url(#turn-window)\" font-family=\"sans-serif\"><circle id=\"turn-demand\" cx=\"{{=1225+450*demand/max_demand*cos((order-1)*pi/6-pi/2)}}\" cy=\"{{=980+450*demand/max_demand*sin((order-1)*pi/6-pi/2)}}\" r=\"14\" fill=\"#167B78\" stroke=\"#FFFEF9\" stroke-width=\"4\"/><text x=\"{{=1225+450*demand/max_demand*cos((order-1)*pi/6-pi/2)}}\" y=\"{{=945+450*demand/max_demand*sin((order-1)*pi/6-pi/2)}}\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#203E49\">{{id}}</text><text x=\"{{=1225+450*demand/max_demand*cos((order-1)*pi/6-pi/2)}}\" y=\"{{=964+450*demand/max_demand*sin((order-1)*pi/6-pi/2)}}\" text-anchor=\"middle\" font-size=\"16\" fill=\"#167B78\">{{demand}} GWh</text></g>",
+      "bindings": [
+        {
+          "field": "demand",
+          "second_field": "",
+          "unit": "GWh",
+          "element_id": "turn-demand",
+          "channel": "area",
+          "domain_mode": "auto",
+          "domain_min": 0,
+          "domain_max": 1,
+          "extent": 14,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "Calendar angles use the supplied month order, preserving missing-month positions. The rim arrow denotes calendar continuity without inventing next-year demand.",
+    "Overview radius is 225 × demand / maximum demand; disc area also represents demand. Insets apply identical 2× affine magnification, including disc size.",
+    "Inset windows remain spatially fixed as values change; observations may enter or leave. All observations remain labeled in the overview. Only one unspecified year is supplied."
+  ]
+}

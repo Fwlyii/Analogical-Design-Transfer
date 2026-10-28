@@ -1,0 +1,125 @@
+{
+  "observations": [
+    "A large upper plot sits above two explanatory sections: a reading guide and a regional color legend.",
+    "The horizontal timeline spans 1899–2014. Vertical duration ticks read 1, 2, 4, 8, 16, 32 and 64 years at approximately equal spacing.",
+    "Thin curved stems connect positions near the timeline to flower heads above and to the right.",
+    "The guide states that stems begin at conflict start years, flowers mark end years, and flower size represents deaths.",
+    "The regional legend uses red, orange and magenta variations; its global symbol combines several colors.",
+    "Two exceptionally large, multicolored flowers carry World War I and World War II annotations. Israel vs Palestine is annotated near the upper-right edge.",
+    "Many small flowers run along the baseline, while numerous later flowers and crossing stems occupy the right side.",
+    "The explanatory text explicitly connects remembrance poppies with soldiers who died in war. A pale peach-to-teal background unifies the scene."
+  ],
+  "mechanisms": [
+    {
+      "id": "M1",
+      "name": "Render an event interval as a growing stem ending in a bloom",
+      "abstraction": "specific_operation",
+      "evidence": [
+        "The reading guide identifies start, end, duration and death-count size within one flower-and-stem diagram.",
+        "Visible stems rise from the timeline toward flower centers.",
+        "Flower colors and combinations correspond to the regional legend."
+      ],
+      "roles": [
+        "Stem origin: conflict start year.",
+        "Flower center: end year horizontally and duration vertically.",
+        "Flower size: death magnitude.",
+        "Flower color composition: geographic category."
+      ],
+      "relations": [
+        "A continuous stem binds the start and endpoint into one event.",
+        "The endpoint coordinates express when the event ended and how long it lasted.",
+        "Size and color attach additional attributes to the same endpoint."
+      ],
+      "operation": "Replace a plain interval mark with a curved stem and terminal flower, combining temporal coordinates with size and color encodings in one recognizable object.",
+      "purpose": "Potential effect: make event timing, persistence and loss readable through a familiar growth form, while connecting the chart to the stated remembrance theme.",
+      "invariants": [
+        "Each origin remains visibly connected to its own endpoint.",
+        "Start, end and duration retain consistent positional meanings.",
+        "Size and color retain stable attribute meanings across records."
+      ],
+      "freedoms": [
+        "The flower species, petal geometry, center treatment and exact colors may change.",
+        "The date range, named events, typography and background need not be retained."
+      ],
+      "conditions": [
+        "Records need compatible start, end, duration and magnitude values for these encodings.",
+        "A guide must make the pictorial mappings interpretable.",
+        "Connections must remain sufficiently traceable despite overlap."
+      ],
+      "requirements": {
+        "capacity": false,
+        "time": true,
+        "hierarchy": false,
+        "nonnegative": true,
+        "additive": false
+      },
+      "uncertainties": [
+        "The image does not establish whether flower area, diameter or another measure scales with deaths.",
+        "The doubling duration ticks suggest a logarithmic scale; treatment of very short or ongoing conflicts is unclear.",
+        "The stem's growth analogy is visual and does not establish a causal account of conflict."
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Build a collective landscape from repeated thematic symbols and distinct landmarks",
+      "abstraction": "generalized_operation",
+      "evidence": [
+        "Many similarly formed poppies share one continuous plotting field.",
+        "The remembrance explanation supplies a common thematic association for the repeated motif.",
+        "Large world-war flowers and a high upper-right annotated flower create different focal landmarks.",
+        "The lower explanatory band provides a separate space for decoding the dense upper scene."
+      ],
+      "roles": [
+        "Repeated motif: individual record with membership in a shared theme.",
+        "Continuous field: collective context containing prominent and small records together.",
+        "Exceptional marks and sparse annotations: recognizable landmarks.",
+        "Explanatory band: bridge between symbolic scene and encoded information."
+      ],
+      "relations": [
+        "Common form links dispersed records without requiring a parent-child hierarchy.",
+        "Differences in scale and position create attention landmarks within the shared field.",
+        "Small surrounding marks keep the composition from reducing to only the annotated events.",
+        "The reading guide connects the scene's commemorative association to its factual encodings."
+      ],
+      "operation": "Repeat a thematically meaningful symbol across a common scene, preserve differences in prominence, annotate selected landmarks, and place decoding material alongside the whole.",
+      "purpose": "Potential effect: support reading individual events as parts of a collective history of loss, with recognizable landmarks embedded in a larger population.",
+      "invariants": [
+        "Repeated units retain a recognizable shared identity.",
+        "Prominent instances remain visibly situated among other instances.",
+        "Thematic meaning and data meanings remain distinguishable and interpretable."
+      ],
+      "freedoms": [
+        "The repeated symbol need not be a poppy or use botanical imagery.",
+        "The exact palette, focal events, background gradient and lower-band layout may change.",
+        "A transferred composition need not use calendar time or the same chart geometry."
+      ],
+      "conditions": [
+        "The motif's thematic association is recognizable or explained.",
+        "Prominence has an interpretable basis rather than implying an unsupported ranking.",
+        "The overall field and its smaller members remain perceptible around focal marks."
+      ],
+      "requirements": {
+        "capacity": false,
+        "time": false,
+        "hierarchy": false,
+        "nonnegative": false,
+        "additive": false
+      },
+      "uncertainties": [
+        "The collective-landscape reading is an interpretation supported by the repetition and remembrance text.",
+        "The image cannot establish viewers' emotional responses or a fixed viewing sequence.",
+        "Large size and high position represent different attributes and should not be collapsed into one importance ranking."
+      ]
+    }
+  ],
+  "distinctive_expression": [
+    "Rounded poppy petals, dark centers and pale gaps form the repeated pictorial vocabulary.",
+    "Overlapping multicolored world-war blooms dominate the left-middle region.",
+    "Fine curved gray stems create a tangled field beneath scattered flower heads.",
+    "A peach-to-teal background and broad lower legend band frame the commemorative chart."
+  ],
+  "uncertainties": [
+    "Exact death counts, source records and scaling formulas are not recoverable from the visible image.",
+    "Overlap prevents reliable identification or enumeration of every individual conflict."
+  ]
+}

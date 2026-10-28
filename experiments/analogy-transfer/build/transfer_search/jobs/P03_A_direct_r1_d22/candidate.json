@@ -1,0 +1,160 @@
+{
+  "id": "P03_A_direct_r1_d22",
+  "option": {
+    "source_id": "none",
+    "mechanism_id": "none",
+    "decision": "partial",
+    "carrier": "Annual demand flywheel",
+    "family": "Polar monthly vanes around a continuous calendar hub",
+    "composition": "A flywheel fills the left side of the scene, with twelve narrow rectangular vanes extending radially from a shared inner circle. Month names follow the perimeter clockwise, starting with January at the left. Concentric numeric guides support magnitude reading. An arrowed hub ring shows annual circulation, including December to January. A right-hand annotation column lists the Jun–Aug and Dec–Feb windows and the current extrema. A single footer contains units and the synthetic-data note.",
+    "mapping": [
+      "Reference annual circumference → clockwise calendar hub with explicit December–January adjacency.",
+      "Reference radial extent → vane length measured outward from a zero circle.",
+      "Reference seasonal magnifiers → perimeter brackets connected to an annotation column.",
+      "Reference colored year samples → one equal-width teal vane per observed month."
+    ],
+    "encoding_plan": [
+      "Use a 960 × 740 px canvas with hub center (335, 370). For month index m, set angle θ = −180° + 30° × (m − 1), using clockwise screen coordinates. Put month labels at radius 300 px and keep all text horizontal.",
+      "Let D = max(100, 20 × ceil(maximum observed demand / 20)). Start every vane at radius 100 px and give it length 150 × demand / D px and constant tangential width 14 px. Label its endpoint at radius 112 + 150 × demand / D. Length, rather than wedge area or distance from the center, represents demand.",
+      "Draw reference circles at radius 100 + 150 × t / D for t = 0, 20, …, D. Place numeric scale labels on the empty spoke halfway between March and April. The inner circle represents zero demand.",
+      "Draw a clockwise temporal ring at radius 70 px, with one calendar position per month and an explicit Dec → Jan arrow. Keep this ring separate from magnitude guides; it remains continuous when a demand observation is missing.",
+      "Reserve all twelve month angles. If February is absent, remove its quantitative vane and endpoint number, retain Feb at its original angle, and add missing beneath that label. Do not interpolate a demand profile across missing observations.",
+      "Place thin bracket arcs at radius 275 px over Jun–Aug and across Dec–Jan–Feb. Connect them to labels in the right column beginning at x = 690. Generate listed values and completeness counts from available records; the February-removal case must read Dec–Feb: 40, 38, missing · 2/3 observed.",
+      "Recompute vanes, endpoint labels, guide scale and extrema annotations after value changes. Use uniform teal with dark outlines for current extrema. Put Demand (GWh) · Synthetic development data once at y = 714."
+    ],
+    "rationale": "Transfers the reference's directly visible annual closure into a new mechanical carrier. Unlike the sequencer, its primary spatial organization is cyclic. Equal-width vanes, exact labels and an explicit zero circle support monthly comparison, while missing markers and data-bound annotations incorporate the prior review's repair requirements.",
+    "conflicts": [
+      "Differently oriented vanes make small magnitude differences harder to compare than aligned bars.",
+      "Viewers may mistake total radius for demand; the zero circle and length key must remain prominent.",
+      "The calendar hub represents temporal adjacency, not interpolation or a measured next-year value.",
+      "Mechanical styling must not imply that demand measures wheel speed, torque or stored energy."
+    ]
+  },
+  "scene": {
+    "title": "The annual demand flywheel",
+    "subtitle": "Monthly demand follows a continuous calendar; every month keeps its place.",
+    "carrier": "Annual demand flywheel",
+    "family": "Radial monthly vanes with an aligned comparison readout",
+    "description": "A mechanical calendar hub anchors proportional demand vanes. Seasonal brackets highlight opposite calendar windows, while aligned bars support close comparisons. Missing observations reveal explicit missing labels.",
+    "background": "#F6F3EC",
+    "art_svg": "<g font-family=\"sans-serif\"><defs><marker id=\"calendar_arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#A66D40\"/></marker></defs><line x1=\"995\" y1=\"290\" x2=\"995\" y2=\"925\" stroke=\"#D5D6CC\"/><circle cx=\"535\" cy=\"550\" r=\"117\" fill=\"#E9E8DE\" stroke=\"#B5BBB0\" stroke-width=\"2\"/><circle cx=\"535\" cy=\"550\" r=\"105\" fill=\"#F6F3EC\" stroke=\"#CACCC1\"/><circle cx=\"535\" cy=\"550\" r=\"94\" fill=\"none\" stroke=\"#B6BDB2\" stroke-width=\"2\"/><path d=\"M453.59 597A94 94 0 0 1 441 550\" fill=\"none\" stroke=\"#A66D40\" stroke-width=\"3\" marker-end=\"url(#calendar_arrow)\"/><g fill=\"#C9CBBF\" stroke=\"#939D91\"><circle cx=\"483\" cy=\"498\" r=\"4\"/><circle cx=\"587\" cy=\"498\" r=\"4\"/><circle cx=\"483\" cy=\"602\" r=\"4\"/><circle cx=\"587\" cy=\"602\" r=\"4\"/></g><g text-anchor=\"middle\" fill=\"#274943\"><text x=\"535\" y=\"527\" font-size=\"13\" letter-spacing=\"2\">ANNUAL</text><text x=\"535\" y=\"552\" font-size=\"24\" font-weight=\"600\">CYCLE</text><text x=\"535\" y=\"582\" font-size=\"13\" fill=\"#925B34\">DEC → JAN</text><text x=\"535\" y=\"600\" font-size=\"11\" fill=\"#737D72\">next calendar year</text></g><path d=\"M751.37 333.63A306 306 0 0 1 751.37 766.37\" fill=\"none\" stroke=\"#21867D\" stroke-width=\"3\"/><path d=\"M318.63 766.37A306 306 0 0 1 318.63 333.63\" fill=\"none\" stroke=\"#A66D40\" stroke-width=\"3\"/><path d=\"M751.37 333.63L930 304L980 222H1010\" fill=\"none\" stroke=\"#21867D\" stroke-width=\"1.3\"/><path d=\"M318.63 333.63L298 300V165H966L990 247H1010\" fill=\"none\" stroke=\"#A66D40\" stroke-width=\"1.3\"/><g font-size=\"17\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#46584F\"><text x=\"165\" y=\"543\">JAN</text><text x=\"214.57\" y=\"358\">FEB</text><text x=\"350\" y=\"222.57\">MAR</text><text x=\"535\" y=\"173\">APR</text><text x=\"720\" y=\"222.57\">MAY</text><text x=\"855.43\" y=\"358\">JUN</text><text x=\"905\" y=\"543\">JUL</text><text x=\"855.43\" y=\"728\">AUG</text><text x=\"720\" y=\"863.43\">SEP</text><text x=\"535\" y=\"913\">OCT</text><text x=\"350\" y=\"863.43\">NOV</text><text x=\"214.57\" y=\"728\">DEC</text></g><g font-size=\"14\" text-anchor=\"middle\" fill=\"#996D50\"><text x=\"165\" y=\"570\">missing</text><text x=\"214.57\" y=\"385\">missing</text><text x=\"350\" y=\"249.57\">missing</text><text x=\"535\" y=\"200\">missing</text><text x=\"720\" y=\"249.57\">missing</text><text x=\"855.43\" y=\"385\">missing</text><text x=\"905\" y=\"570\">missing</text><text x=\"855.43\" y=\"755\">missing</text><text x=\"720\" y=\"890.43\">missing</text><text x=\"535\" y=\"940\">missing</text><text x=\"350\" y=\"890.43\">missing</text><text x=\"214.57\" y=\"755\">missing</text></g><g fill=\"#284A43\"><text x=\"1030\" y=\"192\" font-size=\"12\" letter-spacing=\"1.6\">SEASONAL WINDOWS</text><text x=\"1030\" y=\"227\" font-size=\"18\" font-weight=\"600\" fill=\"#16756E\">JUN–AUG</text><text x=\"1030\" y=\"252\" font-size=\"18\" font-weight=\"600\" fill=\"#925B34\">DEC–FEB</text><text x=\"1135\" y=\"252\" font-size=\"13\" fill=\"#6C776D\">Across the year boundary</text><line x1=\"1030\" y1=\"273\" x2=\"1470\" y2=\"273\" stroke=\"#D5D6CC\"/><text x=\"1030\" y=\"299\" font-size=\"13\" letter-spacing=\"1.2\">MONTHLY READOUT</text><text x=\"1460\" y=\"315\" text-anchor=\"end\" font-size=\"11\" fill=\"#737D72\">DEMAND</text></g><g font-size=\"14\" fill=\"#996D50\"><text x=\"1030\" y=\"342\">JAN<tspan x=\"1120\">missing</tspan></text><text x=\"1030\" y=\"375\">FEB<tspan x=\"1120\">missing</tspan></text><text x=\"1030\" y=\"408\">MAR<tspan x=\"1120\">missing</tspan></text><text x=\"1030\" y=\"441\">APR<tspan x=\"1120\">missing</tspan></text><text x=\"1030\" y=\"474\">MAY<tspan x=\"1120\">missing</tspan></text><text x=\"1030\" y=\"507\">JUN<tspan x=\"1120\">missing</tspan></text><text x=\"1030\" y=\"540\">JUL<tspan x=\"1120\">missing</tspan></text><text x=\"1030\" y=\"573\">AUG<tspan x=\"1120\">missing</tspan></text><text x=\"1030\" y=\"606\">SEP<tspan x=\"1120\">missing</tspan></text><text x=\"1030\" y=\"639\">OCT<tspan x=\"1120\">missing</tspan></text><text x=\"1030\" y=\"672\">NOV<tspan x=\"1120\">missing</tspan></text><text x=\"1030\" y=\"705\">DEC<tspan x=\"1120\">missing</tspan></text></g><line x1=\"1030\" y1=\"734\" x2=\"1470\" y2=\"734\" stroke=\"#D5D6CC\"/><text x=\"1030\" y=\"758\" font-size=\"12\" letter-spacing=\"1.3\" fill=\"#737D72\">CURRENT EXTREMES</text><g font-size=\"14\" fill=\"#657469\"><text x=\"1030\" y=\"861\">Vane length is measured from the zero rim.</text><text x=\"1030\" y=\"884\">Missing months retain their calendar slots.</text><text x=\"1030\" y=\"932\">Demand (GWh) · Synthetic development data</text></g></g>",
+    "layers": [
+      {
+        "id": "shared_guides",
+        "selector": "all",
+        "x": "535",
+        "y": "550",
+        "template_svg": "<g font-family=\"sans-serif\" opacity=\"{{=max(0,1-i)}}\"><circle cx=\"0\" cy=\"0\" r=\"132\" fill=\"none\" stroke=\"#728276\" stroke-width=\"1.5\"/><circle cx=\"0\" cy=\"0\" r=\"212\" fill=\"none\" stroke=\"#CFD3C8\" stroke-dasharray=\"3 7\"/><circle cx=\"0\" cy=\"0\" r=\"292\" fill=\"none\" stroke=\"#CFD3C8\" stroke-dasharray=\"3 7\"/><g font-size=\"13\" fill=\"#657469\"><text x=\"-26\" y=\"-124\">0</text><text x=\"-47\" y=\"-201\">{{=max_demand/2}}</text><text x=\"-67\" y=\"-278\">{{max_demand}}</text><text x=\"148\" y=\"-17\" font-size=\"10\" letter-spacing=\"1\">ZERO RIM</text><text x=\"585\" y=\"-235\">0</text><text x=\"845\" y=\"-235\" text-anchor=\"end\">{{max_demand}}</text></g><g fill=\"#274943\" font-size=\"23\"><text x=\"495\" y=\"240\"><tspan font-size=\"12\" fill=\"#737D72\">HIGH</tspan><tspan dx=\"15\">{{argmax_demand}} · {{max_demand}}</tspan></text><text x=\"495\" y=\"276\"><tspan font-size=\"12\" fill=\"#737D72\">LOW</tspan><tspan dx=\"19\">{{argmin_demand}} · {{min_demand}}</tspan></text></g></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "radial_vanes",
+        "selector": "all",
+        "x": "535",
+        "y": "550",
+        "template_svg": "<g font-family=\"sans-serif\"><line x1=\"{{=132*cos((order-1)*pi/6-pi)}}\" y1=\"{{=132*sin((order-1)*pi/6-pi)}}\" x2=\"{{=(132+160*demand/max(max_demand,0.000001))*cos((order-1)*pi/6-pi)}}\" y2=\"{{=(132+160*demand/max(max_demand,0.000001))*sin((order-1)*pi/6-pi)}}\" stroke=\"#115C57\" stroke-width=\"18\" stroke-linecap=\"butt\"/><line x1=\"{{=132*cos((order-1)*pi/6-pi)}}\" y1=\"{{=132*sin((order-1)*pi/6-pi)}}\" x2=\"{{=(132+160*demand/max(max_demand,0.000001))*cos((order-1)*pi/6-pi)}}\" y2=\"{{=(132+160*demand/max(max_demand,0.000001))*sin((order-1)*pi/6-pi)}}\" stroke=\"#21867D\" stroke-width=\"14\" stroke-linecap=\"butt\"/><rect x=\"{{=370*cos((order-1)*pi/6-pi)-52}}\" y=\"{{=370*sin((order-1)*pi/6-pi)+1}}\" width=\"104\" height=\"26\" fill=\"#F6F3EC\"/><text x=\"{{=370*cos((order-1)*pi/6-pi)}}\" y=\"{{=370*sin((order-1)*pi/6-pi)+20}}\" text-anchor=\"middle\" font-size=\"14\" fill=\"#274943\">{{id}} · {{demand}}</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "monthly_comparison",
+        "selector": "all",
+        "x": "1120",
+        "y": "326+(order-1)*33",
+        "template_svg": "<g font-family=\"sans-serif\"><rect x=\"-95\" y=\"-4\" width=\"450\" height=\"29\" fill=\"#F6F3EC\"/><text x=\"-90\" y=\"16\" font-size=\"14\" fill=\"#46584F\">{{id}}</text><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"21\" stroke=\"#728276\" stroke-width=\"1.4\"/><rect id=\"demand_bar\" x=\"0\" y=\"4\" width=\"260\" height=\"12\" fill=\"#21867D\"/><text x=\"340\" y=\"16\" text-anchor=\"end\" font-size=\"17\" fill=\"#274943\">{{demand}}</text></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "demand_bar",
+            "channel": "width",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 260,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Calendar angles use order, preserving all twelve month positions when observations disappear.",
+      "Radial length uses row arithmetic with a zero-to-current-maximum scale; executable width bindings provide the aligned comparison for every record.",
+      "Observed labels cover missing placeholders. Removed records expose the month name and missing status in both views.",
+      "Seasonal brackets denote calendar windows, without asserting complete observations. The December–January arrow denotes temporal adjacency.",
+      "Guides and extrema update from current statistics; the shared guide layer is visible only for the first record."
+    ]
+  },
+  "checks": {
+    "rendered": false,
+    "execution_pass": false,
+    "errors": [
+      "ValueError: Unsupported layout expression"
+    ],
+    "warnings": [],
+    "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "error_categories": [
+      "layout"
+    ],
+    "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+  },
+  "review": {
+    "observed_mechanism": "Not visually assessed because rendering failed",
+    "matched_mechanism_ids": [],
+    "readability": "unassessed",
+    "aesthetics": "unassessed",
+    "task_fit": "unassessed",
+    "mechanism_visible": "unassessed",
+    "data_adaptation": "unassessed",
+    "problems": [
+      "ValueError: Unsupported layout expression"
+    ],
+    "repair_route": "render",
+    "instructions": [
+      "ValueError: Unsupported layout expression"
+    ],
+    "verdict": "unassessed"
+  },
+  "review_origin": "execution_gate_only",
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported layout expression"
+        ],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "error_categories": [
+          "layout"
+        ],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported layout expression"
+        ],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "error_categories": [
+          "layout"
+        ],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    }
+  ],
+  "folder": "jobs/P03_A_direct_r1_d22"
+}

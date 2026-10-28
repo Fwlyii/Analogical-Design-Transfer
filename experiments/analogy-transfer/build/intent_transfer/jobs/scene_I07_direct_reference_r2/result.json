@@ -1,0 +1,52 @@
+{
+  "target_id": "signed_changes",
+  "title": "Regional net oil changes",
+  "decision": "reconstruct",
+  "task_summary": "Compare regional signed net changes around an explicit zero.",
+  "vehicle_name": "oil barrel gauge",
+  "analogy_summary": "Borrows one repeated carrier per region from the supplied tree concept. Replaces overall size for accumulated stock with a signed vertical gauge inside a fixed-size oil barrel.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [
+    "Nonnegative stock size cannot represent signed change. A centered gauge supplies direction and magnitude without implying negative liquid volume."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M23 18 C23 7 77 7 77 18 L77 82 C77 94 23 94 23 82 Z\" fill=\"#E8EDF0\" stroke=\"#34434B\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"18\" rx=\"27\" ry=\"8\" fill=\"#CDD7DD\" stroke=\"#34434B\" stroke-width=\"2\"/><path d=\"M23 30 Q50 37 77 30 L77 35 Q50 42 23 35 Z\" fill=\"#CDD7DD\" stroke=\"#34434B\" stroke-width=\"1.5\"/><path d=\"M23 65 Q50 72 77 65 L77 70 Q50 77 23 70 Z\" fill=\"#CDD7DD\" stroke=\"#34434B\" stroke-width=\"1.5\"/><path d=\"M23 82 Q50 94 77 82\" fill=\"none\" stroke=\"#34434B\" stroke-width=\"2\"/><path d=\"M70 38 C68 42 66 44 66 47 C66 53 74 53 74 47 C74 44 72 42 70 38 Z\" fill=\"#34434B\"/><rect x=\"39\" y=\"14\" width=\"22\" height=\"72\" rx=\"2\" fill=\"#FFFFFF\"/><rect id=\"change_gauge\" x=\"44\" y=\"50\" width=\"12\" height=\"0\" fill=\"#B85C38\"/><rect x=\"39\" y=\"14\" width=\"22\" height=\"72\" rx=\"2\" fill=\"none\" stroke=\"#34434B\" stroke-width=\"1.5\"/><line x1=\"33\" y1=\"50\" x2=\"65\" y2=\"50\" stroke=\"#34434B\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "change",
+      "unit": "million barrels",
+      "component_id": "change_gauge",
+      "channel": "signed_height",
+      "scale": "signed",
+      "domain_min": -25,
+      "domain_max": 25,
+      "range_min": 0,
+      "range_max": 35
+    }
+  ],
+  "palette": [
+    "#B85C38",
+    "#34434B",
+    "#CDD7DD",
+    "#E8EDF0",
+    "#FFFFFF"
+  ],
+  "annotations": [
+    "Center line = zero net change.",
+    "Upward = increase; downward = decrease. Gauge length shows magnitude in million barrels.",
+    "Fixed barrel outlines are decorative; the gauge measures change, not liquid volume."
+  ]
+}

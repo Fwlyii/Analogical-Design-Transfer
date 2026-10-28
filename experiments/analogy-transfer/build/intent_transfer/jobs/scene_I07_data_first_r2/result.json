@@ -1,0 +1,49 @@
+{
+  "target_id": "signed_changes",
+  "title": "Net Oil Change Around Zero",
+  "decision": "reconstruct",
+  "task_summary": "Compare signed net changes in million barrels using a shared, explicit zero baseline.",
+  "vehicle_name": "oil barrel gauge",
+  "analogy_summary": "A barrel-mounted bidirectional gauge extends above zero for increases and below zero for decreases. Its displacement represents change; the barrel and oil emblem are decorative.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M12 18 C12 6 88 6 88 18 L88 82 C88 94 12 94 12 82 Z\" fill=\"#D9E1E4\"/><ellipse cx=\"50\" cy=\"18\" rx=\"38\" ry=\"9\" fill=\"#EDF2F3\"/><path d=\"M12 18 C12 6 88 6 88 18 L88 82 C88 94 12 94 12 82 Z M12 18 C12 30 88 30 88 18 M12 33 C30 40 70 40 88 33 M12 39 C30 46 70 46 88 39 M12 65 C30 72 70 72 88 65 M12 71 C30 78 70 78 88 71 M12 82 C30 90 70 90 88 82\" fill=\"none\" stroke=\"#263B44\" stroke-width=\"2\"/><path d=\"M31 44 C28 49 22 54 22 59 C22 70 40 70 40 59 C40 54 34 49 31 44 Z\" fill=\"#263B44\"/><rect x=\"48\" y=\"8\" width=\"28\" height=\"84\" rx=\"3\" fill=\"#FFFFFF\"/><rect id=\"change-gauge\" x=\"55\" y=\"50\" width=\"14\" height=\"0\" fill=\"#0F766E\"/><rect x=\"48\" y=\"8\" width=\"28\" height=\"84\" rx=\"3\" fill=\"none\" stroke=\"#263B44\" stroke-width=\"2\"/><line x1=\"46\" y1=\"50\" x2=\"78\" y2=\"50\" stroke=\"#263B44\" stroke-width=\"2\"/><path d=\"M48 14 H52 M48 32 H52 M48 68 H52 M48 86 H52\" fill=\"none\" stroke=\"#263B44\" stroke-width=\"1.5\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "change",
+      "unit": "million barrels",
+      "component_id": "change-gauge",
+      "channel": "signed_height",
+      "scale": "signed",
+      "domain_min": -25,
+      "domain_max": 25,
+      "range_min": 0,
+      "range_max": 36
+    }
+  ],
+  "palette": [
+    "#0F766E",
+    "#263B44",
+    "#D9E1E4",
+    "#EDF2F3",
+    "#FFFFFF"
+  ],
+  "annotations": [
+    "Horizontal line = zero change. Above = increase; below = decrease.",
+    "Shared scale: −25 to +25 million barrels. Gauge displacement represents net change, not liquid volume."
+  ]
+}

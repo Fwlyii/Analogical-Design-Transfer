@@ -1,0 +1,59 @@
+{
+  "options": [
+    {
+      "source_id": "S03",
+      "mechanism_id": "M1",
+      "decision": "partial",
+      "carrier": "Annual energy observatory",
+      "family": "Central wheel with surrounding magnification lenses",
+      "composition": "Place the annual wheel centrally, with a winter lens above and a summer lens below. Connect each lens to its outlined overview region. Put the title above the scene and the scale, profile key, and synthetic-data note below.",
+      "mapping": [
+        "Calendar wheel → shared January–December seasonal coordinate system.",
+        "Observation marks → twelve monthly demand observations.",
+        "Year distinction → one consistently identified synthetic annual profile; its year is unspecified.",
+        "Lenses → enlarged winter minimum and summer maximum neighborhoods.",
+        "Title, legend, and annotations → demand units, month order, magnification, and data provenance."
+      ],
+      "encoding_plan": [
+        "Place month m clockwise at angle 30° × (m−1), with M01 at the top. Use equally spaced month labels.",
+        "Encode demand d solely through radial position r = R × d/100. Show a zero origin and labeled rings at 20, 40, 60, 80, and 100 GWh.",
+        "Use equal-sized, single-color dots. Label every dot with its month and exact demand; color and dot area do not encode demand.",
+        "Magnify M12/M01/M02 = 40/38/42 GWh and M06/M07/M08 = 81/88/85 GWh. Each lens applies a uniform 2× enlargement to its selected marks and underlying grid, centered on their bounding-box midpoint. Preserve overview marks and connect matching crop boundaries.",
+        "Label lenses '2× spatial enlargement; values unchanged'. Keep an outer calendar ring continuous across M12–M01 and annotate that junction 'next annual cycle'; do not add a next-year observation.",
+        "Title: 'Monthly demand (GWh)'. Key: 'Synthetic annual profile; year unspecified'. Footer: 'Synthetic development data'."
+      ],
+      "rationale": "The central wheel exposes seasonality, while adjacent lenses clarify the closely spaced winter and summer values. Annual coordinates, radial measurement, and linked enlargement transfer directly. Multiple-year folding remains uninstantiated.",
+      "conflicts": [
+        "The input contains one annual profile without year identifiers. Cross-year alignment and year discrimination cannot be demonstrated; this is a partial realization."
+      ]
+    },
+    {
+      "source_id": "S03",
+      "mechanism_id": "M1",
+      "decision": "partial",
+      "carrier": "Navigator's annual demand atlas",
+      "family": "Overview page beside a stacked detail register",
+      "composition": "Use a landscape atlas spread: the complete annual wheel occupies the left page, while two large rectangular magnification plates stack vertically on the right. Route labeled connectors through the gutter from selected wheel regions to their plates. A shared title and decoding band span both pages.",
+      "mapping": [
+        "Calendar wheel → the atlas's common annual reference map.",
+        "Observation marks → monthly demand positions within that map.",
+        "Year distinction → a single synthetic-profile key repeated on the overview and detail plates, without inventing a year.",
+        "Lenses → registered enlargements of selected wheel regions on the facing page.",
+        "Decoding cues → shared radial scale, month labels, crop identifiers, and provenance."
+      ],
+      "encoding_plan": [
+        "Use the same annual coordinate rule throughout: M01 at the top, clockwise increments of 30°, and radius r = R × demand/100.",
+        "Show fixed-size dots, exact month/value labels, and radial grid rings every 20 GWh from a zero origin to 100 GWh. Use one color for the supplied profile.",
+        "Outline crop A around M06–M08 and crop B around M12–M02. Connect each crop to its identically labeled detail plate; repeat the profile key inside both plates.",
+        "Each plate is a uniform 3× geometric enlargement of its overview crop: p_detail = c_plate + 3 × (p_overview − c_crop). Set c_crop to the selected marks' bounding-box midpoint and size each plate to contain all selected marks and labels.",
+        "Retain the enlarged polar grid and original GWh labels. Do not unwrap months into a linear axis or independently rescale demand. Plate A displays 81, 88, and 85 GWh; plate B displays 40, 38, and 42 GWh.",
+        "Mark the overview's M12–M01 junction 'next annual cycle'. Add '3× spatial enlargement; values unchanged' to each plate and 'Synthetic development data; year unspecified' to the shared decoding band."
+      ],
+      "rationale": "The facing-page register provides more room for exact comparisons while preserving the annual wheel and explicit overview-to-detail correspondence. Its organization differs from surrounding lenses without replacing the supplied mechanism.",
+      "conflicts": [
+        "No multiple years or year identifiers are supplied. The atlas can preserve a common annual coordinate template, but cannot substantiate the mechanism's cross-year operation."
+      ]
+    }
+  ],
+  "selection_explanation": "Both branches retain S03/M1's annual polar overview and connected selective magnification. The observatory emphasizes one integrated seasonal scene; the atlas emphasizes spacious detail inspection. Both are partial because the supplied single profile cannot demonstrate multiple-year folding."
+}

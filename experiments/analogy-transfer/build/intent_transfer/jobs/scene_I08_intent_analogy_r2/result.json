@@ -1,0 +1,81 @@
+{
+  "target_id": "oil_stock",
+  "title": "Regional oil stocks",
+  "decision": "reconstruct",
+  "task_summary": "Compare four independent regional stocks using one declared zero-based scale. Bind stock in million barrels, use recognizable oil barrels, and preserve the flat relationship without invented connections.",
+  "vehicle_name": "oil barrel",
+  "analogy_summary": "Replace the hierarchy with a row of equal-sized barrels whose interior fill heights encode stock. Pictorial recognition motivates the new carrier, but no frozen source rule survives intact. This is a new design with partial conceptual borrowing, not a full transfer.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "alignment": [
+    {
+      "source_rule_id": "R1",
+      "target_role": "Independent regional records",
+      "realization": "Released: a row displays the four regions without edges; the supplied data contains no parent-child relationships."
+    },
+    {
+      "source_rule_id": "R2",
+      "target_role": "Comparable stock magnitudes",
+      "realization": "Released: equal-sized barrel outlines establish a common frame, and linear fill height encodes stock. No nested branches or structural width hierarchy is introduced."
+    },
+    {
+      "source_rule_id": "R3",
+      "target_role": "Regional identification",
+      "realization": "Released: renderer-provided labels appear below each barrel. There are no internal groups or supporting branches for embedded badges."
+    },
+    {
+      "source_rule_id": "R4",
+      "target_role": "Recognition of the oil-stock subject",
+      "realization": "Released: every record receives an original barrel vector. Repeated standalone barrels do not instantiate selective circular images attached to branch clusters."
+    }
+  ],
+  "conflicts": [
+    "Essential R1 requires hierarchy, but the target is flat.",
+    "Essential R2 requires nested structural scales; inventing levels or varying barrel size would undermine the supplied comparison task.",
+    "R3 and R4 depend on group and branch contexts absent from the target.",
+    "Minimum reconstruction replaces branching with a row and introduces a new quantitative fill-height encoding; the source establishes no stock scale."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M20 18 C20 7 80 7 80 18 L80 82 C80 95 20 95 20 82 Z\" fill=\"#F4E5CB\"/><rect x=\"24\" y=\"26\" width=\"52\" height=\"56\" fill=\"#FFF8EC\"/><rect id=\"stock_fill\" x=\"24\" y=\"26\" width=\"52\" height=\"56\" fill=\"#279C94\"/><rect x=\"24\" y=\"26\" width=\"52\" height=\"56\" fill=\"none\" stroke=\"#9E8161\" stroke-width=\"0.8\"/><path d=\"M20 18 L20 82 C20 95 80 95 80 82 L80 18\" fill=\"none\" stroke=\"#593E2B\" stroke-width=\"2.5\"/><ellipse cx=\"50\" cy=\"18\" rx=\"30\" ry=\"8\" fill=\"#D6AE72\" stroke=\"#593E2B\" stroke-width=\"2.5\"/><ellipse cx=\"64\" cy=\"17\" rx=\"4\" ry=\"2.5\" fill=\"#593E2B\"/><path d=\"M20 35 C35 41 65 41 80 35 M20 39 C35 45 65 45 80 39 M20 65 C35 71 65 71 80 65 M20 69 C35 75 65 75 80 69\" fill=\"none\" stroke=\"#593E2B\" stroke-width=\"1.4\"/><path d=\"M50 44 C47 49 43 52 43 57 C43 66 57 66 57 57 C57 52 53 49 50 44 Z\" fill=\"none\" stroke=\"#593E2B\" stroke-width=\"1.8\"/><line x1=\"24\" y1=\"82\" x2=\"76\" y2=\"82\" stroke=\"#593E2B\" stroke-width=\"1.2\"/><path d=\"M20 82 C35 89 65 89 80 82\" fill=\"none\" stroke=\"#593E2B\" stroke-width=\"1.6\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "stock_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 56
+    }
+  ],
+  "palette": [
+    "#279C94",
+    "#F4E5CB",
+    "#D6AE72",
+    "#593E2B",
+    "#FFF8EC"
+  ],
+  "annotations": [
+    "Shared linear scale: 0–100 million barrels; fill rises from the bottom zero line.",
+    "100 is the scale maximum, not a regional storage capacity.",
+    "Synthetic data. Equal barrel outlines are pictorial frames."
+  ]
+}

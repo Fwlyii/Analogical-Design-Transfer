@@ -1,0 +1,56 @@
+{
+  "options": [
+    {
+      "source_id": "S01",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Regional post-office sorting board",
+      "family": "Aligned horizontal signed comparison",
+      "composition": "Four horizontal rows connect illustrated regional postboxes to one shared measurement scaffold. A prominent vertical zero rail separates decreases on the left from increases on the right. Postboxes occupy a separate label gutter; quantitative strokes occupy the main board.",
+      "mapping": [
+        "Connected structure → common zero rail, signed axis and row guides establishing a shared comparison scale.",
+        "Concrete landmarks → four equal-size postbox illustrations with distinct directional pennants identifying North, East, South and West.",
+        "Adjacent labels → full region names beside postboxes and signed values beside measurement endpoints.",
+        "Local association → each postbox connects exclusively to its region’s row; illustrations are category identifiers, not additional regional data."
+      ],
+      "encoding_plan": [
+        "Use an 880 × 580 canvas. Set row centers to y = 140, 240, 340 and 440 in record order. Place postbox centers at x = 70 and region labels at x = 110.",
+        "Place zero at x = 480. Use x = 480 + 8 × change, with a shared domain of −25 to +25 million barrels spanning x = 280 through 680. Label ticks every 5, including an emphasized 0.",
+        "Draw constant-width horizontal strokes from zero to endpoints: North 624, East 384, South 536 and West 296 pixels. Their lengths are 144, 96, 56 and 184 pixels.",
+        "Rightward displacement encodes positive change; leftward displacement encodes negative change. Label endpoints +18, −12, +7 and −23. Place positive labels 10 pixels right of endpoints and negative labels 10 pixels left, aligned away from the strokes.",
+        "Use orange solid positive strokes and blue dashed negative strokes as redundant sign cues. Keep landmark and endpoint-marker sizes constant; encode no quantity through container fill or liquid volume.",
+        "Title the axis 'Net change (million barrels)' and include 'Synthetic development data'. Remove letter-spacing from all generated SVG attributes and styles, including shared text templates.",
+        "Bind endpoints and signed labels to records. After the rendering repair, rerun the previously failed value and cardinality probes. For changed values, use D = max(25, 5 × ceil(max(abs(change))/5)) and x = 480 + (200/D) × change. For changed cardinality, generate one row per record and increase canvas height."
+      ],
+      "rationale": "This proposed transfer preserves M2’s landmark-to-context association and the prior aligned organization. The shared baseline supports direct signed comparisons. The new postal carrier changes the thematic imagery; the observed failure requires repairing SVG text generation. Rendering and perceptual quality remain unverified.",
+      "conflicts": []
+    },
+    {
+      "source_id": "S01",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Museum rotunda wayfinding dial",
+      "family": "Radial signed displacement from a zero ring",
+      "composition": "Four illustrated entrance signs surround a circular measurement dial. Each sign anchors one spoke, while a bold zero ring and faint concentric guides connect the local reading areas. Measurement strokes extend outward for increases and inward for decreases; all sectors remain unfilled.",
+      "mapping": [
+        "Connected structure → zero ring, concentric guides and measurement spokes forming one continuous reference scaffold.",
+        "Concrete landmarks → equal-size illustrated entrance signs with distinct directional arrows for the four named regions.",
+        "Adjacent labels → region names beside entrance signs and signed values beside spoke endpoints.",
+        "Local association → each entrance sign identifies exactly one spoke. Cardinal placement organizes categories without asserting geographic distances or flows."
+      ],
+      "encoding_plan": [
+        "Use a 960 × 960 canvas centered at (480, 480). Place North above, East right, South below and West left. Position landmark centers at radius 400.",
+        "Set the zero ring radius to 180 pixels. Map values using r = 180 + 6 × change. The shared domain −25 to +25 million barrels spans radii 30 through 330.",
+        "Draw constant-width strokes from the zero ring to endpoint radii North 288, East 108, South 222 and West 42. Endpoint coordinates are (480, 192), (588, 480), (480, 702) and (438, 480).",
+        "Stroke lengths encode absolute change: 108, 72, 42 and 138 pixels. Outward from the zero ring means positive; inward means negative. Radius is an offset coordinate, not a direct magnitude measured from the center.",
+        "Emphasize the ring labeled '0'. Label guide rings −25, −20, −10, +10, +20 and +25 along the northeast diagonal. Add the instruction 'Outward + / inward −'.",
+        "Place endpoint labels +18 at (495, 192), −12 at (588, 504), +7 at (495, 702) and −23 at (438, 504). Use orange solid positive strokes and blue dashed negative strokes. Keep icons constant-size and encode nothing through filled area or liquid volume.",
+        "Include 'Net change (million barrels)' and 'Synthetic development data'. Remove letter-spacing from every SVG text template and style before rendering.",
+        "Rerun the failed value and cardinality probes after rendering succeeds. For changed values, use D = max(25, 5 × ceil(max(abs(change))/5)) and r = 180 + (150/D) × change. For changed cardinality, generate one labeled spoke per record, distribute spokes evenly and check landmark and label separation."
+      ],
+      "rationale": "This proposed transfer preserves M2 and the prior circular organization while introducing a new museum carrier. Its ring-and-spoke arrangement differs structurally from aligned rows, although differing orientations make magnitude comparison less direct. The prior evidence establishes a renderer defect, not a demonstrated radial-layout failure.",
+      "conflicts": []
+    }
+  ],
+  "selection_explanation": "Choose the aligned branch for easier comparison; retain the radial branch as a distinct organizational alternative. Both prior renders and all supplied internal probes failed on unsupported SVG letter-spacing. The independent visual reviews observed no image, so neither layout has demonstrated visual success or failure. Repair shared text generation first, then inspect zero, values, landmark associations and probe behavior. M2 fits the supplied flat signed data; M1 requires an absent hierarchy. Both entries are design proposals, not validated transfers."
+}

@@ -1,0 +1,64 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "signed",
+  "vehicle": "A reserve-change measuring rack with six vertical gauges sharing a central zero line.",
+  "visual_parts": [
+    "Title: 储备净变化：包含下降",
+    "Six identical gauge lanes ordered 2021–2026",
+    "Shared zero line and vertical axis labelled million barrels",
+    "Equal-width bars extending upward for increases and downward for decreases",
+    "Exact year and value labels",
+    "Footer identifying synthetic fixtures and their source"
+  ],
+  "retained_relationships": [
+    "Input year order",
+    "Each year's exact signed net change",
+    "Magnitude ratios measured from a common zero baseline"
+  ],
+  "released_elements": [],
+  "conflicts": [],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Gauge lanes",
+      "channel": "Horizontal position",
+      "scale": "year_order: categorical, equally spaced in input order",
+      "reason": "Preserves chronological sequence without implying connections."
+    },
+    {
+      "field": "values",
+      "component": "Change bars",
+      "channel": "Signed vertical displacement",
+      "scale": "net_change_linear: domain [-20, 20] million barrels; shared baseline 0; identical distance per unit",
+      "reason": "Direction communicates sign, while distance from zero communicates magnitude."
+    },
+    {
+      "field": "sign(values)",
+      "component": "Change bars",
+      "channel": "Color",
+      "scale": "change_sign: categorical; positive teal, negative burnt orange; reference threshold 0",
+      "reason": "Reinforces the sign already expressed by direction."
+    },
+    {
+      "field": "values",
+      "component": "Bar-end annotations",
+      "channel": "Numeric text",
+      "scale": "exact_value_identity: untransformed million barrels; reference baseline 0",
+      "reason": "Makes every supplied value directly readable."
+    }
+  ],
+  "data_bindings": [
+    {"label": "2021", "value": 12},
+    {"label": "2022", "value": -7},
+    {"label": "2023", "value": 18},
+    {"label": "2024", "value": -10},
+    {"label": "2025", "value": 6},
+    {"label": "2026", "value": -2}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Use a fresh measuring-rack composition to show reserve net changes. Six equal-width bars share one zero baseline, making declines and increases directly comparable. The gauges represent changes, not absolute reserve levels.",
+  "necessary_reconstruction": "Construct the design directly from the supplied data; no reference design is supplied.",
+  "rejection_reason": "",
+  "image_prompt": "Create a clean flat editorial visualization titled exactly '储备净变化：包含下降'. Use six vertical measuring-gauge lanes on a warm white background. Place years 2021, 2022, 2023, 2024, 2025, 2026 left to right beneath the plotting area. All lanes share a prominent horizontal zero baseline and a linear vertical scale from -20 to 20, labelled exactly 'million barrels', with ticks at -20, -10, 0, 10, 20. Draw equal-width rectangular bars from zero to these exact endpoints: 2021: 12; 2022: -7; 2023: 18; 2024: -10; 2025: 6; 2026: -2. Positive bars extend upward in teal; negative bars extend downward in burnt orange. Label their outer ends exactly 12, -7, 18, -10, 6, -2. Use subtle ruler ticks to evoke reserve-change measurement. Keep bar lengths precisely proportional to absolute values, with identical scaling above and below zero. Use clear typography, restrained gridlines, generous spacing, and no perspective or connecting arrows. Add footer: 'Synthetic experimental fixtures · Source: user-provided data, C07'."
+}

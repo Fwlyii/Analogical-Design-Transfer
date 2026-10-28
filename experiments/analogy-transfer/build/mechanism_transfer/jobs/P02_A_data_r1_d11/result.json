@@ -1,0 +1,63 @@
+{
+  "title": "Net change, on track",
+  "subtitle": "Regional inventory movement around a shared zero · million barrels",
+  "carrier": "Rail dispatch board",
+  "family": "Aligned diverging bars",
+  "description": "Four dispatch lanes share a fixed signed ruler. Orange bars extend left for decreases; teal bars extend right for increases. Exact values sit above their endpoints.",
+  "background": "#F4F1E8",
+  "art_svg": "<g><rect x=\"70\" y=\"166\" width=\"1430\" height=\"782\" rx=\"22\" fill=\"#E3E5DB\"/><rect x=\"70\" y=\"160\" width=\"1430\" height=\"780\" rx=\"22\" fill=\"#FCFAF3\" stroke=\"#BFC8BE\" stroke-width=\"2\"/><path d=\"M92 160H1478Q1500 160 1500 182V234H70V182Q70 160 92 160Z\" fill=\"#243F43\"/><text x=\"112\" y=\"206\" fill=\"#F8F5E9\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"700\" letter-spacing=\"3\">REGIONAL DISPATCH</text><text x=\"1448\" y=\"205\" text-anchor=\"end\" fill=\"#BDCEC6\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"2\">INVENTORY CONTROL</text><circle cx=\"1234\" cy=\"199\" r=\"5\" fill=\"#D28A57\"/><circle cx=\"1254\" cy=\"199\" r=\"5\" fill=\"#328E87\"/><text x=\"140\" y=\"287\" fill=\"#667874\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"2\">REGION</text><text x=\"450\" y=\"269\" fill=\"#526863\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"1.5\">NET CHANGE / MILLION BARRELS</text><path d=\"M450 290H477M450 290L458 285M450 290L458 295\" fill=\"none\" stroke=\"#B9603E\" stroke-width=\"2\"/><text x=\"490\" y=\"295\" fill=\"#A45C40\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"600\">DECREASE</text><path d=\"M1250 290H1223M1250 290L1242 285M1250 290L1242 295\" fill=\"none\" stroke=\"#116B66\" stroke-width=\"2\"/><text x=\"1210\" y=\"295\" text-anchor=\"end\" fill=\"#116B66\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"600\">INCREASE</text><path d=\"M826 294V279Q826 271 834 271H866Q874 271 874 279V294\" fill=\"none\" stroke=\"#243F43\" stroke-width=\"3\"/><text x=\"850\" y=\"259\" text-anchor=\"middle\" fill=\"#243F43\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"1\">ZERO GATE</text><path d=\"M345 310V841\" stroke=\"#DCE1D7\" stroke-width=\"1.5\"/><path d=\"M110 866H1460\" stroke=\"#CCD3C7\" stroke-width=\"1.5\"/><text x=\"112\" y=\"900\" fill=\"#526863\" font-family=\"sans-serif\" font-size=\"14\">Synthetic development data</text><text x=\"112\" y=\"922\" fill=\"#7A8980\" font-family=\"sans-serif\" font-size=\"12\">Direction shows the sign. Distance from the gate shows the magnitude.</text><g fill=\"none\" stroke=\"#A5B4A9\" stroke-width=\"2\"><path d=\"M1160 902H1450M1160 914H1450M1270 902L1312 878H1450M1291 914L1333 890H1450\"/><path d=\"M1175 897V919M1200 897V919M1225 897V919M1250 897V919M1360 897V919M1385 897V919M1410 897V919M1435 897V919\"/></g><circle cx=\"109\" cy=\"181\" r=\"3\" fill=\"#9CAF9F\"/><circle cx=\"1462\" cy=\"181\" r=\"3\" fill=\"#9CAF9F\"/></g>",
+  "layers": [
+    {
+      "id": "dispatch_lanes",
+      "selector": "all",
+      "x": "850",
+      "y": "360+i*137",
+      "template_svg": "<g><path d=\"M-740 80H590\" stroke=\"#E3E7DC\" stroke-width=\"1\"/><path d=\"M-736 4L-729 11L-736 18L-743 11Z\" fill=\"#8B9F91\"/><text x=\"-710\" y=\"19\" fill=\"#243F43\" font-family=\"sans-serif\" font-size=\"27\" font-weight=\"600\">{{id}}</text><path d=\"M-548 10H-471M-481 5L-471 10L-481 15\" fill=\"none\" stroke=\"#B7C4B7\" stroke-width=\"1.5\"/><rect x=\"-400\" y=\"-7\" width=\"800\" height=\"36\" rx=\"8\" fill=\"#EBEEE4\"/><path d=\"M-400 -3H400M-400 25H400\" stroke=\"#C8D3C6\" stroke-width=\"1\"/><rect x=\"-8\" y=\"-64\" width=\"16\" height=\"137\" fill=\"#E4E9DC\"/><line x1=\"0\" y1=\"-64\" x2=\"0\" y2=\"73\" stroke=\"#243F43\" stroke-width=\"2\"/><rect id=\"change_bar\" x=\"0\" y=\"0\" width=\"0\" height=\"22\" rx=\"3\" fill=\"#177F78\"/><path d=\"M-400 32V39M-320 32V39M-240 32V39M-160 32V39M-80 32V39M80 32V39M160 32V39M240 32V39M320 32V39M400 32V39\" stroke=\"#AAB8AA\" stroke-width=\"1\"/><g fill=\"#708073\" font-family=\"sans-serif\" font-size=\"13\" text-anchor=\"middle\"><text x=\"-400\" y=\"58\">−25</text><text x=\"-320\" y=\"58\">−20</text><text x=\"-240\" y=\"58\">−15</text><text x=\"-160\" y=\"58\">−10</text><text x=\"-80\" y=\"58\">−5</text><text x=\"80\" y=\"58\">+5</text><text x=\"160\" y=\"58\">+10</text><text x=\"240\" y=\"58\">+15</text><text x=\"320\" y=\"58\">+20</text><text x=\"400\" y=\"58\">+25</text></g><rect x=\"-11\" y=\"43\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#FCFAF3\"/><text x=\"0\" y=\"58\" text-anchor=\"middle\" fill=\"#243F43\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\">0</text></g>",
+      "bindings": [
+        {
+          "field": "change",
+          "second_field": "",
+          "unit": "million barrels",
+          "element_id": "change_bar",
+          "channel": "signed_width",
+          "domain_mode": "fixed",
+          "domain_min": -25,
+          "domain_max": 25,
+          "extent": 400,
+          "palette": []
+        },
+        {
+          "field": "change",
+          "second_field": "",
+          "unit": "million barrels",
+          "element_id": "change_bar",
+          "channel": "color",
+          "domain_mode": "fixed",
+          "domain_min": -25,
+          "domain_max": 25,
+          "extent": 0,
+          "palette": [
+            "#B9603E",
+            "#D28A57",
+            "#328E87",
+            "#116B66"
+          ]
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "endpoint_values",
+      "selector": "all",
+      "x": "850+change*400/25",
+      "y": "360+i*137",
+      "template_svg": "<g><line x1=\"0\" y1=\"-17\" x2=\"0\" y2=\"-5\" stroke=\"#526863\" stroke-width=\"1.5\"/><rect x=\"-44\" y=\"-49\" width=\"88\" height=\"32\" rx=\"7\" fill=\"#FCFAF3\" stroke=\"#C9D2C5\"/><text x=\"0\" y=\"-26\" text-anchor=\"middle\" fill=\"#243F43\" font-family=\"sans-serif\" font-size=\"21\" font-weight=\"700\">{{change}}</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "The fixed ruler spans −25 to +25 million barrels with ticks every 5; each side has a 400-pixel extent.",
+    "Endpoint labels use actual row values. Orange and teal bins reinforce the signed length encoding; no volume or capacity is implied."
+  ]
+}

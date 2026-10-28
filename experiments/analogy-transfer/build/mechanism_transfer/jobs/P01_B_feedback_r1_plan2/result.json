@@ -1,0 +1,55 @@
+{
+  "options": [
+    {
+      "source_id": "S04",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Harbor signal masts representing regional stock.",
+      "family": "Collective landscape",
+      "composition": "One waterfront panorama contains four equally spaced masts on a shared horizontal zero baseline, ordered North, East, South, West. South is the tallest landmark; the three smaller masts remain fully visible. Region labels sit below the baseline, exact values beside endpoints, and a decoding band spans the bottom.",
+      "mapping": [
+        "Repeated motif → one recognizable mast per regional record.",
+        "Continuous field → one shared waterfront without geographic or hierarchical divisions.",
+        "Landmark → the mast with the greatest stock, currently South.",
+        "Explanatory band → thematic premise, length encoding, units and synthetic-data note."
+      ],
+      "encoding_plan": [
+        "Use a shared linear vertical axis from 0 to 100 million barrels, with ticks and horizontal guides every 20. Explain that 100 is a plotting limit, not capacity.",
+        "At 3 pixels per million barrels, measured mast lengths are North 72, East 174, South 237 and West 129 pixels. All start at the same zero baseline and have identical widths.",
+        "Use flat endpoint ticks without ornaments extending the measured lengths. Keep waterfront decoration outside the quantitative area; add no decorative masts.",
+        "Horizontal position identifies regions only. Use uniform color; height alone encodes stock.",
+        "Print North 24.0, East 58.0, South 79.0 and West 43.0 million barrels. Add a separate 'largest stock' callout to South and 'Synthetic development data' in the decoding band.",
+        "Generate basic SVG rectangles, lines and text with no letter-spacing attribute or style declaration. The proposed repair requires a fresh render check.",
+        "Bind lengths, labels and the largest-stock callout to records. Subsequent value probes must update all three; cardinality probes must add or remove whole masts and redistribute spacing while preserving the common baseline."
+      ],
+      "rationale": "The repeated masts provide a collective scene with quantitatively justified prominence. Retain this proposed organization: prior checks identified a rendering failure, and no image supplied evidence against the carrier or mechanism. Transfer remains visually unverified.",
+      "conflicts": []
+    },
+    {
+      "source_id": "S02",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Workshop measuring strips with region label tabs.",
+      "family": "Component-to-whole instructional sequence",
+      "composition": "Three successive horizontal bands introduce the measuring-strip premise, isolate its named components, and assemble four complete regional strips in stacked rows. The final comparison bank shares one left zero line and a horizontal axis. Matching component shapes connect the lesson to the assembled records.",
+      "mapping": [
+        "Headline and subtitle → comparison task and measuring-strip premise.",
+        "Isolated vocabulary → fixed region tab, zero mark, measured strip and endpoint tick.",
+        "Complete symbols → four assembled regional measuring strips.",
+        "Vertical grouping → premise, decoding lesson and application without implying regional hierarchy."
+      ],
+      "encoding_plan": [
+        "Use a shared linear horizontal axis from 0 to 100 million barrels, with ticks and aligned vertical guides every 20. State that the upper limit does not represent capacity.",
+        "At 3 pixels per million barrels, strip lengths are North 72, East 174, South 237 and West 129 pixels. Every strip begins at the same zero line and uses identical thickness and color.",
+        "Place fixed-size region tabs outside the quantitative area. Endpoint ticks mark exact lengths without adding visible extensions.",
+        "In the component lesson, show a 30-pixel reference segment labeled '10 million barrels; scale key, not a region'. Name each isolated component using the same appearance used in complete strips.",
+        "Order rows North, East, South, West and label endpoints 24.0, 58.0, 79.0 and 43.0 million barrels. Place 'Synthetic development data' below the comparison.",
+        "Generate basic SVG rectangles, lines and text with no letter-spacing attribute or style declaration. The proposed repair requires a fresh render check.",
+        "Bind row count, lengths and labels to records. Subsequent value probes must update endpoints and numbers together; cardinality probes must adjust comparison-bank height while keeping the lesson distinct from data rows."
+      ],
+      "rationale": "Separately demonstrable components support the instructional mechanism while aligned strips support direct comparison. Retain the proposed sequence because the supplied failure concerns SVG execution; independent review could not inspect its readability or mechanism.",
+      "conflicts": []
+    }
+  ],
+  "selection_explanation": "The branches differ structurally: a shared landscape with a landmark versus a staged component lesson followed by aligned examples. Both original renders and all four internal probes failed on unsupported letter-spacing. Independent visual reviews observed no rendered mechanism, so they provide no basis for changing sources or carriers. Route repair to SVG generation, retain the defensible scale and binding choices, then rerun rendering, visual review and both probe types. These are proposed transfers, not verified successes."
+}

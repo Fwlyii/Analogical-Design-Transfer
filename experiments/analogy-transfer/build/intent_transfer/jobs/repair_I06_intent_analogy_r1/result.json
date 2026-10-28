@@ -1,0 +1,61 @@
+{
+  "target_id": "energy_flow",
+  "title": "Energy transfers through a valve network",
+  "decision": "reconstruct",
+  "task_summary": "Show the four actual directed transfers, encode energy in GWh with zero-based edge widths, and use recognizable pipeline valves. Preserve discrete connectivity without implying a continuous field.",
+  "vehicle_name": "pipeline valve",
+  "analogy_summary": "This is a new discrete-network design with partial borrowing of the general flow theme, not a full transfer. All frozen rules are released. Reconstruction replaces continuous traces with directed edges and introduces an explicit energy-width mapping. Narrower edges reduce crowding, and valve ports now align with node centers.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "alignment": [],
+  "conflicts": [
+    "R1 is released: the target supplies discrete connections, not a continuous spatial orientation field.",
+    "R2 is released: individual transfers do not establish nested strands and regional bands. Quantitative edge widths are a new target encoding.",
+    "R3 is released under its exception: no meaningful spatial boundary or exclusion mask is supplied.",
+    "Essential rules R1 and R2 are lost, requiring reconstruction rather than full transfer.",
+    "The readability repair is partial: narrower edges reduce crowding, but the grammar exposes neither perpendicular label offsets nor separate incoming arrowhead endpoints at Hub. Their remaining overlaps cannot be eliminated reliably with the available controls."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect x='1' y='43' width='98' height='14' rx='2' fill='#D6ECE8' stroke='#173B49' stroke-width='2'/><rect x='11' y='37' width='8' height='26' rx='1' fill='#007F86' stroke='#173B49' stroke-width='2'/><rect x='81' y='37' width='8' height='26' rx='1' fill='#007F86' stroke='#173B49' stroke-width='2'/><rect x='47' y='24' width='6' height='12' fill='#D87035' stroke='#173B49' stroke-width='2'/><path d='M32 41 L40 34 L60 34 L68 41 L68 59 L60 67 L40 67 L32 59 Z' fill='#007F86' stroke='#173B49' stroke-width='2.5'/><rect x='38' y='30' width='24' height='8' rx='2' fill='#D6ECE8' stroke='#173B49' stroke-width='2'/><circle cx='50' cy='14' r='11' fill='none' stroke='#D87035' stroke-width='3.5'/><line x1='39' y1='14' x2='61' y2='14' stroke='#D87035' stroke-width='2.5'/><line x1='50' y1='3' x2='50' y2='25' stroke='#D87035' stroke-width='2.5'/><circle cx='50' cy='14' r='2.5' fill='#173B49'/><path d='M40 44 L40 56 L46 61' fill='none' stroke='#D6ECE8' stroke-width='2' stroke-linecap='round'/></g>",
+  "layout": {
+    "kind": "flow",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "source",
+    "target_field": "target"
+  },
+  "bindings": [
+    {
+      "field": "energy",
+      "unit": "GWh",
+      "component_id": "edge",
+      "channel": "stroke_width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 50,
+      "range_min": 0,
+      "range_max": 6
+    }
+  ],
+  "palette": [
+    "#007F86",
+    "#D87035",
+    "#173B49",
+    "#D6ECE8"
+  ],
+  "annotations": [
+    "Synthetic data; arrows follow source → target.",
+    "Edge width ∝ energy (GWh); scale starts at zero.",
+    "Fixed valve dimensions encode no quantity.",
+    "New design with partial thematic borrowing; R1–R3 released.",
+    "Fixed label and arrowhead positions limit overlap repair."
+  ]
+}

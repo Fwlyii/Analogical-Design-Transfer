@@ -1,0 +1,82 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "multivariate",
+  "vehicle": "Six composite storage-device glyphs combining an energy disk, chemistry color, and independent temperature marker.",
+  "visual_parts": [
+    "Six equal-sized modules ordered B1–B6 in a two-row, three-column grid.",
+    "A colored disk whose area represents energy in kWh.",
+    "A fixed vertical temperature rail beside each disk.",
+    "Device, chemistry, energy, and temperature labels.",
+    "Separate category, disk-area, and temperature legends.",
+    "Synthetic-data notice and source attribution."
+  ],
+  "retained_relationships": [
+    "Essential: each entity remains associated with its own categorical and quantitative attributes.",
+    "Essential: a composite glyph combines category and two independently readable quantitative dimensions.",
+    "Essential: the quantitative dimensions remain separate; neither energy nor temperature changes the other's encoding.",
+    "Optional, retained: increasing magnitude produces increasing visual area, now mapping energy to disk area.",
+    "Optional, retained: color distinguishes categories and labeled examples explain unfamiliar glyph encodings."
+  ],
+  "released_elements": [
+    "Optional: the source's two distinct categorical channels; the target supplies only one categorical field.",
+    "Optional: petal multiplicity and overlap as a quantitative channel.",
+    "Optional: literal flowers, petal contours, pastel glow, serif typography, and the reference's exact layout.",
+    "Optional: film classifications, genre names, vote-count endpoints, and score endpoints."
+  ],
+  "conflicts": [
+    "Temperature in °C is an interval quantity. Repetition would suggest a count and impose unnecessary quantization; replace it with continuous position on a fixed rail.",
+    "The reference does not specify whether flower size means area or diameter. Define a new explicit area scale rather than claiming to reproduce its unknown mapping.",
+    "The target has one category rather than two. Use chemistry color with a text label; introduce no second categorical variable.",
+    "The reference's cropped entity arrangement cannot establish ordering or adjacency. Use input order without implying graph edges."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Module heading and grid placement",
+      "channel": "Text identity and reading order",
+      "scale": "Nominal identity; row-major input order B1–B6; no quantitative baseline",
+      "reason": "Preserves device identity without implying ranking or connectivity."
+    },
+    {
+      "field": "category",
+      "component": "Energy disk and chemistry label",
+      "channel": "Categorical hue and exact text",
+      "scale": "Nominal: LFP = deep teal, NMC = ochre; no quantitative baseline",
+      "reason": "Preserves the only supplied category, with text supporting color recognition."
+    },
+    {
+      "field": "values",
+      "component": "Energy disk and energy label; data_bindings indices 0–5",
+      "channel": "Disk area and exact-value text",
+      "scale": "EnergyArea: linear area domain [0, 100] kWh, baseline 0 kWh; A(E) = π × 36² × E/100 square design units; radius = 36 × sqrt(E/100). Text uses identity scaling in kWh.",
+      "reason": "Preserves the source's increasing-size relationship while making area, domain, and zero explicit."
+    },
+    {
+      "field": "secondary",
+      "component": "Temperature marker and temperature label; data_bindings indices 6–11",
+      "channel": "Vertical position and exact-value text",
+      "scale": "TemperaturePosition: linear domain [0, 50] °C, baseline/reference 0 °C at the rail bottom; marker height = 100 × T/50 design units. Text uses identity scaling in °C.",
+      "reason": "Continuous position preserves temperature differences. The 0 °C reference is not an absence-of-heat baseline, and temperature ratios are not implied."
+    }
+  ],
+  "data_bindings": [
+    {"label": "B1", "value": 42},
+    {"label": "B2", "value": 68},
+    {"label": "B3", "value": 53},
+    {"label": "B4", "value": 85},
+    {"label": "B5", "value": 36},
+    {"label": "B6", "value": 73},
+    {"label": "B1", "value": 26},
+    {"label": "B2", "value": 32},
+    {"label": "B3", "value": 29},
+    {"label": "B4", "value": 40},
+    {"label": "B5", "value": 24},
+    {"label": "B6", "value": 35}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Typed constraints: six nominal device identities; one nominal chemistry field; nonnegative energy quantities in kWh; temperature quantities on the Celsius interval scale; no supplied edges or start/end intervals. All values are synthetic experimental fixtures. data_bindings records the complete values array first, then the complete secondary array, preserving input order and exact device labels. Continuity comes from entity-level composite glyphs, categorical color, magnitude-dependent size, independent quantities, and explanatory legends. Divergence is limited to replacing temperature repetition with position, collapsing the absent second category, and adopting fresh storage-device imagery.",
+  "necessary_reconstruction": "Replace the source's petal-density channel with a continuous temperature marker on a fixed external rail. Keep rail length, marker size, and module dimensions constant so energy disk size cannot distort temperature. Retain quantitative size through a specified zero-based energy-area scale.",
+  "rejection_reason": "",
+  "image_prompt": "Create a clean vector-style infographic titled “储能设备的多变量画像”, with subtitle “合成实验数据”. Use six equal-sized modules in row-major order: B1, B2, B3, B4, B5, B6. Exact records: B1 — LFP — 42 kWh — 26 °C; B2 — NMC — 68 kWh — 32 °C; B3 — LFP — 53 kWh — 29 °C; B4 — NMC — 85 kWh — 40 °C; B5 — LFP — 36 kWh — 24 °C; B6 — NMC — 73 kWh — 35 °C. Each module contains one energy disk and a separate fixed vertical temperature rail. EnergyArea scale: disk area is linear over 0–100 kWh with baseline 0 kWh; radius = 36 × sqrt(energy/100) design units. Zero energy means zero disk area. Color disks deep teal for LFP and ochre for NMC; print the chemistry beside each device label. TemperaturePosition scale: identical 100-unit rails span 0–50 °C, with 0 °C at the bottom and marker height = 100 × temperature/50. Use identical marker sizes and rail positions across all modules. Label 0 °C as a coordinate reference, not absence of heat. Print all exact energy and temperature values with units. Include separate chemistry, energy-area, and temperature-position legends; clearly distinguish guide ticks from device observations. Use a white background, crisp sans-serif typography, restrained geometric device details, and generous spacing. Preserve composite multivariate glyph logic while creating fresh visual expression. Do not use flowers, petal counts, overlap, connecting edges, or data-dependent module placement. Include the credit “Visual encoding reference: Film Flowers — Shirley Wu” and “https://sxywu.com/filmflowers/”."
+}

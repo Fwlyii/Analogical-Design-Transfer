@@ -1,0 +1,53 @@
+{
+  "target_id": "monthly_demand",
+  "title": "Monthly Demand: Annual Cycle",
+  "decision": "reconstruct",
+  "task_summary": "Compare monthly demand and follow the seasonal cycle, including the transition from M12 to M01.",
+  "vehicle_name": "satellite",
+  "analogy_summary": "Each satellite represents a month. Its body gauge shows demand. The circular arrangement expresses the annual cycle. Lowered satellite silhouettes provide label clearance, while gauges are 50% taller.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [
+    "Individual labels cannot move independently. Satellite geometry instead leaves the upper 30 local units empty to increase clearance.",
+    "The revised spacing has not been render-verified."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect x='24' y='67' width='52' height='6' fill='#596782'/><rect x='4' y='54' width='23' height='34' rx='2' fill='#596782' stroke='#31383C' stroke-width='2'/><rect x='73' y='54' width='23' height='34' rx='2' fill='#596782' stroke='#31383C' stroke-width='2'/><path d='M12 55V87 M20 55V87 M5 65H26 M5 77H26 M81 55V87 M89 55V87 M74 65H95 M74 77H95' fill='none' stroke='#C8D0DC' stroke-width='1'/><line x1='65' y1='48' x2='84' y2='43' stroke='#31383C' stroke-width='3'/><path d='M74 38Q84 53 94 38Z' fill='#EEF0E8' stroke='#31383C' stroke-width='2'/><line x1='84' y1='42' x2='90' y2='33' stroke='#31383C' stroke-width='2'/><circle cx='90' cy='33' r='1.5' fill='#31383C'/><rect x='33' y='31' width='34' height='67' rx='4' fill='#EEF0E8'/><rect x='39' y='34' width='22' height='60' fill='#FFFFFF'/><rect id='demand_gauge' x='39' y='34' width='22' height='60' fill='#C56132'/><rect x='39' y='34' width='22' height='60' fill='none' stroke='#31383C' stroke-width='1.5'/><line x1='37' y1='94' x2='63' y2='94' stroke='#31383C' stroke-width='2'/><rect x='33' y='31' width='34' height='67' rx='4' fill='none' stroke='#31383C' stroke-width='2'/></g>",
+  "layout": {
+    "kind": "radial",
+    "columns": 1,
+    "radius": 255,
+    "order_field": "order",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "demand",
+      "unit": "GWh",
+      "component_id": "demand_gauge",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 90,
+      "range_min": 0,
+      "range_max": 60
+    }
+  ],
+  "palette": [
+    "#C56132",
+    "#596782",
+    "#EEF0E8",
+    "#31383C",
+    "#C8D0DC"
+  ],
+  "annotations": [
+    "Gauge fill height = demand; bottom = 0 GWh, full height = 90 GWh.",
+    "Read clockwise from M01; M12 continues to next year's M01.",
+    "Satellite bodies, dishes and solar panels have fixed decorative dimensions."
+  ]
+}

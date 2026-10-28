@@ -1,0 +1,153 @@
+{
+  "id": "P03_B_feedback_r1_d11",
+  "option": {
+    "source_id": "S06",
+    "mechanism_id": "M1",
+    "decision": "transfer",
+    "carrier": "Space-station status collar",
+    "family": "Cyclic color strip",
+    "composition": "A closed collar contains twelve equal sectors. Month labels sit outside; demand labels sit inside each sector. The center names the measure, and a continuous color key sits below.",
+    "mapping": [
+      "Repeated strips become equal collar sectors representing months.",
+      "Sequence adjacency becomes clockwise adjacency, including M12 touching M01.",
+      "Shared geometric extent becomes constant sector angle and radial thickness.",
+      "Flat sector color represents demand."
+    ],
+    "encoding_plan": [
+      "For month k, place the sector center at -90 + 30(k-1) degrees, clockwise from the rightward axis; each sector spans 30 degrees.",
+      "Use inner radius 100 and outer radius 150 drawing units for every sector; geometry carries no demand values.",
+      "Map demand linearly over 35–90 GWh using CIELAB interpolation from #F7FBFF to #08306B. Label the key endpoints and intermediate ticks at 40, 50, 60, 70 and 80.",
+      "Print every original month ID and demand value, with GWh identified in the title and key.",
+      "Mark the M12–M01 boundary with a small clockwise continuation arrow. Label the dataset as synthetic development data."
+    ],
+    "rationale": "Closing the repeated field preserves local adjacency across the annual boundary. Color reveals the broad rise and fall; numeric labels support exact comparisons between similar shades.",
+    "conflicts": []
+  },
+  "scene": {
+    "title": "Monthly demand · GWh",
+    "subtitle": "An orbital status collar: follow the months clockwise, across the year boundary.",
+    "carrier": "Space-station status collar",
+    "family": "Cyclic color strip",
+    "description": "Equal monthly ports form a closed station collar. Blue intensity carries demand; exterior month labels and interior values support exact comparison.",
+    "background": "#F5F3EC",
+    "art_svg": "<g><defs><marker id=\"continuation_arrow\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#C3663B\" stroke-width=\"1.4\"/></marker></defs><g fill=\"none\" stroke=\"#CBD2CE\" stroke-width=\"1\"><path d=\"M70 205 V170 H105 M1465 170 H1500 V205 M70 905 V940 H105 M1465 940 H1500 V905\"/><circle cx=\"800\" cy=\"550\" r=\"374\"/><circle cx=\"800\" cy=\"550\" r=\"210\"/></g><circle cx=\"800\" cy=\"550\" r=\"286\" fill=\"none\" stroke=\"#AEBDBD\" stroke-width=\"7\"/><circle cx=\"800\" cy=\"550\" r=\"286\" fill=\"none\" stroke=\"#E1E7E2\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#91A5A7\" stroke-width=\"3\"><path d=\"M800 342 V359 M800 741 V758 M592 550 H609 M991 550 H1008\"/><path d=\"M653 403 L665 415 M935 685 L947 697 M653 697 L665 685 M935 415 L947 403\"/></g><circle cx=\"800\" cy=\"550\" r=\"194\" fill=\"#E4E9E3\" stroke=\"#92A6A6\" stroke-width=\"1.5\"/><circle cx=\"800\" cy=\"550\" r=\"182\" fill=\"#F8F7F1\" stroke=\"#C2CDC7\" stroke-width=\"1\"/><g fill=\"none\" stroke=\"#A6B8B5\" stroke-width=\"1\"><path d=\"M692 413 Q800 353 908 413 M692 687 Q800 747 908 687\"/><path d=\"M622 526 V574 M978 526 V574\"/></g><g fill=\"none\" stroke=\"#345C68\" stroke-width=\"1.6\"><rect x=\"786\" y=\"405\" width=\"28\" height=\"22\" rx=\"4\"/><path d=\"M800 395 V405 M780 416 H786 M814 416 H820\"/><rect x=\"758\" y=\"408\" width=\"22\" height=\"16\" rx=\"1\"/><rect x=\"820\" y=\"408\" width=\"22\" height=\"16\" rx=\"1\"/><path d=\"M769 408 V424 M831 408 V424\"/></g><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"800\" y=\"463\" font-size=\"12\" font-weight=\"600\" letter-spacing=\"3\" fill=\"#607A7C\">ORBITAL GRID</text><text x=\"800\" y=\"511\" font-size=\"34\" font-weight=\"700\" letter-spacing=\"1\" fill=\"#173D50\">MONTHLY</text><text x=\"800\" y=\"553\" font-size=\"34\" font-weight=\"700\" letter-spacing=\"1\" fill=\"#173D50\">DEMAND</text><text x=\"800\" y=\"590\" font-size=\"21\" fill=\"#345C68\">GWh</text><text x=\"800\" y=\"630\" font-size=\"14\" fill=\"#607A7C\">Clockwise through the year</text><path d=\"M738 650 H862\" stroke=\"#B5C3BD\"/><text x=\"800\" y=\"674\" font-size=\"10\" letter-spacing=\"2\" fill=\"#607A7C\">ANNUAL STATUS COLLAR</text></g><path d=\"M663 207 A370 370 0 0 1 742 185\" fill=\"none\" stroke=\"#C3663B\" stroke-width=\"2.5\" marker-end=\"url(#continuation_arrow)\"/><path d=\"M461 180 H620 L650 201\" fill=\"none\" stroke=\"#C3663B\" stroke-width=\"1\"/><text x=\"325\" y=\"170\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" letter-spacing=\"1\" fill=\"#A64F2B\">CONTINUES INTO NEXT YEAR</text><g font-family=\"sans-serif\"><path d=\"M90 408 H285\" stroke=\"#9CB0AE\"/><text x=\"90\" y=\"435\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#345C68\">READ THE COLLAR</text><text x=\"90\" y=\"472\" font-size=\"16\" fill=\"#344F59\">Follow the months</text><text x=\"90\" y=\"495\" font-size=\"16\" fill=\"#344F59\">clockwise around the hub.</text><text x=\"90\" y=\"539\" font-size=\"16\" fill=\"#344F59\">Darker blue indicates</text><text x=\"90\" y=\"562\" font-size=\"16\" fill=\"#344F59\">greater demand.</text><text x=\"90\" y=\"606\" font-size=\"16\" fill=\"#344F59\">Each port carries</text><text x=\"90\" y=\"629\" font-size=\"16\" fill=\"#344F59\">its exact value.</text><path d=\"M90 654 H220 L278 712 H420\" fill=\"none\" stroke=\"#B9C6C0\"/><circle cx=\"420\" cy=\"712\" r=\"3\" fill=\"#607A7C\"/><path d=\"M1260 408 H1470\" stroke=\"#9CB0AE\"/><text x=\"1260\" y=\"435\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#345C68\">A CONTINUOUS YEAR</text><text x=\"1260\" y=\"472\" font-size=\"16\" fill=\"#344F59\">The final month returns</text><text x=\"1260\" y=\"495\" font-size=\"16\" fill=\"#344F59\">to the first month</text><text x=\"1260\" y=\"518\" font-size=\"16\" fill=\"#344F59\">of the following year.</text><path d=\"M1260 548 H1470\" stroke=\"#D0D8D0\"/><text x=\"1260\" y=\"580\" font-size=\"14\" fill=\"#607A7C\">Equal port sizes.</text><text x=\"1260\" y=\"602\" font-size=\"14\" fill=\"#607A7C\">One shared color scale.</text><path d=\"M1260 654 H1380\" stroke=\"#B9C6C0\"/><text x=\"90\" y=\"924\" font-size=\"11\" letter-spacing=\"1.5\" fill=\"#607A7C\">SYNTHETIC DEVELOPMENT DATA</text></g></g>",
+    "layers": [
+      {
+        "id": "monthly_ports",
+        "selector": "all",
+        "x": "800+286*sin(2*pi*i/n)",
+        "y": "550-286*cos(2*pi*i/n)",
+        "template_svg": "<g><circle id=\"demand_port\" cx=\"0\" cy=\"0\" r=\"74\" fill=\"#DDEAF7\" stroke=\"#F5F3EC\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"0\" r=\"68\" fill=\"none\" stroke=\"#173D50\" stroke-opacity=\"0.16\" stroke-width=\"1\"/><text x=\"0\" y=\"9\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#173D50\" stroke=\"#FFFFFF\" stroke-width=\"3.5\" stroke-linejoin=\"round\" paint-order=\"stroke\">{{demand}}</text><text x=\"0\" y=\"32\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" letter-spacing=\"1\" fill=\"#173D50\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" paint-order=\"stroke\">GWh</text></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "demand_port",
+            "channel": "color",
+            "domain_mode": "fixed",
+            "domain_min": 35,
+            "domain_max": 90,
+            "extent": 0,
+            "palette": [
+              "#F7FBFF",
+              "#EAF3FB",
+              "#DDEAF7",
+              "#D0E2F2",
+              "#C2DAED",
+              "#B3D1E7",
+              "#A4C8E1",
+              "#94BEDA",
+              "#84B4D3",
+              "#73AACB",
+              "#62A0C3",
+              "#5295BA",
+              "#438AB1",
+              "#347FA7",
+              "#26749D",
+              "#196993",
+              "#0F5E89",
+              "#07537E",
+              "#054873",
+              "#063D6B",
+              "#08306B"
+            ]
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "exterior_month_labels",
+        "selector": "all",
+        "x": "800+390*sin(2*pi*i/n)",
+        "y": "550-390*cos(2*pi*i/n)",
+        "template_svg": "<g><text x=\"0\" y=\"6\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\" letter-spacing=\"1\" fill=\"#173D50\">{{id}}</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Equal circular ports adapt the sector concept to translation-only templates. Their constant geometry encodes no demand.",
+      "Records appear clockwise in the supplied ascending month order; the closed track and continuation arrow connect the last month to the next year's first.",
+      "The renderer supplies the shared numeric color key. Its binned blue palette approximates a continuous ramp over 35–90 GWh.",
+      "Layout is sized for the supplied annual monthly series."
+    ]
+  },
+  "checks": {
+    "rendered": false,
+    "execution_pass": false,
+    "errors": [
+      "ValueError: Unsupported SVG attribute letter-spacing"
+    ],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+  },
+  "review": {
+    "observed_mechanism": "No candidate image is present; no visual mechanism is observable.",
+    "matched_mechanism_ids": [],
+    "readability": "poor",
+    "aesthetics": "weak",
+    "task_fit": "poor",
+    "mechanism_visible": "absent",
+    "problems": [
+      "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+      "Labels, quantitative marks, hierarchy, thematic coherence, and cyclic continuity cannot be assessed without an image."
+    ],
+    "repair_route": "render",
+    "instructions": [
+      "Remove or replace the unsupported letter-spacing attribute in the source SVG, then rerender.",
+      "Inspect the rendered result for readable month labels, accurate demand encoding in GWh, and visible continuity from month 12 to month 1."
+    ],
+    "verdict": "reject"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    }
+  ],
+  "folder": "jobs/P03_B_feedback_r1_d11"
+}

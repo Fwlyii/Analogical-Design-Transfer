@@ -1,0 +1,88 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "cyclic",
+  "vehicle": "Square electricity-meter nodes on fine cable-like guides",
+  "visual_parts": [
+    "Horizontal month axis with labels 1 through 12",
+    "Logarithmic vertical demand axis in GWh",
+    "Twelve square meter nodes with proportional areas and exact value labels",
+    "Same-month vertical guides from the plotting baseline to each node",
+    "Title, synthetic-data notice, 12-month period annotation, and source attribution"
+  ],
+  "retained_relationships": [
+    "Time progresses horizontally from left to right.",
+    "Vertical node position encodes a positive quantity on a logarithmic scale.",
+    "Node area encodes magnitude.",
+    "Fine guides connect the timeline baseline to individual observations."
+  ],
+  "released_elements": [
+    "Poppy shapes and remembrance symbolism",
+    "Original palette, typography, annotations, and exact composition",
+    "Conflict duration and death-count semantics",
+    "Regional color categories",
+    "Start-to-end interval displacement"
+  ],
+  "conflicts": [
+    "The source separates duration and death count; the target provides only demand. Position and area therefore repeat the same measurement.",
+    "No start/end intervals are supplied. Guides cannot represent elapsed duration and must remain at their corresponding month.",
+    "The retained linear timeline separates months 12 and 1. A period annotation identifies recurrence, but circular adjacency is not spatially encoded.",
+    "The logarithmic position scale uses a nonzero plotting baseline; guide lengths are not proportional to demand."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Month axis and node centers",
+      "channel": "horizontal position",
+      "scale": "MonthIndexLinear: domain 1–12, equal monthly spacing; temporal origin/baseline = month 1.",
+      "reason": "Preserves chronological placement within one unwrapped annual cycle."
+    },
+    {
+      "field": "values",
+      "component": "Meter-node centers",
+      "channel": "vertical position",
+      "scale": "DemandLog2: domain 32–128 GWh, ticks 32, 64, 128; plotting baseline = 32 GWh, explicitly nonzero.",
+      "reason": "Retains the source's logarithmic vertical organization while rebinding it to demand."
+    },
+    {
+      "field": "values",
+      "component": "Square meter-node bodies",
+      "channel": "area",
+      "scale": "DemandAreaLinear: domain 0–100 GWh; A(v) = 64v square pixels at a 1600-pixel-wide canvas; baseline = 0 GWh and zero area.",
+      "reason": "Retains magnitude-by-size encoding. Square side length is the square root of area."
+    },
+    {
+      "field": "values",
+      "component": "Numeric node labels",
+      "channel": "text",
+      "scale": "DemandIdentityText: unchanged integer values in GWh; reference baseline = 0 GWh, with no geometric text scaling.",
+      "reason": "Keeps every supplied value directly readable."
+    },
+    {
+      "field": "period",
+      "component": "Annual-cycle annotation",
+      "channel": "text",
+      "scale": "PeriodIdentityText: 12 months; elapsed-time reference baseline = 0 months.",
+      "reason": "States the supplied recurrence period without inventing graph edges."
+    }
+  ],
+  "data_bindings": [
+    {"label": "1", "value": 82},
+    {"label": "2", "value": 76},
+    {"label": "3", "value": 60},
+    {"label": "4", "value": 48},
+    {"label": "5", "value": 52},
+    {"label": "6", "value": 67},
+    {"label": "7", "value": 95},
+    {"label": "8", "value": 91},
+    {"label": "9", "value": 68},
+    {"label": "10", "value": 55},
+    {"label": "11", "value": 62},
+    {"label": "12", "value": 79}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "年度用能的季节节律: a synthetic 12-month demand cycle presented through the source's horizontal timeline, logarithmic vertical placement, proportional node areas, and fine guides. Electricity-meter imagery provides a fresh expression. Structural reference: Poppy Field, Valentina D'Efilippo; Nicolas Pigelet, https://apostrophe.one/case-studies/poppy-field.",
+  "necessary_reconstruction": "Preserve the source's spatial scaffold while rebinding both vertical position and node area to demand. Replace interval stems with same-month guides, remove unsupported regional categories, and state the 12-month recurrence in an annotation.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh editorial visualization titled “年度用能的季节节律” on a 1600 × 1000 canvas. Mark it “合成实验数据” and annotate “周期：12个月”. Retain a horizontal timeline, logarithmic vertical quantity axis, area-scaled observation heads, and fine baseline guides. Use square electricity-meter nodes, an ivory background, navy node bodies, copper guides, and clear contemporary typography. Arrange month labels exactly as 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 at equal horizontal spacing; month 1 is the temporal origin. Plot these exact month:value pairs in GWh: 1:82, 2:76, 3:60, 4:48, 5:52, 6:67, 7:95, 8:91, 9:68, 10:55, 11:62, 12:79. Use DemandLog2 for node-center height, domain 32–128 GWh, labeled ticks 32, 64, 128, and explicitly identify the nonzero plotting baseline as 32 GWh. Use DemandAreaLinear for square-body area: A = 64 × demand square pixels, with zero demand corresponding to zero area. Print every exact demand value in constant-size text adjacent to its node. Draw each thin vertical guide at its own month from the 32 GWh plotting baseline to the node center; guides indicate position, not duration or proportional bar length. Do not connect observations or invent interval endpoints. Explain briefly that height and area both encode demand and that the annual cycle repeats after month 12. Use generous spacing, a prominent title, and a compact encoding note near the top. Avoid poppies, original regional colors, war-related text, and the reference's exact composition. Add a legible attribution: “Structural reference: Poppy Field — Valentina D'Efilippo; Nicolas Pigelet — https://apostrophe.one/case-studies/poppy-field”."
+}

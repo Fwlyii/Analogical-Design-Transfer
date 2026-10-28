@@ -1,0 +1,54 @@
+{
+  "target_id": "energy_flow",
+  "title": "Directed energy network",
+  "decision": "reject",
+  "task_summary": "Show four directed energy transfers in GWh while keeping quantity labels and incoming arrows distinct.",
+  "vehicle_name": "pipeline valve",
+  "analogy_summary": "Fixed-size pipeline valves represent nodes. Directed connections encode discrete energy transfers through proportional stroke widths.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [
+    "The flow layout controls quantity-label positions; the schema provides no perpendicular label-offset setting.",
+    "Incoming edges share the renderer-defined Hub endpoint; the schema provides no endpoint offsets or separate attachment ports.",
+    "Reducing stroke width can reduce overlap but cannot separate coincident endpoints or guarantee that diagonal labels clear their links."
+  ],
+  "rejection_reason": "The network is supported, but the requested repair requires label-offset and edge-endpoint controls unavailable in this contract. The sound scene specification is retained below; it is not presented as a successful repair.",
+  "glyph_svg": "<g><rect x=\"5\" y=\"57\" width=\"90\" height=\"22\" rx=\"2\" fill=\"#D5E1E5\" stroke=\"#263D48\" stroke-width=\"3\"/><rect x=\"13\" y=\"51\" width=\"8\" height=\"34\" rx=\"2\" fill=\"#D5E1E5\" stroke=\"#263D48\" stroke-width=\"3\"/><rect x=\"79\" y=\"51\" width=\"8\" height=\"34\" rx=\"2\" fill=\"#D5E1E5\" stroke=\"#263D48\" stroke-width=\"3\"/><rect x=\"47\" y=\"30\" width=\"6\" height=\"20\" fill=\"#D5E1E5\" stroke=\"#263D48\" stroke-width=\"2\"/><path d=\"M31 55 L39 46 H61 L69 55 V81 L61 88 H39 L31 81 Z\" fill=\"#347F88\" stroke=\"#263D48\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"42\" y=\"40\" width=\"16\" height=\"6\" rx=\"1\" fill=\"#D5E1E5\" stroke=\"#263D48\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"19\" r=\"13\" fill=\"none\" stroke=\"#B7652A\" stroke-width=\"4\"/><path d=\"M37 19 H63 M50 6 V32\" fill=\"none\" stroke=\"#B7652A\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"19\" r=\"3\" fill=\"#263D48\"/></g>",
+  "layout": {
+    "kind": "flow",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "source",
+    "target_field": "target"
+  },
+  "bindings": [
+    {
+      "field": "energy",
+      "unit": "GWh",
+      "component_id": "edge",
+      "channel": "stroke_width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 50,
+      "range_min": 0,
+      "range_max": 14
+    }
+  ],
+  "palette": [
+    "#347F88",
+    "#D5E1E5",
+    "#B7652A",
+    "#263D48"
+  ],
+  "annotations": [
+    "Arrows show discrete source-to-target transfers.",
+    "Link width represents energy (GWh), proportional from zero.",
+    "Valve size carries no quantity.",
+    "Synthetic data."
+  ]
+}

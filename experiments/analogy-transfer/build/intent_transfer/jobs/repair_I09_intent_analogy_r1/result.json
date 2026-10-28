@@ -1,0 +1,88 @@
+{
+  "target_id": "nasa_2015_2024",
+  "title": "Global temperature anomalies, 2015–2024",
+  "decision": "reconstruct",
+  "task_summary": "Compare annual anomalies in chronological order, disclose zero and the 1951–1980 baseline, and retain recognizable thermometers. Bind canonical values with the exact metadata unit. Use wider grid cells to accommodate renderer-controlled value labels.",
+  "vehicle_name": "Fixed-extent, color-coded thermometer",
+  "analogy_summary": "Partial borrowing, not a full transfer: R2 survives through constant thermometer geometry and color-only encoding. Reflowing into three columns addresses crowded labels but breaks continuous chronological adjacency at row boundaries, so essential R1 is released. Optional R3 is also released. The reconstruction retains the sequential purple palette, enlarges colored interiors, removes misleading scale ticks, and prioritizes the encoding explanation.",
+  "preserved_rule_ids": [
+    "R2"
+  ],
+  "released_rule_ids": [
+    "R1",
+    "R3"
+  ],
+  "alignment": [
+    {
+      "source_rule_id": "R2",
+      "target_role": "Compare anomaly values without competing length differences",
+      "realization": "Every repeated thermometer has identical outer geometry and colored interior extent. The only binding changes anomaly-color.fill; no height, width, radius, or stroke width varies with data."
+    }
+  ],
+  "conflicts": [
+    "R1 is partially realized but classified as released: year ordering and local reversals remain, while grid wrapping interrupts adjacency between consecutive years at row boundaries.",
+    "R3 is released: a sequential purple palette distinguishes positive anomalies without a two-sided hue mapping. Zero and the independently supplied baseline are disclosed explicitly.",
+    "A thermometer can suggest a liquid-height reading. Scale ticks are removed, and the first annotation states that size and fill extent are fixed.",
+    "The schema cannot shorten renderer-controlled unit labels or replace generated binding text. Three columns provide more label space while preserving the exact binding unit; final rendering has not been rerun."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M34 56 V21 C34 12 41 5 50 5 C59 5 66 12 66 21 V56 A24 24 0 1 1 34 56 Z\" fill=\"#F5F3F0\"/><path id=\"anomaly-color\" d=\"M40 60 V21 C40 15 44 11 50 11 C56 11 60 15 60 21 V60 A18 18 0 1 1 40 60 Z\" fill=\"#A495C0\"/><path d=\"M34 56 V21 C34 12 41 5 50 5 C59 5 66 12 66 21 V56 A24 24 0 1 1 34 56 Z\" fill=\"none\" stroke=\"#302B36\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g>",
+  "layout": {
+    "kind": "grid",
+    "columns": 3,
+    "radius": 220,
+    "order_field": "year",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "anomaly",
+      "unit": "degrees C relative to 1951-1980",
+      "component_id": "anomaly-color",
+      "channel": "color",
+      "scale": "linear",
+      "domain_min": 0.8,
+      "domain_max": 1.3,
+      "range_min": 0,
+      "range_max": 1
+    }
+  ],
+  "palette": [
+    "#F1EDF7",
+    "#EAE5F2",
+    "#E3DDED",
+    "#DCD5E8",
+    "#D5CDE3",
+    "#CEC5DE",
+    "#C7BDD9",
+    "#C0B5D4",
+    "#B9ADCF",
+    "#B2A5CA",
+    "#AB9DC5",
+    "#A495C0",
+    "#9D8DBB",
+    "#9685B6",
+    "#8F7DB1",
+    "#8875AC",
+    "#816DA7",
+    "#7A65A2",
+    "#735D9D",
+    "#6C5598",
+    "#654D93",
+    "#5E458E",
+    "#573D89",
+    "#503584",
+    "#492D7F",
+    "#42257A"
+  ],
+  "annotations": [
+    "Read left to right, then top to bottom. Color alone encodes anomaly; size and fill extent are fixed. Darker purple = higher.",
+    "0 °C anomaly = the 1951–1980 mean. All years are above it. Color domain: +0.80 to +1.30 °C; zero is outside this range.",
+    "Partial borrowing from Warming Stripes: constant extent survives; continuous chronological adjacency is released.",
+    "Data: supplied GISTEMP v4 annual J-D extract, accessed 2026-10-24. Reference: Ed Hawkins; University of Reading."
+  ]
+}

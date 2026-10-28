@@ -1,0 +1,189 @@
+{
+  "id": "P03_A_fixed_r1_d12",
+  "option": {
+    "source_id": "S03",
+    "mechanism_id": "M1",
+    "decision": "partial",
+    "carrier": "Navigator's annual demand atlas",
+    "family": "Overview page beside a stacked detail register",
+    "composition": "Use a landscape atlas spread: the complete annual wheel occupies the left page, while two large rectangular magnification plates stack vertically on the right. Route labeled connectors through the gutter from selected wheel regions to their plates. A shared title and decoding band span both pages.",
+    "mapping": [
+      "Calendar wheel → the atlas's common annual reference map.",
+      "Observation marks → monthly demand positions within that map.",
+      "Year distinction → a single synthetic-profile key repeated on the overview and detail plates, without inventing a year.",
+      "Lenses → registered enlargements of selected wheel regions on the facing page.",
+      "Decoding cues → shared radial scale, month labels, crop identifiers, and provenance."
+    ],
+    "encoding_plan": [
+      "Use the same annual coordinate rule throughout: M01 at the top, clockwise increments of 30°, and radius r = R × demand/100.",
+      "Show fixed-size dots, exact month/value labels, and radial grid rings every 20 GWh from a zero origin to 100 GWh. Use one color for the supplied profile.",
+      "Outline crop A around M06–M08 and crop B around M12–M02. Connect each crop to its identically labeled detail plate; repeat the profile key inside both plates.",
+      "Each plate is a uniform 3× geometric enlargement of its overview crop: p_detail = c_plate + 3 × (p_overview − c_crop). Set c_crop to the selected marks' bounding-box midpoint and size each plate to contain all selected marks and labels.",
+      "Retain the enlarged polar grid and original GWh labels. Do not unwrap months into a linear axis or independently rescale demand. Plate A displays 81, 88, and 85 GWh; plate B displays 40, 38, and 42 GWh.",
+      "Mark the overview's M12–M01 junction 'next annual cycle'. Add '3× spatial enlargement; values unchanged' to each plate and 'Synthetic development data; year unspecified' to the shared decoding band."
+    ],
+    "rationale": "The facing-page register provides more room for exact comparisons while preserving the annual wheel and explicit overview-to-detail correspondence. Its organization differs from surrounding lenses without replacing the supplied mechanism.",
+    "conflicts": [
+      "No multiple years or year identifiers are supplied. The atlas can preserve a common annual coordinate template, but cannot substantiate the mechanism's cross-year operation."
+    ]
+  },
+  "scene": {
+    "title": "The annual demand atlas",
+    "subtitle": "One seasonal circuit, with registered close-ups of the midyear crest and year boundary",
+    "carrier": "Navigator's annual demand atlas",
+    "family": "Overview page beside a stacked detail register",
+    "description": "An ivory atlas spread pairs a clockwise annual demand wheel with two linked polar enlargements. Teal observations retain the same angular coordinates and radial scale throughout.",
+    "background": "#EDE8DD",
+    "art_svg": "<g><defs><clipPath id=\"atlas_grid_a\"><rect x=\"885\" y=\"252\" width=\"595\" height=\"236\"/></clipPath><clipPath id=\"atlas_grid_b\"><rect x=\"885\" y=\"627\" width=\"595\" height=\"238\"/></clipPath></defs><rect x=\"50\" y=\"158\" width=\"1450\" height=\"792\" rx=\"16\" fill=\"#DCD3C3\"/><rect x=\"59\" y=\"151\" width=\"1432\" height=\"792\" rx=\"12\" fill=\"#FAF7EF\" stroke=\"#CFC4B2\"/><path d=\"M824 176 Q811 538 824 916 Q837 538 824 176Z\" fill=\"#E7DECE\"/><path d=\"M824 177V915\" stroke=\"#C4B69F\"/><path d=\"M73 185H100M73 185V212M1477 185H1450M1477 185V212M73 901V914H100M1477 901V914H1450\" fill=\"none\" stroke=\"#C8BAA4\"/><path d=\"M758 174H795V211Z\" fill=\"#E8DFCD\"/><path d=\"M758 174V211H795\" fill=\"none\" stroke=\"#D4C6AE\"/><text x=\"97\" y=\"204\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"2.5\" fill=\"#64716E\">ENERGY / FIELD ATLAS</text><text x=\"97\" y=\"238\" font-family=\"sans-serif\" font-size=\"21\" font-weight=\"700\" fill=\"#243E45\">Annual reference</text><text x=\"97\" y=\"259\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#68736F\">January at north · clockwise through the year</text><path d=\"M105 306L113 331L105 324L97 331Z\" fill=\"#243E45\"/><path d=\"M105 350L97 331L105 338L113 331Z\" fill=\"#C9BAA1\"/><line x1=\"87\" y1=\"331\" x2=\"123\" y2=\"331\" stroke=\"#A79C89\"/><text x=\"101\" y=\"299\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#68736F\">N</text><text x=\"462\" y=\"284\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#156F72\">next annual cycle</text><path d=\"M454 288L435 288L427 282\" fill=\"none\" stroke=\"#156F72\"/><rect x=\"310\" y=\"666\" width=\"220\" height=\"124\" rx=\"12\" fill=\"none\" stroke=\"#B68443\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/><rect x=\"350\" y=\"435\" width=\"144\" height=\"80\" rx=\"10\" fill=\"none\" stroke=\"#718C91\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><circle cx=\"310\" cy=\"666\" r=\"14\" fill=\"#B68443\"/><text x=\"310\" y=\"671\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#FFFFFF\">A</text><circle cx=\"350\" cy=\"435\" r=\"14\" fill=\"#526F77\"/><text x=\"350\" y=\"440\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#FFFFFF\">B</text><path d=\"M530 709H798V350H875\" fill=\"none\" stroke=\"#B68443\" stroke-width=\"1.5\"/><path d=\"M494 450H748V665H875\" fill=\"none\" stroke=\"#718C91\" stroke-width=\"1.5\"/><path d=\"M786 665H810\" stroke=\"#FAF7EF\" stroke-width=\"8\"/><path d=\"M786 665H810\" stroke=\"#718C91\" stroke-width=\"1.5\"/><rect x=\"875\" y=\"185\" width=\"615\" height=\"350\" rx=\"10\" fill=\"#FFFCF5\" stroke=\"#D8C9AF\"/><rect x=\"875\" y=\"554\" width=\"615\" height=\"350\" rx=\"10\" fill=\"#FFFCF5\" stroke=\"#C8D1CA\"/><path d=\"M875 248H1490M875 621H1490\" stroke=\"#E3DCCD\"/><rect x=\"894\" y=\"201\" width=\"26\" height=\"26\" rx=\"5\" fill=\"#B68443\"/><text x=\"907\" y=\"219\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#FFFFFF\">A</text><text x=\"932\" y=\"220\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#243E45\">Midyear crest</text><text x=\"932\" y=\"238\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#68736F\">Registered polar close-up</text><circle cx=\"1390\" cy=\"216\" r=\"4\" fill=\"#156F72\"/><text x=\"1401\" y=\"220\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#156F72\">PROFILE</text><rect x=\"894\" y=\"570\" width=\"26\" height=\"26\" rx=\"5\" fill=\"#526F77\"/><text x=\"907\" y=\"588\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#FFFFFF\">B</text><text x=\"932\" y=\"589\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#243E45\">Across the year boundary</text><text x=\"932\" y=\"608\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#68736F\">The end of one circuit meets the next</text><circle cx=\"1390\" cy=\"585\" r=\"4\" fill=\"#156F72\"/><text x=\"1401\" y=\"589\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#156F72\">PROFILE</text><path d=\"M97 850H704\" stroke=\"#D8CEBC\"/><text x=\"97\" y=\"875\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#243E45\">A full turn, then repeat.</text><text x=\"97\" y=\"897\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#68736F\">Month sets the direction. Demand sets the distance from the origin.</text><rect x=\"77\" y=\"918\" width=\"1400\" height=\"31\" rx=\"5\" fill=\"#E9E3D6\"/><text x=\"94\" y=\"938\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"700\" letter-spacing=\"1\" fill=\"#435B5E\">READING KEY</text><text x=\"202\" y=\"938\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#435B5E\">Radial distance and small bar length encode demand; each begins at zero.</text><text x=\"1140\" y=\"938\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#435B5E\">Synthetic development data; year unspecified</text></g>",
+    "layers": [
+      {
+        "id": "shared_polar_reference",
+        "selector": "all",
+        "x": "0",
+        "y": "0",
+        "template_svg": "<g><g fill=\"none\" stroke=\"#E0DBCF\" stroke-width=\"1\"><circle cx=\"420\" cy=\"540\" r=\"44\"/><circle cx=\"420\" cy=\"540\" r=\"88\"/><circle cx=\"420\" cy=\"540\" r=\"132\"/><circle cx=\"420\" cy=\"540\" r=\"176\"/><circle cx=\"420\" cy=\"540\" r=\"220\"/><path d=\"M420 320V760M200 540H640M310 349.474L530 730.526M229.474 430L610.526 650M229.474 650L610.526 430M310 730.526L530 349.474\"/></g><circle cx=\"420\" cy=\"540\" r=\"258\" fill=\"none\" stroke=\"#C7BEAE\" stroke-dasharray=\"2 8\"/><path d=\"M291 316.565A258 258 0 0 1 420 282\" fill=\"none\" stroke=\"#156F72\" stroke-width=\"2\"/><polygon points=\"420,278 428,282 420,286\" fill=\"#156F72\"/><circle cx=\"420\" cy=\"540\" r=\"3\" fill=\"#243E45\"/><text x=\"411\" y=\"560\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#52635F\">0</text><g font-family=\"sans-serif\" font-size=\"10\" fill=\"#7A8177\" text-anchor=\"middle\"><text x=\"464\" y=\"531\">20</text><text x=\"508\" y=\"531\">40</text><text x=\"552\" y=\"531\">60</text><text x=\"596\" y=\"531\">80</text><text x=\"640\" y=\"531\">100</text></g><text x=\"658\" y=\"544\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#7A8177\">GWh</text><g clip-path=\"url(#atlas_grid_a)\" fill=\"none\" stroke=\"#E0DBCF\" stroke-width=\"1\"><circle cx=\"1182.5\" cy=\"-158\" r=\"132\"/><circle cx=\"1182.5\" cy=\"-158\" r=\"264\"/><circle cx=\"1182.5\" cy=\"-158\" r=\"396\"/><circle cx=\"1182.5\" cy=\"-158\" r=\"528\"/><circle cx=\"1182.5\" cy=\"-158\" r=\"660\"/><path d=\"M1182.5 -158V502M1182.5 -158L1512.5 413.577M1182.5 -158L852.5 413.577\"/></g><text x=\"1195\" y=\"361\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#7A8177\">80 GWh</text><text x=\"1400\" y=\"460\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#7A8177\">100 GWh</text><g clip-path=\"url(#atlas_grid_b)\" fill=\"none\" stroke=\"#E0DBCF\" stroke-width=\"1\"><circle cx=\"1182.5\" cy=\"1010\" r=\"132\"/><circle cx=\"1182.5\" cy=\"1010\" r=\"264\"/><circle cx=\"1182.5\" cy=\"1010\" r=\"396\"/><circle cx=\"1182.5\" cy=\"1010\" r=\"528\"/><circle cx=\"1182.5\" cy=\"1010\" r=\"660\"/><path d=\"M1182.5 1010V350M1182.5 1010L852.5 438.423M1182.5 1010L1512.5 438.423\"/></g><text x=\"1195\" y=\"737\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#7A8177\">40 GWh</text><text x=\"950\" y=\"674\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#7A8177\">60 GWh</text><text x=\"899\" y=\"516\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#68736F\">3× spatial enlargement; values unchanged</text><text x=\"899\" y=\"886\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#68736F\">3× spatial enlargement; values unchanged</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "calendar_rim",
+        "selector": "all",
+        "x": "420+278*sin((order-1)*pi/6)",
+        "y": "540-278*cos((order-1)*pi/6)",
+        "template_svg": "<g><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#65716A\">{{id}}</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "annual_observations",
+        "selector": "all",
+        "x": "420+220*demand/100*sin((order-1)*pi/6)",
+        "y": "540-220*demand/100*cos((order-1)*pi/6)",
+        "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#156F72\" stroke=\"#FFFCF5\" stroke-width=\"2\"/><text x=\"0\" y=\"19\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#243E45\">{{id}}</text><text x=\"0\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#435B5E\">{{demand}} GWh</text><rect x=\"-22\" y=\"42\" width=\"44\" height=\"3\" fill=\"#DDDCCD\"/><rect id=\"demand_overview\" x=\"-22\" y=\"42\" width=\"44\" height=\"3\" fill=\"#156F72\"/><line x1=\"-22\" y1=\"40\" x2=\"-22\" y2=\"48\" stroke=\"#435B5E\" stroke-width=\"1\"/></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "demand_overview",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 0,
+            "domain_max": 100,
+            "extent": 44,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "registered_crop_a",
+        "selector": "all",
+        "x": "420+220*demand/100*sin((order-1)*pi/6)+min(1,max(0,2-abs(order-7)))*(762.5+440*demand/100*sin((order-1)*pi/6))",
+        "y": "540-220*demand/100*cos((order-1)*pi/6)+min(1,max(0,2-abs(order-7)))*(-698-440*demand/100*cos((order-1)*pi/6))",
+        "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#156F72\" stroke=\"#FFFCF5\" stroke-width=\"2\"/><text x=\"0\" y=\"19\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#243E45\">{{id}}</text><text x=\"0\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#435B5E\">{{demand}} GWh</text><rect x=\"-22\" y=\"42\" width=\"44\" height=\"3\" fill=\"#DDDCCD\"/><rect id=\"demand_crop_a\" x=\"-22\" y=\"42\" width=\"44\" height=\"3\" fill=\"#156F72\"/><line x1=\"-22\" y1=\"40\" x2=\"-22\" y2=\"48\" stroke=\"#435B5E\" stroke-width=\"1\"/></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "demand_crop_a",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 0,
+            "domain_max": 100,
+            "extent": 44,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "registered_crop_b",
+        "selector": "all",
+        "x": "420+220*demand/100*sin((order-1)*pi/6)+min(1,max(0,3-order)+max(0,order-11))*(762.5+440*demand/100*sin((order-1)*pi/6))",
+        "y": "540-220*demand/100*cos((order-1)*pi/6)+min(1,max(0,3-order)+max(0,order-11))*(470-440*demand/100*cos((order-1)*pi/6))",
+        "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#156F72\" stroke=\"#FFFCF5\" stroke-width=\"2\"/><text x=\"0\" y=\"19\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#243E45\">{{id}}</text><text x=\"0\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#435B5E\">{{demand}} GWh</text><rect x=\"-22\" y=\"42\" width=\"44\" height=\"3\" fill=\"#DDDCCD\"/><rect id=\"demand_crop_b\" x=\"-22\" y=\"42\" width=\"44\" height=\"3\" fill=\"#156F72\"/><line x1=\"-22\" y1=\"40\" x2=\"-22\" y2=\"48\" stroke=\"#435B5E\" stroke-width=\"1\"/></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "demand_crop_b",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 0,
+            "domain_max": 100,
+            "extent": 44,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Overview angle is (order−1)π/6 clockwise from north; radius is 220×demand/100 pixels. The 100 GWh reference is a scale endpoint, not capacity.",
+      "Plate A enlarges M06–M08; plate B enlarges M12–M02. Point coordinates and grid geometry enlarge exactly threefold; glyphs, labels and auxiliary bars retain their reading size.",
+      "Fixed crop centers (420,716) and (420,452) replace selected-record bounding-box centers, which the expression interface cannot aggregate.",
+      "Unselected records in each detail layer coincide with their overview marks. All records retain executable demand bindings and exact labels.",
+      "A single teal profile represents the supplied synthetic data. No year or cross-year evidence is invented."
+    ]
+  },
+  "checks": {
+    "rendered": false,
+    "execution_pass": false,
+    "errors": [
+      "ValueError: Unsupported SVG attribute letter-spacing"
+    ],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+  },
+  "review": {
+    "observed_mechanism": "No rendered image is present; no visual mechanism can be observed.",
+    "matched_mechanism_ids": [],
+    "readability": "poor",
+    "aesthetics": "weak",
+    "task_fit": "poor",
+    "mechanism_visible": "absent",
+    "problems": [
+      "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+      "Missing image prevents inspection of labels, quantitative marks, monthly order, cyclic continuity, and thematic integration."
+    ],
+    "repair_route": "render",
+    "instructions": [
+      "Remove or replace the unsupported letter-spacing attribute in the SVG text styling, then rerender.",
+      "Inspect the rendered result for all 12 monthly demand values, GWh units, readable comparisons, and month 12–month 1 continuity."
+    ],
+    "verdict": "reject"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    }
+  ],
+  "folder": "jobs/P03_A_fixed_r1_d12"
+}

@@ -1,0 +1,79 @@
+{
+  "decision": "transfer",
+  "target_relation": "cyclic",
+  "vehicle": "An annual electricity-meter dial with twelve fixed-size terminals positioned by monthly demand.",
+  "visual_parts": [
+    "Circular calendar with twelve equally spaced month positions",
+    "Fixed-size copper terminals on a shared radial demand scale",
+    "Subtle concentric reference rings labelled in GWh",
+    "Exact demand labels beside terminals",
+    "Title, synthetic-data notice, and source attribution"
+  ],
+  "retained_relationships": [
+    "Month maps to angular position in a repeating twelve-month cycle.",
+    "Demand maps to radial distance using one shared scale.",
+    "Month 12 wraps to month 1.",
+    "Greater demand appears farther from the center."
+  ],
+  "released_elements": [
+    "Food imagery and original title",
+    "Multiyear segmented rectangular marks and year-color legend",
+    "Original palette, magnifying lenses, and exact composition",
+    "Holiday and natural-season annotations"
+  ],
+  "conflicts": [
+    "The source uses color to distinguish years; the target supplies no year field. That encoding cannot be populated without inventing data.",
+    "The target supplies one value per month, so the source's dense within-month and multiyear distributions cannot be retained.",
+    "Holiday and seasonal-cause annotations are unsupported by these synthetic fixtures."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Month positions and corresponding terminals",
+      "channel": "angle",
+      "scale": "MonthCycle12: equal 30-degree steps clockwise; angular baseline is label 1 at 3 o'clock; period is 12.",
+      "reason": "Preserves calendar order and cyclic adjacency."
+    },
+    {
+      "field": "values",
+      "component": "Fixed-size meter terminals",
+      "channel": "radial position",
+      "scale": "DemandRadius100: linear domain 0–100 GWh mapped to radius 0–R; baseline is 0 GWh at the center; reference rings every 20 GWh.",
+      "reason": "Preserves radial magnitude comparison without encoding demand through area."
+    },
+    {
+      "field": "values",
+      "component": "Terminal value labels",
+      "channel": "text",
+      "scale": "ExactDemandText: identity formatting in GWh, with no rounding or normalization; underlying demand baseline is 0 GWh.",
+      "reason": "Makes every supplied quantity directly readable."
+    },
+    {
+      "field": "synthetic",
+      "component": "Subtitle",
+      "channel": "text",
+      "scale": "Literal metadata: 合成实验数据.",
+      "reason": "Identifies the values as experimental fixtures."
+    }
+  ],
+  "data_bindings": [
+    {"label": "1", "value": 82},
+    {"label": "2", "value": 76},
+    {"label": "3", "value": 60},
+    {"label": "4", "value": 48},
+    {"label": "5", "value": 52},
+    {"label": "6", "value": 67},
+    {"label": "7", "value": 95},
+    {"label": "8", "value": 91},
+    {"label": "9", "value": 68},
+    {"label": "10", "value": 55},
+    {"label": "11", "value": 62},
+    {"label": "12", "value": 79}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Retain the source's circular calendar and radial magnitude encoding through an electricity-meter vehicle. Use a landscape arrangement, copper terminals, navy typography, and an ivory background. Preserve exact month labels, values, and GWh units. Attribute the reference without reproducing its distinctive marks.",
+  "necessary_reconstruction": "",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh landscape visualization titled 年度用能的季节节律. Use an annual electricity-meter dial as the visual vehicle. Preserve circular calendar organization: twelve equally spaced angular positions clockwise, label 1 at 3 o'clock, followed by labels 2 through 12, wrapping back to 1. Place one fixed-size copper circular terminal per month. Encode demand only through terminal radius using DemandRadius100, a linear 0–100 GWh scale with zero at the center and r=R×value/100. Show subtle concentric reference rings at 20, 40, 60, 80, and 100 GWh, and identify the central zero. Values in exact month order are 1:82, 2:76, 3:60, 4:48, 5:52, 6:67, 7:95, 8:91, 9:68, 10:55, 11:62, 12:79 GWh. Print each exact value beside its terminal and preserve outer month labels as the strings 1 through 12. Keep all terminals equal in size and color. Use subtle meter-face detailing, an ivory background, navy text, and copper accents. Position the dial left and explanatory text right. Include 合成实验数据 and explain that radius represents monthly demand in GWh. Do not connect terminals, add arrows, invent years, infer causes, or use smoothing. Avoid the reference's segmented tiles, year palette, magnifying lenses, food imagery, and exact composition. Include a readable footer: Radial calendar reference: The Rhythm of Food — Moritz Stefaner; Google News Lab — https://rhythm-of-food.net/."
+}

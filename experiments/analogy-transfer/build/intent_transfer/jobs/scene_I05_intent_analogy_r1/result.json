@@ -1,0 +1,72 @@
+{
+  "target_id": "monthly_demand",
+  "title": "Monthly Demand Satellites",
+  "decision": "reconstruct",
+  "task_summary": "Show the annual seasonal pattern and compare monthly demand in GWh. Preserve all 12 phases in order, including December–January adjacency, using recognizable satellite glyphs and a common zero-based scale.",
+  "vehicle_name": "satellite",
+  "analogy_summary": "An annual orbit organizes monthly satellites; each satellite's telemetry window displays demand. This is partial borrowing and a new design, not a full transfer: ordered cycle colors are inapplicable to the supplied single cycle.",
+  "preserved_rule_ids": ["R1", "R2"],
+  "released_rule_ids": ["R3", "R4"],
+  "alignment": [
+    {
+      "source_rule_id": "R1",
+      "target_role": "Recurring monthly phases",
+      "realization": "The radial layout orders all 12 glyphs by order, retaining every phase and placing month 12 adjacent to month 1. Cross-year alignment is not exercised by this single-cycle dataset."
+    },
+    {
+      "source_rule_id": "R2",
+      "target_role": "Comparable monthly demand",
+      "realization": "The upper boundary of demand_fill rises from local y=74 on an identical linear 0–100 GWh scale in every satellite. All glyphs retain the same orientation and scale; phase position remains independent of magnitude."
+    },
+    {
+      "source_rule_id": "R3",
+      "target_role": "Cycle identity",
+      "realization": "Released under the single-cycle exception. Constant carrier colors are decorative; no year field or ordered cycle legend is invented."
+    },
+    {
+      "source_rule_id": "R4",
+      "target_role": "Localized seasonal emphasis",
+      "realization": "Released. The complete annual overview remains visible, without lenses or selective highlights that the repeated-glyph contract cannot reliably anchor."
+    }
+  ],
+  "conflicts": [
+    "Releasing essential R3 requires reconstruction even though its single-cycle exception applies.",
+    "The minimum reconstruction replaces cycle-colored observations with identical satellite telemetry gauges while retaining cyclic phase order and a shared positional magnitude scale.",
+    "Magnitude is the telemetry fill's upper-boundary position, not distance from the annual circle's center. The 100 GWh scale endpoint is a display bound, not spacecraft capacity.",
+    "Repeated-year peak recurrence and seasonal causes cannot be established from the supplied single synthetic year."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><line x1=\"26\" y1=\"49\" x2=\"34\" y2=\"49\" stroke=\"#304956\" stroke-width=\"4\"/><line x1=\"66\" y1=\"49\" x2=\"74\" y2=\"49\" stroke=\"#304956\" stroke-width=\"4\"/><rect x=\"3\" y=\"31\" width=\"23\" height=\"37\" rx=\"1\" fill=\"#B8CDD4\" stroke=\"#304956\" stroke-width=\"1.5\"/><path d=\"M11 31V68 M18 31V68 M3 43H26 M3 55H26\" fill=\"none\" stroke=\"#304956\" stroke-width=\"0.8\"/><rect x=\"74\" y=\"31\" width=\"23\" height=\"37\" rx=\"1\" fill=\"#B8CDD4\" stroke=\"#304956\" stroke-width=\"1.5\"/><path d=\"M82 31V68 M89 31V68 M74 43H97 M74 55H97\" fill=\"none\" stroke=\"#304956\" stroke-width=\"0.8\"/><line x1=\"50\" y1=\"18\" x2=\"50\" y2=\"23\" stroke=\"#304956\" stroke-width=\"2\"/><path d=\"M40 10Q50 29 60 10Z\" fill=\"#B8CDD4\" stroke=\"#304956\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"13\" x2=\"57\" y2=\"3\" stroke=\"#304956\" stroke-width=\"1.3\"/><circle cx=\"57\" cy=\"3\" r=\"1.5\" fill=\"#304956\"/><path d=\"M44 80H56L59 87H41Z\" fill=\"#B8CDD4\" stroke=\"#304956\" stroke-width=\"1.5\"/><rect x=\"34\" y=\"23\" width=\"32\" height=\"57\" rx=\"4\" fill=\"#F4EEE6\"/><rect id=\"demand_fill\" x=\"39\" y=\"28\" width=\"22\" height=\"46\" fill=\"#B95B38\"/><rect x=\"39\" y=\"28\" width=\"22\" height=\"46\" fill=\"none\" stroke=\"#304956\" stroke-width=\"1\"/><line x1=\"36\" y1=\"74\" x2=\"64\" y2=\"74\" stroke=\"#304956\" stroke-width=\"1.8\"/><rect x=\"34\" y=\"23\" width=\"32\" height=\"57\" rx=\"4\" fill=\"none\" stroke=\"#304956\" stroke-width=\"1.8\"/></g>",
+  "layout": {
+    "kind": "radial",
+    "columns": 1,
+    "radius": 255,
+    "order_field": "order",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "demand",
+      "unit": "GWh",
+      "component_id": "demand_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 46
+    }
+  ],
+  "palette": ["#B95B38", "#304956", "#B8CDD4", "#F4EEE6"],
+  "annotations": [
+    "Annual cycle: M12 wraps to M01.",
+    "Telemetry fill: demand, common 0–100 GWh scale.",
+    "Each window's bottom line is zero; higher fill means greater demand.",
+    "Satellite shapes and colors are decorative.",
+    "Single synthetic year; partial borrowing, not full transfer."
+  ]
+}

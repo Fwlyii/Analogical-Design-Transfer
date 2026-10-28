@@ -1,0 +1,122 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "flow",
+  "vehicle": "Directed, trace-filled flow ribbons connecting sources, a shared grid, and terminals.",
+  "visual_parts": [
+    "Title: 能源从来源到终端的流动",
+    "Seven labelled nodes arranged in three columns: Solar and Wind; Grid; Homes, Industry, Transit, and Storage.",
+    "Six curved ribbons with proportional widths, inset direction arrows, and exact edge labels and quantities.",
+    "Three fine, aligned traces inside each ribbon.",
+    "Shared width legend, synthetic-data note, and source attribution."
+  ],
+  "retained_relationships": [
+    "Essential source relation: neighboring traces share local orientations and form coherent bands. Preserve this within each directed ribbon.",
+    "Retain smooth changes in tangent and curvature to make connections visually continuous.",
+    "Preserve every target edge, its direction, and its weight. Grid receives and distributes 100 GWh."
+  ],
+  "released_elements": [
+    "Optional source relation: bending around circulation centers. Remove curls because the target contains no cyclic edges.",
+    "Optional source relation: orientation and curvature varying across a geographic domain. Replace geographic positions with source–grid–terminal columns.",
+    "Release the United States silhouette, exact band geometry, grayscale treatment, dense texture, and original proportions."
+  ],
+  "conflicts": [
+    "The source depicts a continuous field; the target specifies a discrete directed network.",
+    "Static tangents alone cannot establish the required edge directions.",
+    "The reference supplies no visible quantitative meaning for brightness, spacing, or thickness; target magnitudes require an explicit scale.",
+    "Continuous traces through Grid could imply source-to-terminal allocations that the supplied edges do not establish."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "Six edge ribbons",
+      "channel": "Width measured perpendicular to each ribbon centerline",
+      "scale": "W_GWh: shared linear scale, 0.4 px per GWh; baseline 0 GWh = 0 px; 60 GWh = 24 px.",
+      "reason": "Encodes additive energy amounts consistently, producing widths of 24, 16, 14, 10, 8, and 8 px in input order."
+    },
+    {
+      "field": "values",
+      "component": "Edge quantity annotations",
+      "channel": "Numeric text followed by GWh",
+      "scale": "Q_GWh: identity numeric scale in GWh, with zero baseline 0 GWh and no rounding.",
+      "reason": "Preserves exact quantities alongside the proportional encoding."
+    },
+    {
+      "field": "nodes",
+      "component": "Seven equal-sized node panels",
+      "channel": "Text identity and categorical column position",
+      "scale": "Nominal node identity; ordered role columns source, grid, terminal; no quantitative axis or baseline.",
+      "reason": "Makes network roles legible without implying geographic positions or node magnitudes."
+    },
+    {
+      "field": "edges",
+      "component": "Ribbon endpoints and inset arrows",
+      "channel": "Directed connectivity",
+      "scale": "Exact indexed adjacency; categorical direction; quantitative baseline not applicable.",
+      "reason": "Represents only the six supplied directed connections."
+    },
+    {
+      "field": "labels",
+      "component": "Direct edge annotations",
+      "channel": "Verbatim text",
+      "scale": "Nominal identity; quantitative baseline not applicable.",
+      "reason": "Retains every supplied edge label without abbreviation."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "Solar→Grid",
+      "value": 60
+    },
+    {
+      "label": "Wind→Grid",
+      "value": 40
+    },
+    {
+      "label": "Grid→Homes",
+      "value": 35
+    },
+    {
+      "label": "Grid→Industry",
+      "value": 25
+    },
+    {
+      "label": "Grid→Transit",
+      "value": 20
+    },
+    {
+      "label": "Grid→Storage",
+      "value": 20
+    }
+  ],
+  "topology": [
+    {
+      "from_index": 0,
+      "to_index": 2
+    },
+    {
+      "from_index": 1,
+      "to_index": 2
+    },
+    {
+      "from_index": 2,
+      "to_index": 3
+    },
+    {
+      "from_index": 2,
+      "to_index": 4
+    },
+    {
+      "from_index": 2,
+      "to_index": 5
+    },
+    {
+      "from_index": 2,
+      "to_index": 6
+    }
+  ],
+  "intervals": [],
+  "design_summary": "First derive the target constraints: seven nominal nodes, six directed edges, and six nonnegative additive weights in GWh form an acyclic network with balanced flow at Grid; no intervals are supplied. Then align the reference's coherent curved bands with the target edges. Continuity comes from aligned fine traces and smooth routing; divergence comes from explicit graph junctions, direction markers, and calibrated ribbon widths. All quantities are synthetic experimental fixtures.",
+  "necessary_reconstruction": "Replace geographic clipping and circulation with six individually bounded ribbons joining seven nodes. Add arrows, a shared zero-based width scale, and exact annotations. Terminate incoming traces at Grid and begin outgoing traces separately so the drawing does not invent source-to-terminal allocations. Keep node size, trace count, brightness, and arrow size constant.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh editorial flow diagram titled '能源从来源到终端的流动' on a warm ivory background. Arrange seven equal-sized labelled nodes in three columns: Solar above Wind on the left, Grid in the middle, and Homes, Industry, Transit, Storage from top to bottom on the right. Draw exactly six smooth deep-teal ribbons with these labels and quantities: Solar→Grid 60 GWh; Wind→Grid 40 GWh; Grid→Homes 35 GWh; Grid→Industry 25 GWh; Grid→Transit 20 GWh; Grid→Storage 20 GWh. Use one shared linear width scale W_GWh, baseline 0 GWh = 0 px, with 0.4 px per GWh: widths 24, 16, 14, 10, 8, 8 px respectively. Maintain these widths perpendicular to the centerlines; scale all widths together if resizing. Add constant-size inset arrow markers pointing along each supplied edge. Place three fine pale aligned traces inside every ribbon, with constant trace thickness and brightness. Stop incoming traces at Grid and restart outgoing traces independently. Keep all six labels legible and avoid ribbon crossings. Include a width legend stating 'Ribbon width · GWh · linear from zero' and a note 'Synthetic experimental fixtures'. Use coherent curved bands as the visual reference while introducing a new composition and palette. Include no geographic silhouette, circulation loops, extra edges, or inferred source-to-terminal paths. Footer attribution: 'Visual reference: Wind Map — Fernanda Viégas; Martin Wattenberg — https://www.bewitched.com/windmap.html'."
+}

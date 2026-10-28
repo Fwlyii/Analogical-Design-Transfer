@@ -1,0 +1,194 @@
+{
+  "id": "P03_A_fixed_r1_d22",
+  "option": {
+    "source_id": "S03",
+    "mechanism_id": "M1",
+    "decision": "partial",
+    "carrier": "Power-grid inspection folio",
+    "family": "Overview page with a separate stacked detail rail",
+    "composition": "Place the annual wheel in a broad left column and two rectangular inspection panels in a right column: boundary A above midyear B. Unlike the bearing-aligned branch, this composition organizes overview and evidence into separate reading columns. Reserve a 64-pixel connector gutter, 24-pixel panel padding and separate heading bands. Determine column widths and page height from measured content bounds. Run the title across the top and decoding notes across the bottom.",
+    "mapping": [
+      "Folio overview wheel → common annual coordinate for all supplied observations.",
+      "Uniform colored marks → demand measurements belonging to 'Year unspecified'.",
+      "Inspection panels A and B → enlarged, explicitly selected calendar regions.",
+      "Matching crop letters and gutter leaders → source-location correspondence despite detached placement.",
+      "Panel headings, scale labels and footer → quantitative decoding and data provenance."
+    ],
+    "encoding_plan": [
+      "Use θ = (30(m−1)+270) mod 360 degrees and p = c + r(cos θ, sin θ) in screen coordinates. Preserve fixed monthly slots independently of record count.",
+      "Use U = max(100,20 ceil((maximum demand+5)/20)) GWh and r = 200d/U pixels. Draw rings every 20 GWh from a zero origin. Keep identical quantitative scaling across overview and both details before magnification.",
+      "Encode the single cycle with teal circles of radius 4 pixels; use no demand-dependent area. Label every overview month with its exact demand and GWh unit.",
+      "Draw guides only between consecutive observed months. Retain a separate clockwise M12→M01 rim arrow labeled 'Annual wrap; next-year demand unobserved'; do not invent a next-year observation.",
+      "Panel A contains only M12, M01 and M02 within angles 225–315 degrees. Panel B contains only M06, M07 and M08 within angles 45–135 degrees. Set each radial crop to L = max(0,5 floor(minimum/5)−5), H = min(U,5 ceil(maximum/5)+5).",
+      "Clip grid and guide geometry to each source sector and filter observation IDs before rendering. Translate its bounding-box center to the panel content center and magnify geometry exactly 2× without rotation. Each base panel contains exactly three observations.",
+      "Draw 5-GWh detail reference arcs with integer labels; retain supplied precision for observation labels. Position 14-pixel labels inside measured content bounds, using leaders where needed. Expand panels and canvas rather than shrinking the 2× geometry or clipping away labels.",
+      "Route A and B connectors through separate gutter lanes. Keep panel headings, legends and record geometry in separate groups. Recompute extrema and crop extents after value changes; deleting M02 removes it from both views while preserving its empty calendar slot."
+    ],
+    "rationale": "The folio separates annual reading from local comparison and provides independently sized detail panels. It retains the successful polar mapping and update behavior while repairing the observed inset collisions and excessive tick precision.",
+    "conflicts": [
+      "The single unspecified cycle supports seasonal inspection only; cross-year identity comparison and multi-year folding remain unavailable."
+    ]
+  },
+  "scene": {
+    "title": "Demand across the annual circuit",
+    "subtitle": "Monthly electricity demand · Clockwise calendar · Year unspecified",
+    "carrier": "Power-grid inspection folio",
+    "family": "Annual wheel with a separate stacked detail rail",
+    "description": "A calendar wheel connects to two selective, twofold enlargements. Fixed-size teal observations show demand through radial position; aligned readout strips support exact comparisons.",
+    "background": "#EDF0E9",
+    "art_svg": "<g font-family=\"sans-serif\"><rect x=\"50\" y=\"158\" width=\"796\" height=\"790\" rx=\"16\" fill=\"#FCFBF6\" stroke=\"#CDD6CC\"/><rect x=\"910\" y=\"158\" width=\"590\" height=\"384\" rx=\"14\" fill=\"#FCFBF6\" stroke=\"#CDD6CC\"/><rect x=\"910\" y=\"562\" width=\"590\" height=\"384\" rx=\"14\" fill=\"#FCFBF6\" stroke=\"#CDD6CC\"/><path d=\"M78 222H818 M934 225H1476 M934 629H1476\" stroke=\"#DCE2D8\"/><text x=\"78\" y=\"193\" font-size=\"17\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#264640\">ANNUAL CIRCUIT</text><text x=\"78\" y=\"213\" font-size=\"12\" fill=\"#687971\">A shared calendar for monthly demand</text><text x=\"78\" y=\"245\" font-size=\"12\" fill=\"#687971\">Annual wrap; next-year demand unobserved.</text><text x=\"934\" y=\"190\" font-size=\"17\" font-weight=\"700\" letter-spacing=\"1\" fill=\"#805F34\">A / YEAR BOUNDARY</text><text x=\"934\" y=\"594\" font-size=\"17\" font-weight=\"700\" letter-spacing=\"1\" fill=\"#264640\">B / MIDYEAR</text><path d=\"M578 397L607 432 M635 445H866V346H910\" fill=\"none\" stroke=\"#B28A53\" stroke-width=\"1.5\"/><path d=\"M578 673L607 638 M635 625H886V750H910\" fill=\"none\" stroke=\"#648C80\" stroke-width=\"1.5\"/><circle cx=\"620\" cy=\"445\" r=\"15\" fill=\"#F4E8D3\" stroke=\"#B28A53\"/><circle cx=\"620\" cy=\"625\" r=\"15\" fill=\"#E0ECE4\" stroke=\"#648C80\"/><text x=\"620\" y=\"450\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#805F34\">A</text><text x=\"620\" y=\"630\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#264640\">B</text><path d=\"M759 207L775 174L791 207 M766 190H784 M763 198H787 M754 181H796 M759 177V185 M791 177V185\" fill=\"none\" stroke=\"#82988A\" stroke-width=\"1.5\"/><path d=\"M78 815H818\" stroke=\"#DCE2D8\"/><circle cx=\"570\" cy=\"841\" r=\"4\" fill=\"#087F75\"/><text x=\"584\" y=\"845\" font-size=\"13\" fill=\"#264640\">Year unspecified</text><text x=\"570\" y=\"868\" font-size=\"12\" fill=\"#687971\">Distance from the hub shows demand.</text><text x=\"78\" y=\"934\" font-size=\"12\" fill=\"#687971\">Synthetic development data</text><text x=\"934\" y=\"532\" font-size=\"11\" fill=\"#687971\">Local reference arcs labeled in GWh</text><text x=\"934\" y=\"936\" font-size=\"11\" fill=\"#687971\">Local reference arcs labeled in GWh</text></g>",
+    "layers": [
+      {
+        "id": "calendar_and_scale",
+        "selector": "all",
+        "x": "440",
+        "y": "535",
+        "template_svg": "<g opacity=\"{{= max(0,1-i)}}\" font-family=\"sans-serif\"><path d=\"M0 0L-138 -138A195 195 0 0 1 138 -138Z\" fill=\"#F4E8D3\" fill-opacity=\"0.65\"/><path d=\"M0 0L138 138A195 195 0 0 1 -138 138Z\" fill=\"#E0ECE4\" fill-opacity=\"0.7\"/><g fill=\"none\" stroke=\"#D0DCD2\"><circle r=\"{{= 0.25*max(100,-20*((-max_demand-5)//20))*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}}\"/><circle r=\"{{= 0.5*max(100,-20*((-max_demand-5)//20))*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}}\"/><circle r=\"{{= 0.75*max(100,-20*((-max_demand-5)//20))*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}}\"/><circle r=\"{{= max(100,-20*((-max_demand-5)//20))*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}}\"/></g><g font-size=\"11\" fill=\"#60756A\" text-anchor=\"end\"><text x=\"{{= -7-0.25*max(100,-20*((-max_demand-5)//20))*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}}\" y=\"-5\">{{= max(100,-20*((-max_demand-5)//20))/4}}</text><text x=\"{{= -7-0.5*max(100,-20*((-max_demand-5)//20))*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}}\" y=\"-5\">{{= max(100,-20*((-max_demand-5)//20))/2}}</text><text x=\"{{= -7-0.75*max(100,-20*((-max_demand-5)//20))*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}}\" y=\"-5\">{{= 3*max(100,-20*((-max_demand-5)//20))/4}}</text><text x=\"{{= -7-max(100,-20*((-max_demand-5)//20))*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}}\" y=\"-5\">{{= max(100,-20*((-max_demand-5)//20))}}</text></g><circle r=\"220\" fill=\"none\" stroke=\"#BFCFC2\"/><path d=\"M0 -216V-224 M108 -187L112 -194 M187 -108L194 -112 M216 0H224 M187 108L194 112 M108 187L112 194 M0 216V224 M-108 187L-112 194 M-187 108L-194 112 M-216 0H-224 M-187 -108L-194 -112 M-108 -187L-112 -194\" stroke=\"#7F9889\"/><path d=\"M-104 -180.133A208 208 0 0 1 0 -208\" fill=\"none\" stroke=\"#B28A53\" stroke-width=\"2\"/><path d=\"M-3 -213L8 -208L-3 -203Z\" fill=\"#B28A53\"/><path d=\"M-5 0H5 M0 -5V5\" stroke=\"#264640\" stroke-width=\"1.5\"/><text x=\"8\" y=\"-9\" font-size=\"12\" fill=\"#264640\">0</text><text x=\"-205\" y=\"19\" font-size=\"11\" fill=\"#60756A\">GWh</text><g fill=\"#264640\"><text x=\"-362\" y=\"310\" font-size=\"16\">Highest: {{argmax_demand}} · {{max_demand}} GWh</text><text x=\"-362\" y=\"337\" font-size=\"16\">Lowest: {{argmin_demand}} · {{min_demand}} GWh</text><text x=\"-362\" y=\"374\" font-size=\"12\">Readout strips share a scale: 0–{{max_demand}} GWh</text><text x=\"494\" y=\"-321\" font-size=\"12\">2× enlargement · shared radial scale</text><text x=\"494\" y=\"83\" font-size=\"12\">2× enlargement · shared radial scale</text></g></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "annual_observations",
+        "selector": "all",
+        "x": "440",
+        "y": "535",
+        "template_svg": "<g font-family=\"sans-serif\"><line x1=\"0\" y1=\"0\" x2=\"{{= 220*sin((order-1)*pi/6)}}\" y2=\"{{= -220*cos((order-1)*pi/6)}}\" stroke=\"#BDD0C2\" stroke-opacity=\"0.35\"/><line x1=\"0\" y1=\"0\" x2=\"{{= demand*sin((order-1)*pi/6)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}}\" y2=\"{{= -demand*cos((order-1)*pi/6)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}}\" stroke=\"#087F75\" stroke-opacity=\"0.35\"/><circle cx=\"{{= demand*sin((order-1)*pi/6)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}}\" cy=\"{{= -demand*cos((order-1)*pi/6)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}}\" r=\"4\" fill=\"#087F75\" stroke=\"#FCFBF6\" stroke-width=\"1\"/><text x=\"{{= 260*sin((order-1)*pi/6)}}\" y=\"{{= -260*cos((order-1)*pi/6)-8}}\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#264640\">{{id}}</text><text x=\"{{= 260*sin((order-1)*pi/6)}}\" y=\"{{= -260*cos((order-1)*pi/6)+12}}\" text-anchor=\"middle\" font-size=\"14\" fill=\"#264640\">{{demand}}<tspan font-size=\"11\"> GWh</tspan></text><rect x=\"{{= 260*sin((order-1)*pi/6)-32}}\" y=\"{{= -260*cos((order-1)*pi/6)+21}}\" width=\"64\" height=\"3\" fill=\"#DEE6DC\"/><rect id=\"overview_readout\" x=\"{{= 260*sin((order-1)*pi/6)-32}}\" y=\"{{= -260*cos((order-1)*pi/6)+21}}\" width=\"64\" height=\"3\" fill=\"#087F75\"/><line x1=\"{{= 260*sin((order-1)*pi/6)-32}}\" x2=\"{{= 260*sin((order-1)*pi/6)-32}}\" y1=\"{{= -260*cos((order-1)*pi/6)+18}}\" y2=\"{{= -260*cos((order-1)*pi/6)+27}}\" stroke=\"#264640\"/></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "overview_readout",
+            "channel": "width",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 64,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "boundary_detail",
+        "selector": "all",
+        "x": "1205",
+        "y": "401",
+        "template_svg": "<g opacity=\"{{= max(0,1-min(abs(order-1),abs(order-2),abs(order-12)))}}\" font-family=\"sans-serif\"><path d=\"M {{= 10*round(demand/5)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*sin(pi*min(1,max(-1,(order+5)%12-6))/6-pi/12)}} {{= min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*(5-5*((-max_demand)//5)+0.707107*max(0,5*(min_demand//5)-5)-10*round(demand/5)*cos(pi*min(1,max(-1,(order+5)%12-6))/6-pi/12))}} A {{= 10*round(demand/5)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}} {{= 10*round(demand/5)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}} 0 0 1 {{= 10*round(demand/5)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*sin(pi*min(1,max(-1,(order+5)%12-6))/6+pi/12)}} {{= min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*(5-5*((-max_demand)//5)+0.707107*max(0,5*(min_demand//5)-5)-10*round(demand/5)*cos(pi*min(1,max(-1,(order+5)%12-6))/6+pi/12))}}\" fill=\"none\" stroke=\"#C9D6C9\"/><text x=\"{{= 10*round(demand/5)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*sin(pi*min(1,max(-1,(order+5)%12-6))/6+pi/12)}}\" y=\"{{= 12+min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*(5-5*((-max_demand)//5)+0.707107*max(0,5*(min_demand//5)-5)-10*round(demand/5)*cos(pi*min(1,max(-1,(order+5)%12-6))/6+pi/12))}}\" font-size=\"11\" text-anchor=\"middle\" fill=\"#829387\">{{= 5*round(demand/5)}}</text><line x1=\"{{= 190*min(1,max(-1,(order+5)%12-6))}}\" y1=\"-115\" x2=\"{{= 2*demand*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*sin(pi*min(1,max(-1,(order+5)%12-6))/6)}}\" y2=\"{{= min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*(5-5*((-max_demand)//5)+0.707107*max(0,5*(min_demand//5)-5)-2*demand*cos(pi*min(1,max(-1,(order+5)%12-6))/6))}}\" stroke=\"#B28A53\" stroke-opacity=\"0.55\" stroke-dasharray=\"3 4\"/><circle cx=\"{{= 2*demand*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*sin(pi*min(1,max(-1,(order+5)%12-6))/6)}}\" cy=\"{{= min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*(5-5*((-max_demand)//5)+0.707107*max(0,5*(min_demand//5)-5)-2*demand*cos(pi*min(1,max(-1,(order+5)%12-6))/6))}}\" r=\"8\" fill=\"#087F75\" stroke=\"#FCFBF6\" stroke-width=\"2\"/><text x=\"{{= 190*min(1,max(-1,(order+5)%12-6))}}\" y=\"-156\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#264640\">{{id}}</text><text x=\"{{= 190*min(1,max(-1,(order+5)%12-6))}}\" y=\"-135\" text-anchor=\"middle\" font-size=\"16\" fill=\"#264640\">{{demand}} GWh</text><rect x=\"{{= 190*min(1,max(-1,(order+5)%12-6))-32}}\" y=\"-126\" width=\"64\" height=\"3\" fill=\"#DEE6DC\"/><rect id=\"boundary_readout\" x=\"{{= 190*min(1,max(-1,(order+5)%12-6))-32}}\" y=\"-126\" width=\"64\" height=\"3\" fill=\"#087F75\"/><line x1=\"{{= 190*min(1,max(-1,(order+5)%12-6))-32}}\" x2=\"{{= 190*min(1,max(-1,(order+5)%12-6))-32}}\" y1=\"-129\" y2=\"-120\" stroke=\"#264640\"/></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "boundary_readout",
+            "channel": "width",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 64,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "midyear_detail",
+        "selector": "all",
+        "x": "1205",
+        "y": "805",
+        "template_svg": "<g opacity=\"{{= max(0,1-min(abs(order-6),abs(order-7),abs(order-8)))}}\" font-family=\"sans-serif\"><path d=\"M {{= -10*round(demand/5)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*sin(pi*min(1,max(-1,order-7))/6-pi/12)}} {{= min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*(-5+5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5)+10*round(demand/5)*cos(pi*min(1,max(-1,order-7))/6-pi/12))}} A {{= 10*round(demand/5)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}} {{= 10*round(demand/5)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))}} 0 0 1 {{= -10*round(demand/5)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*sin(pi*min(1,max(-1,order-7))/6+pi/12)}} {{= min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*(-5+5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5)+10*round(demand/5)*cos(pi*min(1,max(-1,order-7))/6+pi/12))}}\" fill=\"none\" stroke=\"#C9D6C9\"/><text x=\"{{= -10*round(demand/5)*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*sin(pi*min(1,max(-1,order-7))/6+pi/12)}}\" y=\"{{= 12+min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*(-5+5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5)+10*round(demand/5)*cos(pi*min(1,max(-1,order-7))/6+pi/12))}}\" font-size=\"11\" text-anchor=\"middle\" fill=\"#829387\">{{= 5*round(demand/5)}}</text><line x1=\"{{= -190*min(1,max(-1,order-7))}}\" y1=\"-115\" x2=\"{{= -2*demand*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*sin(pi*min(1,max(-1,order-7))/6)}}\" y2=\"{{= min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*(-5+5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5)+2*demand*cos(pi*min(1,max(-1,order-7))/6))}}\" stroke=\"#648C80\" stroke-opacity=\"0.55\" stroke-dasharray=\"3 4\"/><circle cx=\"{{= -2*demand*min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*sin(pi*min(1,max(-1,order-7))/6)}}\" cy=\"{{= min(190/max(100,-20*((-max_demand-5)//20)),110/max(5-5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5),1))*(-5+5*((-max_demand)//5)-0.707107*max(0,5*(min_demand//5)-5)+2*demand*cos(pi*min(1,max(-1,order-7))/6))}}\" r=\"8\" fill=\"#087F75\" stroke=\"#FCFBF6\" stroke-width=\"2\"/><text x=\"{{= -190*min(1,max(-1,order-7))}}\" y=\"-156\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#264640\">{{id}}</text><text x=\"{{= -190*min(1,max(-1,order-7))}}\" y=\"-135\" text-anchor=\"middle\" font-size=\"16\" fill=\"#264640\">{{demand}} GWh</text><rect x=\"{{= -190*min(1,max(-1,order-7))-32}}\" y=\"-126\" width=\"64\" height=\"3\" fill=\"#DEE6DC\"/><rect id=\"midyear_readout\" x=\"{{= -190*min(1,max(-1,order-7))-32}}\" y=\"-126\" width=\"64\" height=\"3\" fill=\"#087F75\"/><line x1=\"{{= -190*min(1,max(-1,order-7))-32}}\" x2=\"{{= -190*min(1,max(-1,order-7))-32}}\" y1=\"-129\" y2=\"-120\" stroke=\"#264640\"/></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "midyear_readout",
+            "channel": "width",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 64,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Calendar angles use order, preserving empty slots when records disappear. A selects months 12, 1 and 2; B selects months 6, 7 and 8 through arithmetic visibility gates.",
+      "Detail marks preserve overview geometry at exactly twice the scale without rotation. Their translations use conservative, padded global demand bounds; the shared scale contracts when necessary to keep both panels contained.",
+      "Overview rings have adaptive integer labels. Each selected observation contributes a short reference arc at the nearest multiple of 5 GWh; observation labels retain exact supplied values.",
+      "All observations have executable demand-width bindings on visible readout strips with explicit zero baselines. Teal dots remain uniform in size within each view.",
+      "The rim arrow expresses annual wrap only. No next-year observation or cross-year comparison is inferred."
+    ]
+  },
+  "checks": {
+    "rendered": false,
+    "execution_pass": false,
+    "errors": [
+      "ValueError: Unsupported layout expression"
+    ],
+    "warnings": [],
+    "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "error_categories": [
+      "layout"
+    ],
+    "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+  },
+  "review": {
+    "observed_mechanism": "Not visually assessed because rendering failed",
+    "matched_mechanism_ids": [],
+    "readability": "unassessed",
+    "aesthetics": "unassessed",
+    "task_fit": "unassessed",
+    "mechanism_visible": "unassessed",
+    "data_adaptation": "unassessed",
+    "problems": [
+      "ValueError: Unsupported layout expression"
+    ],
+    "repair_route": "render",
+    "instructions": [
+      "ValueError: Unsupported layout expression"
+    ],
+    "verdict": "unassessed"
+  },
+  "review_origin": "execution_gate_only",
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported layout expression"
+        ],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "error_categories": [
+          "layout"
+        ],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported layout expression"
+        ],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "error_categories": [
+          "layout"
+        ],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    }
+  ],
+  "folder": "jobs/P03_A_fixed_r1_d22"
+}

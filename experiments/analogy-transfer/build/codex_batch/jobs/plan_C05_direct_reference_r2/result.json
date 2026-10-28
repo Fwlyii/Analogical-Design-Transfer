@@ -1,0 +1,86 @@
+{
+  "decision": "transfer",
+  "target_relation": "hierarchy",
+  "vehicle": "能源供应组织树，以主干、区域分枝和末端枝条承载三级组织关系。",
+  "visual_parts": [
+    "底部 Total 主干",
+    "中层 North、South 两条区域分枝",
+    "顶层 N1、N2、S1、S2 四个末端",
+    "六处从父节点指向子节点的箭头连接",
+    "等尺寸文字标签、枝宽标尺与来源署名"
+  ],
+  "retained_relationships": [
+    "保留参考图从共同根部逐级分叉的层级阅读方式。",
+    "完整保留三个层级及六条有向父子关系。",
+    "枝宽表达供应量，保留 Total = North + South、North = N1 + N2、South = S1 + S2。"
+  ],
+  "released_elements": [
+    "物种照片、生物分类名称与年代标注",
+    "未对应目标节点的递归枝芽",
+    "原图的大幅环形走势",
+    "枝条自然渐细与装饰性面积变化"
+  ],
+  "conflicts": [
+    "组织层级不提供地理位置、输电线路或实际流向；箭头仅表示父子关系。",
+    "自然枝条的渐细会干扰数量比较；每个节点对应的枝段保持恒定宽度，分叉过渡区不承担定量读取。"
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "七个节点对应的独立枝段，包括 Total 主干",
+      "channel": "垂直于枝段中心线的宽度",
+      "scale": "SupplyWidth：共享线性尺度，定义域 [0,120] GWh，范围 [0,120] px；基线为 0 GWh = 0 px。",
+      "reason": "同一宽度尺度支持跨层比较，并呈现父节点与子节点供应量之和的关系。"
+    },
+    {
+      "field": "levels",
+      "component": "节点所在层",
+      "channel": "由下至上的离散位置",
+      "scale": "HierarchyDepth：有序离散尺度；按输入顺序为 [0,1,1,2,2,2,2]；基准为底部根层 0，层间距离不表示数量。",
+      "reason": "明确区分总量、区域和末端三个组织层级。"
+    },
+    {
+      "field": "labels",
+      "component": "节点旁的等尺寸文字标签",
+      "channel": "文字",
+      "scale": "Identity：名义尺度，逐字保留标签；无数量基线。",
+      "reason": "使节点身份与对应数值保持明确的一一关联。"
+    },
+    {
+      "field": "edges",
+      "component": "六处分叉连接",
+      "channel": "连接关系与箭头方向",
+      "scale": "ParentChild：有向关系映射；无数量尺度或基线。",
+      "reason": "精确表达输入中的父节点到子节点关系。"
+    },
+    {
+      "field": "unit",
+      "component": "数值标签与枝宽标尺",
+      "channel": "单位文字",
+      "scale": "UnitLiteral：固定为 GWh；无数量基线。",
+      "reason": "保留原始单位，避免将供应量误读为功率。"
+    }
+  ],
+  "data_bindings": [
+    {"label": "Total", "value": 120},
+    {"label": "North", "value": 70},
+    {"label": "South", "value": 50},
+    {"label": "N1", "value": 30},
+    {"label": "N2", "value": 40},
+    {"label": "S1", "value": 20},
+    {"label": "S2", "value": 30}
+  ],
+  "topology": [
+    {"from_index": 0, "to_index": 1},
+    {"from_index": 0, "to_index": 2},
+    {"from_index": 1, "to_index": 3},
+    {"from_index": 1, "to_index": 4},
+    {"from_index": 2, "to_index": 5},
+    {"from_index": 2, "to_index": 6}
+  ],
+  "intervals": [],
+  "design_summary": "将 OneZoom 的有机分叉结构迁移为能源供应组织树。Total 位于底部，North 与 South 分居中层左右，四个末端展开于顶部；恒定枝宽表示 GWh。采用新的开放树冠构图、青绿与赭金区域配色，并标明合成实验数据。灵感来源：OneZoom Tree of Life；OneZoom; Yan Wong; James Rosindell and contributors；https://www.onezoom.org/。",
+  "necessary_reconstruction": "",
+  "rejection_reason": "",
+  "image_prompt": "设计一幅清晰的能源供应层级信息图，标题为“能源供应的组织层级”，副标题为“合成实验数据 · 单位：GWh”。借鉴 OneZoom 的根部向外分叉关系，创作新的开放树冠构图：底部 Total 120 GWh；中层左侧 North 70 GWh、右侧 South 50 GWh；顶层从左到右 N1 30 GWh、N2 40 GWh、S1 20 GWh、S2 30 GWh。只绘制以下六条有向关系：Total→North、Total→South、North→N1、North→N2、South→S1、South→S2；小箭头表示父子方向。七个节点各由一段恒宽枝条承载，宽度统一采用 SupplyWidth 线性尺度：1 GWh 对应 1 px，零基线为 0 GWh 对应 0 px，最大宽度为 120 px；宽度沿枝条法线测量，禁止渐细。短分叉过渡区不用于读取数量。三个层级按 0、1、2 自下而上排布，间距仅用于排版。标签大小一致，每个标签显示准确名称、值和 GWh。Total 用深灰，North 子树用青绿，South 子树用赭金；颜色仅区分类别。采用白底、柔和曲线、充足留白；无额外枝芽、物种照片、年代、地理信息或输电设施。附共享枝宽标尺并注明零基线。页脚保留署名：“灵感来源：OneZoom Tree of Life — OneZoom; Yan Wong; James Rosindell and contributors — https://www.onezoom.org/”。"
+}

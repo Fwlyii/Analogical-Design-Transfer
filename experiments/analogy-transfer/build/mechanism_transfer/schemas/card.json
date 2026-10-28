@@ -1,0 +1,145 @@
+{
+  "type": "object",
+  "properties": {
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mechanisms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "abstraction": {
+            "type": "string",
+            "enum": [
+              "specific_operation",
+              "generalized_operation"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "operation": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "invariants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "freedoms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requirements": {
+            "type": "object",
+            "properties": {
+              "capacity": {
+                "type": "boolean"
+              },
+              "time": {
+                "type": "boolean"
+              },
+              "hierarchy": {
+                "type": "boolean"
+              },
+              "nonnegative": {
+                "type": "boolean"
+              },
+              "additive": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "capacity",
+              "time",
+              "hierarchy",
+              "nonnegative",
+              "additive"
+            ],
+            "additionalProperties": false
+          },
+          "uncertainties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "abstraction",
+          "evidence",
+          "roles",
+          "relations",
+          "operation",
+          "purpose",
+          "invariants",
+          "freedoms",
+          "conditions",
+          "requirements",
+          "uncertainties"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "distinctive_expression": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "observations",
+    "mechanisms",
+    "distinctive_expression",
+    "uncertainties"
+  ],
+  "additionalProperties": false
+}

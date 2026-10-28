@@ -1,0 +1,52 @@
+{
+  "options": [
+    {
+      "source_id": "S06",
+      "mechanism_id": "M1",
+      "decision": "transfer",
+      "carrier": "Space-station status collar",
+      "family": "Cyclic color strip",
+      "composition": "A closed collar contains twelve equal sectors. Month labels sit outside; demand labels sit inside each sector. The center names the measure, and a continuous color key sits below.",
+      "mapping": [
+        "Repeated strips become equal collar sectors representing months.",
+        "Sequence adjacency becomes clockwise adjacency, including M12 touching M01.",
+        "Shared geometric extent becomes constant sector angle and radial thickness.",
+        "Flat sector color represents demand."
+      ],
+      "encoding_plan": [
+        "For month k, place the sector center at -90 + 30(k-1) degrees, clockwise from the rightward axis; each sector spans 30 degrees.",
+        "Use inner radius 100 and outer radius 150 drawing units for every sector; geometry carries no demand values.",
+        "Map demand linearly over 35–90 GWh using CIELAB interpolation from #F7FBFF to #08306B. Label the key endpoints and intermediate ticks at 40, 50, 60, 70 and 80.",
+        "Print every original month ID and demand value, with GWh identified in the title and key.",
+        "Mark the M12–M01 boundary with a small clockwise continuation arrow. Label the dataset as synthetic development data."
+      ],
+      "rationale": "Closing the repeated field preserves local adjacency across the annual boundary. Color reveals the broad rise and fall; numeric labels support exact comparisons between similar shades.",
+      "conflicts": []
+    },
+    {
+      "source_id": "S03",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Railway dispatch board",
+      "family": "Cartesian profile with paired annotations and cycle return",
+      "composition": "One wide demand profile occupies the board. Two equally sized annotation cards above it identify the trough and peak. A return rail beneath the month axis connects the final month back to the first.",
+      "mapping": [
+        "The shared evidence field becomes a single monthly demand plot.",
+        "The two selected features become the M01 trough and M07 peak.",
+        "Paired spotlights become identical outlined markers and connected annotation cards.",
+        "Interpretive captions describe observed extrema without assigning causes."
+      ],
+      "encoding_plan": [
+        "Place each month at x = its order, with equally spaced ticks from 1 through 12.",
+        "Map demand to a shared linear vertical axis from 0 to 100 GWh, with ticks every 20 GWh.",
+        "Draw identical point markers and straight segments between consecutive months; print all twelve original demand values beside their markers.",
+        "Use equal visual emphasis for captions 'Trough: M01, 38 GWh' and 'Peak: M07, 88 GWh', each connected directly to its marker.",
+        "Draw a fixed-height return arrow outside the quantitative plot from the M12 tick to the M01 tick, labeled 'Annual cycle: M12 → M01'. It encodes calendar continuity only.",
+        "Show each observation once and label the dataset as synthetic development data."
+      ],
+      "rationale": "The common scale supports direct magnitude comparison, while paired annotations anchor the annual pattern. The return rail expresses cyclic order without inventing next-year measurements.",
+      "conflicts": []
+    }
+  ],
+  "selection_explanation": "No previous trials were supplied; these are untested mechanism-fit proposals. The collar emphasizes cyclic adjacency. The dispatch board emphasizes quantitative comparison. Their organizations differ: a closed color field versus a shared positional profile with paired annotations."
+}

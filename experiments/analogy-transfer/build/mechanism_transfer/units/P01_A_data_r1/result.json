@@ -1,0 +1,2075 @@
+{
+  "id": "P01_A_data_r1",
+  "case": "P01",
+  "condition": "A_data",
+  "repeat": 1,
+  "dataset": "oil_stock",
+  "source": "S01",
+  "retrieval_pool": [
+    {
+      "source_id": "S01",
+      "mechanism": {
+        "id": "M1",
+        "name": "Repeated branching turns subdivision into an expanding scene",
+        "abstraction": "specific_operation",
+        "roles": [
+          "Base: encompassing entry point.",
+          "Branch junctions: visible subdivisions.",
+          "Fine terminal clusters: local differentiation.",
+          "Central opening: space separating the sweeping arms."
+        ],
+        "relations": [
+          "Smaller branching structures attach to larger connected structures.",
+          "Broad interior paths connect separated peripheral clusters."
+        ],
+        "operation": "Expand a connected branching structure into thick curved arms, repeat smaller branching motifs toward its ends, and distribute these clusters around an open center.",
+        "purpose": "Support a visual progression from one encompassing base toward many differentiated groups while retaining their connection within one scene.",
+        "invariants": [
+          "Preserve nested branch connectivity.",
+          "Keep the major structure readable alongside repeated local detail."
+        ],
+        "freedoms": [
+          "Orientation, curvature, spacing, color, and terminal glyphs may change.",
+          "Botanical styling and biological labels can be replaced with other forms and subject matter."
+        ],
+        "conditions": [
+          "The represented relationships must support nested subdivision.",
+          "Local detail must remain visually subordinate enough for the overall structure to be followed."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": true,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "Repeated motifs suggest continuity of subdivision but do not establish exact self-similarity.",
+          "Branch thickness has no clearly readable quantitative encoding."
+        ]
+      },
+      "conflicts": [
+        "Required hierarchy absent"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "mechanism": {
+        "id": "M2",
+        "name": "Concrete image landmarks anchor an abstract connected landscape",
+        "abstraction": "generalized_operation",
+        "roles": [
+          "Connected structure: relational context.",
+          "Photographic insets: distinctive visual landmarks.",
+          "Adjacent labels: semantic anchors."
+        ],
+        "relations": [
+          "Each inset is spatially associated with a local branch region.",
+          "Separated landmarks share the same continuous visual setting."
+        ],
+        "operation": "Place a sparse set of concrete, visually distinctive images at labeled locations within a dense abstract structure, creating alternating views of overall relationships and local examples.",
+        "purpose": "Help viewers recognize and revisit regions, and read the whole scene as connected biological variety.",
+        "invariants": [
+          "Maintain clear association between each landmark and its local context.",
+          "Keep landmarks visually distinguishable from the surrounding structure."
+        ],
+        "freedoms": [
+          "Photographs may become illustrations, symbols, or other recognizable examples.",
+          "Image subjects, circular crops, colors, placements, and the underlying structural geometry may change."
+        ],
+        "conditions": [
+          "Images must have a meaningful association with their labeled regions.",
+          "Landmarks must remain sparse enough to preserve the connecting structure."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": false,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "The images appear to exemplify nearby groups, but their precise representational scope is unspecified.",
+          "The static image does not establish interactive navigation or zoom behavior."
+        ]
+      },
+      "conflicts": []
+    }
+  ],
+  "plans": [
+    {
+      "options": [
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "data_first",
+          "carrier": "Depot measuring rails",
+          "family": "Common-baseline horizontal bars",
+          "composition": "Four horizontal measuring rails appear beneath 'Regional oil stock', ordered North, East, South, West. Region labels sit left, values sit beside bar endpoints, and one shared axis runs underneath. Footer: 'Synthetic development data'.",
+          "mapping": [
+            "Rail → region.",
+            "Filled rail length → stock.",
+            "Shared ruler → stock in million barrels."
+          ],
+          "encoding_plan": [
+            "Declare a shared linear scale from 0 to 100 million barrels, with ticks every 20.",
+            "Align all bars at zero; use equal thickness and a common 400-pixel plotting width.",
+            "Encode North 24.0 as 96 pixels, East 58.0 as 232 pixels, South 79.0 as 316 pixels, and West 43.0 as 172 pixels.",
+            "Use one fill color throughout; print each exact value with its region.",
+            "Keep rails flat and undecorated within the plotting area; 100 is a display bound, not storage capacity."
+          ],
+          "rationale": "Aligned endpoints support direct comparison on one zero-based scale. The rail theme supplies context without changing the length encoding.",
+          "conflicts": []
+        },
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "data_first",
+          "carrier": "Inventory stamp cards",
+          "family": "Faceted unit matrices",
+          "composition": "Arrange four equal inventory cards in a two-by-two grid: North and East above South and West. Each card contains a region heading, exact stock value, and a 10-by-10 stamp matrix. Place a common legend above and 'Synthetic development data' below.",
+          "mapping": [
+            "Card → region; placement follows reading order without geographic meaning.",
+            "Filled stamp → 1 million barrels.",
+            "Identical 100-slot matrix → common reference scale."
+          ],
+          "encoding_plan": [
+            "Declare 'Shared scale: 0–100 million barrels; each filled square = 1 million barrels'.",
+            "Use identical square sizes, spacing, and matrix dimensions across all cards.",
+            "Fill cells left to right across the bottom row, then continue upward.",
+            "Fill exactly 24 cells for North, 58 for East, 79 for South, and 43 for West; leave remaining slots outlined.",
+            "Print 24.0, 58.0, 79.0, and 43.0 million barrels on their respective cards.",
+            "An empty matrix represents zero; the 100 slots define a reference range, not physical capacity."
+          ],
+          "rationale": "Equal-unit counts offer a discrete comparison through repeated cards. Full rows represent ten million barrels, while value labels preserve immediate exact reading.",
+          "conflicts": []
+        }
+      ],
+      "selection_explanation": "Both branches derive solely from the supplied stock data. Shared-axis bars emphasize endpoint comparison; faceted stamp matrices organize quantities as equal-unit counts. Both declare the same zero-based 0–100 scale."
+    },
+    {
+      "options": [
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "data_first",
+          "carrier": "Oil-stock audit ledger",
+          "family": "Common-baseline horizontal bars",
+          "composition": "A single ledger headed 'Regional oil stock' contains four aligned rows: North, East, South, West. Region names appear left, bars occupy one shared plotting area, and exact values follow their endpoints. A common ruler sits below. Footer: 'Synthetic development data'.",
+          "mapping": [
+            "Ledger row → region.",
+            "Bar length from the shared zero baseline → stock.",
+            "Common ruler → million barrels; row order implies no hierarchy."
+          ],
+          "encoding_plan": [
+            "Declare a linear shared scale of 0–100 million barrels, with ticks every 20; 100 is a display bound, not capacity.",
+            "Use a 400-pixel plotting width, 12-pixel bar thickness and 48-pixel row spacing. All bars start at the same zero position.",
+            "Compute length as 4 × stock pixels: North 96, East 232, South 316, West 172.",
+            "Use one fill color and label endpoints 24.0, 58.0, 79.0 and 43.0.",
+            "Repair rendering by omitting letter-spacing from SVG attributes, styles and shared text templates; use supported rectangles, lines and text.",
+            "Generate rows and lengths from records. After rendering succeeds, rerun value and cardinality probes to verify recomputed lengths, complete region coverage and an axis positioned below the final row. Expand and relabel the common domain consistently if probe values exceed it."
+          ],
+          "rationale": "Aligned lengths directly support the requested comparison. Preserve the previous shared scale, labels and ordering: the recorded failures identify an SVG compatibility problem, while independent reviews had no image from which to diagnose layout.",
+          "conflicts": [
+            "No successful render or mutation probe establishes readability or binding correctness yet."
+          ]
+        },
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "data_first",
+          "carrier": "Oil-stock counting drawers",
+          "family": "Faceted unit matrices",
+          "composition": "Four shallow counting drawers form a two-by-two arrangement: North and East above South and West. Each has a region heading, exact stock label and identical square matrix. The title and shared unit legend span the scene; the synthetic-data note appears below.",
+          "mapping": [
+            "Drawer → region; placement is reading order, not geography.",
+            "Fully filled square → 1 million barrels.",
+            "Identical 100-position matrices → the same zero-based reference scale."
+          ],
+          "encoding_plan": [
+            "Declare 'Shared scale: 0–100 million barrels; one full square = 1 million barrels'. Empty matrices represent zero; 100 is not storage capacity.",
+            "Use ten rows and ten columns per drawer, with 8-pixel squares and 2-pixel gaps. Keep all unfilled positions lightly outlined.",
+            "Fill from left to right along the bottom row, then upward: North two full rows plus four cells; East five plus eight; South seven plus nine; West four plus three.",
+            "Use one fill color and print the exact respective values: 24.0, 58.0, 79.0 and 43.0 million barrels.",
+            "Render with supported rectangles and ordinary text; remove letter-spacing throughout SVG attributes, styles and shared templates.",
+            "Bind matrices and drawers to records. After compatibility repair, rerun both probe types. Fractional values use floor(stock) full cells plus a proportionally filled next cell. Additional regions add equal-sized drawers; values above 100 require the same expanded, relabeled matrix range everywhere."
+          ],
+          "rationale": "Repeated equal units provide a meaningfully different organization from aligned bars. Preserve the common matrix geometry and exact labels; the available checks support repairing rendering rather than attributing failure to this arrangement.",
+          "conflicts": [
+            "Separate matrices require more counting than aligned endpoints.",
+            "Rendering, readability and responses to changed data remain unverified."
+          ]
+        }
+      ],
+      "selection_explanation": "Prefer the ledger for direct regional comparison; retain counting drawers as the count-based alternative. Both previous candidates and all supplied internal probes failed on unsupported letter-spacing. Independent visual reviews observed no image. Route repair to rendering compatibility, then check data bindings and visual readability; no supplied observation establishes a layout defect."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "P01_A_data_r1_d11",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "data_first",
+        "carrier": "Depot measuring rails",
+        "family": "Common-baseline horizontal bars",
+        "composition": "Four horizontal measuring rails appear beneath 'Regional oil stock', ordered North, East, South, West. Region labels sit left, values sit beside bar endpoints, and one shared axis runs underneath. Footer: 'Synthetic development data'.",
+        "mapping": [
+          "Rail → region.",
+          "Filled rail length → stock.",
+          "Shared ruler → stock in million barrels."
+        ],
+        "encoding_plan": [
+          "Declare a shared linear scale from 0 to 100 million barrels, with ticks every 20.",
+          "Align all bars at zero; use equal thickness and a common 400-pixel plotting width.",
+          "Encode North 24.0 as 96 pixels, East 58.0 as 232 pixels, South 79.0 as 316 pixels, and West 43.0 as 172 pixels.",
+          "Use one fill color throughout; print each exact value with its region.",
+          "Keep rails flat and undecorated within the plotting area; 100 is a display bound, not storage capacity."
+        ],
+        "rationale": "Aligned endpoints support direct comparison on one zero-based scale. The rail theme supplies context without changing the length encoding.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "Regional oil stock",
+        "subtitle": "Regional holdings compared on one shared zero-based scale",
+        "carrier": "Depot measuring rails",
+        "family": "Common-baseline horizontal bars",
+        "description": "An editorial depot inspection board presents four aligned measuring rails, exact endpoint labels and a shared ruler.",
+        "background": "#F3F1E8",
+        "art_svg": "<g><line x1='70' y1='184' x2='1450' y2='184' stroke='#B9C3B7' stroke-width='1'/><text x='70' y='165' fill='#53645B' font-family='sans-serif' font-size='12' letter-spacing='2'>INVENTORY / REGIONAL COMPARISON</text><text x='1450' y='165' text-anchor='end' fill='#53645B' font-family='sans-serif' font-size='12' letter-spacing='2'>DEPOT MEASURING RAILS</text><rect x='290' y='207' width='1160' height='692' rx='18' fill='#FCFCF6' stroke='#D5DACE'/><path d='M310 207 H1430' stroke='#254F48' stroke-width='5'/><text x='350' y='258' fill='#69766A' font-family='sans-serif' font-size='12' letter-spacing='2'>REGION</text><text x='650' y='258' fill='#69766A' font-family='sans-serif' font-size='12' letter-spacing='2'>STOCK ON HAND</text><text x='1390' y='258' text-anchor='end' fill='#69766A' font-family='sans-serif' font-size='12' letter-spacing='2'>COMMON SCALE</text><text x='83' y='265' fill='#254F48' font-family='sans-serif' font-size='34' font-weight='700'>DEPOT</text><text x='84' y='295' fill='#69766A' font-family='sans-serif' font-size='16'>measuring rails</text><line x1='84' y1='318' x2='238' y2='318' stroke='#C7CEC1'/><path d='M121 678 V557 Q121 535 143 535 H205 V390 Q205 368 227 368 H247' fill='none' stroke='#AAB9AC' stroke-width='19' stroke-linejoin='round'/><path d='M121 678 V557 Q121 535 143 535 H205 V390 Q205 368 227 368 H247' fill='none' stroke='#E2E7DB' stroke-width='10' stroke-linejoin='round'/><rect x='236' y='351' width='12' height='34' rx='2' fill='#254F48'/><rect x='105' y='665' width='32' height='12' rx='2' fill='#254F48'/><line x1='151' y1='493' x2='151' y2='577' stroke='#B26B42' stroke-width='4'/><circle cx='151' cy='535' r='34' fill='#F3F1E8' stroke='#B26B42' stroke-width='5'/><path d='M151 503 V567 M123 519 L179 551 M123 551 L179 519' fill='none' stroke='#B26B42' stroke-width='3'/><circle cx='151' cy='535' r='8' fill='#254F48'/><path d='M87 690 H155 M97 683 V697 M145 683 V697' fill='none' stroke='#AAB9AC' stroke-width='2'/><text x='84' y='744' fill='#254F48' font-family='sans-serif' font-size='15'>Aligned at zero.</text><text x='84' y='768' fill='#69766A' font-family='sans-serif' font-size='14'>Read the length.</text><path d='M84 805 H240' stroke='#C7CEC1'/><text x='84' y='831' fill='#69766A' font-family='sans-serif' font-size='11' letter-spacing='1.5'>VOLUME BY REGION</text><text x='650' y='927' fill='#69766A' font-family='sans-serif' font-size='13'>The ruler limit is a display bound, not storage capacity.</text><text x='70' y='945' fill='#69766A' font-family='sans-serif' font-size='12'>Synthetic development data</text></g>",
+        "layers": [
+          {
+            "id": "shared_ruler",
+            "selector": "all",
+            "x": "650",
+            "y": "800",
+            "template_svg": "<g><path d='M80 -505 V-40 M160 -505 V-40 M240 -505 V-40 M320 -505 V-40 M400 -505 V-40' fill='none' stroke='#E4E8DE' stroke-width='1'/><line x1='0' y1='-505' x2='0' y2='8' stroke='#526B5E' stroke-width='1.5'/><line x1='0' y1='0' x2='400' y2='0' stroke='#526B5E' stroke-width='1.5'/><path d='M80 0 V8 M160 0 V8 M240 0 V8 M320 0 V8 M400 0 V8' fill='none' stroke='#526B5E' stroke-width='1.5'/><g fill='#526B5E' font-family='sans-serif' font-size='13' text-anchor='middle'><text x='0' y='31'>0</text><text x='80' y='31'>20</text><text x='160' y='31'>40</text><text x='240' y='31'>60</text><text x='320' y='31'>80</text><text x='400' y='31'>100</text></g><text x='200' y='63' text-anchor='middle' fill='#69766A' font-family='sans-serif' font-size='12' letter-spacing='1'>MILLION BARRELS</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "regional_rails",
+            "selector": "all",
+            "x": "650",
+            "y": "315+i*390/max(1,n-1)",
+            "template_svg": "<g><text x='-300' y='23' fill='#254F48' font-family='sans-serif' font-size='27' font-weight='600'>{{id}}</text><rect x='0' y='0' width='400' height='28' fill='#E7EBE1'/><rect id='stock_length' x='0' y='0' width='400' height='28' fill='#2C6960'/><line x1='0' y1='-8' x2='0' y2='36' stroke='#254F48' stroke-width='2'/></g>",
+            "bindings": [
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_length",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 400,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "endpoint_values",
+            "selector": "all",
+            "x": "670+stock*4",
+            "y": "337+i*390/max(1,n-1)",
+            "template_svg": "<g><text x='0' y='0' fill='#254F48' font-family='sans-serif' font-size='24' font-weight='600'>{{stock}}<tspan dx='8' fill='#69766A' font-size='12' font-weight='400'>million barrels</tspan></text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "All stock bars use the same fixed linear domain: 0–100 million barrels across 400 pixels.",
+          "Record order follows the supplied data. Exact values sit beside their bar endpoints.",
+          "Identical ruler instances coincide to display one shared axis."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "No image was rendered; no visual mechanism is observable.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "Labels, quantitative marks, shared zero baseline, and visual coherence cannot be assessed."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace the unsupported letter-spacing attribute in the SVG, then rerender.",
+          "Verify North 24, East 58, South 79, and West 43 on the same declared zero-based scale, labeled in million barrels."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P01_A_data_r1_d11"
+    },
+    {
+      "id": "P01_A_data_r1_d12",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "data_first",
+        "carrier": "Inventory stamp cards",
+        "family": "Faceted unit matrices",
+        "composition": "Arrange four equal inventory cards in a two-by-two grid: North and East above South and West. Each card contains a region heading, exact stock value, and a 10-by-10 stamp matrix. Place a common legend above and 'Synthetic development data' below.",
+        "mapping": [
+          "Card → region; placement follows reading order without geographic meaning.",
+          "Filled stamp → 1 million barrels.",
+          "Identical 100-slot matrix → common reference scale."
+        ],
+        "encoding_plan": [
+          "Declare 'Shared scale: 0–100 million barrels; each filled square = 1 million barrels'.",
+          "Use identical square sizes, spacing, and matrix dimensions across all cards.",
+          "Fill cells left to right across the bottom row, then continue upward.",
+          "Fill exactly 24 cells for North, 58 for East, 79 for South, and 43 for West; leave remaining slots outlined.",
+          "Print 24.0, 58.0, 79.0, and 43.0 million barrels on their respective cards.",
+          "An empty matrix represents zero; the 100 slots define a reference range, not physical capacity."
+        ],
+        "rationale": "Equal-unit counts offer a discrete comparison through repeated cards. Full rows represent ten million barrels, while value labels preserve immediate exact reading.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "The oil stock register",
+        "subtitle": "Regional inventories compared through equal-unit stamp matrices",
+        "carrier": "Inventory stamp cards",
+        "family": "Faceted unit matrices",
+        "description": "Four archival inventory cards share an identical reference matrix. Filled stamps accumulate from left to right, starting at the bottom. Exact stock values sit beside each matrix.",
+        "background": "#F0EDE4",
+        "art_svg": "<g><rect x='70' y='151' width='1430' height='80' rx='8' fill='#E3E7DC'/><text x='96' y='178' font-family='sans-serif' font-size='11' font-weight='700' letter-spacing='2' fill='#47655F'>READING THE REGISTER</text><text x='96' y='207' font-family='sans-serif' font-size='19' fill='#193E40'>Filled stamps record stock. Every card uses the same reference scale.</text><path d='M1354 171C1354 171 1338 190 1338 200A16 16 0 0 0 1370 200C1370 190 1354 171Z' fill='#246B62'/><path d='M1345 199Q1344 207 1352 210' fill='none' stroke='#DCE9DD' stroke-width='2.5' stroke-linecap='round'/><text x='1386' y='189' font-family='sans-serif' font-size='11' font-weight='700' letter-spacing='1.5' fill='#365650'>OIL</text><text x='1386' y='207' font-family='sans-serif' font-size='10' letter-spacing='1' fill='#365650'>ARCHIVE</text><path d='M83 254H1472M83 594H1472' fill='none' stroke='#B9BDB0' stroke-width='2'/><path d='M83 250V258M1472 250V258M83 590V598M1472 590V598' fill='none' stroke='#8C9B8D' stroke-width='2'/><path d='M70 276V901' stroke='#D1D4C8' stroke-width='1' stroke-dasharray='2 9'/><path d='M1490 276V901' stroke='#D1D4C8' stroke-width='1' stroke-dasharray='2 9'/><path d='M96 931H1460' fill='none' stroke='#C9CEC1'/><text x='96' y='951' font-family='sans-serif' font-size='12' fill='#566960'>Synthetic development data</text><text x='1460' y='951' text-anchor='end' font-family='sans-serif' font-size='12' fill='#566960'>Reading order only · placement has no geographic meaning</text></g>",
+        "layers": [
+          {
+            "id": "regional_inventory_cards",
+            "selector": "all",
+            "x": "95+(i%2)*715",
+            "y": "270+(i//2)*340",
+            "template_svg": "<g><defs><clipPath id='stock_stamp_windows'><path d='M380 58h18v18h-18z M402 58h18v18h-18z M424 58h18v18h-18z M446 58h18v18h-18z M468 58h18v18h-18z M490 58h18v18h-18z M512 58h18v18h-18z M534 58h18v18h-18z M556 58h18v18h-18z M578 58h18v18h-18z M380 80h18v18h-18z M402 80h18v18h-18z M424 80h18v18h-18z M446 80h18v18h-18z M468 80h18v18h-18z M490 80h18v18h-18z M512 80h18v18h-18z M534 80h18v18h-18z M556 80h18v18h-18z M578 80h18v18h-18z M380 102h18v18h-18z M402 102h18v18h-18z M424 102h18v18h-18z M446 102h18v18h-18z M468 102h18v18h-18z M490 102h18v18h-18z M512 102h18v18h-18z M534 102h18v18h-18z M556 102h18v18h-18z M578 102h18v18h-18z M380 124h18v18h-18z M402 124h18v18h-18z M424 124h18v18h-18z M446 124h18v18h-18z M468 124h18v18h-18z M490 124h18v18h-18z M512 124h18v18h-18z M534 124h18v18h-18z M556 124h18v18h-18z M578 124h18v18h-18z M380 146h18v18h-18z M402 146h18v18h-18z M424 146h18v18h-18z M446 146h18v18h-18z M468 146h18v18h-18z M490 146h18v18h-18z M512 146h18v18h-18z M534 146h18v18h-18z M556 146h18v18h-18z M578 146h18v18h-18z M380 168h18v18h-18z M402 168h18v18h-18z M424 168h18v18h-18z M446 168h18v18h-18z M468 168h18v18h-18z M490 168h18v18h-18z M512 168h18v18h-18z M534 168h18v18h-18z M556 168h18v18h-18z M578 168h18v18h-18z M380 190h18v18h-18z M402 190h18v18h-18z M424 190h18v18h-18z M446 190h18v18h-18z M468 190h18v18h-18z M490 190h18v18h-18z M512 190h18v18h-18z M534 190h18v18h-18z M556 190h18v18h-18z M578 190h18v18h-18z M380 212h18v18h-18z M402 212h18v18h-18z M424 212h18v18h-18z M446 212h18v18h-18z M468 212h18v18h-18z M490 212h18v18h-18z M512 212h18v18h-18z M534 212h18v18h-18z M556 212h18v18h-18z M578 212h18v18h-18z M380 234h18v18h-18z M402 234h18v18h-18z M424 234h18v18h-18z M446 234h18v18h-18z M468 234h18v18h-18z M490 234h18v18h-18z M512 234h18v18h-18z M534 234h18v18h-18z M556 234h18v18h-18z M578 234h18v18h-18z M380 256h18v18h-18z M402 256h18v18h-18z M424 256h18v18h-18z M446 256h18v18h-18z M468 256h18v18h-18z M490 256h18v18h-18z M512 256h18v18h-18z M534 256h18v18h-18z M556 256h18v18h-18z M578 256h18v18h-18z'/></clipPath></defs><rect x='4' y='5' width='650' height='300' rx='7' fill='#DDE0D4'/><rect x='0' y='0' width='650' height='300' rx='7' fill='#FFFEF8' stroke='#CDD3C6'/><path d='M625 0H643Q650 0 650 7V25Z' fill='#E6EBDD'/><rect x='0' y='27' width='5' height='31' rx='2' fill='#B77A43'/><text x='32' y='48' font-family='sans-serif' font-size='28' font-weight='700' fill='#193E40'>{{id}}</text><text x='32' y='115' font-family='sans-serif' font-size='52' font-weight='700' fill='#246B62'>{{stock}}</text><text x='34' y='144' font-family='sans-serif' font-size='16' fill='#53685F'>million barrels · stock</text><path d='M32 166H320' stroke='#D6DED1'/><text x='32' y='192' font-family='sans-serif' font-size='10' font-weight='700' letter-spacing='1.8' fill='#697A6B'>SHARED REFERENCE SCALE</text><text x='32' y='220' font-family='sans-serif' font-size='21' fill='#193E40'>0–100 million barrels</text><rect x='32' y='236' width='12' height='12' fill='#246B62'/><text x='52' y='247' font-family='sans-serif' font-size='12' fill='#405E54'>Each filled square = 1 million barrels</text><text x='32' y='273' font-family='sans-serif' font-size='11' fill='#687B6B'>Fill left to right, starting at the bottom.</text><text x='380' y='36' font-family='sans-serif' font-size='10' font-weight='700' letter-spacing='1.7' fill='#697A6B'>STAMP MATRIX</text><path d='M615 39V15C615 5 630 5 630 15V42C630 49 619 49 619 42V17' fill='none' stroke='#AA9167' stroke-width='2.4' stroke-linecap='round'/><rect x='380' y='58' width='216' height='216' fill='#EFF4EC' clip-path='url(#stock_stamp_windows)'/><rect id='stock_band_00' x='380' y='256' width='0' height='18' fill='#246B62' clip-path='url(#stock_stamp_windows)'/><rect id='stock_band_10' x='380' y='234' width='0' height='18' fill='#246B62' clip-path='url(#stock_stamp_windows)'/><rect id='stock_band_20' x='380' y='212' width='0' height='18' fill='#246B62' clip-path='url(#stock_stamp_windows)'/><rect id='stock_band_30' x='380' y='190' width='0' height='18' fill='#246B62' clip-path='url(#stock_stamp_windows)'/><rect id='stock_band_40' x='380' y='168' width='0' height='18' fill='#246B62' clip-path='url(#stock_stamp_windows)'/><rect id='stock_band_50' x='380' y='146' width='0' height='18' fill='#246B62' clip-path='url(#stock_stamp_windows)'/><rect id='stock_band_60' x='380' y='124' width='0' height='18' fill='#246B62' clip-path='url(#stock_stamp_windows)'/><rect id='stock_band_70' x='380' y='102' width='0' height='18' fill='#246B62' clip-path='url(#stock_stamp_windows)'/><rect id='stock_band_80' x='380' y='80' width='0' height='18' fill='#246B62' clip-path='url(#stock_stamp_windows)'/><rect id='stock_band_90' x='380' y='58' width='0' height='18' fill='#246B62' clip-path='url(#stock_stamp_windows)'/><path d='M380 58h18v18h-18z M402 58h18v18h-18z M424 58h18v18h-18z M446 58h18v18h-18z M468 58h18v18h-18z M490 58h18v18h-18z M512 58h18v18h-18z M534 58h18v18h-18z M556 58h18v18h-18z M578 58h18v18h-18z M380 80h18v18h-18z M402 80h18v18h-18z M424 80h18v18h-18z M446 80h18v18h-18z M468 80h18v18h-18z M490 80h18v18h-18z M512 80h18v18h-18z M534 80h18v18h-18z M556 80h18v18h-18z M578 80h18v18h-18z M380 102h18v18h-18z M402 102h18v18h-18z M424 102h18v18h-18z M446 102h18v18h-18z M468 102h18v18h-18z M490 102h18v18h-18z M512 102h18v18h-18z M534 102h18v18h-18z M556 102h18v18h-18z M578 102h18v18h-18z M380 124h18v18h-18z M402 124h18v18h-18z M424 124h18v18h-18z M446 124h18v18h-18z M468 124h18v18h-18z M490 124h18v18h-18z M512 124h18v18h-18z M534 124h18v18h-18z M556 124h18v18h-18z M578 124h18v18h-18z M380 146h18v18h-18z M402 146h18v18h-18z M424 146h18v18h-18z M446 146h18v18h-18z M468 146h18v18h-18z M490 146h18v18h-18z M512 146h18v18h-18z M534 146h18v18h-18z M556 146h18v18h-18z M578 146h18v18h-18z M380 168h18v18h-18z M402 168h18v18h-18z M424 168h18v18h-18z M446 168h18v18h-18z M468 168h18v18h-18z M490 168h18v18h-18z M512 168h18v18h-18z M534 168h18v18h-18z M556 168h18v18h-18z M578 168h18v18h-18z M380 190h18v18h-18z M402 190h18v18h-18z M424 190h18v18h-18z M446 190h18v18h-18z M468 190h18v18h-18z M490 190h18v18h-18z M512 190h18v18h-18z M534 190h18v18h-18z M556 190h18v18h-18z M578 190h18v18h-18z M380 212h18v18h-18z M402 212h18v18h-18z M424 212h18v18h-18z M446 212h18v18h-18z M468 212h18v18h-18z M490 212h18v18h-18z M512 212h18v18h-18z M534 212h18v18h-18z M556 212h18v18h-18z M578 212h18v18h-18z M380 234h18v18h-18z M402 234h18v18h-18z M424 234h18v18h-18z M446 234h18v18h-18z M468 234h18v18h-18z M490 234h18v18h-18z M512 234h18v18h-18z M534 234h18v18h-18z M556 234h18v18h-18z M578 234h18v18h-18z M380 256h18v18h-18z M402 256h18v18h-18z M424 256h18v18h-18z M446 256h18v18h-18z M468 256h18v18h-18z M490 256h18v18h-18z M512 256h18v18h-18z M534 256h18v18h-18z M556 256h18v18h-18z M578 256h18v18h-18z' fill='none' stroke='#AEBFB1' stroke-width='0.8'/><text x='368' y='69' text-anchor='end' font-family='sans-serif' font-size='10' fill='#687B6B'>100</text><path d='M376 282H600M380 278V286' fill='none' stroke='#49695C' stroke-width='1.2'/><text x='368' y='286' text-anchor='end' font-family='sans-serif' font-size='11' fill='#49695C'>0</text><text x='488' y='296' text-anchor='middle' font-family='sans-serif' font-size='8' letter-spacing='1' fill='#74816F'>REFERENCE, NOT CAPACITY</text></g>",
+            "bindings": [
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_band_00",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 10,
+                "extent": 220,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_band_10",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 10,
+                "domain_max": 20,
+                "extent": 220,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_band_20",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 20,
+                "domain_max": 30,
+                "extent": 220,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_band_30",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 30,
+                "domain_max": 40,
+                "extent": 220,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_band_40",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 40,
+                "domain_max": 50,
+                "extent": 220,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_band_50",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 50,
+                "domain_max": 60,
+                "extent": 220,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_band_60",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 60,
+                "domain_max": 70,
+                "extent": 220,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_band_70",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 70,
+                "domain_max": 80,
+                "extent": 220,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_band_80",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 80,
+                "domain_max": 90,
+                "extent": 220,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_band_90",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 90,
+                "domain_max": 100,
+                "extent": 220,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Ten clipped row segments fold one cumulative 0–100 scale into a 10-by-10 matrix. Identical segment domains apply to every region.",
+          "An empty matrix represents zero. The 100 slots define a reference range, not physical capacity.",
+          "Integer stocks produce whole filled stamps; exact labels come from the records."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "No image rendered; no visual mechanism can be observed.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "Labels, quantitative marks, shared zero-based scale, hierarchy, and thematic integration cannot be assessed."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove unsupported letter-spacing attributes from SVG text elements and rerender.",
+          "Verify North 24, East 58, South 79, and West 43 million barrels on the same explicitly declared zero-based scale."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P01_A_data_r1_d12"
+    },
+    {
+      "id": "P01_A_data_r1_d21",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "data_first",
+        "carrier": "Oil-stock audit ledger",
+        "family": "Common-baseline horizontal bars",
+        "composition": "A single ledger headed 'Regional oil stock' contains four aligned rows: North, East, South, West. Region names appear left, bars occupy one shared plotting area, and exact values follow their endpoints. A common ruler sits below. Footer: 'Synthetic development data'.",
+        "mapping": [
+          "Ledger row → region.",
+          "Bar length from the shared zero baseline → stock.",
+          "Common ruler → million barrels; row order implies no hierarchy."
+        ],
+        "encoding_plan": [
+          "Declare a linear shared scale of 0–100 million barrels, with ticks every 20; 100 is a display bound, not capacity.",
+          "Use a 400-pixel plotting width, 12-pixel bar thickness and 48-pixel row spacing. All bars start at the same zero position.",
+          "Compute length as 4 × stock pixels: North 96, East 232, South 316, West 172.",
+          "Use one fill color and label endpoints 24.0, 58.0, 79.0 and 43.0.",
+          "Repair rendering by omitting letter-spacing from SVG attributes, styles and shared text templates; use supported rectangles, lines and text.",
+          "Generate rows and lengths from records. After rendering succeeds, rerun value and cardinality probes to verify recomputed lengths, complete region coverage and an axis positioned below the final row. Expand and relabel the common domain consistently if probe values exceed it."
+        ],
+        "rationale": "Aligned lengths directly support the requested comparison. Preserve the previous shared scale, labels and ordering: the recorded failures identify an SVG compatibility problem, while independent reviews had no image from which to diagnose layout.",
+        "conflicts": [
+          "No successful render or mutation probe establishes readability or binding correctness yet."
+        ]
+      },
+      "scene": {
+        "title": "Regional oil stock",
+        "subtitle": "Shared linear scale: 0–100 million barrels",
+        "carrier": "Oil-stock audit ledger",
+        "family": "Common-baseline horizontal bars",
+        "description": "An open inventory ledger pairs aligned copper bars with regional labels, exact endpoint values and a common ruler. Refinery linework and a bound-paper composition establish the oil-stock theme.",
+        "background": "#EEECE5",
+        "art_svg": "<g><rect x=\"94\" y=\"221\" width=\"1396\" height=\"666\" rx=\"12\" fill=\"#D8D7CE\"/><rect x=\"80\" y=\"202\" width=\"1400\" height=\"670\" rx=\"12\" fill=\"#FFFCF5\" stroke=\"#C8CDC5\" stroke-width=\"1.5\"/><path d=\"M92 202 H164 V872 H92 Q80 872 80 860 V214 Q80 202 92 202 Z\" fill=\"#E4E8DF\"/><line x1=\"164\" y1=\"203\" x2=\"164\" y2=\"871\" stroke=\"#BAC5BC\" stroke-width=\"2\"/><g fill=\"#EEECE5\" stroke=\"#B7C0B7\" stroke-width=\"2\"><circle cx=\"122\" cy=\"290\" r=\"11\"/><circle cx=\"122\" cy=\"415\" r=\"11\"/><circle cx=\"122\" cy=\"540\" r=\"11\"/><circle cx=\"122\" cy=\"665\" r=\"11\"/><circle cx=\"122\" cy=\"790\" r=\"11\"/></g><g fill=\"none\" stroke=\"#7B8C83\" stroke-width=\"4\"><path d=\"M90 280 C54 276 54 304 111 300\"/><path d=\"M90 405 C54 401 54 429 111 425\"/><path d=\"M90 530 C54 526 54 554 111 550\"/><path d=\"M90 655 C54 651 54 679 111 675\"/><path d=\"M90 780 C54 776 54 804 111 800\"/></g><rect x=\"211\" y=\"202\" width=\"246\" height=\"35\" rx=\"4\" fill=\"#263F43\"/><text x=\"234\" y=\"225\" fill=\"#FFFCF5\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\">OIL INVENTORY REGISTER</text><text x=\"215\" y=\"291\" fill=\"#263F43\" font-family=\"sans-serif\" font-size=\"32\" font-weight=\"600\">Regional accounts</text><text x=\"216\" y=\"322\" fill=\"#667874\" font-family=\"sans-serif\" font-size=\"17\">A common measure for every region</text><line x1=\"215\" y1=\"351\" x2=\"1010\" y2=\"351\" stroke=\"#B8C2B8\" stroke-width=\"1.5\"/><text x=\"245\" y=\"386\" fill=\"#667874\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\">REGION</text><text x=\"450\" y=\"386\" fill=\"#667874\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\">STOCK · MILLION BARRELS</text><line x1=\"1045\" y1=\"392\" x2=\"1045\" y2=\"802\" stroke=\"#D9DDD3\" stroke-width=\"1.5\"/><g fill=\"none\" stroke=\"#81958B\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1100 346 H1430\"/><path d=\"M1121 346 V296 L1139 282 L1157 296 V346\"/><path d=\"M1130 289 V260 H1148 V289\"/><path d=\"M1179 346 V304 Q1237 276 1295 304 V346\"/><path d=\"M1179 307 Q1237 329 1295 307\"/><path d=\"M1193 298 Q1237 281 1281 298\"/><path d=\"M1319 346 V276 H1340 V346\"/><path d=\"M1324 276 V251 H1335 V276\"/><path d=\"M1340 317 H1365 V293 H1397 V346\"/><path d=\"M1295 331 H1319 M1157 330 H1179\"/><path d=\"M1408 346 V326 H1430\"/></g><text x=\"1100\" y=\"377\" fill=\"#81958B\" font-family=\"sans-serif\" font-size=\"13\">DEPOT RECORD / STOCK ON HAND</text><text x=\"1100\" y=\"455\" fill=\"#263F43\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"700\">Reading the ledger</text><text x=\"1100\" y=\"492\" fill=\"#667874\" font-family=\"sans-serif\" font-size=\"17\"><tspan x=\"1100\" dy=\"0\">Every bar starts at zero.</tspan><tspan x=\"1100\" dy=\"29\">Longer bars mean more oil.</tspan><tspan x=\"1100\" dy=\"29\">Regions share the same scale.</tspan></text><path d=\"M1100 595 H1415\" stroke=\"#D9DDD3\" stroke-width=\"1.5\"/><circle cx=\"1248\" cy=\"700\" r=\"59\" fill=\"none\" stroke=\"#B9C6BB\" stroke-width=\"2\"/><circle cx=\"1248\" cy=\"700\" r=\"51\" fill=\"none\" stroke=\"#D2DACE\" stroke-width=\"1\"/><path d=\"M1248 664 C1240 679 1228 691 1228 704 C1228 730 1268 730 1268 704 C1268 691 1256 679 1248 664 Z\" fill=\"#DCE5DA\" stroke=\"#81958B\" stroke-width=\"2\"/><path d=\"M1237 705 Q1237 716 1247 718\" fill=\"none\" stroke=\"#81958B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"1248\" y=\"788\" text-anchor=\"middle\" fill=\"#81958B\" font-family=\"sans-serif\" font-size=\"13\">INVENTORY / REGIONAL SERIES</text><line x1=\"215\" y1=\"825\" x2=\"1415\" y2=\"825\" stroke=\"#D9DDD3\" stroke-width=\"1.5\"/><text x=\"215\" y=\"852\" fill=\"#667874\" font-family=\"sans-serif\" font-size=\"15\">Synthetic development data</text><text x=\"1415\" y=\"852\" text-anchor=\"end\" fill=\"#667874\" font-family=\"sans-serif\" font-size=\"15\">Independent regional records</text></g>",
+        "layers": [
+          {
+            "id": "regional_stock_rows",
+            "selector": "all",
+            "x": "450",
+            "y": "430+i*min(48,240/max(1,n-1))",
+            "template_svg": "<g><line x1=\"-235\" y1=\"24\" x2=\"560\" y2=\"24\" stroke=\"#E4E6DD\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-24\" x2=\"0\" y2=\"24\" stroke=\"#687F78\" stroke-width=\"1.5\"/><text x=\"-205\" y=\"7\" fill=\"#263F43\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"500\">{{id}}</text><rect id=\"stock_bar\" x=\"0\" y=\"-6\" width=\"0\" height=\"12\" fill=\"#B65E3F\"/></g>",
+            "bindings": [
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_bar",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 400,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "stock_endpoint_labels",
+            "selector": "all",
+            "x": "462+4*stock",
+            "y": "430+i*min(48,240/max(1,n-1))",
+            "template_svg": "<g><text x=\"0\" y=\"7\" fill=\"#263F43\" font-family=\"sans-serif\" font-size=\"21\" font-weight=\"600\">{{stock}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "common_stock_ruler",
+            "selector": "all",
+            "x": "450",
+            "y": "482+(n-1)*min(48,240/max(1,n-1))",
+            "template_svg": "<g><path d=\"M0 -28 V8 M0 0 H400 M80 0 V8 M160 0 V8 M240 0 V8 M320 0 V8 M400 0 V8\" fill=\"none\" stroke=\"#687F78\" stroke-width=\"1.5\"/><g fill=\"#526B63\" font-family=\"sans-serif\" font-size=\"16\" text-anchor=\"middle\"><text x=\"0\" y=\"30\">0</text><text x=\"80\" y=\"30\">20</text><text x=\"160\" y=\"30\">40</text><text x=\"240\" y=\"30\">60</text><text x=\"320\" y=\"30\">80</text><text x=\"400\" y=\"30\">100</text><text x=\"200\" y=\"59\">million barrels</text><text x=\"200\" y=\"83\" font-size=\"14\">Display range, not storage capacity</text></g></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "All stock bars share a zero-based 0–100 million barrel domain and a 400-pixel plotting width.",
+          "The common ruler follows the final row; coincident ruler instances form one visible axis.",
+          "Values above 100 require updating the shared domain, ruler and endpoint-position formula together."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Horizontal bar lengths encode 24, 58, 79, and 43 on a shared zero-based 0–100 scale, with accurate endpoint labels. Ledger styling organizes regional rows; oil illustrations provide thematic decoration without encoding quantities.",
+        "matched_mechanism_ids": [],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "clear",
+        "problems": [],
+        "repair_route": "none",
+        "instructions": [],
+        "verdict": "keep"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P01_A_data_r1_d21"
+    },
+    {
+      "id": "P01_A_data_r1_d22",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "data_first",
+        "carrier": "Oil-stock counting drawers",
+        "family": "Faceted unit matrices",
+        "composition": "Four shallow counting drawers form a two-by-two arrangement: North and East above South and West. Each has a region heading, exact stock label and identical square matrix. The title and shared unit legend span the scene; the synthetic-data note appears below.",
+        "mapping": [
+          "Drawer → region; placement is reading order, not geography.",
+          "Fully filled square → 1 million barrels.",
+          "Identical 100-position matrices → the same zero-based reference scale."
+        ],
+        "encoding_plan": [
+          "Declare 'Shared scale: 0–100 million barrels; one full square = 1 million barrels'. Empty matrices represent zero; 100 is not storage capacity.",
+          "Use ten rows and ten columns per drawer, with 8-pixel squares and 2-pixel gaps. Keep all unfilled positions lightly outlined.",
+          "Fill from left to right along the bottom row, then upward: North two full rows plus four cells; East five plus eight; South seven plus nine; West four plus three.",
+          "Use one fill color and print the exact respective values: 24.0, 58.0, 79.0 and 43.0 million barrels.",
+          "Render with supported rectangles and ordinary text; remove letter-spacing throughout SVG attributes, styles and shared templates.",
+          "Bind matrices and drawers to records. After compatibility repair, rerun both probe types. Fractional values use floor(stock) full cells plus a proportionally filled next cell. Additional regions add equal-sized drawers; values above 100 require the same expanded, relabeled matrix range everywhere."
+        ],
+        "rationale": "Repeated equal units provide a meaningfully different organization from aligned bars. Preserve the common matrix geometry and exact labels; the available checks support repairing rendering rather than attributing failure to this arrangement.",
+        "conflicts": [
+          "Separate matrices require more counting than aligned endpoints.",
+          "Rendering, readability and responses to changed data remain unverified."
+        ]
+      },
+      "scene": {
+        "title": "Regional oil stock",
+        "subtitle": "Shared scale: 0–100 million barrels. One full square = 1 million barrels.",
+        "carrier": "Oil-stock counting drawers",
+        "family": "Faceted unit matrices",
+        "description": "A petrol-green inventory cabinet holds equal regional drawers. Each tray counts stock in identical squares, filling left to right from the bottom row upward. Large exact labels support immediate comparison.",
+        "background": "#F2EEE4",
+        "art_svg": "<g><text x='85' y='178' font-family='sans-serif' font-size='15' font-weight='700' fill='#294540'>THE REGIONAL STOCK ARCHIVE</text><line x1='395' y1='173' x2='1220' y2='173' stroke='#B6BDB0' stroke-width='1'/><path d='M1270 154C1265 163 1256 171 1256 180A14 14 0 0 0 1284 180C1284 171 1275 163 1270 154Z' fill='#17675F'/><text x='1300' y='178' font-family='sans-serif' font-size='13' fill='#294540'>OIL INVENTORY</text><rect x='76' y='239' width='1424' height='686' rx='20' fill='#D6D6C8'/><rect x='70' y='226' width='1430' height='691' rx='18' fill='#243F3B' stroke='#19322E' stroke-width='2'/><path d='M88 226H1482Q1500 226 1500 244V249H70V244Q70 226 88 226Z' fill='#C4AB73'/><rect x='765' y='249' width='20' height='642' fill='#18332F'/><line x1='775' y1='260' x2='775' y2='879' stroke='#4F6960' stroke-width='2'/><path d='M85 529H750M800 529H1485' fill='none' stroke='#17322E' stroke-width='10'/><path d='M85 524H750M800 524H1485' fill='none' stroke='#4A6258' stroke-width='2'/><rect x='89' y='870' width='1392' height='28' rx='5' fill='#18332F'/><path d='M113 884H427M1143 884H1457' stroke='#587166' stroke-width='2' fill='none'/><text x='785' y='889' text-anchor='middle' font-family='sans-serif' font-size='12' fill='#D4D8C6'>SHARED REFERENCE · EQUAL UNITS</text><g fill='#C4AB73'><circle cx='86' cy='258' r='3'/><circle cx='1484' cy='258' r='3'/><circle cx='86' cy='550' r='3'/><circle cx='1484' cy='550' r='3'/><circle cx='86' cy='905' r='3'/><circle cx='1484' cy='905' r='3'/></g><text x='85' y='945' font-family='sans-serif' font-size='13' fill='#52635B'>Drawer order follows reading order, not geography.</text><text x='1485' y='945' text-anchor='end' font-family='sans-serif' font-size='13' fill='#52635B'>Synthetic development data</text></g>",
+        "layers": [
+          {
+            "id": "regional_counting_drawers",
+            "selector": "all",
+            "x": "100+(i%2)*700",
+            "y": "270+(i//2)*min(330,660/max(1,(n+1)//2))",
+            "template_svg": "<g><defs><clipPath id='col0'><rect x='470' y='56' width='8' height='98'/></clipPath><clipPath id='col1'><rect x='480' y='56' width='8' height='98'/></clipPath><clipPath id='col2'><rect x='490' y='56' width='8' height='98'/></clipPath><clipPath id='col3'><rect x='500' y='56' width='8' height='98'/></clipPath><clipPath id='col4'><rect x='510' y='56' width='8' height='98'/></clipPath><clipPath id='col5'><rect x='520' y='56' width='8' height='98'/></clipPath><clipPath id='col6'><rect x='530' y='56' width='8' height='98'/></clipPath><clipPath id='col7'><rect x='540' y='56' width='8' height='98'/></clipPath><clipPath id='col8'><rect x='550' y='56' width='8' height='98'/></clipPath><clipPath id='col9'><rect x='560' y='56' width='8' height='98'/></clipPath></defs><rect x='0' y='6' width='650' height='210' rx='10' fill='#142E2A'/><rect x='0' y='0' width='650' height='210' rx='10' fill='#FCF9F0' stroke='#A7B4A8' stroke-width='1'/><path d='M1 190H649V200Q649 209 640 209H10Q1 209 1 200Z' fill='#DCE1D4'/><line x1='1' y1='190' x2='649' y2='190' stroke='#AFBDAF' stroke-width='1'/><rect x='291' y='195' width='68' height='7' rx='3' fill='#536C60'/><line x1='299' y1='197' x2='351' y2='197' stroke='#8FA292' stroke-width='1'/><circle cx='626' cy='23' r='4' fill='#BDA16A'/><line x1='623' y1='23' x2='629' y2='23' stroke='#6F674B' stroke-width='1'/><text x='32' y='38' font-family='sans-serif' font-size='25' font-weight='700' fill='#213F38'>{{id}}</text><text x='32' y='80' font-family='sans-serif' font-size='11' font-weight='700' fill='#69766A'>RECORDED STOCK</text><text x='32' y='123' font-family='sans-serif' font-size='39' font-weight='700' fill='#17675F'>{{stock}}</text><text x='32' y='149' font-family='sans-serif' font-size='16' fill='#40594E'>million barrels</text><line x1='32' y1='173' x2='420' y2='173' stroke='#D7DDD1' stroke-width='1'/><text x='470' y='35' font-family='sans-serif' font-size='12' font-weight='700' fill='#40594E'>UNIT COUNT</text><rect x='461' y='47' width='116' height='116' rx='4' fill='#E6EBE1'/><g fill='#17675F'><rect id='s00' x='470' y='146' width='0' height='8' clip-path='url(#col0)'/><rect id='s01' x='472' y='146' width='0' height='8' clip-path='url(#col1)'/><rect id='s02' x='474' y='146' width='0' height='8' clip-path='url(#col2)'/><rect id='s03' x='476' y='146' width='0' height='8' clip-path='url(#col3)'/><rect id='s04' x='478' y='146' width='0' height='8' clip-path='url(#col4)'/><rect id='s05' x='480' y='146' width='0' height='8' clip-path='url(#col5)'/><rect id='s06' x='482' y='146' width='0' height='8' clip-path='url(#col6)'/><rect id='s07' x='484' y='146' width='0' height='8' clip-path='url(#col7)'/><rect id='s08' x='486' y='146' width='0' height='8' clip-path='url(#col8)'/><rect id='s09' x='488' y='146' width='0' height='8' clip-path='url(#col9)'/><rect id='s10' x='390' y='136' width='0' height='8' clip-path='url(#col0)'/><rect id='s11' x='392' y='136' width='0' height='8' clip-path='url(#col1)'/><rect id='s12' x='394' y='136' width='0' height='8' clip-path='url(#col2)'/><rect id='s13' x='396' y='136' width='0' height='8' clip-path='url(#col3)'/><rect id='s14' x='398' y='136' width='0' height='8' clip-path='url(#col4)'/><rect id='s15' x='400' y='136' width='0' height='8' clip-path='url(#col5)'/><rect id='s16' x='402' y='136' width='0' height='8' clip-path='url(#col6)'/><rect id='s17' x='404' y='136' width='0' height='8' clip-path='url(#col7)'/><rect id='s18' x='406' y='136' width='0' height='8' clip-path='url(#col8)'/><rect id='s19' x='408' y='136' width='0' height='8' clip-path='url(#col9)'/><rect id='s20' x='310' y='126' width='0' height='8' clip-path='url(#col0)'/><rect id='s21' x='312' y='126' width='0' height='8' clip-path='url(#col1)'/><rect id='s22' x='314' y='126' width='0' height='8' clip-path='url(#col2)'/><rect id='s23' x='316' y='126' width='0' height='8' clip-path='url(#col3)'/><rect id='s24' x='318' y='126' width='0' height='8' clip-path='url(#col4)'/><rect id='s25' x='320' y='126' width='0' height='8' clip-path='url(#col5)'/><rect id='s26' x='322' y='126' width='0' height='8' clip-path='url(#col6)'/><rect id='s27' x='324' y='126' width='0' height='8' clip-path='url(#col7)'/><rect id='s28' x='326' y='126' width='0' height='8' clip-path='url(#col8)'/><rect id='s29' x='328' y='126' width='0' height='8' clip-path='url(#col9)'/><rect id='s30' x='230' y='116' width='0' height='8' clip-path='url(#col0)'/><rect id='s31' x='232' y='116' width='0' height='8' clip-path='url(#col1)'/><rect id='s32' x='234' y='116' width='0' height='8' clip-path='url(#col2)'/><rect id='s33' x='236' y='116' width='0' height='8' clip-path='url(#col3)'/><rect id='s34' x='238' y='116' width='0' height='8' clip-path='url(#col4)'/><rect id='s35' x='240' y='116' width='0' height='8' clip-path='url(#col5)'/><rect id='s36' x='242' y='116' width='0' height='8' clip-path='url(#col6)'/><rect id='s37' x='244' y='116' width='0' height='8' clip-path='url(#col7)'/><rect id='s38' x='246' y='116' width='0' height='8' clip-path='url(#col8)'/><rect id='s39' x='248' y='116' width='0' height='8' clip-path='url(#col9)'/><rect id='s40' x='150' y='106' width='0' height='8' clip-path='url(#col0)'/><rect id='s41' x='152' y='106' width='0' height='8' clip-path='url(#col1)'/><rect id='s42' x='154' y='106' width='0' height='8' clip-path='url(#col2)'/><rect id='s43' x='156' y='106' width='0' height='8' clip-path='url(#col3)'/><rect id='s44' x='158' y='106' width='0' height='8' clip-path='url(#col4)'/><rect id='s45' x='160' y='106' width='0' height='8' clip-path='url(#col5)'/><rect id='s46' x='162' y='106' width='0' height='8' clip-path='url(#col6)'/><rect id='s47' x='164' y='106' width='0' height='8' clip-path='url(#col7)'/><rect id='s48' x='166' y='106' width='0' height='8' clip-path='url(#col8)'/><rect id='s49' x='168' y='106' width='0' height='8' clip-path='url(#col9)'/><rect id='s50' x='70' y='96' width='0' height='8' clip-path='url(#col0)'/><rect id='s51' x='72' y='96' width='0' height='8' clip-path='url(#col1)'/><rect id='s52' x='74' y='96' width='0' height='8' clip-path='url(#col2)'/><rect id='s53' x='76' y='96' width='0' height='8' clip-path='url(#col3)'/><rect id='s54' x='78' y='96' width='0' height='8' clip-path='url(#col4)'/><rect id='s55' x='80' y='96' width='0' height='8' clip-path='url(#col5)'/><rect id='s56' x='82' y='96' width='0' height='8' clip-path='url(#col6)'/><rect id='s57' x='84' y='96' width='0' height='8' clip-path='url(#col7)'/><rect id='s58' x='86' y='96' width='0' height='8' clip-path='url(#col8)'/><rect id='s59' x='88' y='96' width='0' height='8' clip-path='url(#col9)'/><rect id='s60' x='-10' y='86' width='0' height='8' clip-path='url(#col0)'/><rect id='s61' x='-8' y='86' width='0' height='8' clip-path='url(#col1)'/><rect id='s62' x='-6' y='86' width='0' height='8' clip-path='url(#col2)'/><rect id='s63' x='-4' y='86' width='0' height='8' clip-path='url(#col3)'/><rect id='s64' x='-2' y='86' width='0' height='8' clip-path='url(#col4)'/><rect id='s65' x='0' y='86' width='0' height='8' clip-path='url(#col5)'/><rect id='s66' x='2' y='86' width='0' height='8' clip-path='url(#col6)'/><rect id='s67' x='4' y='86' width='0' height='8' clip-path='url(#col7)'/><rect id='s68' x='6' y='86' width='0' height='8' clip-path='url(#col8)'/><rect id='s69' x='8' y='86' width='0' height='8' clip-path='url(#col9)'/><rect id='s70' x='-90' y='76' width='0' height='8' clip-path='url(#col0)'/><rect id='s71' x='-88' y='76' width='0' height='8' clip-path='url(#col1)'/><rect id='s72' x='-86' y='76' width='0' height='8' clip-path='url(#col2)'/><rect id='s73' x='-84' y='76' width='0' height='8' clip-path='url(#col3)'/><rect id='s74' x='-82' y='76' width='0' height='8' clip-path='url(#col4)'/><rect id='s75' x='-80' y='76' width='0' height='8' clip-path='url(#col5)'/><rect id='s76' x='-78' y='76' width='0' height='8' clip-path='url(#col6)'/><rect id='s77' x='-76' y='76' width='0' height='8' clip-path='url(#col7)'/><rect id='s78' x='-74' y='76' width='0' height='8' clip-path='url(#col8)'/><rect id='s79' x='-72' y='76' width='0' height='8' clip-path='url(#col9)'/><rect id='s80' x='-170' y='66' width='0' height='8' clip-path='url(#col0)'/><rect id='s81' x='-168' y='66' width='0' height='8' clip-path='url(#col1)'/><rect id='s82' x='-166' y='66' width='0' height='8' clip-path='url(#col2)'/><rect id='s83' x='-164' y='66' width='0' height='8' clip-path='url(#col3)'/><rect id='s84' x='-162' y='66' width='0' height='8' clip-path='url(#col4)'/><rect id='s85' x='-160' y='66' width='0' height='8' clip-path='url(#col5)'/><rect id='s86' x='-158' y='66' width='0' height='8' clip-path='url(#col6)'/><rect id='s87' x='-156' y='66' width='0' height='8' clip-path='url(#col7)'/><rect id='s88' x='-154' y='66' width='0' height='8' clip-path='url(#col8)'/><rect id='s89' x='-152' y='66' width='0' height='8' clip-path='url(#col9)'/><rect id='s90' x='-250' y='56' width='0' height='8' clip-path='url(#col0)'/><rect id='s91' x='-248' y='56' width='0' height='8' clip-path='url(#col1)'/><rect id='s92' x='-246' y='56' width='0' height='8' clip-path='url(#col2)'/><rect id='s93' x='-244' y='56' width='0' height='8' clip-path='url(#col3)'/><rect id='s94' x='-242' y='56' width='0' height='8' clip-path='url(#col4)'/><rect id='s95' x='-240' y='56' width='0' height='8' clip-path='url(#col5)'/><rect id='s96' x='-238' y='56' width='0' height='8' clip-path='url(#col6)'/><rect id='s97' x='-236' y='56' width='0' height='8' clip-path='url(#col7)'/><rect id='s98' x='-234' y='56' width='0' height='8' clip-path='url(#col8)'/><rect id='s99' x='-232' y='56' width='0' height='8' clip-path='url(#col9)'/></g><path d='M470 146h8v8h-8z M480 146h8v8h-8z M490 146h8v8h-8z M500 146h8v8h-8z M510 146h8v8h-8z M520 146h8v8h-8z M530 146h8v8h-8z M540 146h8v8h-8z M550 146h8v8h-8z M560 146h8v8h-8z M470 136h8v8h-8z M480 136h8v8h-8z M490 136h8v8h-8z M500 136h8v8h-8z M510 136h8v8h-8z M520 136h8v8h-8z M530 136h8v8h-8z M540 136h8v8h-8z M550 136h8v8h-8z M560 136h8v8h-8z M470 126h8v8h-8z M480 126h8v8h-8z M490 126h8v8h-8z M500 126h8v8h-8z M510 126h8v8h-8z M520 126h8v8h-8z M530 126h8v8h-8z M540 126h8v8h-8z M550 126h8v8h-8z M560 126h8v8h-8z M470 116h8v8h-8z M480 116h8v8h-8z M490 116h8v8h-8z M500 116h8v8h-8z M510 116h8v8h-8z M520 116h8v8h-8z M530 116h8v8h-8z M540 116h8v8h-8z M550 116h8v8h-8z M560 116h8v8h-8z M470 106h8v8h-8z M480 106h8v8h-8z M490 106h8v8h-8z M500 106h8v8h-8z M510 106h8v8h-8z M520 106h8v8h-8z M530 106h8v8h-8z M540 106h8v8h-8z M550 106h8v8h-8z M560 106h8v8h-8z M470 96h8v8h-8z M480 96h8v8h-8z M490 96h8v8h-8z M500 96h8v8h-8z M510 96h8v8h-8z M520 96h8v8h-8z M530 96h8v8h-8z M540 96h8v8h-8z M550 96h8v8h-8z M560 96h8v8h-8z M470 86h8v8h-8z M480 86h8v8h-8z M490 86h8v8h-8z M500 86h8v8h-8z M510 86h8v8h-8z M520 86h8v8h-8z M530 86h8v8h-8z M540 86h8v8h-8z M550 86h8v8h-8z M560 86h8v8h-8z M470 76h8v8h-8z M480 76h8v8h-8z M490 76h8v8h-8z M500 76h8v8h-8z M510 76h8v8h-8z M520 76h8v8h-8z M530 76h8v8h-8z M540 76h8v8h-8z M550 76h8v8h-8z M560 76h8v8h-8z M470 66h8v8h-8z M480 66h8v8h-8z M490 66h8v8h-8z M500 66h8v8h-8z M510 66h8v8h-8z M520 66h8v8h-8z M530 66h8v8h-8z M540 66h8v8h-8z M550 66h8v8h-8z M560 66h8v8h-8z M470 56h8v8h-8z M480 56h8v8h-8z M490 56h8v8h-8z M500 56h8v8h-8z M510 56h8v8h-8z M520 56h8v8h-8z M530 56h8v8h-8z M540 56h8v8h-8z M550 56h8v8h-8z M560 56h8v8h-8z' fill='none' stroke='#A3B3A5' stroke-width='0.6'/><line x1='470' y1='159' x2='568' y2='159' stroke='#40594E' stroke-width='1'/><line x1='470' y1='156' x2='470' y2='162' stroke='#40594E' stroke-width='1'/><text x='453' y='163' font-family='sans-serif' font-size='11' fill='#40594E'>0</text><text x='470' y='181' font-family='sans-serif' font-size='11' fill='#69766A'>Start at bottom left</text></g>",
+            "bindings": [
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s00",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s01",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s02",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s03",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s04",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s05",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s06",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s07",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s08",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s09",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s10",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s11",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s12",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s13",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s14",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s15",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s16",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s17",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s18",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s19",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s20",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s21",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s22",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s23",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s24",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s25",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s26",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s27",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s28",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s29",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s30",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s31",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s32",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s33",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s34",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s35",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s36",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s37",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s38",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s39",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s40",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s41",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s42",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s43",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s44",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s45",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s46",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s47",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s48",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s49",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s50",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s51",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s52",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s53",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s54",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s55",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s56",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s57",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s58",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s59",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s60",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s61",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s62",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s63",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s64",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s65",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s66",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s67",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s68",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s69",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s70",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s71",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s72",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s73",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s74",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s75",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s76",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s77",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s78",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s79",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s80",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s81",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s82",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s83",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s84",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s85",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s86",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s87",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s88",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s89",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s90",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s91",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s92",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s93",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s94",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s95",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s96",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s97",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s98",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              },
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "s99",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 800,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Every cell uses the same zero-based binding domain. Offset rectangles clipped to individual columns produce full unit squares and a proportionally filled next square for fractional values.",
+          "The matrices contain 8-pixel squares with 2-pixel gaps. Empty matrices represent zero; the reference range is not storage capacity.",
+          "The layout accommodates up to six equal drawers. Larger record sets require relayout; stock above 100 requires expanding and relabeling every matrix together.",
+          "No letter-spacing attributes are used. Rendering and probes were not run."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Four equal-status archive drawers pair regional totals with identical 10×10 grids. Filled squares correctly represent 24, 58, 79, and 43 million barrels on a shared zero-based 0–100 scale. Cabinet styling and an oil-drop icon supply thematic context.",
+        "matched_mechanism_ids": [],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "clear",
+        "problems": [
+          "The bottom-left footer incorrectly identifies width as the stock encoding; the marks encode filled-square count."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove the bottom-left technical footer or replace it with 'Stock: filled-square count; scale 0–100 million barrels.'"
+        ],
+        "verdict": "revise"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P01_A_data_r1_d22"
+    }
+  ],
+  "archive_ids": [
+    "P01_A_data_r1_d21",
+    "P01_A_data_r1_d22"
+  ],
+  "selected_id": "P01_A_data_r1_d21",
+  "selected_folder": "jobs/P01_A_data_r1_d21",
+  "final_source": null,
+  "source_audit": {
+    "inheritance": "not_applicable",
+    "expression_reuse": "not_applicable",
+    "source_specific_details": [],
+    "new_expression": [
+      "Ledger layout with binder rings, ruled rows, cream paper, and sage outlines.",
+      "Rust horizontal bars correctly show 24, 58, 79, and 43 million barrels on a shared zero-based 0–100 scale.",
+      "Right sidebar combines a depot illustration, reading guide, and circular droplet seal."
+    ],
+    "problems": [],
+    "judgment_limits": "No source was supplied. Expression descriptions concern the candidate only and do not establish originality."
+  },
+  "heldout_probes": [
+    {
+      "kind": "heldout_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": false,
+        "errors": [
+          "Domain clips stock",
+          "Domain clips stock"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "heldout_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 7,
+        "edge_count": 0
+      }
+    }
+  ],
+  "completed_at": "2026-10-27T18:19:10+08:00",
+  "status": "completed",
+  "scope": "same-model-screened development evidence"
+}

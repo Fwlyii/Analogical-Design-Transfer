@@ -1,0 +1,64 @@
+{
+  "options": [
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Looping music sequencer",
+      "family": "Aligned monthly bars with a calendar return path",
+      "composition": "A wide sequencer panel contains twelve equally spaced month channels. Teal bars rise from one zero baseline against horizontal gridlines. Values sit above bars and month names below. A slim arrowed playback path returns from December to January beneath the labels. Brackets identify Jun–Aug and the boundary-spanning Dec–Feb window. One compact footer reads Demand (GWh) · Synthetic development data.",
+      "mapping": [
+        "Reference circular month sequence → ordered sequencer channels plus a return path.",
+        "Reference radial demand extent → vertical bar length from a shared baseline.",
+        "Reference magnified seasonal regions → calendar-window brackets with exact values.",
+        "Reference year colors → uniform teal because the target contains one annual series."
+      ],
+      "encoding_plan": [
+        "Use a 1040 × 520 px canvas. For month index m, place its channel at x = 100 + 80 × (m − 1), with baseline y = 340. Bind positions to order, independently of record-array position.",
+        "Let D = max(100, 20 × ceil(maximum observed demand / 20)). Draw each bar 26 px wide and 240 × demand / D px tall. Place ticks every 20 GWh and numeric labels 10 px above bar tops. Initially D = 100.",
+        "Keep twelve calendar slots. For an absent record, draw no demand bar or numeric value; label the slot missing below its month. Show an observed-record count that updates from 12/12 to 11/12 when February is removed.",
+        "Route the calendar path from December around the right margin, leftward at y = 445, then upward to January. Label it Dec → Jan · next calendar year. Its geometry carries only temporal adjacency.",
+        "Bracket Jun–Aug above the plot. Place paired Dec and Jan–Feb brackets below the month labels, visually joined by the return path. Generate window labels from current records: initially Jun–Aug: 81, 88, 85 and Dec–Feb: 40, 38, 42. With February absent, use Dec–Feb: 40, 38, missing · 2/3 observed.",
+        "Recompute bar heights, value labels and maximum/minimum outlines whenever demands change. Keep calendar-window names fixed and regenerate their contents. Use one footer at y = 495 and no detached duplicate legends."
+      ],
+      "rationale": "Preserves the prior design's visually clear common baseline, exact labels and calendar closure while replacing railway decoration with a compact sequencer. The supplied value probe supports retaining those bindings. Explicit missing slots and regenerated window labels repair the cardinality failure identified by visual review.",
+      "conflicts": [
+        "Calendar closure depends on the return path because the primary arrangement is linear.",
+        "Channel spacing and playback-path length encode neither demand nor month duration.",
+        "The return path denotes calendar continuation without supplying a next-year January measurement.",
+        "The target supports neither year-based color nor holiday explanations."
+      ]
+    },
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Annual demand flywheel",
+      "family": "Polar monthly vanes around a continuous calendar hub",
+      "composition": "A flywheel fills the left side of the scene, with twelve narrow rectangular vanes extending radially from a shared inner circle. Month names follow the perimeter clockwise, starting with January at the left. Concentric numeric guides support magnitude reading. An arrowed hub ring shows annual circulation, including December to January. A right-hand annotation column lists the Jun–Aug and Dec–Feb windows and the current extrema. A single footer contains units and the synthetic-data note.",
+      "mapping": [
+        "Reference annual circumference → clockwise calendar hub with explicit December–January adjacency.",
+        "Reference radial extent → vane length measured outward from a zero circle.",
+        "Reference seasonal magnifiers → perimeter brackets connected to an annotation column.",
+        "Reference colored year samples → one equal-width teal vane per observed month."
+      ],
+      "encoding_plan": [
+        "Use a 960 × 740 px canvas with hub center (335, 370). For month index m, set angle θ = −180° + 30° × (m − 1), using clockwise screen coordinates. Put month labels at radius 300 px and keep all text horizontal.",
+        "Let D = max(100, 20 × ceil(maximum observed demand / 20)). Start every vane at radius 100 px and give it length 150 × demand / D px and constant tangential width 14 px. Label its endpoint at radius 112 + 150 × demand / D. Length, rather than wedge area or distance from the center, represents demand.",
+        "Draw reference circles at radius 100 + 150 × t / D for t = 0, 20, …, D. Place numeric scale labels on the empty spoke halfway between March and April. The inner circle represents zero demand.",
+        "Draw a clockwise temporal ring at radius 70 px, with one calendar position per month and an explicit Dec → Jan arrow. Keep this ring separate from magnitude guides; it remains continuous when a demand observation is missing.",
+        "Reserve all twelve month angles. If February is absent, remove its quantitative vane and endpoint number, retain Feb at its original angle, and add missing beneath that label. Do not interpolate a demand profile across missing observations.",
+        "Place thin bracket arcs at radius 275 px over Jun–Aug and across Dec–Jan–Feb. Connect them to labels in the right column beginning at x = 690. Generate listed values and completeness counts from available records; the February-removal case must read Dec–Feb: 40, 38, missing · 2/3 observed.",
+        "Recompute vanes, endpoint labels, guide scale and extrema annotations after value changes. Use uniform teal with dark outlines for current extrema. Put Demand (GWh) · Synthetic development data once at y = 714."
+      ],
+      "rationale": "Transfers the reference's directly visible annual closure into a new mechanical carrier. Unlike the sequencer, its primary spatial organization is cyclic. Equal-width vanes, exact labels and an explicit zero circle support monthly comparison, while missing markers and data-bound annotations incorporate the prior review's repair requirements.",
+      "conflicts": [
+        "Differently oriented vanes make small magnitude differences harder to compare than aligned bars.",
+        "Viewers may mistake total radius for demand; the zero circle and length key must remain prominent.",
+        "The calendar hub represents temporal adjacency, not interpolation or a measured next-year value.",
+        "Mechanical styling must not imply that demand measures wheel speed, torque or stored energy."
+      ]
+    }
+  ],
+  "selection_explanation": "Prefer the sequencer for monthly comparison; choose the flywheel when immediate recognition of annual closure matters most. Supplied render checks passed, but the separate visual review found an unexplained February gap, stale window wording and duplicate footer content. The value probe successfully updated heights, labels and extrema. Both proposals retain those successful bindings and explicitly repair missing-data and annotation behavior. These proposed revisions have not been rendered or independently checked."
+}

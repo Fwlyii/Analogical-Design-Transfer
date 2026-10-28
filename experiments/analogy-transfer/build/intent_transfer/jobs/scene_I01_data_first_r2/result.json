@@ -1,0 +1,49 @@
+{
+  "target_id": "oil_stock",
+  "title": "Regional oil stocks",
+  "decision": "reconstruct",
+  "task_summary": "Compare regional stock using one zero-based scale.",
+  "vehicle_name": "oil barrel",
+  "analogy_summary": "Each region has an identical oil barrel with a level window. The window's fill height represents stock.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M20 18 C20 7 80 7 80 18 L80 82 C80 93 20 93 20 82 Z\" fill=\"#E8ECEB\"/><rect x=\"30\" y=\"29\" width=\"40\" height=\"50\" fill=\"#FFFFFF\"/><rect id=\"stock_level\" x=\"31\" y=\"30\" width=\"38\" height=\"48\" fill=\"#B77935\"/><path d=\"M20 18 L20 82 C20 93 80 93 80 82 L80 18\" fill=\"none\" stroke=\"#303E42\" stroke-width=\"2.5\"/><ellipse cx=\"50\" cy=\"18\" rx=\"30\" ry=\"8\" fill=\"#E8ECEB\" stroke=\"#303E42\" stroke-width=\"2.5\"/><ellipse cx=\"61\" cy=\"17\" rx=\"5\" ry=\"2.5\" fill=\"#303E42\"/><path d=\"M20 35 L29 37 M71 37 L80 35 M20 64 L29 66 M71 66 L80 64\" fill=\"none\" stroke=\"#303E42\" stroke-width=\"3\"/><rect x=\"30\" y=\"29\" width=\"40\" height=\"50\" fill=\"none\" stroke=\"#303E42\" stroke-width=\"1.5\"/><line x1=\"27\" y1=\"78\" x2=\"73\" y2=\"78\" stroke=\"#303E42\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "stock_level",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 48
+    }
+  ],
+  "palette": [
+    "#B77935",
+    "#E8ECEB",
+    "#303E42",
+    "#FFFFFF"
+  ],
+  "annotations": [
+    "Shared window scale: 0–100 million barrels; the bottom line marks zero.",
+    "Fill height shows stock. Barrel size is fixed and does not encode capacity.",
+    "Synthetic data."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "signed",
+  "vehicle": "Tree glyphs extending above or below a shared zero baseline",
+  "visual_parts": [
+    "Exact title: 储备净变化：包含下降",
+    "Six equally spaced year positions",
+    "Shared vertical axis labelled million barrels",
+    "Prominent horizontal zero baseline",
+    "Fixed-width tree silhouettes with proportional heights",
+    "Exact value labels and synthetic-fixture notice",
+    "Source attribution footer"
+  ],
+  "retained_relationships": [
+    "Essential source relation: greater nonnegative magnitude produces greater glyph size; tree height represents the absolute net change.",
+    "Tree imagery remains the visual carrier.",
+    "Target years retain their input order, with independent signed changes."
+  ],
+  "released_elements": [
+    "Optional source interpretation: accumulated stock is replaced by annual net change.",
+    "Optional source interpretation: branching hierarchy is omitted; internal branches are decorative and encode no edges.",
+    "Optional source convention: exclusively upward trees is replaced by upward positive and downward negative trees."
+  ],
+  "conflicts": [
+    "Typed target constraints: six signed quantities in million barrels, ordered year labels, no intervals, and no graph edges.",
+    "Size alone cannot distinguish positive changes from negative changes.",
+    "Accumulated-stock semantics would misrepresent the supplied annual changes.",
+    "A hierarchy would introduce relationships absent from the target."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "year positions",
+      "channel": "horizontal position",
+      "scale": "YearOrder: ordinal, equally spaced in input order; positional origin is 2021.",
+      "reason": "Preserves chronological order without implying connectivity."
+    },
+    {
+      "field": "values",
+      "component": "tree silhouettes",
+      "channel": "signed vertical tip position and zero-to-tip height",
+      "scale": "NetChangeLinear: linear domain [-20, 20] million barrels; baseline 0; positive extends upward, negative downward; height = k × absolute(value), using one shared k.",
+      "reason": "Preserves magnitude comparisons while making every sign explicit."
+    },
+    {
+      "field": "values",
+      "component": "endpoint annotations",
+      "channel": "numeric text",
+      "scale": "ExactValueIdentity: unchanged numbers in million barrels; reference baseline 0; retain all negative signs.",
+      "reason": "Provides exact readings, including the smallest decline."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "2021",
+      "value": 12
+    },
+    {
+      "label": "2022",
+      "value": -7
+    },
+    {
+      "label": "2023",
+      "value": 18
+    },
+    {
+      "label": "2024",
+      "value": -10
+    },
+    {
+      "label": "2025",
+      "value": 6
+    },
+    {
+      "label": "2026",
+      "value": -2
+    }
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "First establish independent signed annual changes with exact units and chronological order. Then retain the source’s essential magnitude-to-size relation through absolute tree height. Reconstruct its optional stock and upward-growth interpretations using a shared zero baseline and downward negative glyphs.",
+  "necessary_reconstruction": "Add a signed linear axis and reflect negative tree silhouettes below zero. Keep widths and decorative branch counts constant. This preserves the tree metaphor and magnitude ordering while removing unsupported accumulation and hierarchy.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh, clean visualization titled exactly “储备净变化：包含下降”. Clearly label it “Synthetic experimental fixture” and show the unit “million barrels”. Place six independent tree silhouettes from left to right: 2021: 12; 2022: -7; 2023: 18; 2024: -10; 2025: 6; 2026: -2. Use a shared vertical linear scale named NetChangeLinear spanning -20 to 20 million barrels, with a prominent zero baseline and symmetric ticks. Each tree starts exactly at zero; positive trees extend upward and negative trees are vertically reflected downward. Zero-to-tip height must equal absolute value times one common scale factor. Keep crown widths and decorative branch counts constant; use identical teal fill with no quantitative color encoding. Include exact value annotations beside endpoints and year labels beneath their respective positions. Ensure the -2 glyph remains readable without enlarging its height. Branches are decorative, with no graph edges, hierarchy, cumulative totals, or connecting paths. Use restrained typography, white background, and subtle gridlines. Add attribution: “Source concept: user conceptual example, not an author artwork.”"
+}

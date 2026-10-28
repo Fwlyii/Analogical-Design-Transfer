@@ -1,0 +1,63 @@
+{
+  "options": [
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Harbor signal gantry",
+      "family": "Aligned diverging position",
+      "composition": "A central zero mast supports four horizontal regional lanes. Curved signal cables terminate in circular lamps on either side. A shared scale sits below; the title and synthetic-data note frame the scene.",
+      "mapping": [
+        "Reference trunk → explicit common-zero mast.",
+        "Sweeping branches → constant-width signal cables.",
+        "Circular image medallions → equal-sized endpoint lamps with regional labels.",
+        "Recursive branching → independent lanes, removing ancestry."
+      ],
+      "encoding_plan": [
+        "Use a symmetric domain of −25 to +25 million barrels, with ticks every 5 and a prominent zero gridline.",
+        "Set endpoint x = 360 + 10 × change pixels. North: 540; East: 240; South: 430; West: 130.",
+        "Place lanes at y = 120, 200, 280, 360 pixels respectively. Horizontal endpoint displacement alone encodes magnitude.",
+        "Label endpoints “North +18”, “East −12”, “South +7”, and “West −23”. Title the scale “Net change (million barrels)”.",
+        "Use teal for positive and orange for negative, reinforced by left/right position and explicit signs. Keep lamp sizes and cable widths constant.",
+        "Bind geometry and labels to records. For changed values, expand the symmetric domain when necessary; for changed cardinality, add evenly spaced lanes. Zero values sit on the mast.",
+        "Remove letter-spacing from SVG attributes, inline styles, and shared text helpers before rerendering and repeating value/cardinality probes. Footer: “Synthetic development data”."
+      ],
+      "rationale": "Retains the previous common-zero comparison while giving the reference’s trunk, curling connectors, and medallions a harbor carrier. Aligned position supports accurate signed comparisons.",
+      "conflicts": [
+        "Curved cable length is not quantitative; endpoint positions and gridlines define the reading.",
+        "The previous render and both probes failed before visual assessment, so readability remains unverified.",
+        "Negative values represent displacement left of zero, never negative liquid volume."
+      ]
+    },
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Harbor dispatch astrolabe",
+      "family": "Concentric signed angular gauges",
+      "composition": "Four concentric dispatch tracks surround a circular hub. A vertical spoke at twelve o’clock marks their shared zero. Signed arcs end in circular station lamps; an outer angular scale and external label gutters complete the scene.",
+      "mapping": [
+        "Reference broad curved limbs → orbital dispatch arcs.",
+        "Common trunk → zero spoke connecting all tracks.",
+        "Circular image medallions → equal-sized station lamps.",
+        "Branch hierarchy → independent categorical rings without parent–child relationships."
+      ],
+      "encoding_plan": [
+        "Assign North, East, South, West radii of 70, 100, 130, 160 pixels. Radius identifies region only.",
+        "Measure angle from twelve o’clock: θ = 6 × change degrees, clockwise positive and counterclockwise negative.",
+        "Encode North at +108°, East at −72°, South at +42°, and West at −138°. Draw constant-width arcs from zero without filled sectors.",
+        "Show outer ticks every 30°, labeled in signed 5-million-barrel increments from −25 to +25. Label the common spoke “0 million barrels”.",
+        "Attach exact regional/value labels using leaders into separated gutters. Use teal positive and orange negative, reinforced by signed ticks and direction arrows.",
+        "Bind angles and labels to records. If values exceed the domain, expand its symmetric limits and rescale all angles together. Additional records receive equally spaced rings and a larger canvas.",
+        "Remove letter-spacing throughout SVG generation, then rerender and repeat value/cardinality probes. Include “Net change (million barrels)” and “Synthetic development data”."
+      ],
+      "rationale": "Preserves the previous angular alternative while translating the reference’s curved forms and circular focal points into an instrument. Concentric organization differs substantially from aligned lanes.",
+      "conflicts": [
+        "Equal values have different arc lengths at different radii; only signed angle encodes magnitude.",
+        "Nested rings can suggest hierarchy; explicit regional labels establish independent categories.",
+        "Angular comparison is less precise than aligned position, and no previous rendered image establishes perceptual success."
+      ]
+    }
+  ],
+  "selection_explanation": "Prefer the gantry for comparison accuracy; retain the astrolabe as the distinct rotational branch. Both previous render checks and all internal probes stopped at unsupported SVG letter-spacing. Independent visual reviews observed no output. Route repair to SVG generation first; those failures provide no evidence for replacing the signed encodings or claiming successful validation."
+}

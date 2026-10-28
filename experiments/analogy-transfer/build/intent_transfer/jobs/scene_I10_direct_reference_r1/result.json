@@ -1,0 +1,50 @@
+{
+  "target_id": "server_hierarchy",
+  "title": "Server Organization and Load",
+  "decision": "reconstruct",
+  "task_summary": "Show the seven organizational nodes with their supplied parent relationships and absolute request loads.",
+  "vehicle_name": "server cabinet",
+  "analogy_summary": "Borrow the reference's branching organization to reveal hierarchical levels. Replace its organic fans with server cabinets in a parent-defined tree. The purple load gauge is a new quantitative encoding, not borrowed from the reference.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><polygon points=\"18,10 26,4 88,4 82,10\" fill=\"#485365\" stroke=\"#17202D\" stroke-width=\"1.5\"/><polygon points=\"82,10 88,4 88,84 82,90\" fill=\"#17202D\" stroke=\"#17202D\" stroke-width=\"1.5\"/><rect x=\"25\" y=\"89\" width=\"12\" height=\"6\" rx=\"1\" fill=\"#17202D\"/><rect x=\"65\" y=\"89\" width=\"12\" height=\"6\" rx=\"1\" fill=\"#17202D\"/><rect x=\"18\" y=\"10\" width=\"64\" height=\"80\" rx=\"3\" fill=\"#283344\" stroke=\"#17202D\" stroke-width=\"2\"/><rect x=\"25\" y=\"20\" width=\"31\" height=\"12\" rx=\"2\" fill=\"#465367\" stroke=\"#788497\" stroke-width=\"1\"/><rect x=\"25\" y=\"36\" width=\"31\" height=\"12\" rx=\"2\" fill=\"#465367\" stroke=\"#788497\" stroke-width=\"1\"/><rect x=\"25\" y=\"52\" width=\"31\" height=\"12\" rx=\"2\" fill=\"#465367\" stroke=\"#788497\" stroke-width=\"1\"/><rect x=\"25\" y=\"68\" width=\"31\" height=\"12\" rx=\"2\" fill=\"#465367\" stroke=\"#788497\" stroke-width=\"1\"/><path d=\"M29 24H43 M29 28H43 M29 40H43 M29 44H43 M29 56H43 M29 60H43 M29 72H43 M29 76H43\" fill=\"none\" stroke=\"#17202D\" stroke-width=\"1.5\"/><circle cx=\"50\" cy=\"26\" r=\"1.6\" fill=\"#C7CED8\"/><circle cx=\"50\" cy=\"42\" r=\"1.6\" fill=\"#C7CED8\"/><circle cx=\"50\" cy=\"58\" r=\"1.6\" fill=\"#C7CED8\"/><circle cx=\"50\" cy=\"74\" r=\"1.6\" fill=\"#C7CED8\"/><rect x=\"64\" y=\"20\" width=\"12\" height=\"60\" fill=\"#111925\"/><rect id=\"load_fill\" x=\"64\" y=\"20\" width=\"12\" height=\"60\" fill=\"#B66AF2\"/><rect x=\"63\" y=\"19\" width=\"14\" height=\"62\" rx=\"1\" fill=\"none\" stroke=\"#C7CED8\" stroke-width=\"1\"/><line x1=\"61\" y1=\"80\" x2=\"79\" y2=\"80\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/></g>",
+  "layout": {
+    "kind": "hierarchy",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "parent",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "load",
+      "unit": "requests per second",
+      "component_id": "load_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 60
+    }
+  ],
+  "palette": [
+    "#283344",
+    "#465367",
+    "#C7CED8",
+    "#B66AF2"
+  ],
+  "annotations": [
+    "Edges follow the CSV parent field.",
+    "Purple fill shows load on a shared 0–100 requests per second scale; the bottom white line marks zero.",
+    "Each cabinet represents one record. Cabinet details are decorative.",
+    "Synthetic data."
+  ]
+}

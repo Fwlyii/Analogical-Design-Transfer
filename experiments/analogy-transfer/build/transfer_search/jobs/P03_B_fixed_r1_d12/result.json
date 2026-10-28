@@ -1,0 +1,102 @@
+{
+  "title": "The annual current",
+  "subtitle": "Monthly electricity demand on a clockwise calendar, with two enlarged radial readings.",
+  "carrier": "Nautical survey atlas with monthly buoys and two interior sounding windows.",
+  "family": "Annular seasonal overview with linked interior details.",
+  "description": "Demand moves each buoy outward from a zero shoreline. Two marked calendar sectors connect to unfolded details at twice the radial scale. The calendar route visibly closes across the year boundary.",
+  "background": "#F4F1E8",
+  "art_svg": "<g><circle cx=\"800\" cy=\"550\" r=\"354\" fill=\"#E3EEEA\" stroke=\"#A9BCB7\" stroke-width=\"1.5\"/><circle cx=\"800\" cy=\"550\" r=\"259\" fill=\"#F4F1E8\"/><path d=\"M623 243 A354 354 0 0 1 800 196\" fill=\"none\" stroke=\"#245B64\" stroke-width=\"2\"/><polygon points=\"804,196 791,190 791,202\" fill=\"#245B64\"/><path d=\"M800 895 A345 345 0 0 1 627.5 848.8 M627.5 251.2 A345 345 0 0 1 800 205\" fill=\"none\" stroke=\"#B97B43\" stroke-width=\"5\"/><path d=\"M628 849 C485 805 490 475 630 445 M628 251 C1130 155 1260 545 970 650\" fill=\"none\" stroke=\"#B97B43\" stroke-width=\"1.5\" stroke-dasharray=\"5 6\"/><g fill=\"#B97B43\"><circle cx=\"605\" cy=\"850\" r=\"13\"/><circle cx=\"605\" cy=\"246\" r=\"13\"/></g><g fill=\"#FFFFFF\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\"><text x=\"605\" y=\"855\">A</text><text x=\"605\" y=\"251\">B</text></g><rect x=\"630\" y=\"350\" width=\"340\" height=\"199\" rx=\"24\" fill=\"#FFFCF5\" stroke=\"#A9BCB7\"/><rect x=\"630\" y=\"563\" width=\"340\" height=\"186\" rx=\"24\" fill=\"#FFFCF5\" stroke=\"#A9BCB7\"/><g font-family=\"sans-serif\" fill=\"#23464D\"><text x=\"800\" y=\"373\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\">A · MIDYEAR DETAIL</text><text x=\"800\" y=\"585\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\">B · YEAR JOIN</text><text x=\"95\" y=\"390\" font-size=\"15\" font-weight=\"700\">THE RECURRING ROUTE</text><text x=\"95\" y=\"418\" font-size=\"15\">Each buoy is one month.</text><text x=\"95\" y=\"442\" font-size=\"15\">Follow the current clockwise.</text><text x=\"95\" y=\"466\" font-size=\"15\">The route closes at year end.</text><text x=\"95\" y=\"520\" font-size=\"14\" font-weight=\"700\">SHARED DEMAND SCALE</text><text x=\"95\" y=\"574\" font-size=\"14\">Distance and buoy size</text><text x=\"95\" y=\"595\" font-size=\"14\">both show demand.</text><text x=\"1250\" y=\"420\" font-size=\"15\" font-weight=\"700\">ANNUAL SURVEY</text><text x=\"1250\" y=\"446\" font-size=\"15\">One supplied profile</text><text x=\"1250\" y=\"470\" font-size=\"15\">Year unspecified</text><text x=\"95\" y=\"925\" font-size=\"13\">Synthetic development data</text></g><g fill=\"none\" stroke=\"#B7C7BF\" stroke-width=\"1.5\"><circle cx=\"1370\" cy=\"295\" r=\"52\"/><path d=\"M1370 230 V360 M1305 295 H1435 M1260 735 Q1300 717 1340 735 T1420 735 M1260 752 Q1300 734 1340 752 T1420 752 M1260 769 Q1300 751 1340 769 T1420 769 M110 730 Q150 712 190 730 T270 730 M110 747 Q150 729 190 747 T270 747\"/></g><path d=\"M1370 248 L1383 295 L1370 342 L1357 295 Z\" fill=\"#245B64\"/><path d=\"M1370 295 L1370 342 L1357 295 Z\" fill=\"#D5DFD7\"/></g>",
+  "layers": [
+    {
+      "id": "shared_shoreline",
+      "selector": "all",
+      "x": "800",
+      "y": "550",
+      "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"265\" fill=\"none\" stroke=\"#688B8B\" stroke-width=\"1.5\"/><g font-family=\"sans-serif\" fill=\"#476C70\" text-anchor=\"middle\"><text x=\"0\" y=\"249\" font-size=\"12\">0 GWh · shoreline</text><text x=\"0\" y=\"-155\" font-size=\"12\">2× radial detail · unfolded</text><text x=\"0\" y=\"57\" font-size=\"12\">2× radial detail · unfolded</text></g><text x=\"-705\" y=\"-3\" font-family=\"sans-serif\" font-size=\"21\" fill=\"#245B64\">0–{{max_demand}} GWh</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "annual_buoys",
+      "selector": "all",
+      "x": "800+265*sin(2*pi*(order-1)/12)",
+      "y": "550-265*cos(2*pi*(order-1)/12)",
+      "template_svg": "<g><line x1=\"0\" y1=\"0\" x2=\"{{=60*demand/max(max_demand,0.000001)*sin(2*pi*(order-1)/12)}}\" y2=\"{{=-60*demand/max(max_demand,0.000001)*cos(2*pi*(order-1)/12)}}\" stroke=\"#688B8B\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"0\" r=\"2\" fill=\"#688B8B\"/><circle id=\"annual_demand\" cx=\"{{=60*demand/max(max_demand,0.000001)*sin(2*pi*(order-1)/12)}}\" cy=\"{{=-60*demand/max(max_demand,0.000001)*cos(2*pi*(order-1)/12)}}\" r=\"6\" fill=\"#245B64\"/></g>",
+      "bindings": [
+        {
+          "field": "demand",
+          "second_field": "",
+          "unit": "GWh",
+          "element_id": "annual_demand",
+          "channel": "area",
+          "domain_mode": "auto",
+          "domain_min": 0,
+          "domain_max": 1,
+          "extent": 6,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "calendar_labels",
+      "selector": "all",
+      "x": "800+374*sin(2*pi*(order-1)/12)",
+      "y": "550-374*cos(2*pi*(order-1)/12)",
+      "template_svg": "<g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"0\" y=\"-4\" font-size=\"15\" font-weight=\"700\" fill=\"#23464D\">{{id}}</text><text x=\"0\" y=\"14\" font-size=\"14\" fill=\"#476C70\">{{demand}} GWh</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "midyear_sounding",
+      "selector": "all",
+      "x": "710+180*max(0,min(1,order-7))",
+      "y": "510",
+      "template_svg": "<g><defs><clipPath id=\"midyear_selection\"><rect x=\"-65\" y=\"-140\" width=\"{{=130*max(0,1-min(abs(order-7),abs(order-8)))}}\" height=\"180\"/></clipPath></defs><g clip-path=\"url(#midyear_selection)\"><line x1=\"-28\" y1=\"0\" x2=\"28\" y2=\"0\" stroke=\"#688B8B\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"{{=-120*demand/max(max_demand,0.000001)}}\" stroke=\"#688B8B\" stroke-width=\"2\"/><circle id=\"midyear_demand\" cx=\"0\" cy=\"{{=-120*demand/max(max_demand,0.000001)}}\" r=\"12\" fill=\"#245B64\"/><g font-family=\"sans-serif\" fill=\"#23464D\"><text x=\"-34\" y=\"4\" font-size=\"10\" text-anchor=\"end\">0</text><text x=\"0\" y=\"19\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">{{id}}</text><text x=\"0\" y=\"35\" text-anchor=\"middle\" font-size=\"13\">{{demand}} GWh</text></g></g></g>",
+      "bindings": [
+        {
+          "field": "demand",
+          "second_field": "",
+          "unit": "GWh",
+          "element_id": "midyear_demand",
+          "channel": "area",
+          "domain_mode": "auto",
+          "domain_min": 0,
+          "domain_max": 1,
+          "extent": 12,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "year_join_sounding",
+      "selector": "all",
+      "x": "710+180*max(0,min(1,12-order))",
+      "y": "710",
+      "template_svg": "<g><defs><clipPath id=\"join_selection\"><rect x=\"-65\" y=\"-140\" width=\"{{=130*max(0,1-min(abs(order-12),abs(order-1)))}}\" height=\"180\"/></clipPath></defs><g clip-path=\"url(#join_selection)\"><line x1=\"-28\" y1=\"0\" x2=\"28\" y2=\"0\" stroke=\"#688B8B\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"{{=-120*demand/max(max_demand,0.000001)}}\" stroke=\"#688B8B\" stroke-width=\"2\"/><circle id=\"join_demand\" cx=\"0\" cy=\"{{=-120*demand/max(max_demand,0.000001)}}\" r=\"12\" fill=\"#245B64\"/><g font-family=\"sans-serif\" fill=\"#23464D\"><text x=\"-34\" y=\"4\" font-size=\"10\" text-anchor=\"end\">0</text><text x=\"0\" y=\"19\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">{{id}}</text><text x=\"0\" y=\"35\" text-anchor=\"middle\" font-size=\"13\">{{demand}} GWh</text></g></g></g>",
+      "bindings": [
+        {
+          "field": "demand",
+          "second_field": "",
+          "unit": "GWh",
+          "element_id": "join_demand",
+          "channel": "area",
+          "domain_mode": "auto",
+          "domain_min": 0,
+          "domain_max": 1,
+          "extent": 12,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "Angles use the supplied month index on a twelve-month calendar; missing records leave calendar gaps.",
+    "Nonnegative demand uses a shared adaptive maximum. Overview radial displacement spans 60 pixels; detail displacement spans 120 pixels.",
+    "Buoy area is proportional to demand. Detail buoy radii are twice their overview radii.",
+    "The linked windows unfold months 7–8 and 12–1 onto parallel radial readings; they are not rigid geometric enlargements.",
+    "The year join expresses calendar continuity. No next-year observations or interannual comparisons are implied."
+  ]
+}

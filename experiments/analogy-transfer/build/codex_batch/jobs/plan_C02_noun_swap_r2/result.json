@@ -1,0 +1,96 @@
+{
+  "decision": "transfer",
+  "target_relation": "interval",
+  "vehicle": "Wind-project construction paths terminating in three-blade turbine rotor symbols",
+  "visual_parts": [
+    "Shared calendar axis and a separate construction-start anchor band",
+    "Thin curved paths connecting project starts to completion symbols",
+    "Turbine rotor disks positioned by completion year and construction duration",
+    "Rotor disk areas encoding project capacity",
+    "Project labels, exact MW annotations, and scale legends",
+    "Source attribution footer"
+  ],
+  "retained_relationships": [
+    "Each path begins at its start year and terminates at its end year.",
+    "Completion-symbol height represents end minus start on a logarithmic duration scale.",
+    "Symbol area represents the supplied quantitative magnitude.",
+    "All projects share the same calendar, duration, and area scales."
+  ],
+  "released_elements": [
+    "Poppy petals and remembrance symbolism",
+    "Regional color categories",
+    "Original red, orange, and magenta palette",
+    "Original annotations, explanatory prose, background gradient, and exact composition"
+  ],
+  "conflicts": [
+    "The target provides no regional categories; color remains constant rather than inventing groups.",
+    "Projects share start years at 2020 and 2022. Their anchors must coincide; paths may separate after their anchors.",
+    "A logarithmic duration axis cannot include zero. Start anchors occupy a separate categorical band below the one-year baseline.",
+    "Rotor area represents total project capacity, not physical rotor dimensions. Curved paths represent construction intervals, not turbine towers or graph edges."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "start",
+      "component": "Construction-start anchor",
+      "channel": "horizontal position",
+      "scale": "CalendarLinear: domain 2020–2026; reference baseline 2020; units calendar years",
+      "reason": "Preserves the beginning of every interval."
+    },
+    {
+      "field": "end",
+      "component": "Rotor center",
+      "channel": "horizontal position",
+      "scale": "CalendarLinear: domain 2020–2026; reference baseline 2020; units calendar years",
+      "reason": "Preserves completion dates on the same scale as starts."
+    },
+    {
+      "field": "end - start",
+      "component": "Rotor center",
+      "channel": "vertical position",
+      "scale": "DurationLog2: domain 1–8 years; baseline 1 year; ticks 1, 2, 4, 8",
+      "reason": "Retains the source duration organization; derived durations are 2, 3, 1, 5, 2, and 4 years."
+    },
+    {
+      "field": "values",
+      "component": "Rotor disk",
+      "channel": "area",
+      "scale": "CapacityAreaLinear: A = k × capacity, with one shared positive k; domain 0–150 MW; baseline 0 MW = zero area",
+      "reason": "Transfers the source magnitude encoding to capacity; disk radius follows the square root of capacity."
+    },
+    {
+      "field": "values",
+      "component": "Capacity annotation",
+      "channel": "numeric text",
+      "scale": "CapacityIdentity: exact supplied values in MW; reference baseline 0 MW",
+      "reason": "Supports exact reading alongside area comparison."
+    },
+    {
+      "field": "labels",
+      "component": "Project annotation",
+      "channel": "text identity",
+      "scale": "ProjectNominal: P1–P6; no quantitative baseline",
+      "reason": "Keeps each project identifiable without introducing additional categories."
+    }
+  ],
+  "data_bindings": [
+    {"label": "P1", "value": 45},
+    {"label": "P2", "value": 120},
+    {"label": "P3", "value": 80},
+    {"label": "P4", "value": 150},
+    {"label": "P5", "value": 65},
+    {"label": "P6", "value": 100}
+  ],
+  "topology": [],
+  "intervals": [
+    {"label": "P1", "start": 2020, "end": 2022},
+    {"label": "P2", "start": 2021, "end": 2024},
+    {"label": "P3", "start": 2022, "end": 2023},
+    {"label": "P4", "start": 2020, "end": 2025},
+    {"label": "P5", "start": 2023, "end": 2025},
+    {"label": "P6", "start": 2022, "end": 2026}
+  ],
+  "design_summary": "Retain the source's start-anchor, curved-path, and completion-symbol organization, replacing flowers with turbine rotors. Use a white background, navy symbols, gray paths, and new typography. Title: 风电项目建设区间. Identify the values as synthetic experimental fixtures. Attribute the organizational reference to Poppy Field by Valentina D'Efilippo; Nicolas Pigelet, https://apostrophe.one/case-studies/poppy-field.",
+  "necessary_reconstruction": "No relational reconstruction is needed. Adapt the axis domains and legends, replace the imagery, and omit unsupported regional coding.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh editorial visualization titled 风电项目建设区间 with the subtitle 合成实验数据. Preserve this spatial organization: construction-start anchors share a separate band below the duration plot; thin curved paths terminate in three-blade wind-turbine rotor disks. Use a shared linear calendar x-axis spanning 2020–2026, reference baseline 2020. Position each rotor center at its completion year and its duration on a base-2 logarithmic y-axis spanning 1–8 years, baseline 1 year, ticks 1, 2, 4, 8. The anchor band is categorical and must not be labeled zero duration. Draw exactly these projects: P1, 45 MW, 2020–2022, duration 2 years; P2, 120 MW, 2021–2024, duration 3 years; P3, 80 MW, 2022–2023, duration 1 year; P4, 150 MW, 2020–2025, duration 5 years; P5, 65 MW, 2023–2025, duration 2 years; P6, 100 MW, 2022–2026, duration 4 years. Scale rotor disk area linearly with MW using one common constant and a zero-area baseline at 0 MW; radius therefore scales with square root of MW. Keep rotor centers and start anchors at exact data coordinates. Shared starts remain coincident, with curves separating after their anchors. Use compact rotors and clear adjacent labels containing project ID, exact capacity, and interval. Explain that rotor area denotes project capacity, not physical turbine size, and paths denote construction intervals. Use white space, navy disks, restrained gray curves, new typography, and a compact upper-right legend. Avoid floral forms, regional colors, source prose, the original palette, and the original exact composition. Include a small readable footer: Organizational reference: Poppy Field — Valentina D'Efilippo; Nicolas Pigelet — https://apostrophe.one/case-studies/poppy-field."
+}

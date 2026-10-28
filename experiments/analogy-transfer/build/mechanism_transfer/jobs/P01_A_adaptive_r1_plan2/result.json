@@ -1,0 +1,55 @@
+{
+  "options": [
+    {
+      "source_id": "S01",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Regional oil sample archive",
+      "family": "Aligned horizontal measurement gallery",
+      "composition": "One continuous archive frame contains four equally spaced peer rows ordered North, East, South, West. Each row begins with a fixed-size illustrated sample bottle bearing its regional initial and full name. Horizontal stock bars share one zero line and calibration grid. Place the title above and the scale declaration and synthetic-data note below.",
+      "mapping": [
+        "Connected structure → shared archive frame and calibration grid, expressing common comparison context.",
+        "Distinctive landmarks → sample-bottle badges marked N, E, S, W, with different identification patterns.",
+        "Local association → each badge sits beside exactly one regional bar.",
+        "Adjacent semantic anchors → full region name and exact stock value; badges identify records without asserting regional infrastructure."
+      ],
+      "encoding_plan": [
+        "Declare a linear scale of 0–100 million barrels; 100 is a plotting bound, not capacity.",
+        "Use a 400 px measurement width. Every bar begins at the same zero; length = 4 × stock px.",
+        "Lengths: North 96 px, East 232 px, South 316 px, West 172 px. Use equal 18 px bar heights and ticks every 10 million barrels.",
+        "Print direct labels: North 24.0, East 58.0, South 79.0, West 43.0 million barrels. Badge size, pattern, color, and row spacing encode no quantity.",
+        "Remove unsupported letter-spacing from SVG styling; use ordinary text anchors and explicit coordinates. Bind bars and labels to records rather than hardcoded drawing values.",
+        "After rendering, repeat value-change and cardinality probes: changed values must update lengths and labels; added or removed records must update rows and badges together. Expand scene height for additional rows. Flag values outside the declared domain."
+      ],
+      "rationale": "Retains the aligned comparison strategy from P01_A_adaptive_r1_d11. Its render and both probes failed on unsupported letter-spacing, so the supported repair is renderer styling. The archive is a new thematic carrier; its visual success remains unverified.",
+      "conflicts": []
+    },
+    {
+      "source_id": "S01",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Rotary oil sample catalog",
+      "family": "Concentric angular measurement lanes",
+      "composition": "A single rotary catalog contains four concentric 270-degree measurement lanes sharing a top zero spoke. Lanes proceed clockwise, leaving the upper-left quadrant open. Four sample-vial badges and full regional value labels sit left of their respective lane starts, connected by short horizontal leaders. Shared calibration spokes unify the scene. Include the scale declaration, reading instruction, and synthetic-data footer.",
+      "mapping": [
+        "Connected structure → common dial frame and calibration spokes.",
+        "Distinctive landmarks → fixed-size sample-vial badges with N, E, S, W and distinct identification patterns.",
+        "Local association → each badge connects to exactly one lane at its zero position.",
+        "Adjacent semantic anchors → full region names and exact values; lane radius identifies a peer category without encoding hierarchy."
+      ],
+      "encoding_plan": [
+        "Declare one angular scale: 0–100 million barrels maps to 0–270 degrees clockwise from the top. The upper bound is not capacity.",
+        "Use radii North 160 px, East 135 px, South 110 px, West 85 px. Draw equal 6 px stock arcs and identical endpoint markers.",
+        "Endpoint offsets from zero: North 64.8 degrees, East 156.6 degrees, South 213.3 degrees, West 116.1 degrees. Formula: angle = 2.7 × stock degrees.",
+        "Draw shared spokes every 27 degrees, labeled every 10 million barrels. State: 'Read endpoint angle against spokes; radius and arc length do not encode stock.'",
+        "Print North 24.0, East 58.0, South 79.0, West 43.0 million barrels beside their badges.",
+        "Remove unsupported letter-spacing. Generate angles, labels, lanes, and badge associations from records. Repeat rendering and both probes; cardinality changes must regenerate lane spacing and leaders without overlap. Flag values outside the declared domain."
+      ],
+      "rationale": "Retains the angular comparison strategy from P01_A_adaptive_r1_d12 while introducing a rotary catalog carrier. The observed failure and both blocked probes justify the same styling repair. Angular reading remains a design limitation, not an observed render defect.",
+      "conflicts": [
+        "Different radii produce different physical arc lengths; comparison must use endpoint angle. Perceptual readability remains unverified."
+      ]
+    }
+  ],
+  "selection_explanation": "Both branches propose M2 because landmark anchoring supports flat regional records. M1 requires hierarchy absent from the target. The branches differ structurally: aligned rows versus concentric angular lanes. Both previous independent visual reviews reported no rendered image, and all internal probes encountered the same styling failure; none established visual success or data responsiveness. Repair rendering first, then assess the proposed transfers. Prefer the aligned branch for direct stock comparison."
+}

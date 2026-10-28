@@ -1,0 +1,71 @@
+{
+  "target_id": "server_hierarchy",
+  "title": "Server hierarchy and load",
+  "decision": "reconstruct",
+  "task_summary": "Show seven nodes and exactly the supplied parent-child links. Encode load in requests per second with recognizable server cabinets. No sibling sequence is supplied.",
+  "vehicle_name": "server cabinet",
+  "analogy_summary": "Preserve connected nesting through R1. The minimum reconstruction replaces ordered fans with a hierarchy of server cabinets and adds a zero-based load meter. Essential rules R2 and R3 are released: this is partial borrowing/new design, not a full transfer. The source establishes no quantitative width encoding.",
+  "preserved_rule_ids": ["R1"],
+  "released_rule_ids": ["R2", "R3", "R4"],
+  "alignment": [
+    {
+      "source_rule_id": "R1",
+      "target_role": "Explicit organizational membership",
+      "realization": "The hierarchy layout uses parent references to connect each child to its actual parent cabinet. Sibling edges meet at their shared parent, repeating across both branching levels."
+    },
+    {
+      "source_rule_id": "R2",
+      "target_role": "Sibling traversal",
+      "realization": "Released. No sequence field exists; order_field remains empty, with no clockwise traversal or directional arcs."
+    },
+    {
+      "source_rule_id": "R3",
+      "target_role": "Hierarchy-level identification",
+      "realization": "Released. No level field or derived-depth color binding is available. Cabinets use uniform colors; parent edges and node labels identify organization."
+    },
+    {
+      "source_rule_id": "R4",
+      "target_role": "Local subordinate detail",
+      "realization": "Released. Each branching node has only two children, so dense fans are unnecessary. Fixed server bays depict the carrier and do not represent subordinate records."
+    }
+  ],
+  "conflicts": [
+    "R2 requires meaningful supplied sibling order; imposing clockwise order would invent semantics.",
+    "R3 requires consistent level colors and a matching legend; the available fields and bindings do not directly provide that mechanism.",
+    "R4's fine local fans are unsupported by this sparse hierarchy and are omitted.",
+    "Meter width is a new quantitative encoding, not a numerical rule inferred from the reference."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect x=\"23\" y=\"90\" width=\"12\" height=\"6\" rx=\"1\" fill=\"#172B4D\"/><rect x=\"65\" y=\"90\" width=\"12\" height=\"6\" rx=\"1\" fill=\"#172B4D\"/><rect x=\"18\" y=\"5\" width=\"64\" height=\"87\" rx=\"4\" fill=\"#E8F0F7\"/><rect x=\"23\" y=\"11\" width=\"54\" height=\"75\" rx=\"2\" fill=\"#FFFFFF\"/><rect x=\"28\" y=\"17\" width=\"44\" height=\"14\" rx=\"2\" fill=\"#172B4D\"/><rect x=\"28\" y=\"36\" width=\"44\" height=\"14\" rx=\"2\" fill=\"#172B4D\"/><rect x=\"28\" y=\"55\" width=\"44\" height=\"14\" rx=\"2\" fill=\"#172B4D\"/><path d=\"M33 22H51M33 26H51M33 41H51M33 45H51M33 60H51M33 64H51\" fill=\"none\" stroke=\"#A8BED1\" stroke-width=\"1.5\"/><circle cx=\"64\" cy=\"24\" r=\"2\" fill=\"#A8BED1\"/><circle cx=\"64\" cy=\"43\" r=\"2\" fill=\"#A8BED1\"/><circle cx=\"64\" cy=\"62\" r=\"2\" fill=\"#A8BED1\"/><rect x=\"28\" y=\"76\" width=\"44\" height=\"6\" fill=\"#D7E2EC\"/><rect id=\"load-meter\" x=\"28\" y=\"76\" width=\"44\" height=\"6\" fill=\"#F97316\"/><rect x=\"28\" y=\"76\" width=\"44\" height=\"6\" fill=\"none\" stroke=\"#172B4D\" stroke-width=\"1\"/><line x1=\"28\" y1=\"74\" x2=\"28\" y2=\"84\" stroke=\"#172B4D\" stroke-width=\"1.5\"/><rect x=\"23\" y=\"11\" width=\"54\" height=\"75\" rx=\"2\" fill=\"none\" stroke=\"#172B4D\" stroke-width=\"1\"/><line x1=\"79\" y1=\"42\" x2=\"79\" y2=\"54\" stroke=\"#172B4D\" stroke-width=\"2\"/><rect x=\"18\" y=\"5\" width=\"64\" height=\"87\" rx=\"4\" fill=\"none\" stroke=\"#172B4D\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "hierarchy",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "parent",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "load",
+      "unit": "requests per second",
+      "component_id": "load-meter",
+      "channel": "width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 44
+    }
+  ],
+  "palette": ["#172B4D", "#E8F0F7", "#F97316"],
+  "annotations": [
+    "Orange meter: load, 0–100 requests per second; left tick = zero.",
+    "Edges show supplied parent membership. Sibling placement carries no sequence.",
+    "Cabinet size, bays and lights are decorative; colors do not encode hierarchy level.",
+    "Partial borrowing/new design: R1 preserved; R2–R4 released."
+  ]
+}

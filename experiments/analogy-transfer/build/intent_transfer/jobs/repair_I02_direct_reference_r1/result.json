@@ -1,0 +1,50 @@
+{
+  "target_id": "oil_hierarchy",
+  "title": "Oil stocks across the supply hierarchy",
+  "decision": "reject",
+  "task_summary": "Preserve stock comparisons and actual parent–child relationships, restore explanations, and resolve connectors crossing parent labels.",
+  "vehicle_name": "oil barrel",
+  "analogy_summary": "Retains the supplied branching organization and common bottom-anchored fill scale, with a fresh barrel drawing and palette. Outgoing branches identify aggregate parents. Borrowing is conceptual; exact similarity to OneZoom remains unverified.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [
+    "The hierarchy layout exposes no connector waypoints or label-position controls. Changing local barrel geometry cannot reroute North→N1 and South→S2 around their parent labels."
+  ],
+  "rejection_reason": "The complete repair is unsupported by this scene grammar. The explanations are restored in the first two annotations below, but fixing connector crossings requires renderer support for label avoidance or edge routing.",
+  "glyph_svg": "<g><path d=\"M18 16 L18 86 C18 98 82 98 82 86 L82 16 Z\" fill=\"#E8EEF2\"/><rect x=\"29\" y=\"34\" width=\"42\" height=\"41\" fill=\"#FFFFFF\"/><rect id=\"stock_fill\" x=\"29\" y=\"34\" width=\"42\" height=\"41\" fill=\"#168A91\"/><rect x=\"29\" y=\"34\" width=\"42\" height=\"41\" fill=\"none\" stroke=\"#243B53\" stroke-width=\"1.5\"/><path d=\"M18 16 L18 86 C18 98 82 98 82 86 L82 16\" fill=\"none\" stroke=\"#243B53\" stroke-width=\"2.5\"/><ellipse cx=\"50\" cy=\"16\" rx=\"32\" ry=\"9\" fill=\"#CEDBE4\" stroke=\"#243B53\" stroke-width=\"2.5\"/><ellipse cx=\"64\" cy=\"14\" rx=\"4.5\" ry=\"2.5\" fill=\"#243B53\"/><path d=\"M18 25 C34 32 66 32 82 25\" fill=\"none\" stroke=\"#243B53\" stroke-width=\"2.5\"/><path d=\"M18 77 C34 83 66 83 82 77\" fill=\"none\" stroke=\"#243B53\" stroke-width=\"2.5\"/><path d=\"M50 83 C48 86 45 88 45 90 C45 95 55 95 55 90 C55 88 52 86 50 83 Z\" fill=\"#243B53\"/><line x1=\"27\" y1=\"75\" x2=\"73\" y2=\"75\" stroke=\"#243B53\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "hierarchy",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "parent",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "stock_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 150,
+      "range_min": 0,
+      "range_max": 41
+    }
+  ],
+  "palette": [
+    "#168A91",
+    "#243B53",
+    "#E8EEF2",
+    "#CEDBE4"
+  ],
+  "annotations": [
+    "Fills rise from each window’s bottom on a shared 0–150 million barrels scale. Outlines do not show capacity. Parent stock includes descendants; do not sum levels.",
+    "Synthetic data; edges follow parent. Aggregate parents: Total, North, South. Leaves: N1, N2, S1, S2."
+  ]
+}

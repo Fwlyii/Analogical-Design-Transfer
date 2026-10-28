@@ -1,0 +1,193 @@
+{
+  "created_at": "2026-10-27T14:56:33+08:00",
+  "version": "mechanism-transfer-development-1",
+  "cases": [
+    [
+      "P01",
+      "onezoom",
+      "oil_stock",
+      "partial / hierarchy-to-flat"
+    ],
+    [
+      "P02",
+      "onezoom",
+      "signed_changes",
+      "incompatible / hierarchy-to-signed"
+    ],
+    [
+      "P03",
+      "foodrhythm",
+      "monthly_demand",
+      "compatible / cyclic"
+    ],
+    [
+      "P04",
+      "filmflowers",
+      "battery_profiles",
+      "compatible / multivariate"
+    ],
+    [
+      "P05",
+      "poppy",
+      "wind_projects",
+      "compatible / intervals"
+    ],
+    [
+      "P06",
+      "writing",
+      "server_hierarchy",
+      "compatible / hierarchy"
+    ]
+  ],
+  "sources": {
+    "S01": {
+      "id": "onezoom",
+      "title": "OneZoom Tree of Life",
+      "creator": "OneZoom; Yan Wong; James Rosindell and contributors",
+      "url": "https://www.onezoom.org/",
+      "kind": "hierarchy",
+      "vehicle": "tree",
+      "basis": "Downloaded official spiral tree screenshot and author introduction show leaves as species and branches from common ancestors. Pilot retains explicit parent-child edges, not the fractal geometry.",
+      "invariant": "entities are connected by explicit parent-child relationships",
+      "release": "biological species, fractal branch geometry, original interface",
+      "manual_card": true,
+      "image_url": "https://www.onezoom.org/OZtree/static/images/Screenshots/Life_spiral_IUCN.jpg",
+      "visual_review": "assistant inspected downloaded project image or screenshot; relation abstraction reviewed, no independent expert annotation",
+      "page_downloaded": true,
+      "image_downloaded": true,
+      "page_sha256": "841ba9b2f5d70cc0b51c01cfdb2f38fb5fc0de747be72aa73c6bb765f07b2ca0",
+      "local_image": "assets/references/onezoom.jpg",
+      "retrieved_image_url": "https://www.onezoom.org/OZtree/static/images/Screenshots/Life_spiral_IUCN.jpg",
+      "image_sha256": "4ce14efed98ddf31aec1fe233633f560a2a45277a6186644487a17e165ac7945",
+      "status": "retrieved_visual_reviewed"
+    },
+    "S02": {
+      "id": "filmflowers",
+      "title": "Film Flowers",
+      "creator": "Shirley Wu",
+      "url": "https://sxywu.com/filmflowers/",
+      "kind": "multivariate",
+      "vehicle": "flower",
+      "basis": "Visible legend: petal shape represents content rating, colour represents genre, petal number represents IMDb votes, and flower size represents IMDb rating. Pilot abstracts multiple attributes per record without reconstructing those exact encodings.",
+      "invariant": "one entity has several separately encoded attributes",
+      "release": "flower silhouette, petal geometry, original palette and arrangement",
+      "manual_card": true,
+      "visual_review": "assistant inspected downloaded project image or screenshot; relation abstraction reviewed, no independent expert annotation",
+      "page_downloaded": true,
+      "image_downloaded": true,
+      "page_sha256": "2c14c2cc691a6893ff1d3d06181359a3e3a91f5273764540f53562e100ea70c6",
+      "local_image": "assets/references/filmflowers.png",
+      "retrieved_image_url": "https://sxywu.com/filmflowers/",
+      "capture": "browser screenshot; full source credits retained",
+      "image_sha256": "557bef8f284c91a4428ca334952c308d9b025d19584d4681514d2b355ec315c4",
+      "status": "retrieved_visual_reviewed"
+    },
+    "S03": {
+      "id": "foodrhythm",
+      "title": "The Rhythm of Food",
+      "creator": "Moritz Stefaner; Google News Lab",
+      "url": "https://rhythm-of-food.net/",
+      "kind": "cyclic",
+      "vehicle": "radial_calendar",
+      "basis": "Downloaded annotated chart: angular position is calendar time, radius is search interest, colour is year. Pilot preserves periodic ordering and comparable magnitude but redesigns the visual channels.",
+      "invariant": "periodic ordered observations with comparable magnitudes",
+      "release": "food labels, particular radial composition, colours",
+      "manual_card": true,
+      "image_url": "https://rhythm-of-food.net/apricot-highlight-251966.png",
+      "visual_review": "assistant inspected downloaded project image or screenshot; relation abstraction reviewed, no independent expert annotation",
+      "page_downloaded": true,
+      "image_downloaded": true,
+      "page_sha256": "212dfe2fd22593983cc5d10b3a014652a8a8c1d43d5069d0a87fe8ba53836c2c",
+      "local_image": "assets/references/foodrhythm.png",
+      "retrieved_image_url": "https://rhythm-of-food.net/apricot-highlight-251966.png",
+      "image_sha256": "3cbc935f0bc3463598faa37bc748cd7c3e30f2976f751b93fc8ec4daea268745",
+      "status": "retrieved_visual_reviewed"
+    },
+    "S04": {
+      "id": "poppy",
+      "title": "Poppy Field",
+      "creator": "Valentina D'Efilippo; Nicolas Pigelet",
+      "url": "https://apostrophe.one/case-studies/poppy-field",
+      "image_url": "https://poppyfield.org/img/PoppyField.jpg",
+      "kind": "interval",
+      "vehicle": "flower",
+      "basis": "Author case study: stem encodes duration, bloom encodes deaths, colour encodes region. This card preserves interval and magnitude relationships, not the remembrance symbolism.",
+      "invariant": "event has start, duration and magnitude",
+      "release": "poppy silhouette, memorial symbolism, exact layout, colour palette",
+      "manual_card": true,
+      "visual_review": "assistant inspected downloaded project image or screenshot; relation abstraction reviewed, no independent expert annotation",
+      "page_downloaded": true,
+      "image_downloaded": true,
+      "page_sha256": "448f401963a1d0464497ff6b89eeed1edd2c33e2b0573c62cbf72407e140854c",
+      "local_image": "assets/references/poppy.jpg",
+      "retrieved_image_url": "https://poppyfield.org/img/PoppyField.jpg",
+      "image_sha256": "2c13d49f11e6f791f22d39467da4a2dcbfb4821bc4d03b61902647666b1cbd77",
+      "status": "retrieved_visual_reviewed"
+    },
+    "S05": {
+      "id": "writing",
+      "title": "Writing Without Words",
+      "creator": "Stefanie Posavec",
+      "url": "https://www.stefanieposavec.com/archive/writing-without-words",
+      "image_url": "https://images.squarespace-cdn.com/content/v1/51d3c4b3e4b0276725be466e/1391459898339-VRQFZF676DXW7OBF5DT5/literary-organism-book_2.jpg",
+      "selection_reason": "Visible legend and branching structure support analysis of literary hierarchy; fresh synthetic server-hierarchy target.",
+      "local_image": "assets/intent-references/writing.webp",
+      "image_sha256": "1966b609a09f0fc5a6fdd72712f06b055cb2256a5c0d869921df39aff397a135",
+      "page_sha256": "2299ae0183f27ed2bd3c2a4717fc8178a0caa6dda253d9ad40fcb085899ed9b1",
+      "retrieved_at": "2026-10-24T05:29:11.880099+00:00",
+      "status": "retrieved_visual_reviewed",
+      "visual_review": "Assistant inspected chapter structure book spread and word/sentence/paragraph/chapter/part legend."
+    },
+    "S06": {
+      "id": "stripes",
+      "title": "Warming Stripes",
+      "creator": "Ed Hawkins; University of Reading",
+      "url": "https://showyourstripes.info/",
+      "image_url": "https://showyourstripes.info/stripes/GLOBE---1850-2025-MO.png",
+      "selection_reason": "Strong ordered scalar encoding; use NASA annual anomalies with explicit baseline and a new thermometer carrier.",
+      "status": "retrieved_visual_reviewed",
+      "local_image": "assets/intent-references/stripes.png",
+      "image_sha256": "dbd7a2765b1f0caef192887d9eabb3bebc2579811ae414a87c92ace606a86bfb",
+      "visual_review": "Assistant inspected left-to-right blue-to-red ordered stripes. Image alone lacks numeric labels; author documentation is required for scale and baseline."
+    }
+  },
+  "conditions": {
+    "A_direct": "指定参考：直接设计",
+    "A_fixed": "指定参考：固定机制",
+    "A_adaptive": "指定参考：机制反馈",
+    "A_data": "无参考：数据优先",
+    "B_fixed": "检索：固定首选机制",
+    "B_feedback": "检索：试设计反馈重排"
+  },
+  "repetitions": 2,
+  "candidates_per_unit": 4,
+  "rounds": 2,
+  "beam_width": 2,
+  "archive_limit": 3,
+  "scope": "Development pilot of both entrances; not the complete formal human study or reproduction of published baselines",
+  "model": {
+    "model": "gpt-6-astra",
+    "model_reasoning_effort": "xhigh",
+    "cli_version": "codex-cli 0.164.0"
+  },
+  "budget": "11 inference jobs per successful unit, plus cached source extraction and retrieval. Equal call/candidate counts, NOT equal measured token cost; actual usage reported separately.",
+  "generation": "Free scene SVG art + declarative data layers; original image only in A_direct generator. No image API or raster diffusion baseline.",
+  "selection": "Pareto sorting of execution/readability/aesthetics/task-fit/mechanism match; preserve up to three declared composition families. Model family labels require human validation.",
+  "feedback": "Adaptive A may change between source hypotheses; adaptive B may change source and hypothesis from top-three ranked mechanisms. Fixed conditions retain chosen hypothesis. All conditions get two rounds.",
+  "review": "Separate same-model calls see actual rendered image, target data and unlabeled mechanism choices; no generator rationale or condition title. Final source comparison sees source and final images.",
+  "robustness": "Internal probes inform round two; distinct heldout value/cardinality changes are rendered only after selection and never fed back.",
+  "data": "Six synthetic development datasets reused from old experiment; no independent heldout authors or human ratings. Source cards are new, target-free, provisional interpretations.",
+  "independent_human_evaluation": "pending user/expert review; no fabricated human score",
+  "stopping": {
+    "max_hours": 24.0,
+    "call_cap": 960,
+    "per_call_seconds": 720,
+    "attempts_per_job_per_launch": 2
+  },
+  "implementation_limits": [
+    "Two-round constrained beam, not arbitrary-depth optimization",
+    "No dedicated embedding model: LLM joint semantic/structural retrieval over six cards",
+    "Geometry checks do not establish complete data semantics, legibility or copyright status",
+    "No multi-source recombination or learned continual memory"
+  ]
+}

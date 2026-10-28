@@ -1,0 +1,75 @@
+{
+  "title": "The rotunda of change",
+  "subtitle": "Net change in million barrels · outward means increase, inward means decrease",
+  "carrier": "Museum rotunda wayfinding dial",
+  "family": "Radial signed displacement with entrance readouts",
+  "description": "Illustrated museum entrances surround a shared zero ring. Each region has a zero anchor, a midpoint bead, and a labeled endpoint whose radial displacement encodes change. Entrance signs repeat the measurement on compact horizontal signed scales.",
+  "background": "#F5F1E8",
+  "art_svg": "<g font-family=\"sans-serif\"><path d=\"M620 150H980V280L1070 420H1450V680H1070L980 820V950H620V820L530 680H150V420H530L620 280Z\" fill=\"#EAE4D7\" stroke=\"#CFC6B5\" stroke-width=\"2\"/><path d=\"M645 166H955V290L1052 440H1430V660H1052L955 810V932H645V810L548 660H170V440H548L645 290Z\" fill=\"#FBF8F1\" stroke=\"#DDD5C7\" stroke-width=\"1.5\"/><path d=\"M650 278L710 260H890L950 278M1068 450L1090 490V610L1068 650M950 822L890 840H710L650 822M532 650L510 610V490L532 450\" fill=\"none\" stroke=\"#D4CABB\" stroke-width=\"2\"/><path d=\"M648 263L800 155L952 263M657 265H943\" fill=\"none\" stroke=\"#A89880\" stroke-width=\"3\"/><rect x=\"628\" y=\"177\" width=\"17\" height=\"78\" rx=\"3\" fill=\"#D6C8B2\"/><rect x=\"955\" y=\"177\" width=\"17\" height=\"78\" rx=\"3\" fill=\"#D6C8B2\"/><path d=\"M623 177H650M623 255H650M950 177H977M950 255H977\" stroke=\"#A89880\" stroke-width=\"3\"/><path d=\"M1394 594V512C1394 481 1432 481 1432 512V594\" fill=\"none\" stroke=\"#B5A58D\" stroke-width=\"3\"/><path d=\"M1399 594H1427M1407 578H1419L1423 549Q1413 538 1403 549ZM1402 545H1424M1410 538H1416\" fill=\"#C0AD92\" stroke=\"#A08D72\" stroke-width=\"1.5\"/><path d=\"M179 599H215V582H185V565H215V548H191V531H215V514H197V497H215\" fill=\"none\" stroke=\"#B2A086\" stroke-width=\"3\"/><path d=\"M177 489L215 466V606M177 489V606\" fill=\"none\" stroke=\"#D0C2AC\" stroke-width=\"2\"/><rect x=\"649\" y=\"920\" width=\"30\" height=\"9\" fill=\"#A6957E\"/><path d=\"M655 918L663 880L675 905Z\" fill=\"#B76642\"/><ellipse cx=\"666\" cy=\"872\" rx=\"10\" ry=\"13\" fill=\"none\" stroke=\"#B76642\" stroke-width=\"4\"/><rect x=\"924\" y=\"920\" width=\"29\" height=\"9\" fill=\"#A6957E\"/><path d=\"M930 917V878Q950 865 946 894Q943 906 930 917Z\" fill=\"none\" stroke=\"#758A82\" stroke-width=\"5\"/><text x=\"80\" y=\"190\" font-size=\"15\" font-weight=\"700\" fill=\"#7D6952\">MUSEUM OF CHANGE</text><text x=\"80\" y=\"226\" font-size=\"25\" font-weight=\"600\" fill=\"#243E40\">One shared reference.</text><text x=\"80\" y=\"257\" font-size=\"17\" fill=\"#64716A\">Four entrances to the same dial.</text><path d=\"M80 280H340\" stroke=\"#C7BCAB\" stroke-width=\"1.5\"/><text x=\"1190\" y=\"187\" font-size=\"14\" font-weight=\"700\" fill=\"#7D6952\">READ THE ROTUNDA</text><text x=\"1190\" y=\"222\" font-size=\"20\" fill=\"#243E40\">Outward + increase</text><text x=\"1190\" y=\"254\" font-size=\"20\" fill=\"#243E40\">Inward − decrease</text><text x=\"1190\" y=\"287\" font-size=\"15\" fill=\"#64716A\">Measure from the zero ring.</text><text x=\"80\" y=\"849\" font-size=\"22\" font-weight=\"600\" fill=\"#243E40\">Net change</text><text x=\"80\" y=\"879\" font-size=\"18\" fill=\"#64716A\">million barrels</text><text x=\"80\" y=\"925\" font-size=\"14\" fill=\"#7D6952\">Synthetic development data</text><text x=\"1190\" y=\"849\" font-size=\"14\" font-weight=\"700\" fill=\"#7D6952\">ENTRANCE READOUTS</text><text x=\"1190\" y=\"881\" font-size=\"18\" fill=\"#243E40\">Left − / zero / right +</text><text x=\"1190\" y=\"910\" font-size=\"15\" fill=\"#64716A\">Same values, same shared scale.</text></g>",
+  "layers": [
+    {
+      "id": "rotunda_reference",
+      "selector": "all",
+      "x": "800",
+      "y": "550",
+      "template_svg": "<g font-family=\"sans-serif\"><circle cx=\"0\" cy=\"0\" r=\"270\" fill=\"none\" stroke=\"#DDD5C7\" stroke-width=\"1.5\"/><circle cx=\"0\" cy=\"0\" r=\"220\" fill=\"none\" stroke=\"#E5DED2\" stroke-width=\"1\"/><circle cx=\"0\" cy=\"0\" r=\"120\" fill=\"none\" stroke=\"#E5DED2\" stroke-width=\"1\"/><circle cx=\"0\" cy=\"0\" r=\"70\" fill=\"none\" stroke=\"#DDD5C7\" stroke-width=\"1.5\"/><circle cx=\"0\" cy=\"0\" r=\"170\" fill=\"none\" stroke=\"#284B4E\" stroke-width=\"3\"/><rect x=\"126\" y=\"-126\" width=\"29\" height=\"29\" rx=\"6\" fill=\"#FBF8F1\"/><text x=\"140\" y=\"-104\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"700\" fill=\"#284B4E\">0</text><text x=\"168\" y=\"-108\" font-size=\"13\" font-weight=\"700\" fill=\"#284B4E\">ZERO RING</text><circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"#C5BAA8\"/><path d=\"M-10 0H-6M6 0H10M0-10V-6M0 6V10\" stroke=\"#C5BAA8\" stroke-width=\"1.5\"/></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "entrance_signs",
+      "selector": "all",
+      "x": "800+450*sin(2*pi*i/n)-130",
+      "y": "550-350*cos(2*pi*i/n)-43",
+      "template_svg": "<g font-family=\"sans-serif\"><rect x=\"0\" y=\"0\" width=\"260\" height=\"86\" rx=\"9\" fill=\"#FFFDF8\" stroke=\"#B9AD99\" stroke-width=\"1.5\"/><path d=\"M13 36H247\" stroke=\"#E8E1D5\" stroke-width=\"1\"/><text x=\"18\" y=\"26\" font-size=\"20\" font-weight=\"700\" fill=\"#243E40\">{{id}}</text><text x=\"242\" y=\"26\" text-anchor=\"end\" font-size=\"20\" font-weight=\"700\" fill=\"#A65434\">{{change}}</text><line x1=\"30\" y1=\"58\" x2=\"230\" y2=\"58\" stroke=\"#DED6C9\" stroke-width=\"2\"/><rect id=\"entrance_change\" x=\"130\" y=\"54\" width=\"0\" height=\"8\" rx=\"2\" fill=\"#B76642\"/><line x1=\"130\" y1=\"44\" x2=\"130\" y2=\"70\" stroke=\"#284B4E\" stroke-width=\"2\"/><text x=\"16\" y=\"63\" text-anchor=\"middle\" font-size=\"17\" fill=\"#64716A\">−</text><text x=\"244\" y=\"63\" text-anchor=\"middle\" font-size=\"17\" fill=\"#64716A\">+</text><text x=\"130\" y=\"81\" text-anchor=\"middle\" font-size=\"11\" fill=\"#284B4E\">0</text></g>",
+      "bindings": [
+        {
+          "field": "change",
+          "second_field": "",
+          "unit": "million barrels",
+          "element_id": "entrance_change",
+          "channel": "signed_width",
+          "domain_mode": "auto",
+          "domain_min": 0,
+          "domain_max": 1,
+          "extent": 100,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "spoke_origins",
+      "selector": "all",
+      "x": "800+170*sin(2*pi*i/n)",
+      "y": "550-170*cos(2*pi*i/n)",
+      "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"6\" fill=\"#FBF8F1\" stroke=\"#284B4E\" stroke-width=\"2.5\"/></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "displacement_midpoints",
+      "selector": "all",
+      "x": "800+(170+50*change/max(1,max(abs(min_change),abs(max_change))))*sin(2*pi*i/n)",
+      "y": "550-(170+50*change/max(1,max(abs(min_change),abs(max_change))))*cos(2*pi*i/n)",
+      "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"2.5\" fill=\"#B76642\"/></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "radial_endpoints",
+      "selector": "all",
+      "x": "800+(170+100*change/max(1,max(abs(min_change),abs(max_change))))*sin(2*pi*i/n)",
+      "y": "550-(170+100*change/max(1,max(abs(min_change),abs(max_change))))*cos(2*pi*i/n)",
+      "template_svg": "<g font-family=\"sans-serif\"><circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#B76642\" stroke=\"#FFFDF8\" stroke-width=\"2\"/><text x=\"16\" y=\"-13\" font-size=\"17\" font-weight=\"600\" fill=\"#243E40\">{{id}} · {{change}}</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "Radial positions use a shared symmetric scale: radius = 170 + 100 × change / max(1, maximum absolute change). Negative values move inward without crossing the center.",
+    "Unrotated signed-width bindings provide an executable measurement for every record. Radial displacement uses endpoint and midpoint positions instead of rotated bound rectangles.",
+    "Reference rings and illustrated architecture remain constant-size. Cardinal placement organizes categories without implying geographic distance or flow.",
+    "Record positions redistribute evenly when cardinality changes; dense collections may crowd entrance labels. Rendering and probes were not executed."
+  ]
+}

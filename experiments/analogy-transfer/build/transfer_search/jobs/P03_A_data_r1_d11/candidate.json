@@ -1,0 +1,378 @@
+{
+  "id": "P03_A_data_r1_d11",
+  "option": {
+    "source_id": "none",
+    "mechanism_id": "none",
+    "decision": "data_first",
+    "carrier": "Annual lantern carousel",
+    "family": "Polar cyclic lollipop chart",
+    "composition": "A circular carousel holds twelve equally spaced lantern masts. M01 sits at the top; months proceed clockwise. A closed inner track establishes annual continuity. Demand guides surround the track, with month and value labels outside. Center text reads Monthly demand; footer reads Synthetic development data.",
+    "mapping": [
+      "Each lantern mast represents one month.",
+      "Clockwise position represents month order.",
+      "Mast length represents demand in GWh.",
+      "The closed track connects M12 to M01 semantically."
+    ],
+    "encoding_plan": [
+      "For month m, angle is -90 + 30(m-1) degrees in screen coordinates.",
+      "All masts start at radius 60 px; tip radius is 60 + 2 × demand px.",
+      "Draw labeled demand guides at 0, 20, 40, 60, 80 and 100 GWh using the same radial scale.",
+      "Use identical 4 px lantern markers and one color; size and brightness carry no values.",
+      "Place labels at radius 290 px: M01 38, M02 42, M03 55, M04 63, M05 72, M06 81, M07 88, M08 85, M09 69, M10 54, M11 45, M12 40 GWh.",
+      "Add clockwise direction arrows on the inner track, including across the M12–M01 boundary."
+    ],
+    "rationale": "The closed organization makes annual recurrence immediate; outward lengths reveal the rise toward M07 and subsequent decline.",
+    "conflicts": [
+      "Comparing lengths across different angles is less precise than comparing positions on a shared vertical axis; exact labels support comparison."
+    ]
+  },
+  "scene": {
+    "title": "A year of demand",
+    "subtitle": "Monthly electricity demand · Follow the year clockwise · GWh",
+    "carrier": "Annual lantern carousel",
+    "family": "Polar cyclic lollipop chart",
+    "description": "Lantern masts extend from a closed annual track. Their outward lengths show demand; small bars beneath exact labels support comparison on a shared horizontal scale.",
+    "background": "#F6F2E9",
+    "art_svg": "<g font-family=\"sans-serif\"><path d=\"M 75 178 H 310 M 1270 178 H 1490\" stroke=\"#CFC6B5\" stroke-width=\"1\"/><text x=\"75\" y=\"205\" font-size=\"12\" letter-spacing=\"2\" fill=\"#776B59\">THE ANNUAL CAROUSEL</text><text x=\"75\" y=\"428\" font-size=\"32\" fill=\"#263F3D\">Demand</text><text x=\"75\" y=\"468\" font-size=\"32\" fill=\"#263F3D\">comes around.</text><text x=\"75\" y=\"508\" font-size=\"15\" fill=\"#776B59\">A continuous journey</text><text x=\"75\" y=\"532\" font-size=\"15\" fill=\"#776B59\">through the months.</text><circle cx=\"800\" cy=\"530\" r=\"60\" fill=\"#E8DFCC\" stroke=\"#9C907A\" stroke-width=\"2\"/><circle cx=\"800\" cy=\"530\" r=\"49\" fill=\"#F6F2E9\" stroke=\"#CFC6B5\"/><text x=\"800\" y=\"526\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#263F3D\">Monthly</text><text x=\"800\" y=\"547\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#263F3D\">demand</text><path d=\"M 764.5 453.9 A 84 84 0 0 1 792.7 446.3\" fill=\"none\" stroke=\"#B56946\" stroke-width=\"2\"/><path d=\"M 798 446 L 789 442 L 790 451 Z\" fill=\"#B56946\"/><path d=\"M 883.7 537.3 A 84 84 0 0 1 876.1 565.5\" fill=\"none\" stroke=\"#B56946\" stroke-width=\"2\"/><path d=\"M 873 571 L 873 561 L 881 565 Z\" fill=\"#B56946\"/><path d=\"M 751.8 598.8 A 84 84 0 0 1 731.2 578.2\" fill=\"none\" stroke=\"#B56946\" stroke-width=\"2\"/><path d=\"M 728 573 L 729 583 L 737 578 Z\" fill=\"#B56946\"/><text x=\"1270\" y=\"427\" font-size=\"12\" letter-spacing=\"2\" fill=\"#B56946\">READ THE LIGHTS</text><text x=\"1270\" y=\"465\" font-size=\"16\" fill=\"#263F3D\">Longer masts mean</text><text x=\"1270\" y=\"490\" font-size=\"16\" fill=\"#263F3D\">greater demand.</text><text x=\"1270\" y=\"535\" font-size=\"14\" fill=\"#776B59\">Each starts at</text><text x=\"1270\" y=\"558\" font-size=\"14\" fill=\"#776B59\">the inner track.</text><text x=\"1270\" y=\"602\" font-size=\"14\" fill=\"#776B59\">Small bars repeat</text><text x=\"1270\" y=\"625\" font-size=\"14\" fill=\"#776B59\">the shared scale.</text><text x=\"75\" y=\"945\" font-size=\"12\" fill=\"#776B59\">Synthetic development data</text></g>",
+    "layers": [
+      {
+        "id": "monthly_lanterns",
+        "selector": "all",
+        "x": "800+60*sin(pi*(order-1)/6)",
+        "y": "530-60*cos(pi*(order-1)/6)",
+        "template_svg": "<g font-family=\"sans-serif\"><path d=\"M 0 0 L {{=240*demand/max(max_demand,0.000001)*sin(pi*(order-1)/6)}} {{=-240*demand/max(max_demand,0.000001)*cos(pi*(order-1)/6)}}\" fill=\"none\" stroke=\"#286B66\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"0\" r=\"3\" fill=\"#286B66\"/><ellipse cx=\"{{=240*demand/max(max_demand,0.000001)*sin(pi*(order-1)/6)}}\" cy=\"{{=-240*demand/max(max_demand,0.000001)*cos(pi*(order-1)/6)}}\" rx=\"8\" ry=\"11\" fill=\"#F6F2E9\" stroke=\"#A58448\" stroke-width=\"1.5\"/><circle cx=\"{{=240*demand/max(max_demand,0.000001)*sin(pi*(order-1)/6)}}\" cy=\"{{=-240*demand/max(max_demand,0.000001)*cos(pi*(order-1)/6)}}\" r=\"4\" fill=\"#286B66\"/><text x=\"{{=300*sin(pi*(order-1)/6)}}\" y=\"{{=-300*cos(pi*(order-1)/6)}}\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#263F3D\">{{id}}</text><text x=\"{{=300*sin(pi*(order-1)/6)}}\" y=\"{{=23-300*cos(pi*(order-1)/6)}}\" text-anchor=\"middle\" font-size=\"16\" fill=\"#286B66\">{{demand}} GWh</text><line x1=\"{{=300*sin(pi*(order-1)/6)-44}}\" x2=\"{{=300*sin(pi*(order-1)/6)-44}}\" y1=\"{{=33-300*cos(pi*(order-1)/6)}}\" y2=\"{{=43-300*cos(pi*(order-1)/6)}}\" stroke=\"#776B59\"/><rect id=\"demand_rule\" x=\"{{=300*sin(pi*(order-1)/6)-44}}\" y=\"{{=37-300*cos(pi*(order-1)/6)}}\" width=\"88\" height=\"3\" fill=\"#286B66\"/><text x=\"{{=300*sin(pi*(order-1)/6)-52}}\" y=\"{{=42-300*cos(pi*(order-1)/6)}}\" text-anchor=\"end\" font-size=\"10\" fill=\"#776B59\">0</text></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "demand_rule",
+            "channel": "width",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 88,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Calendar positions use order, preserving missing-month gaps and the month-12-to-month-1 connection.",
+      "Radial mast length updates through row arithmetic: 240 × demand / maximum demand. The inner track is its zero baseline.",
+      "Executable width bindings repeat demand beneath every label, with visible zero ticks and one shared adaptive scale.",
+      "Lantern markers remain identical in size and color."
+    ]
+  },
+  "checks": {
+    "rendered": true,
+    "execution_pass": true,
+    "errors": [],
+    "warnings": [],
+    "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "layer_bounds": [
+      {
+        "id": "data_layer_0_record_0",
+        "x": 742.296875,
+        "y": 158.8671875,
+        "width": 95.87890625,
+        "height": 314.1328125
+      },
+      {
+        "id": "data_layer_0_record_1",
+        "x": 827.0,
+        "y": 207.09805297851562,
+        "width": 191.17578125,
+        "height": 273.9410095214844
+      },
+      {
+        "id": "data_layer_0_record_2",
+        "x": 848.9609375,
+        "y": 338.8671875,
+        "width": 300.9840087890625,
+        "height": 164.1328125
+      },
+      {
+        "id": "data_layer_0_record_3",
+        "x": 857.0,
+        "y": 518.25,
+        "width": 341.17578125,
+        "height": 54.75
+      },
+      {
+        "id": "data_layer_0_record_4",
+        "x": 848.9609375,
+        "y": 557.0,
+        "width": 300.9840087890625,
+        "height": 196.0
+      },
+      {
+        "id": "data_layer_0_record_5",
+        "x": 827.0,
+        "y": 578.9609375,
+        "width": 191.17578125,
+        "height": 305.80859375
+      },
+      {
+        "id": "data_layer_0_record_6",
+        "x": 742.296875,
+        "y": 587.0,
+        "width": 101.703125,
+        "height": 346.0
+      },
+      {
+        "id": "data_layer_0_record_7",
+        "x": 562.296875,
+        "y": 578.9609375,
+        "width": 210.703125,
+        "height": 305.80859375
+      },
+      {
+        "id": "data_layer_0_record_8",
+        "x": 430.5277099609375,
+        "y": 557.0,
+        "width": 320.5113525390625,
+        "height": 196.0
+      },
+      {
+        "id": "data_layer_0_record_9",
+        "x": 382.296875,
+        "y": 518.25,
+        "width": 360.703125,
+        "height": 54.75
+      },
+      {
+        "id": "data_layer_0_record_10",
+        "x": 430.5277099609375,
+        "y": 339.0654296875,
+        "width": 320.5113525390625,
+        "height": 163.9345703125
+      },
+      {
+        "id": "data_layer_0_record_11",
+        "x": 562.296875,
+        "y": 207.09805297851562,
+        "width": 210.703125,
+        "height": 273.9410095214844
+      }
+    ],
+    "encoded_cells": 12,
+    "edge_count": 0,
+    "error_categories": [],
+    "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+  },
+  "review": {
+    "observed_mechanism": "Months run clockwise around a closed ring, with arrows reinforcing annual recurrence. Mast lengths encode demand from a common inner radius; numeric labels and horizontal mini-bars support comparison. The value probe correctly updates lengths and labels, retaining M01 as minimum and making M06 maximum. The cardinality probe removes M02 while preserving remaining calendar positions and cyclic order.",
+    "matched_mechanism_ids": [],
+    "readability": "clear",
+    "aesthetics": "coherent",
+    "task_fit": "appropriate",
+    "mechanism_visible": "clear",
+    "data_adaptation": "consistent",
+    "problems": [],
+    "repair_route": "none",
+    "instructions": [],
+    "verdict": "keep"
+  },
+  "review_origin": "same_model_visual",
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "layer_bounds": [
+          {
+            "id": "data_layer_0_record_0",
+            "x": 742.296875,
+            "y": 158.8671875,
+            "width": 95.87890625,
+            "height": 314.1328125
+          },
+          {
+            "id": "data_layer_0_record_1",
+            "x": 827.0,
+            "y": 207.09805297851562,
+            "width": 191.17578125,
+            "height": 273.9410095214844
+          },
+          {
+            "id": "data_layer_0_record_2",
+            "x": 848.9609375,
+            "y": 338.8671875,
+            "width": 300.9840087890625,
+            "height": 164.1328125
+          },
+          {
+            "id": "data_layer_0_record_3",
+            "x": 857.0,
+            "y": 518.25,
+            "width": 346.265625,
+            "height": 54.75
+          },
+          {
+            "id": "data_layer_0_record_4",
+            "x": 848.9609375,
+            "y": 557.0,
+            "width": 300.9840087890625,
+            "height": 196.0
+          },
+          {
+            "id": "data_layer_0_record_5",
+            "x": 827.0,
+            "y": 578.9609375,
+            "width": 201.35546875,
+            "height": 305.80859375
+          },
+          {
+            "id": "data_layer_0_record_6",
+            "x": 742.296875,
+            "y": 587.0,
+            "width": 95.87890625,
+            "height": 346.0
+          },
+          {
+            "id": "data_layer_0_record_7",
+            "x": 562.296875,
+            "y": 578.9609375,
+            "width": 210.703125,
+            "height": 305.80859375
+          },
+          {
+            "id": "data_layer_0_record_8",
+            "x": 430.5277099609375,
+            "y": 557.0,
+            "width": 320.5113525390625,
+            "height": 196.0
+          },
+          {
+            "id": "data_layer_0_record_9",
+            "x": 382.296875,
+            "y": 518.25,
+            "width": 360.703125,
+            "height": 54.75
+          },
+          {
+            "id": "data_layer_0_record_10",
+            "x": 430.5277099609375,
+            "y": 339.0654296875,
+            "width": 320.5113525390625,
+            "height": 163.9345703125
+          },
+          {
+            "id": "data_layer_0_record_11",
+            "x": 562.296875,
+            "y": 207.09805297851562,
+            "width": 210.703125,
+            "height": 273.9410095214844
+          }
+        ],
+        "encoded_cells": 12,
+        "edge_count": 0,
+        "error_categories": [],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "layer_bounds": [
+          {
+            "id": "data_layer_0_record_0",
+            "x": 742.296875,
+            "y": 158.8671875,
+            "width": 95.87890625,
+            "height": 314.1328125
+          },
+          {
+            "id": "data_layer_0_record_1",
+            "x": 848.9609375,
+            "y": 338.8671875,
+            "width": 300.9840087890625,
+            "height": 164.1328125
+          },
+          {
+            "id": "data_layer_0_record_2",
+            "x": 857.0,
+            "y": 518.25,
+            "width": 341.17578125,
+            "height": 54.75
+          },
+          {
+            "id": "data_layer_0_record_3",
+            "x": 848.9609375,
+            "y": 557.0,
+            "width": 300.9840087890625,
+            "height": 196.0
+          },
+          {
+            "id": "data_layer_0_record_4",
+            "x": 827.0,
+            "y": 578.9609375,
+            "width": 191.17578125,
+            "height": 305.80859375
+          },
+          {
+            "id": "data_layer_0_record_5",
+            "x": 742.296875,
+            "y": 587.0,
+            "width": 101.703125,
+            "height": 346.0
+          },
+          {
+            "id": "data_layer_0_record_6",
+            "x": 562.296875,
+            "y": 578.9609375,
+            "width": 210.703125,
+            "height": 305.80859375
+          },
+          {
+            "id": "data_layer_0_record_7",
+            "x": 430.5277099609375,
+            "y": 557.0,
+            "width": 320.5113525390625,
+            "height": 196.0
+          },
+          {
+            "id": "data_layer_0_record_8",
+            "x": 382.296875,
+            "y": 518.25,
+            "width": 360.703125,
+            "height": 54.75
+          },
+          {
+            "id": "data_layer_0_record_9",
+            "x": 430.5277099609375,
+            "y": 339.0654296875,
+            "width": 320.5113525390625,
+            "height": 163.9345703125
+          },
+          {
+            "id": "data_layer_0_record_10",
+            "x": 562.296875,
+            "y": 207.09805297851562,
+            "width": 210.703125,
+            "height": 273.9410095214844
+          }
+        ],
+        "encoded_cells": 11,
+        "edge_count": 0,
+        "error_categories": [],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    }
+  ],
+  "folder": "jobs/P03_A_data_r1_d11"
+}

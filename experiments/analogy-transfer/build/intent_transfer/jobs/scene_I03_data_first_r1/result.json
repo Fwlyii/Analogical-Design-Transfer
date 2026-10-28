@@ -1,0 +1,49 @@
+{
+  "target_id": "wind_projects",
+  "title": "Wind projects: lifetimes and capacity",
+  "decision": "reconstruct",
+  "task_summary": "Compare project lifetimes and capacity while retaining exact start and end years.",
+  "vehicle_name": "wind turbine",
+  "analogy_summary": "Wind turbines mark interval endpoints. Filled tower height represents project capacity; interval length represents project lifetime.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect x=\"43\" y=\"34\" width=\"14\" height=\"58\" fill=\"#F1F5F3\"/><rect id=\"capacity_fill\" x=\"45\" y=\"40\" width=\"10\" height=\"52\" fill=\"#298579\"/><rect x=\"43\" y=\"34\" width=\"14\" height=\"58\" fill=\"none\" stroke=\"#35434D\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"92\" x2=\"66\" y2=\"92\" stroke=\"#35434D\" stroke-width=\"2\"/><polygon points=\"48,28 46,11 51,3 54,27\" fill=\"#E0E9E6\" stroke=\"#35434D\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"53,30 70,37 82,52 55,38\" fill=\"#E0E9E6\" stroke=\"#35434D\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"48,32 43,39 20,55 28,43\" fill=\"#E0E9E6\" stroke=\"#35434D\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"5.5\" fill=\"#FFFFFF\" stroke=\"#35434D\" stroke-width=\"1.8\"/></g>",
+  "layout": {
+    "kind": "interval",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "start",
+    "end_field": "end",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "capacity",
+      "unit": "MW",
+      "component_id": "capacity_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 52
+    }
+  ],
+  "palette": [
+    "#298579",
+    "#35434D",
+    "#E0E9E6",
+    "#F1F5F3"
+  ],
+  "annotations": [
+    "Interval bars retain exact start and end years.",
+    "Tower fill height: capacity, 0–80 MW; zero at the tower base.",
+    "Both endpoint turbines show the same project capacity. Rotor size is fixed."
+  ]
+}

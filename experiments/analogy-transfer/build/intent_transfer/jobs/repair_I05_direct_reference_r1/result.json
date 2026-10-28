@@ -1,0 +1,52 @@
+{
+  "target_id": "monthly_demand",
+  "title": "Monthly Demand in Orbit",
+  "decision": "reconstruct",
+  "task_summary": "Compare monthly demand and read the annual cycle, including the M12–M01 transition.",
+  "vehicle_name": "satellite",
+  "analogy_summary": "Circular month ordering expresses seasonality, and repeated satellites suggest an orbit. Bottom-zero body fill represents demand symbolically. Moving the antenna beside the body creates clearance above each satellite while preserving the quantitative encoding. Similarity to the attributed original remains unverified because only the supplied reconstruction is visible.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [
+    "The renderer fixes label positions. Antenna relocation addresses the reported crowding through supported glyph geometry instead of unsupported label offsets."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M18 45 V48 H34\" fill=\"none\" stroke=\"#29343D\" stroke-width=\"2\"/><path d=\"M5 36 Q18 54 31 36 Z\" fill=\"#DDE3E8\" stroke=\"#29343D\" stroke-width=\"2\"/><line x1=\"18\" y1=\"30\" x2=\"18\" y2=\"40\" stroke=\"#29343D\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"30\" r=\"2\" fill=\"#29343D\"/><line x1=\"27\" y1=\"66\" x2=\"34\" y2=\"66\" stroke=\"#29343D\" stroke-width=\"4\"/><line x1=\"66\" y1=\"66\" x2=\"73\" y2=\"66\" stroke=\"#29343D\" stroke-width=\"4\"/><rect x=\"2\" y=\"54\" width=\"25\" height=\"28\" rx=\"1\" fill=\"#DDE3E8\" stroke=\"#29343D\" stroke-width=\"2\"/><rect x=\"73\" y=\"54\" width=\"25\" height=\"28\" rx=\"1\" fill=\"#DDE3E8\" stroke=\"#29343D\" stroke-width=\"2\"/><path d=\"M14.5 54 V82 M2 63 H27 M2 73 H27 M85.5 54 V82 M73 63 H98 M73 73 H98\" fill=\"none\" stroke=\"#29343D\" stroke-width=\"1\"/><rect x=\"34\" y=\"28\" width=\"32\" height=\"60\" rx=\"4\" fill=\"#F4F1EC\"/><rect id=\"demand_fill\" x=\"38\" y=\"32\" width=\"24\" height=\"52\" fill=\"#D96A32\"/><rect x=\"38\" y=\"32\" width=\"24\" height=\"52\" fill=\"none\" stroke=\"#29343D\" stroke-width=\"1\"/><rect x=\"34\" y=\"28\" width=\"32\" height=\"60\" rx=\"4\" fill=\"none\" stroke=\"#29343D\" stroke-width=\"2\"/><line x1=\"35\" y1=\"84\" x2=\"65\" y2=\"84\" stroke=\"#29343D\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "radial",
+    "columns": 1,
+    "radius": 255,
+    "order_field": "order",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "demand",
+      "unit": "GWh",
+      "component_id": "demand_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 52
+    }
+  ],
+  "palette": [
+    "#D96A32",
+    "#29343D",
+    "#DDE3E8",
+    "#F4F1EC"
+  ],
+  "annotations": [
+    "Body fill height = monthly demand; linear scale 0–100 GWh, measured from the bottom.",
+    "Follow month order clockwise; M12 continues to next year's M01.",
+    "Satellite dimensions are fixed; only body fill height encodes demand.",
+    "Synthetic monthly demand data."
+  ]
+}

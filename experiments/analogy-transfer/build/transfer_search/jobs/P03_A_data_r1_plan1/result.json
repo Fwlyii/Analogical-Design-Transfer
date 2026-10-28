@@ -1,0 +1,57 @@
+{
+  "options": [
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "data_first",
+      "carrier": "Annual lantern carousel",
+      "family": "Polar cyclic lollipop chart",
+      "composition": "A circular carousel holds twelve equally spaced lantern masts. M01 sits at the top; months proceed clockwise. A closed inner track establishes annual continuity. Demand guides surround the track, with month and value labels outside. Center text reads Monthly demand; footer reads Synthetic development data.",
+      "mapping": [
+        "Each lantern mast represents one month.",
+        "Clockwise position represents month order.",
+        "Mast length represents demand in GWh.",
+        "The closed track connects M12 to M01 semantically."
+      ],
+      "encoding_plan": [
+        "For month m, angle is -90 + 30(m-1) degrees in screen coordinates.",
+        "All masts start at radius 60 px; tip radius is 60 + 2 × demand px.",
+        "Draw labeled demand guides at 0, 20, 40, 60, 80 and 100 GWh using the same radial scale.",
+        "Use identical 4 px lantern markers and one color; size and brightness carry no values.",
+        "Place labels at radius 290 px: M01 38, M02 42, M03 55, M04 63, M05 72, M06 81, M07 88, M08 85, M09 69, M10 54, M11 45, M12 40 GWh.",
+        "Add clockwise direction arrows on the inner track, including across the M12–M01 boundary."
+      ],
+      "rationale": "The closed organization makes annual recurrence immediate; outward lengths reveal the rise toward M07 and subsequent decline.",
+      "conflicts": [
+        "Comparing lengths across different angles is less precise than comparing positions on a shared vertical axis; exact labels support comparison."
+      ]
+    },
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "data_first",
+      "carrier": "Year-loop railway display",
+      "family": "Cartesian line chart with a separate cycle-return route",
+      "composition": "A wide railway display places twelve month stations left to right beneath a demand profile. A shared vertical axis supports comparison. Below the stations, a separate return rail runs from M12 back toward M01 and is labeled Next annual cycle. Title reads Monthly demand (GWh); footer reads Synthetic development data.",
+      "mapping": [
+        "Each station represents one month.",
+        "Horizontal station order represents month index.",
+        "Profile marker height represents monthly demand.",
+        "The lower return rail represents cyclic succession independently of demand."
+      ],
+      "encoding_plan": [
+        "For month m, x = 60 + 50(m-1) px; demand marker y = 300 - 2.4 × demand px.",
+        "Use a shared 0–100 GWh vertical scale, with horizontal guides every 20 GWh.",
+        "Connect adjacent demand markers from M01 through M12 with straight segments; use identical 4 px markers.",
+        "Label marker values in month order: 38, 42, 55, 63, 72, 81, 88, 85, 69, 54, 45, 40 GWh.",
+        "Place month stations at y = 330 px and route the return rail through y = 370 px, with arrows from M12 toward M01.",
+        "Use teal for the demand profile and gray for the order route. The return rail has no quantitative height and supplies no next-year demand value."
+      ],
+      "rationale": "Aligned marker heights make monthly differences and the annual peak easy to compare; the separate return route preserves cyclic meaning.",
+      "conflicts": [
+        "The seasonal profile has a visible boundary between M12 and M01; the labeled return route must remain prominent enough to communicate continuity."
+      ]
+    }
+  ],
+  "selection_explanation": "Choose the carousel when recognizing annual recurrence is primary. Choose the railway display when precise monthly comparison is primary. The branches differ in spatial organization: a closed polar arrangement versus a Cartesian profile with a separate semantic return route."
+}

@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "source_title": {
+      "type": "string"
+    },
+    "relation_family": {
+      "type": "string",
+      "enum": [
+        "stock",
+        "interval",
+        "hierarchy",
+        "cyclic",
+        "flow",
+        "multivariate",
+        "signed",
+        "unknown"
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "visual_encodings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "visible_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "transferable_ideas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "surface_features_to_release": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    }
+  },
+  "required": [
+    "source_title",
+    "relation_family",
+    "relationships",
+    "visual_encodings",
+    "visible_evidence",
+    "uncertainties",
+    "transferable_ideas",
+    "surface_features_to_release",
+    "confidence"
+  ]
+}

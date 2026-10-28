@@ -1,0 +1,52 @@
+{
+  "target_id": "monthly_demand",
+  "title": "Monthly Demand Cycle",
+  "decision": "reconstruct",
+  "task_summary": "Compare monthly demand and reveal the annual seasonal cycle, including continuity from M12 to M01.",
+  "vehicle_name": "Mechanical gauge with a linear readout",
+  "analogy_summary": "Borrow the reference’s circular progression of time to arrange twelve monthly gauges around a ring. Replace the vinyl grooves with a shared linear demand scale inside newly drawn mechanical housings. The borrowing concerns cyclic organization, not the source illustration or styling.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [
+    "Needle rotation is unsupported by the binding grammar, so the mechanical gauge uses a linear demand bar."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect x=\"44\" y=\"74\" width=\"12\" height=\"24\" fill=\"#C89958\" stroke=\"#253E4A\" stroke-width=\"1.5\"/><polygon points=\"40,82 44,79 56,79 60,82 60,88 56,91 44,91 40,88\" fill=\"#C89958\" stroke=\"#253E4A\" stroke-width=\"1.5\"/><line x1=\"44\" y1=\"93\" x2=\"56\" y2=\"93\" stroke=\"#253E4A\" stroke-width=\"1.2\"/><line x1=\"44\" y1=\"96\" x2=\"56\" y2=\"96\" stroke=\"#253E4A\" stroke-width=\"1.2\"/><circle cx=\"50\" cy=\"42\" r=\"38\" fill=\"#A6BBC2\" stroke=\"#253E4A\" stroke-width=\"2.5\"/><circle cx=\"50\" cy=\"42\" r=\"32\" fill=\"#FFF8EB\" stroke=\"#253E4A\" stroke-width=\"1.5\"/><circle cx=\"35\" cy=\"24\" r=\"2.2\" fill=\"#A6BBC2\" stroke=\"#253E4A\" stroke-width=\"1\"/><line x1=\"33.5\" y1=\"24\" x2=\"36.5\" y2=\"24\" stroke=\"#253E4A\" stroke-width=\"1\"/><circle cx=\"65\" cy=\"24\" r=\"2.2\" fill=\"#A6BBC2\" stroke=\"#253E4A\" stroke-width=\"1\"/><line x1=\"63.5\" y1=\"24\" x2=\"66.5\" y2=\"24\" stroke=\"#253E4A\" stroke-width=\"1\"/><path d=\"M22 36V42 M27.6 39V42 M33.2 37V42 M38.8 39V42 M44.4 37V42 M50 36V42 M55.6 37V42 M61.2 39V42 M66.8 37V42 M72.4 39V42 M78 36V42\" fill=\"none\" stroke=\"#253E4A\" stroke-width=\"1.2\"/><rect x=\"22\" y=\"46\" width=\"56\" height=\"9\" fill=\"#E0E8E7\"/><rect id=\"demand_bar\" x=\"22\" y=\"46\" width=\"56\" height=\"9\" fill=\"#177E89\"/><rect x=\"22\" y=\"46\" width=\"56\" height=\"9\" fill=\"none\" stroke=\"#253E4A\" stroke-width=\"1\"/><line x1=\"22\" y1=\"43\" x2=\"22\" y2=\"58\" stroke=\"#253E4A\" stroke-width=\"1.8\"/><path d=\"M32 64H36L39 61L43 67L47 61L51 67L55 61L59 67L62 64H68\" fill=\"none\" stroke=\"#C89958\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"72\" r=\"1.5\" fill=\"#253E4A\"/></g>",
+  "layout": {
+    "kind": "radial",
+    "columns": 1,
+    "radius": 255,
+    "order_field": "order",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "demand",
+      "unit": "GWh",
+      "component_id": "demand_bar",
+      "channel": "width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 56
+    }
+  ],
+  "palette": [
+    "#177E89",
+    "#C89958",
+    "#A6BBC2",
+    "#FFF8EB",
+    "#253E4A"
+  ],
+  "annotations": [
+    "Annual cycle: M01 → … → M12 → M01.",
+    "Bar length shows demand: zero at left, shared 0–100 GWh scale. Gauge hardware is decorative.",
+    "Demand rises to M07, then falls toward year-end."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "target_id": "energy_flow",
+  "title": "Directed Energy Network",
+  "decision": "reconstruct",
+  "task_summary": "Show the four supplied directed connections among five nodes. Bind energy in GWh to edge width using a zero-based scale. Preserve the actual source/target topology, use recognizable pipeline-valve glyphs, and avoid implying a continuous spatial field.",
+  "vehicle_name": "pipeline valve",
+  "analogy_summary": "Minimum reconstruction replaces continuous strands and bands with discrete directed edges, constant valve nodes, and a new quantitative width encoding. Only the broad intention of revealing organization is borrowed; no frozen structural rule is preserved. This is a new design, not a full transfer.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "alignment": [
+    {
+      "source_rule_id": "R1",
+      "target_role": "Directed network connectivity",
+      "realization": "Released. The flow layout reads the actual source and target columns and draws directed edges. Continuous field geometry and neighboring tangent alignment have no supported target counterpart."
+    },
+    {
+      "source_rule_id": "R2",
+      "target_role": "Energy quantities on individual connections",
+      "realization": "Released. Each connection receives one edge whose stroke width encodes energy. No fine-strand and broad-band hierarchy is manufactured; quantitative width is a new target encoding."
+    },
+    {
+      "source_rule_id": "R3",
+      "target_role": "Network extent",
+      "realization": "Released. No independent spatial boundary is supplied, so the network has no enclosing silhouette or exclusion mask. Valve outlines depict objects rather than a spatial domain."
+    }
+  ],
+  "conflicts": [
+    "R1 is essential but requires a continuous orientation field; the supplied target is a discrete directed network.",
+    "R2 is essential but requires two nested scales describing the same spatial structure; the records supply individual connections without trace groupings.",
+    "The reference does not establish signed direction or quantitative thickness. Arrowheads and energy-to-width mapping are newly introduced encodings.",
+    "No meaningful spatial boundary supports R3."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g stroke=\"#244B55\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"61\" width=\"94\" height=\"18\" rx=\"2\" fill=\"#D9ECE7\"/><rect x=\"10\" y=\"56\" width=\"8\" height=\"28\" rx=\"1\" fill=\"#5BAA98\"/><rect x=\"82\" y=\"56\" width=\"8\" height=\"28\" rx=\"1\" fill=\"#5BAA98\"/><rect x=\"47\" y=\"29\" width=\"6\" height=\"25\" fill=\"#D9ECE7\"/><path d=\"M31 59 L40 51 H60 L69 59 V81 L60 89 H40 L31 81 Z\" fill=\"#5BAA98\"/><rect x=\"39\" y=\"45\" width=\"22\" height=\"9\" rx=\"2\" fill=\"#EDAB45\"/><circle cx=\"50\" cy=\"70\" r=\"11\" fill=\"#D9ECE7\"/><circle cx=\"50\" cy=\"70\" r=\"3\" fill=\"#244B55\"/><circle cx=\"50\" cy=\"18\" r=\"13\" fill=\"#FFF3D7\"/><line x1=\"37\" y1=\"18\" x2=\"63\" y2=\"18\"/><line x1=\"50\" y1=\"5\" x2=\"50\" y2=\"31\"/><circle cx=\"50\" cy=\"18\" r=\"4\" fill=\"#EDAB45\"/></g>",
+  "layout": {
+    "kind": "flow",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "source",
+    "target_field": "target"
+  },
+  "bindings": [
+    {
+      "field": "energy",
+      "unit": "GWh",
+      "component_id": "edge",
+      "channel": "stroke_width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 50,
+      "range_min": 0,
+      "range_max": 14
+    }
+  ],
+  "palette": [
+    "#244B55",
+    "#5BAA98",
+    "#EDAB45",
+    "#D9ECE7",
+    "#FFF3D7"
+  ],
+  "annotations": [
+    "Synthetic data. Arrowheads indicate source → target.",
+    "Edge width is proportional to energy (GWh), starting at zero.",
+    "Identical valve symbols mark nodes; their size and opening encode no quantity.",
+    "Reconstruction with partial conceptual borrowing; no frozen structural rule is preserved."
+  ]
+}

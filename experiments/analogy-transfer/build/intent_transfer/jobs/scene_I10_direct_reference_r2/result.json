@@ -1,0 +1,50 @@
+{
+  "target_id": "server_hierarchy",
+  "title": "Server hierarchy and load",
+  "decision": "reconstruct",
+  "task_summary": "Show all seven nodes, their supplied parent-child relationships, and load in requests per second.",
+  "vehicle_name": "server cabinet",
+  "analogy_summary": "The reference's branching groups inspire an explicit hierarchy with repeated visual units. Reconstruct this idea using server cabinets and vertical load gauges. All connections follow the supplied parent column; the cabinet drawing, composition, and palette are new.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect x='23' y='90' width='12' height='6' rx='1' fill='#24232B'/><rect x='65' y='90' width='12' height='6' rx='1' fill='#24232B'/><rect x='16' y='6' width='68' height='86' rx='4' fill='#24232B'/><line x1='25' y1='12' x2='55' y2='12' stroke='#F3F0F6' stroke-width='1.5'/><rect x='23' y='20' width='35' height='14' rx='2' fill='#3F3D49'/><rect x='23' y='40' width='35' height='14' rx='2' fill='#3F3D49'/><rect x='23' y='60' width='35' height='14' rx='2' fill='#3F3D49'/><line x1='27' y1='27' x2='43' y2='27' stroke='#F3F0F6' stroke-width='1.5'/><line x1='27' y1='47' x2='43' y2='47' stroke='#F3F0F6' stroke-width='1.5'/><line x1='27' y1='67' x2='43' y2='67' stroke='#F3F0F6' stroke-width='1.5'/><circle cx='51' cy='27' r='2' fill='#F3F0F6'/><circle cx='51' cy='47' r='2' fill='#F3F0F6'/><circle cx='51' cy='67' r='2' fill='#F3F0F6'/><rect x='67' y='18' width='9' height='64' fill='#111018'/><rect id='load_fill' x='67' y='18' width='9' height='64' fill='#C75AF0'/><rect x='65' y='16' width='13' height='68' rx='2' fill='none' stroke='#F3F0F6' stroke-width='1'/><line x1='64' y1='82' x2='79' y2='82' stroke='#F3F0F6' stroke-width='1'/><line x1='25' y1='84' x2='55' y2='84' stroke='#F3F0F6' stroke-width='1'/><rect x='16' y='6' width='68' height='86' rx='4' fill='none' stroke='#111018' stroke-width='2'/></g>",
+  "layout": {
+    "kind": "hierarchy",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "parent",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "load",
+      "unit": "requests per second",
+      "component_id": "load_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 64
+    }
+  ],
+  "palette": [
+    "#24232B",
+    "#3F3D49",
+    "#C75AF0",
+    "#F3F0F6"
+  ],
+  "annotations": [
+    "Edges follow the CSV parent column.",
+    "Gauge height shows load: 0–100 requests per second; bottom line = 0.",
+    "Cabinets represent logical nodes; cabinet size and bay count are decorative.",
+    "Synthetic data."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "completed_at": "2026-10-23T20:18:26+08:00",
+  "experiment": "finite renderer feasibility pilot",
+  "synthetic_data": true,
+  "models_called": 0,
+  "source_card_extraction": "manual initialized; not automatic VLM extraction",
+  "seeds": [
+    7,
+    19,
+    41
+  ],
+  "seed_meaning": "layout jitter only, not independent model generations",
+  "case_count": 882,
+  "references": 7,
+  "downloaded_reference_images": 6,
+  "methods": [
+    {
+      "method": "template_reuse",
+      "attempts": 147,
+      "abstained": 0,
+      "rendered": 147,
+      "contract_pass_count": 21,
+      "contract_pass_rate_among_rendered": 0.14285714285714285,
+      "coverage_of_all_pairs": 1.0,
+      "mean_numeric_error": 9.795918367346906e-11
+    },
+    {
+      "method": "noun_swap",
+      "attempts": 147,
+      "abstained": 0,
+      "rendered": 147,
+      "contract_pass_count": 21,
+      "contract_pass_rate_among_rendered": 0.14285714285714285,
+      "coverage_of_all_pairs": 1.0,
+      "mean_numeric_error": 0.0035903251102040817
+    },
+    {
+      "method": "relation_transfer",
+      "attempts": 147,
+      "abstained": 126,
+      "rendered": 21,
+      "contract_pass_count": 21,
+      "contract_pass_rate_among_rendered": 1.0,
+      "coverage_of_all_pairs": 0.14285714285714285,
+      "mean_numeric_error": 7.142857142857144e-11
+    },
+    {
+      "method": "data_first",
+      "attempts": 147,
+      "abstained": 0,
+      "rendered": 147,
+      "contract_pass_count": 147,
+      "contract_pass_rate_among_rendered": 1.0,
+      "coverage_of_all_pairs": 1.0,
+      "mean_numeric_error": 5.7142857142857126e-11
+    },
+    {
+      "method": "no_affordance_gate",
+      "attempts": 147,
+      "abstained": 126,
+      "rendered": 21,
+      "contract_pass_count": 3,
+      "contract_pass_rate_among_rendered": 0.14285714285714285,
+      "coverage_of_all_pairs": 0.14285714285714285,
+      "mean_numeric_error": 7.142857142857144e-11
+    },
+    {
+      "method": "no_numeric_calibration",
+      "attempts": 147,
+      "abstained": 126,
+      "rendered": 21,
+      "contract_pass_count": 6,
+      "contract_pass_rate_among_rendered": 0.2857142857142857,
+      "coverage_of_all_pairs": 0.14285714285714285,
+      "mean_numeric_error": 0.12356760918571426
+    }
+  ],
+  "not_evaluated": [
+    "human creativity",
+    "aesthetic quality",
+    "copyright clearance",
+    "automatic image interpretation",
+    "published-method superiority"
+  ]
+}

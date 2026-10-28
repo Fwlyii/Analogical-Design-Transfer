@@ -1,0 +1,61 @@
+{
+  "options": [
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Annual power beacon",
+      "family": "Polar calendar with radial demand rays",
+      "composition": "A small beacon occupies the center of a circular calendar. Twelve narrow rays extend outward from a shared inner ring, with January at the top and subsequent months clockwise. Faint concentric guides support comparison. Month names surround the perimeter; demand labels sit beside ray tips. Outside callouts identify the July maximum and January minimum. Footer: Synthetic development data.",
+      "mapping": [
+        "Reference calendar circumference → ordered months → twelve beacon directions.",
+        "Reference radial search magnitude → monthly demand → ray length beyond the inner ring.",
+        "Reference seasonal focus lenses → peak and trough emphasis → leader-line callouts without magnification.",
+        "Reference year colors → no matching target field → one consistent teal hue.",
+        "December–January circular adjacency → annual boundary → uninterrupted calendar ring."
+      ],
+      "encoding_plan": [
+        "For month order m, set angle θ = −90° + 30° × (m − 1), clockwise in screen coordinates.",
+        "Use a zero-demand radius of 60 px. Draw each constant-width ray from radius 60 to radius 60 + 1.2 × demand px; length alone encodes GWh.",
+        "Draw labeled reference circles at 0, 20, 40, 60, 80 and 100 GWh using the same radial scale. Place month labels at radius 210 px.",
+        "Label ray tips with the exact supplied values: Jan 38, Feb 42, Mar 55, Apr 63, May 72, Jun 81, Jul 88, Aug 85, Sep 69, Oct 54, Nov 45, Dec 40 GWh.",
+        "Add a clockwise calendar arrow crossing the December–January boundary. Outline July and January endpoints and label them Maximum: 88 GWh and Minimum: 38 GWh."
+      ],
+      "rationale": "Transfers the reference’s circular annual ordering, radial magnitude and focused annotations into a new beacon scene. The closed calendar makes the annual boundary immediately visible.",
+      "conflicts": [
+        "The target contains one annual series, so multiyear color encoding and stacked year marks are omitted.",
+        "Ray length is measured from the labeled inner zero ring, not the beacon center.",
+        "Holiday explanations are unsupported; callouts report observed extrema only."
+      ]
+    },
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Annual energy railway",
+      "family": "Cartesian station bars with a calendar return loop",
+      "composition": "Twelve railway stations run left to right from January through December. Each station has a solid rectangular signal mast rising from the same horizontal track; its height represents demand. Horizontal gridlines and a left GWh axis span the scene. A thin return track runs below the month labels from December back toward January. Brackets mark the June–August high-demand interval and the December–February interval spanning the boundary. Footer: Synthetic development data.",
+      "mapping": [
+        "Reference monthly angular sequence → monthly horizontal sequence → successive railway stations.",
+        "Reference radial magnitude → vertical length → station mast height.",
+        "Reference closed annual circumference → explicit calendar return connection → lower railway loop.",
+        "Reference seasonal focus regions → interval brackets → annotations spanning neighboring stations.",
+        "Reference year palette → unavailable year dimension → uniform blue masts."
+      ],
+      "encoding_plan": [
+        "Place station m at x = 80 + 64 × (m − 1) px on baseline y = 260 px.",
+        "Draw each mast 24 px wide with height 2 × demand px and top y = 260 − 2 × demand. Use a zero-based 0–100 GWh axis with ticks every 20 GWh.",
+        "Print each supplied demand above its mast and the corresponding month below the baseline; retain all twelve values without binning or smoothing.",
+        "Route the calendar return track outside the bar field: from December rightward, down below the labels, leftward beneath all stations, then upward to January’s station marker. Add directional arrows and label December → January, next calendar year.",
+        "Use a top bracket over June–August labeled 81, 88, 85 GWh. Use paired boundary brackets at December and January–February labeled 40 | 38, 42 GWh and connect them visually through the return track."
+      ],
+      "rationale": "Transfers annual closure and seasonal grouping while replacing polar organization with a common baseline. The railway loop preserves cyclic meaning, and aligned mast heights make monthly differences easier to compare.",
+      "conflicts": [
+        "Calendar closure requires the return track because the primary month layout is linear.",
+        "The return track encodes temporal adjacency only; it does not encode demand or assert a measured next-year January value.",
+        "Track length, station spacing and decorative railway details carry no quantitative meaning."
+      ]
+    }
+  ],
+  "selection_explanation": "Both branches adapt the supplied image directly without a mechanism card. Choose the beacon for immediate recognition of the annual cycle; choose the railway for more precise monthly comparisons with explicit December–January continuity."
+}

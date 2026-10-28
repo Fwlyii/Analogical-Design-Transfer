@@ -1,0 +1,112 @@
+{
+  "target_id": "oil_stock",
+  "title": "Regional Oil Stock",
+  "decision": "transfer",
+  "task_summary": "Compare four independent regions using barrel width on one zero-based scale: 0–80 million barrels.",
+  "vehicle_name": "oil barrel",
+  "analogy_summary": "Each region receives one oil barrel whose width encodes accumulated stock. Both essential rules survive. The new carrier and explicit linear width scale implement the source intention without relational reconstruction.",
+  "preserved_rule_ids": ["R1", "R2"],
+  "released_rule_ids": [],
+  "alignment": [
+    {
+      "source_rule_id": "R1",
+      "target_role": "One representative mark per region, sized by nonnegative stock.",
+      "realization": "The barrel body, outline, lid, base and two hoops share synchronized stock-to-width bindings: 0–80 million barrels maps linearly to 0–80 local units. Barrel height stays constant."
+    },
+    {
+      "source_rule_id": "R2",
+      "target_role": "Independent regional comparisons.",
+      "realization": "A row repeats one barrel per CSV record without connectors, nesting or enclosing aggregation marks."
+    }
+  ],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect id=\"barrel_body\" x=\"10\" y=\"18\" width=\"80\" height=\"70\" rx=\"5\" fill=\"#5F7885\"/><rect id=\"upper_hoop\" x=\"10\" y=\"36\" width=\"80\" height=\"7\" rx=\"2\" fill=\"#D4DFE4\" stroke=\"#24343C\" stroke-width=\"1.5\"/><rect id=\"lower_hoop\" x=\"10\" y=\"65\" width=\"80\" height=\"7\" rx=\"2\" fill=\"#D4DFE4\" stroke=\"#24343C\" stroke-width=\"1.5\"/><rect id=\"barrel_base\" x=\"10\" y=\"81\" width=\"80\" height=\"7\" rx=\"3\" fill=\"#D4DFE4\" stroke=\"#24343C\" stroke-width=\"1.5\"/><path d=\"M21 47 C20 51 17 54 17 57 A4 4 0 0 0 25 57 C25 54 22 51 21 47 Z\" fill=\"#24343C\"/><rect id=\"barrel_outline\" x=\"10\" y=\"18\" width=\"80\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#24343C\" stroke-width=\"2\"/><rect id=\"barrel_lid\" x=\"10\" y=\"12\" width=\"80\" height=\"12\" rx=\"6\" fill=\"#D4DFE4\" stroke=\"#24343C\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "barrel_body",
+      "channel": "width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 80
+    },
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "upper_hoop",
+      "channel": "width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 80
+    },
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "lower_hoop",
+      "channel": "width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 80
+    },
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "barrel_base",
+      "channel": "width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 80
+    },
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "barrel_outline",
+      "channel": "width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 80
+    },
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "barrel_lid",
+      "channel": "width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 80
+    }
+  ],
+  "palette": ["#5F7885", "#D4DFE4", "#24343C"],
+  "annotations": [
+    "Width = stock; shared linear scale: 0–80 million barrels.",
+    "Width grows rightward from each barrel's left edge; zero stock gives zero bound width.",
+    "Barrel height and oil-drop symbol are decorative.",
+    "Synthetic data. Regions are independent.",
+    "Source evidence is description-only. Width, linear scaling and zero handling are new implementation choices."
+  ]
+}

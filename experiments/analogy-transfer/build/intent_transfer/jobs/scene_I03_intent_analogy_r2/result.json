@@ -1,0 +1,76 @@
+{
+  "target_id": "wind_projects",
+  "title": "Wind project lifetimes and capacity",
+  "decision": "reconstruct",
+  "task_summary": "Compare five synthetic projects using exact start/end years and capacity in MW. Preserve interval endpoints, use recognizable wind turbines, and bind capacity through a zero-based quantitative scale.",
+  "vehicle_name": "Wind turbine",
+  "analogy_summary": "Partial borrowing/new design, not a full transfer. Borrow the intention of pairing time intervals with an independent magnitude cue. The minimum reconstruction uses exact interval bars and turbine hub-disc area for capacity. No frozen rule is preserved in full.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": ["R1", "R2", "R3", "R4", "R5"],
+  "alignment": [
+    {
+      "source_rule_id": "R1",
+      "target_role": "Project lifetime",
+      "realization": "Partial borrowing only: interval layout reads start and end directly and places turbine glyphs at interval endpoints. It does not position endpoints vertically by elapsed duration, so R1 is released."
+    },
+    {
+      "source_rule_id": "R2",
+      "target_role": "Project capacity",
+      "realization": "Released: power capacity in MW is not a cumulative consequence total. A new area encoding binds capacity to capacity_hub, independently of interval length; the complete turbine silhouette remains fixed."
+    },
+    {
+      "source_rule_id": "R3",
+      "target_role": "Geographic classification",
+      "realization": "Released: the CSV supplies no geographic categories. Colors distinguish structural parts and the capacity component without encoding categories."
+    },
+    {
+      "source_rule_id": "R4",
+      "target_role": "Lifetime comparison",
+      "realization": "Released: lifetimes span only three to five years. Linear interval lengths provide comparison without logarithmic duration spacing."
+    },
+    {
+      "source_rule_id": "R5",
+      "target_role": "Global scope distinction",
+      "realization": "Released: no global or regional scope field exists, so no composite scope glyph is introduced."
+    }
+  ],
+  "conflicts": [
+    "Essential R1 is incomplete: the supported interval layout preserves temporal endpoints but cannot reproduce endpoint positioning by both end time and elapsed duration.",
+    "Essential R2 cannot transfer unchanged: capacity is power capacity rather than a consequence total; hub-disc area is a newly specified encoding.",
+    "Essential R3 lacks the required geographic field. These essential-rule losses require reconstruction."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M48 35 L52 35 L57 90 L43 90 Z\" fill=\"#DCE5EA\" stroke=\"#20394B\" stroke-width=\"2\"/><rect x=\"37\" y=\"90\" width=\"26\" height=\"5\" rx=\"2\" fill=\"#20394B\"/><path d=\"M47 35 L46 12 L50 3 L54 7 L54 30 L51 36 Z\" fill=\"#F1F5F7\" stroke=\"#20394B\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M50 31 L74 42 L85 53 L81 57 L59 44 L48 36 Z\" fill=\"#F1F5F7\" stroke=\"#20394B\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M53 35 L34 57 L20 64 L16 60 L36 40 L48 31 Z\" fill=\"#F1F5F7\" stroke=\"#20394B\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle id=\"capacity_hub\" cx=\"50\" cy=\"34\" r=\"12\" fill=\"#268D9A\" stroke=\"#20394B\" stroke-width=\"1\"/></g>",
+  "layout": {
+    "kind": "interval",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "start",
+    "end_field": "end",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "capacity",
+      "unit": "MW",
+      "component_id": "capacity_hub",
+      "channel": "radius",
+      "scale": "area",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 12
+    }
+  ],
+  "palette": ["#20394B", "#268D9A", "#DCE5EA", "#F1F5F7"],
+  "annotations": [
+    "Synthetic project data.",
+    "Bar endpoints show exact start/end years; bar length shows lifetime.",
+    "Teal hub-disc area represents capacity (MW), proportional from zero.",
+    "Tower and blade sizes are decorative and fixed.",
+    "Partial borrowing/new design; no frozen source rule is fully preserved."
+  ]
+}

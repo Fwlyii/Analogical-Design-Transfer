@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "source_title": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "essential",
+              "optional"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "evidence_type": {
+            "type": "string",
+            "enum": [
+              "visible",
+              "author_description",
+              "uncertain_inference"
+            ]
+          },
+          "transfer_conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "relation",
+          "importance",
+          "evidence",
+          "evidence_type",
+          "transfer_conditions",
+          "exceptions"
+        ]
+      }
+    },
+    "surface_to_release": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "source_title",
+    "rules",
+    "surface_to_release",
+    "uncertainties"
+  ]
+}

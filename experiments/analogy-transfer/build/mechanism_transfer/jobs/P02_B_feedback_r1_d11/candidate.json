@@ -1,0 +1,196 @@
+{
+  "id": "P02_B_feedback_r1_d11",
+  "option": {
+    "source_id": "S03",
+    "mechanism_id": "M2",
+    "decision": "transfer",
+    "carrier": "Survey transects measured from a shared datum",
+    "family": "Shared diverging plot with paired evidence spotlights",
+    "composition": "Four horizontal transects appear in North, East, South, West order, crossing one prominent vertical zero line. Two equally styled margin captions connect to North and West while all four rows remain visible. Title: Signed net change. Axis unit: million barrels. Footer: Synthetic development data.",
+    "mapping": [
+      "Shared plot → all four regional changes on one aligned coordinate system.",
+      "Selected regions → North as the largest increase and West as the largest decrease.",
+      "Captions → descriptive interpretations of the two extremes, without causal claims.",
+      "Paired spotlights → identical endpoint outlines and leader lines connecting each selected value to its caption.",
+      "Survey datum and measured offsets → explicit zero and signed change."
+    ],
+    "encoding_plan": [
+      "Use a linear domain of −25 to +25, with ticks every 5 million barrels and 10 pixels per million barrels.",
+      "Draw constant-width segments from zero to each endpoint; right means positive and left means negative.",
+      "Endpoint offsets from zero: North +180 px, East −120 px, South +70 px, West −230 px.",
+      "Direct labels: North +18, East −12, South +7, West −23 million barrels.",
+      "Use blue #2166AC for positive segments, orange #B35806 for negative segments, and charcoal #333333 for zero; position and signed labels independently communicate sign.",
+      "Caption North: Largest increase shown: +18. Caption West: Largest decrease shown: −23. Keep spotlight sizes identical.",
+      "Magnitude is distance from a datum; no mark represents liquid volume."
+    ],
+    "rationale": "The shared field supports direct comparison around zero, while the paired captions connect two contrasting extrema to the complete evidence.",
+    "conflicts": []
+  },
+  "scene": {
+    "title": "Signed net change",
+    "subtitle": "Four regional transects measured from a shared zero · million barrels",
+    "carrier": "Survey transects measured from a shared datum",
+    "family": "Shared diverging plot with paired evidence spotlights",
+    "description": "A survey sheet aligns every regional change against one datum. Matching endpoint outlines and connected captions identify the largest increase and decrease.",
+    "background": "#F4F1E8",
+    "art_svg": "<g><rect x='65' y='155' width='1430' height='795' rx='18' fill='#F8F6EF' stroke='#D8DCD2'/><g fill='none' stroke='#DBE1D6' stroke-width='1.5'><path d='M80 265 C145 220 194 259 249 214 S355 169 427 196'/><path d='M80 281 C147 236 202 275 259 230 S359 185 427 212'/><path d='M80 297 C152 253 208 291 270 246 S371 202 427 228'/><path d='M1180 862 C1240 830 1275 883 1340 851 S1435 836 1480 863'/><path d='M1180 880 C1240 848 1275 901 1340 869 S1435 854 1480 881'/><path d='M1180 898 C1240 866 1275 919 1340 887 S1435 872 1480 899'/></g><g fill='none' stroke='#6F8177' stroke-width='1.5'><circle cx='109' cy='194' r='10'/><path d='M93 194 H125 M109 178 V210'/><path d='M80 171 H94 M80 171 V185 M1480 171 H1466 M1480 171 V185 M80 934 H94 M80 934 V920 M1480 934 H1466 M1480 934 V920'/></g><text x='137' y='199' font-family='sans-serif' font-size='14' letter-spacing='2' fill='#52665B'>SURVEY / NET MOVEMENT</text><rect x='510' y='275' width='580' height='555' rx='12' fill='#FDFCF7' stroke='#D8DED3'/><g font-family='sans-serif' font-size='12' letter-spacing='1.6' fill='#65746B'><text x='300' y='290'>REGION</text><text x='1140' y='290'>NET CHANGE</text><text x='550' y='248' fill='#B35806'>← DECREASE</text><text x='1050' y='248' text-anchor='end' fill='#2166AC'>INCREASE →</text><text x='800' y='245' text-anchor='middle' fill='#333333'>ZERO DATUM</text></g><path d='M105 910 H1455' stroke='#D8DCD2' stroke-width='1'/><g font-family='sans-serif' font-size='13' fill='#647168'><text x='105' y='934'>Synthetic development data</text><text x='1455' y='934' text-anchor='end'>Distance measures magnitude · direction communicates sign</text></g></g>",
+    "layers": [
+      {
+        "id": "regional_transects",
+        "selector": "all",
+        "x": "800",
+        "y": "340+i*140",
+        "template_svg": "<g><line x1='-250' y1='0' x2='250' y2='0' stroke='#C8D1C5' stroke-width='1.5'/><path d='M-250 -5 V5 M-200 -5 V5 M-150 -5 V5 M-100 -5 V5 M-50 -5 V5 M50 -5 V5 M100 -5 V5 M150 -5 V5 M200 -5 V5 M250 -5 V5' fill='none' stroke='#B8C4B7' stroke-width='1'/><line x1='-640' y1='70' x2='640' y2='70' stroke='#E1E4DA' stroke-width='1'/><rect id='change_segment' x='0' y='-7' width='0' height='14' rx='3' fill='#2166AC'/><line x1='0' y1='-70' x2='0' y2='70' stroke='#333333' stroke-width='3'/><text x='-500' y='8' font-family='sans-serif' font-size='24' font-weight='600' fill='#283D34'>{{id}}</text><text x='340' y='7' font-family='sans-serif' font-size='26' font-weight='600' fill='#283D34'>{{change}}</text><text x='340' y='30' font-family='sans-serif' font-size='13' fill='#66736B'>million barrels</text></g>",
+        "bindings": [
+          {
+            "field": "change",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "change_segment",
+            "channel": "signed_width",
+            "domain_mode": "fixed",
+            "domain_min": -25,
+            "domain_max": 25,
+            "extent": 250,
+            "palette": []
+          },
+          {
+            "field": "change",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "change_segment",
+            "channel": "color",
+            "domain_mode": "fixed",
+            "domain_min": -25,
+            "domain_max": 25,
+            "extent": 0,
+            "palette": [
+              "#B35806",
+              "#B35806",
+              "#2166AC",
+              "#2166AC"
+            ]
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "measured_endpoints",
+        "selector": "all",
+        "x": "800+change*10",
+        "y": "340+i*140",
+        "template_svg": "<g><circle id='endpoint_mark' cx='0' cy='0' r='6' fill='#2166AC' stroke='#FDFCF7' stroke-width='2'/></g>",
+        "bindings": [
+          {
+            "field": "change",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "endpoint_mark",
+            "channel": "color",
+            "domain_mode": "fixed",
+            "domain_min": -25,
+            "domain_max": 25,
+            "extent": 0,
+            "palette": [
+              "#B35806",
+              "#B35806",
+              "#2166AC",
+              "#2166AC"
+            ]
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "shared_reference_axis",
+        "selector": "all",
+        "x": "800",
+        "y": "858",
+        "template_svg": "<g><path d='M-250 0 H250 M-250 -5 V6 M-200 -5 V6 M-150 -5 V6 M-100 -5 V6 M-50 -5 V6 M50 -5 V6 M100 -5 V6 M150 -5 V6 M200 -5 V6 M250 -5 V6' fill='none' stroke='#8A998E' stroke-width='1'/><line x1='0' y1='-18' x2='0' y2='7' stroke='#333333' stroke-width='3'/><g font-family='sans-serif' font-size='12' text-anchor='middle' fill='#647168'><text x='-250' y='25'>−25</text><text x='-200' y='25'>−20</text><text x='-150' y='25'>−15</text><text x='-100' y='25'>−10</text><text x='-50' y='25'>−5</text><text x='0' y='25' fill='#333333' font-weight='700'>0</text><text x='50' y='25'>+5</text><text x='100' y='25'>+10</text><text x='150' y='25'>+15</text><text x='200' y='25'>+20</text><text x='250' y='25'>+25</text></g></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "increase_spotlight",
+        "selector": "all",
+        "x": "800+max_change*10",
+        "y": "340",
+        "template_svg": "<g><circle cx='0' cy='0' r='22' fill='none' stroke='#53685D' stroke-width='2'/><path d='M24 0 H74 V-120 H132' fill='none' stroke='#53685D' stroke-width='1.5'/><text x='150' y='-151' font-family='sans-serif' font-size='11' letter-spacing='1.5' fill='#6B7A70'>OBSERVED EXTREME</text><text x='150' y='-126' font-family='sans-serif' font-size='21' font-weight='600' fill='#283D34'>Largest increase shown</text><text x='150' y='-103' font-family='sans-serif' font-size='14' fill='#647168'>Endpoint right of the datum.</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "decrease_spotlight",
+        "selector": "all",
+        "x": "800+min_change*10",
+        "y": "340+(n-1)*140",
+        "template_svg": "<g><circle cx='0' cy='0' r='22' fill='none' stroke='#53685D' stroke-width='2'/><path d='M-24 0 H-74 V120 H-132' fill='none' stroke='#53685D' stroke-width='1.5'/><text x='-150' y='89' text-anchor='end' font-family='sans-serif' font-size='11' letter-spacing='1.5' fill='#6B7A70'>OBSERVED EXTREME</text><text x='-150' y='114' text-anchor='end' font-family='sans-serif' font-size='21' font-weight='600' fill='#283D34'>Largest decrease shown</text><text x='-150' y='137' text-anchor='end' font-family='sans-serif' font-size='14' fill='#647168'>Endpoint left of the datum.</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Fixed scale: −25 to +25 million barrels, with 10 pixels per million barrels.",
+      "Spotlight rows follow the supplied ordering: North first and West last. Reposition them if ordering or extreme identities change.",
+      "Reference axis and aggregate spotlight copies coincide exactly.",
+      "Signed distance represents net change; no mark represents liquid volume."
+    ]
+  },
+  "checks": {
+    "rendered": false,
+    "execution_pass": false,
+    "errors": [
+      "ValueError: Unsupported SVG attribute letter-spacing"
+    ],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+  },
+  "review": {
+    "observed_mechanism": "No visual mechanism is observable because no image was rendered.",
+    "matched_mechanism_ids": [],
+    "readability": "poor",
+    "aesthetics": "weak",
+    "task_fit": "poor",
+    "mechanism_visible": "absent",
+    "problems": [
+      "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+      "Missing image prevents assessment of labels, quantitative marks, hierarchy, intervals, and thematic integration."
+    ],
+    "repair_route": "render",
+    "instructions": [
+      "Remove or replace letter-spacing in the SVG generation code with supported text positioning, then rerender.",
+      "Verify an explicit zero, million-barrel units, and signed changes: North +18, East -12, South +7, West -23. Do not encode negative changes as negative liquid volumes."
+    ],
+    "verdict": "reject"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    }
+  ],
+  "folder": "jobs/P02_B_feedback_r1_d11"
+}

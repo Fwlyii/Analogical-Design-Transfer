@@ -1,0 +1,49 @@
+{
+  "target_id": "oil_stock",
+  "title": "Regional Oil Stock",
+  "decision": "reconstruct",
+  "task_summary": "Compare four regions using a shared zero-based stock scale.",
+  "vehicle_name": "oil barrel",
+  "analogy_summary": "Borrows one repeated object per region and magnitude comparison from the supplied tree concept. Replaces tree size with visible fill height inside equal-size oil barrels. The reference supplies a concept rather than visual styling.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M20 21 C20 9 80 9 80 21 L80 79 C80 92 20 92 20 79 Z\" fill=\"#F3F1E8\"/><rect id=\"stock_fill\" x=\"24\" y=\"30\" width=\"52\" height=\"50\" fill=\"#417C86\"/><path d=\"M20 21 C20 9 80 9 80 21 L80 79 C80 92 20 92 20 79 Z\" fill=\"none\" stroke=\"#243B43\" stroke-width=\"2.5\"/><ellipse cx=\"50\" cy=\"21\" rx=\"30\" ry=\"9\" fill=\"#F3F1E8\" stroke=\"#243B43\" stroke-width=\"2.5\"/><ellipse cx=\"64\" cy=\"20\" rx=\"5\" ry=\"2.5\" fill=\"none\" stroke=\"#243B43\" stroke-width=\"1.8\"/><path d=\"M20 40 Q50 48 80 40 M20 63 Q50 71 80 63\" fill=\"none\" stroke=\"#243B43\" stroke-width=\"3\"/><line x1=\"24\" y1=\"80\" x2=\"76\" y2=\"80\" stroke=\"#243B43\" stroke-width=\"1.5\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "stock_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 50
+    }
+  ],
+  "palette": [
+    "#417C86",
+    "#243B43",
+    "#F3F1E8"
+  ],
+  "annotations": [
+    "Fill height: stock on a shared 0–100 million barrels scale.",
+    "The horizontal line beneath the fill marks zero.",
+    "Barrel size is symbolic; 100 is a comparison scale, not regional capacity.",
+    "Synthetic data."
+  ]
+}

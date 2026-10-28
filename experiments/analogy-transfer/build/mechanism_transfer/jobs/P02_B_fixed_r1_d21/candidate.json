@@ -1,0 +1,138 @@
+{
+  "id": "P02_B_fixed_r1_d21",
+  "option": {
+    "source_id": "S03",
+    "mechanism_id": "M2",
+    "decision": "transfer",
+    "carrier": "Print-registration alignment bench",
+    "family": "Linear diverging tracks",
+    "composition": "Four horizontal tracks occupy one shared plotting field with a prominent vertical zero guide. Two equally sized caption cards below the field spotlight North and West through clearly routed leaders. A restrained bench frame supplies the theme without obscuring measurements.",
+    "mapping": [
+      "Shared plot → all four records on one signed horizontal scale.",
+      "Contrasting regions → North's largest increase and West's largest decrease.",
+      "Captions → qualified gains-focused and declines-focused readings.",
+      "Paired spotlights → identical endpoint outlines, leader styling and caption-card dimensions."
+    ],
+    "encoding_plan": [
+      "Title: Signed net change (million barrels). Row order: North, East, South, West; row centers y=120, 200, 280, 360.",
+      "Use x=500+8×change pixels, with domain -25 to +25, ticks every 5 and a bold zero guide at x=500.",
+      "Draw equal-thickness segments from zero to endpoints: North 644, East 404, South 556, West 316 pixels. Segment length encodes absolute magnitude; left/right position encodes negative/positive sign.",
+      "Directly label North +18, East -12, South +7 and West -23. Teal and orange reinforce sign; signed labels and zero-relative positions remain sufficient without color.",
+      "North caption: Observed: +18, largest increase. Proposed reading: A gains-focused account might foreground North.",
+      "West caption: Observed: -23, largest decrease. Proposed reading: A declines-focused account might foreground West.",
+      "Use fixed-size spotlights that do not alter segment lengths. Footer: Synthetic development data. Selective emphasis does not establish causes.",
+      "Render repair: omit letter-spacing from SVG attributes and styles; use basic shapes and text. Rerender before assessing visual quality.",
+      "For value probes, recompute a symmetric domain D=max(5,5×ceil(maximum absolute change/5)) and x=500+200×change/D. Rebind extrema, captions and leaders. For cardinality probes, generate every row and expand the canvas."
+    ],
+    "rationale": "A common zero supports direct signed comparison, while equal paired annotations expose two readings of the same evidence. Negative changes use leftward displacement. This is an unverified repair proposal.",
+    "conflicts": []
+  },
+  "scene": {
+    "title": "Signed net change (million barrels)",
+    "subtitle": "One shared zero. Two editorial readings of the same evidence.",
+    "carrier": "Print-registration alignment bench",
+    "family": "Linear diverging tracks",
+    "description": "A registration bench holds a shared diverging plot. Matching caption cards connect to its decrease and increase regions, pairing qualified interpretations with visible evidence.",
+    "background": "#F4F0E8",
+    "art_svg": "<g><rect x=\"110\" y=\"194\" width=\"1380\" height=\"520\" rx=\"18\" fill=\"#DDD8CD\"/><rect x=\"100\" y=\"182\" width=\"1380\" height=\"520\" rx=\"18\" fill=\"#D5DCD7\" stroke=\"#7D8D83\" stroke-width=\"2\"/><rect x=\"126\" y=\"205\" width=\"1328\" height=\"471\" rx=\"5\" fill=\"#FFFEF9\" stroke=\"#BBC4BC\"/><rect x=\"330\" y=\"163\" width=\"920\" height=\"29\" rx=\"14\" fill=\"#465A50\"/><rect x=\"349\" y=\"168\" width=\"882\" height=\"7\" rx=\"3\" fill=\"#829289\"/><rect x=\"285\" y=\"154\" width=\"53\" height=\"53\" rx=\"7\" fill=\"#B5BFB6\" stroke=\"#687C70\" stroke-width=\"2\"/><rect x=\"1242\" y=\"154\" width=\"53\" height=\"53\" rx=\"7\" fill=\"#B5BFB6\" stroke=\"#687C70\" stroke-width=\"2\"/><circle cx=\"311\" cy=\"180\" r=\"8\" fill=\"#F4F0E8\" stroke=\"#687C70\" stroke-width=\"2\"/><circle cx=\"1268\" cy=\"180\" r=\"8\" fill=\"#F4F0E8\" stroke=\"#687C70\" stroke-width=\"2\"/><path d=\"M145 245 V224 H166 M1414 224 H1435 V245 M145 636 V657 H166 M1414 657 H1435 V636\" fill=\"none\" stroke=\"#809187\" stroke-width=\"2\"/><text x=\"185\" y=\"238\" fill=\"#354C40\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\">REGISTRATION PROOF / SHARED EVIDENCE</text><text x=\"1405\" y=\"238\" text-anchor=\"end\" fill=\"#66786B\" font-family=\"sans-serif\" font-size=\"13\">DIRECTION SHOWS SIGN · LENGTH SHOWS MAGNITUDE</text><rect x=\"410\" y=\"310\" width=\"390\" height=\"343\" fill=\"#F8EEE5\"/><rect x=\"800\" y=\"310\" width=\"390\" height=\"343\" fill=\"#EAF3EE\"/><rect x=\"430\" y=\"254\" width=\"300\" height=\"40\" rx=\"20\" fill=\"#FFFEF9\" stroke=\"#8F7865\" stroke-width=\"1.5\"/><rect x=\"870\" y=\"254\" width=\"300\" height=\"40\" rx=\"20\" fill=\"#FFFEF9\" stroke=\"#648575\" stroke-width=\"1.5\"/><text x=\"586\" y=\"280\" text-anchor=\"middle\" fill=\"#77563D\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"700\">DECREASE / LEFT (−)</text><text x=\"1014\" y=\"280\" text-anchor=\"middle\" fill=\"#315E4D\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"700\">INCREASE / RIGHT (+)</text><text x=\"800\" y=\"277\" text-anchor=\"middle\" fill=\"#233F32\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\">ZERO</text><line x1=\"800\" y1=\"306\" x2=\"800\" y2=\"660\" stroke=\"#233F32\" stroke-width=\"3\"/><text x=\"230\" y=\"304\" fill=\"#758074\" font-family=\"sans-serif\" font-size=\"12\">REGION</text><text x=\"1275\" y=\"304\" fill=\"#758074\" font-family=\"sans-serif\" font-size=\"12\">EXACT CHANGE</text><path d=\"M455 286 V299 H155 V731 Q155 748 172 748 H450 V765\" fill=\"none\" stroke=\"#8A8C7B\" stroke-width=\"1.5\"/><path d=\"M1145 286 V299 H1425 V731 Q1425 748 1408 748 H1150 V765\" fill=\"none\" stroke=\"#8A8C7B\" stroke-width=\"1.5\"/><circle cx=\"455\" cy=\"274\" r=\"8\" fill=\"#FFFEF9\" stroke=\"#394F42\" stroke-width=\"1.5\"/><path d=\"M443 274 H467 M455 262 V286\" fill=\"none\" stroke=\"#394F42\" stroke-width=\"1\"/><circle cx=\"1145\" cy=\"274\" r=\"8\" fill=\"#FFFEF9\" stroke=\"#394F42\" stroke-width=\"1.5\"/><path d=\"M1133 274 H1157 M1145 262 V286\" fill=\"none\" stroke=\"#394F42\" stroke-width=\"1\"/><rect x=\"130\" y=\"765\" width=\"640\" height=\"151\" rx=\"8\" fill=\"#FFFEF9\" stroke=\"#A3AB9D\" stroke-width=\"1.5\"/><rect x=\"830\" y=\"765\" width=\"640\" height=\"151\" rx=\"8\" fill=\"#FFFEF9\" stroke=\"#A3AB9D\" stroke-width=\"1.5\"/><rect x=\"150\" y=\"785\" width=\"4\" height=\"107\" fill=\"#B27C52\"/><rect x=\"850\" y=\"785\" width=\"4\" height=\"107\" fill=\"#50846D\"/><text x=\"175\" y=\"802\" fill=\"#77563D\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\">DECLINES-FOCUSED READING</text><text x=\"875\" y=\"802\" fill=\"#315E4D\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\">GAINS-FOCUSED READING</text><text x=\"175\" y=\"834\" fill=\"#354C40\" font-family=\"sans-serif\" font-size=\"16\">Observed: leftward marks show net decreases.</text><text x=\"875\" y=\"834\" fill=\"#354C40\" font-family=\"sans-serif\" font-size=\"16\">Observed: rightward marks show net increases.</text><text x=\"175\" y=\"865\" fill=\"#566458\" font-family=\"sans-serif\" font-size=\"16\">Proposed reading: an account might foreground</text><text x=\"175\" y=\"889\" fill=\"#566458\" font-family=\"sans-serif\" font-size=\"16\">the largest decline within this shared evidence.</text><text x=\"875\" y=\"865\" fill=\"#566458\" font-family=\"sans-serif\" font-size=\"16\">Proposed reading: an account might foreground</text><text x=\"875\" y=\"889\" fill=\"#566458\" font-family=\"sans-serif\" font-size=\"16\">the largest gain within this shared evidence.</text><text x=\"130\" y=\"946\" fill=\"#6E786C\" font-family=\"sans-serif\" font-size=\"14\">Synthetic development data.</text><text x=\"1470\" y=\"946\" text-anchor=\"end\" fill=\"#6E786C\" font-family=\"sans-serif\" font-size=\"14\">Selective emphasis does not establish causes.</text></g>",
+    "layers": [
+      {
+        "id": "signed_tracks",
+        "selector": "all",
+        "x": "800",
+        "y": "335+i*290/max(1,n-1)",
+        "template_svg": "<g><line x1=\"-390\" y1=\"0\" x2=\"390\" y2=\"0\" stroke=\"#C8D0C5\" stroke-width=\"1\"/><text x=\"-570\" y=\"7\" fill=\"#263E31\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"700\">{{id}}</text><rect id=\"net_change_bar\" x=\"0\" y=\"-13\" width=\"0\" height=\"26\" fill=\"#365F50\"/><line x1=\"0\" y1=\"-22\" x2=\"0\" y2=\"22\" stroke=\"#233F32\" stroke-width=\"3\"/><text x=\"0\" y=\"38\" text-anchor=\"middle\" fill=\"#647366\" font-family=\"sans-serif\" font-size=\"12\">0</text><text x=\"475\" y=\"7\" fill=\"#263E31\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"700\">{{change}}</text></g>",
+        "bindings": [
+          {
+            "field": "change",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "net_change_bar",
+            "channel": "signed_width",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 370,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "registration_endpoints",
+        "selector": "all",
+        "x": "800+370*change/max(0.000001,max(abs(min_change),abs(max_change)))",
+        "y": "335+i*290/max(1,n-1)",
+        "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"none\" stroke=\"#233F32\" stroke-width=\"1.5\"/><line x1=\"-16\" y1=\"0\" x2=\"16\" y2=\"0\" stroke=\"#233F32\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-18\" x2=\"0\" y2=\"18\" stroke=\"#233F32\" stroke-width=\"1\"/></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "All records share an automatically scaled, symmetric signed axis; negative changes extend left of the visible zero.",
+      "Equal caption cards and matching leaders frame opposite sign regions. References to the largest gain and decline remain independent of record names.",
+      "Endpoint crosshairs have constant size and encode no additional metric."
+    ]
+  },
+  "checks": {
+    "rendered": true,
+    "execution_pass": true,
+    "errors": [],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "encoded_cells": 4,
+    "edge_count": 0
+  },
+  "review": {
+    "observed_mechanism": "Proportional horizontal bars extend left or right from a shared zero to encode signed changes. Two caption cards offer contrasting decline and gain readings of the same chart.",
+    "matched_mechanism_ids": [
+      "S03.M2"
+    ],
+    "readability": "clear",
+    "aesthetics": "coherent",
+    "task_fit": "appropriate",
+    "mechanism_visible": "partial",
+    "problems": [
+      "The contrasting captions propose interpretations without identifying or highlighting their supporting regions.",
+      "Caption connectors reach direction labels rather than specific evidence.",
+      "Repeated tiny zero labels and implementation footers add unnecessary clutter."
+    ],
+    "repair_route": "mechanism",
+    "instructions": [
+      "Name West (−23.0 million barrels) as the largest decline and North (+18.0 million barrels) as the largest gain in their respective cards.",
+      "Connect each card directly to its supporting bar endpoint and coordinate restrained highlight colors.",
+      "Retain the shared zero and proportional scale; remove redundant zero labels and implementation footers."
+    ],
+    "verdict": "revise"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 5,
+        "edge_count": 0
+      }
+    }
+  ],
+  "folder": "jobs/P02_B_fixed_r1_d21"
+}

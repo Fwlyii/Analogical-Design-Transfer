@@ -1,0 +1,71 @@
+{
+  "target_id": "monthly_demand",
+  "title": "Monthly demand cycle",
+  "decision": "reconstruct",
+  "task_summary": "Compare twelve monthly demand values in GWh and read annual seasonality. Preserve month order and the M12–M01 recurrence using recognizable mechanical gauges with executable, zero-based magnitude encoding.",
+  "vehicle_name": "Mechanical gauge with a linear indicator",
+  "analogy_summary": "Retain R2 by separating month position around the ring from demand-dependent indicator length. Release R1 because only one view is supplied. This is partial borrowing and a new design, not a full transfer. The minimum reconstruction uses repeated mechanical gauges with identical linear scales; recurrence comes from the target metadata.",
+  "preserved_rule_ids": ["R2"],
+  "released_rule_ids": ["R1", "R3", "R4"],
+  "alignment": [
+    {
+      "source_rule_id": "R1",
+      "target_role": "Temporal correspondence across views",
+      "realization": "Released: one demand view provides no cross-view correspondence to preserve or demonstrate."
+    },
+    {
+      "source_rule_id": "R2",
+      "target_role": "Independent temporal position and demand magnitude",
+      "realization": "The radial layout uses order for month position. demand_bar.width independently maps demand from 0–100 GWh to 0–48 local units, measured from the identical x=26 zero datum in every gauge."
+    },
+    {
+      "source_rule_id": "R3",
+      "target_role": "Consecutive monthly sections",
+      "realization": "Released: separate monthly glyphs do not form adjoining intervals. No interval endpoints or exact duration fields are supplied; the ring represents ordered observations."
+    },
+    {
+      "source_rule_id": "R4",
+      "target_role": "Categorical state distinction",
+      "realization": "Released: no categorical states are supplied. A single indicator color consistently identifies demand."
+    }
+  ],
+  "conflicts": [
+    "Releasing essential R1 requires reconstruction; this single-view design cannot demonstrate the source's cross-view temporal alignment.",
+    "The binding grammar cannot rotate a gauge needle. A linear indicator inside a mechanical housing supplies the required distance encoding.",
+    "R2 uses repeated, identically calibrated local zero datums instead of one global center axis.",
+    "The source does not establish recurrence or traversal direction. Annual recurrence is supplied by the target; increasing month labels identify traversal."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M44 70H56V86H44Z\" fill=\"#BA6D45\" stroke=\"#243747\" stroke-width=\"1.4\"/><line x1=\"44\" y1=\"78\" x2=\"56\" y2=\"78\" stroke=\"#243747\" stroke-width=\"1.2\"/><line x1=\"44\" y1=\"82\" x2=\"56\" y2=\"82\" stroke=\"#243747\" stroke-width=\"1.2\"/><path d=\"M38 85H62L67 91L62 97H38L33 91Z\" fill=\"#BA6D45\" stroke=\"#243747\" stroke-width=\"1.6\"/><path d=\"M22 5H78L88 15V65L78 75H22L12 65V15Z\" fill=\"#243747\" stroke=\"#243747\" stroke-width=\"1.5\"/><circle cx=\"50\" cy=\"40\" r=\"29\" fill=\"#F5F1E7\" stroke=\"#BA6D45\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"14\" r=\"2.6\" fill=\"#BA6D45\"/><circle cx=\"80\" cy=\"14\" r=\"2.6\" fill=\"#BA6D45\"/><circle cx=\"20\" cy=\"66\" r=\"2.6\" fill=\"#BA6D45\"/><circle cx=\"80\" cy=\"66\" r=\"2.6\" fill=\"#BA6D45\"/><line x1=\"18.5\" y1=\"14\" x2=\"21.5\" y2=\"14\" stroke=\"#243747\" stroke-width=\"1\"/><line x1=\"78.5\" y1=\"14\" x2=\"81.5\" y2=\"14\" stroke=\"#243747\" stroke-width=\"1\"/><line x1=\"18.5\" y1=\"66\" x2=\"21.5\" y2=\"66\" stroke=\"#243747\" stroke-width=\"1\"/><line x1=\"78.5\" y1=\"66\" x2=\"81.5\" y2=\"66\" stroke=\"#243747\" stroke-width=\"1\"/><line x1=\"26\" y1=\"34\" x2=\"74\" y2=\"34\" stroke=\"#243747\" stroke-width=\"1\"/><line x1=\"26\" y1=\"29\" x2=\"26\" y2=\"35\" stroke=\"#243747\" stroke-width=\"1.2\"/><line x1=\"38\" y1=\"31\" x2=\"38\" y2=\"35\" stroke=\"#243747\" stroke-width=\"1.2\"/><line x1=\"50\" y1=\"29\" x2=\"50\" y2=\"35\" stroke=\"#243747\" stroke-width=\"1.2\"/><line x1=\"62\" y1=\"31\" x2=\"62\" y2=\"35\" stroke=\"#243747\" stroke-width=\"1.2\"/><line x1=\"74\" y1=\"29\" x2=\"74\" y2=\"35\" stroke=\"#243747\" stroke-width=\"1.2\"/><rect x=\"26\" y=\"40\" width=\"48\" height=\"9\" fill=\"#D9E2E1\"/><rect id=\"demand_bar\" x=\"26\" y=\"40\" width=\"48\" height=\"9\" fill=\"#187E82\"/><rect x=\"26\" y=\"40\" width=\"48\" height=\"9\" fill=\"none\" stroke=\"#243747\" stroke-width=\"0.9\"/><line x1=\"26\" y1=\"36\" x2=\"26\" y2=\"53\" stroke=\"#BA6D45\" stroke-width=\"1.7\"/></g>",
+  "layout": {
+    "kind": "radial",
+    "columns": 1,
+    "radius": 255,
+    "order_field": "order",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "demand",
+      "unit": "GWh",
+      "component_id": "demand_bar",
+      "channel": "width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 48
+    }
+  ],
+  "palette": ["#243747", "#F5F1E7", "#187E82", "#BA6D45", "#D9E2E1"],
+  "annotations": [
+    "Follow increasing month labels; M12 connects to next year's M01.",
+    "Teal indicator length = demand. Every gauge uses 0–100 GWh; ticks are 25 GWh apart.",
+    "Copper left line = zero demand. Housing size is decorative.",
+    "Partial borrowing: R2 retained; essential R1 cannot be demonstrated in one view."
+  ]
+}

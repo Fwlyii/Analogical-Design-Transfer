@@ -1,0 +1,63 @@
+{
+  "options": [
+    {
+      "source_id": "S03",
+      "mechanism_id": "M1",
+      "decision": "partial",
+      "carrier": "Clockmaker's annual energy dial",
+      "family": "Central annual wheel with bearing-aligned satellite lenses",
+      "composition": "Arrange a boundary lens above the central wheel and a midyear lens below it, matching their angular bearings. Center all three vertically. Size each lens from its actual enlarged content and labels, with 24-pixel padding, a separate 32-pixel heading band and 48-pixel gaps between components. Place the subject title above and the scale key, series identity and synthetic-data note below.",
+      "mapping": [
+        "Calendar wheel → shared annual month coordinate.",
+        "Colored observation marks → monthly demand for one supplied cycle, labeled 'Year unspecified'.",
+        "Upper lens A → M12, M01 and M02; lower lens B → M06, M07 and M08.",
+        "Crop outlines, matching letters and leaders → exact overview-to-detail correspondence.",
+        "Dial captions and scale key → month order, GWh and annual-wrap semantics."
+      ],
+      "encoding_plan": [
+        "For month order m, set θ = (30(m−1)+270) mod 360 degrees. Use screen coordinates p = c + r(cos θ, sin θ), placing M01 at the top and increasing months clockwise.",
+        "Set U = max(100, 20 ceil((maximum demand+5)/20)) GWh and r = 200d/U pixels. Draw a zero origin and rings every 20 GWh. Base U is 100; the supplied values probe requires 120.",
+        "Use teal circles of radius 4 pixels for every observation. Demand controls radius from the origin only. Place month IDs and exact GWh values around the outer label ring with leaders to their marks.",
+        "Connect consecutive observed months M01 through M12 with thin guides, breaking at missing months. On the calendar rim, show M12→M01 with 'Annual wrap; next-year demand unobserved'.",
+        "Filter A to IDs {M12,M01,M02} and angles 225–315 degrees; filter B to {M06,M07,M08} and angles 45–135 degrees. For each selected set, use radial bounds L = max(0,5 floor(minimum/5)−5), H = min(U,5 ceil(maximum/5)+5). Base bounds are A:30–50 and B:75–95 GWh.",
+        "Construct only selected marks and clipped sector grid/guide fragments. Apply p_detail = c_detail + 2(p_overview−c_crop), where c_crop is the source sector's bounding-box center. Preserve orientation, double mark radii and add 5-GWh reference arcs.",
+        "Redraw only selected labels at 14 pixels with short leaders. Measure their bounds before sizing the lens; keep headings outside the content clip. Render static frames once, separately from record groups.",
+        "Recompute scales, crop bounds, labels and extrema from current records. Keep all twelve calendar positions when records disappear; an empty selected set displays 'No observations' without copied marks."
+      ],
+      "rationale": "Bearing-aligned lenses preserve spatial correspondence while isolating the boundary values 40–38–42 and midyear values 81–88–85 GWh. Filtering before magnification directly addresses the observed complete-wheel duplication and overflow.",
+      "conflicts": [
+        "Only one cycle is supplied and its year is unspecified. This retains the annual wheel and selective magnification, but cannot demonstrate multi-year folding or recurrence."
+      ]
+    },
+    {
+      "source_id": "S03",
+      "mechanism_id": "M1",
+      "decision": "partial",
+      "carrier": "Power-grid inspection folio",
+      "family": "Overview page with a separate stacked detail rail",
+      "composition": "Place the annual wheel in a broad left column and two rectangular inspection panels in a right column: boundary A above midyear B. Unlike the bearing-aligned branch, this composition organizes overview and evidence into separate reading columns. Reserve a 64-pixel connector gutter, 24-pixel panel padding and separate heading bands. Determine column widths and page height from measured content bounds. Run the title across the top and decoding notes across the bottom.",
+      "mapping": [
+        "Folio overview wheel → common annual coordinate for all supplied observations.",
+        "Uniform colored marks → demand measurements belonging to 'Year unspecified'.",
+        "Inspection panels A and B → enlarged, explicitly selected calendar regions.",
+        "Matching crop letters and gutter leaders → source-location correspondence despite detached placement.",
+        "Panel headings, scale labels and footer → quantitative decoding and data provenance."
+      ],
+      "encoding_plan": [
+        "Use θ = (30(m−1)+270) mod 360 degrees and p = c + r(cos θ, sin θ) in screen coordinates. Preserve fixed monthly slots independently of record count.",
+        "Use U = max(100,20 ceil((maximum demand+5)/20)) GWh and r = 200d/U pixels. Draw rings every 20 GWh from a zero origin. Keep identical quantitative scaling across overview and both details before magnification.",
+        "Encode the single cycle with teal circles of radius 4 pixels; use no demand-dependent area. Label every overview month with its exact demand and GWh unit.",
+        "Draw guides only between consecutive observed months. Retain a separate clockwise M12→M01 rim arrow labeled 'Annual wrap; next-year demand unobserved'; do not invent a next-year observation.",
+        "Panel A contains only M12, M01 and M02 within angles 225–315 degrees. Panel B contains only M06, M07 and M08 within angles 45–135 degrees. Set each radial crop to L = max(0,5 floor(minimum/5)−5), H = min(U,5 ceil(maximum/5)+5).",
+        "Clip grid and guide geometry to each source sector and filter observation IDs before rendering. Translate its bounding-box center to the panel content center and magnify geometry exactly 2× without rotation. Each base panel contains exactly three observations.",
+        "Draw 5-GWh detail reference arcs with integer labels; retain supplied precision for observation labels. Position 14-pixel labels inside measured content bounds, using leaders where needed. Expand panels and canvas rather than shrinking the 2× geometry or clipping away labels.",
+        "Route A and B connectors through separate gutter lanes. Keep panel headings, legends and record geometry in separate groups. Recompute extrema and crop extents after value changes; deleting M02 removes it from both views while preserving its empty calendar slot."
+      ],
+      "rationale": "The folio separates annual reading from local comparison and provides independently sized detail panels. It retains the successful polar mapping and update behavior while repairing the observed inset collisions and excessive tick precision.",
+      "conflicts": [
+        "The single unspecified cycle supports seasonal inspection only; cross-year identity comparison and multi-year folding remain unavailable."
+      ]
+    }
+  ],
+  "selection_explanation": "Both branches retain S03/M1 and follow the supplied layout-repair route. Execution checks passed with 12 records and 11 after deletion, but independent visual review found overflowing complete wheels in both detail panels. The supplied probes correctly updated extrema to M06=109.35 and M01=26.6 GWh and preserved the missing M02 slot; retain those behaviors. Conservative bounds alone do not establish occlusion. The proposed repairs are unrendered: choose the central arrangement for spatial correspondence or the folio for separated comparison."
+}

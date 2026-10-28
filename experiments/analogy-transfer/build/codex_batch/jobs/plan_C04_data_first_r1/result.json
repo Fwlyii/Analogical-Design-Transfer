@@ -1,0 +1,64 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "cyclic",
+  "vehicle": "A twelve-month energy dial with radial lollipops",
+  "visual_parts": [
+    "Title: 年度用能的季节节律",
+    "Closed circular month rim with twelve equally spaced labels",
+    "Twelve constant-width radial stems with equal-size endpoint dots",
+    "Concentric reference rings labelled 0, 25, 50, 75, and 100 GWh",
+    "Exact value labels beside endpoints",
+    "Attribution identifying user-provided synthetic experimental fixtures"
+  ],
+  "retained_relationships": [
+    "Month order 1 through 12, clockwise, with equal spacing across the 12-to-1 boundary",
+    "Period of 12 months",
+    "Every monthly demand value and its GWh unit",
+    "Relative demand magnitudes, including the maximum at month 7 and minimum at month 4"
+  ],
+  "released_elements": [],
+  "conflicts": [],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Month labels and radial stem positions",
+      "channel": "Angular position",
+      "scale": "MonthPhase12: twelve discrete positions spaced 30 degrees apart; origin/baseline is month 1 at twelve o'clock; clockwise progression with period 12.",
+      "reason": "The closed dial expresses seasonal recurrence and preserves month order."
+    },
+    {
+      "field": "values",
+      "component": "Radial stems and endpoint positions",
+      "channel": "Radial length",
+      "scale": "DemandLinear100: linear domain 0–100 GWh; baseline 0 GWh at the common inner ring; stem length equals k times demand, with one shared positive k.",
+      "reason": "A common zero baseline makes stem lengths proportional to demand; fixed widths and dot sizes avoid additional magnitude encodings."
+    },
+    {
+      "field": "values",
+      "component": "Endpoint annotations",
+      "channel": "Numeric text",
+      "scale": "DemandExact: identity mapping in GWh, referenced to 0 GWh; preserve supplied integers without rounding.",
+      "reason": "Direct labels support exact reading alongside the cyclic overview."
+    }
+  ],
+  "data_bindings": [
+    {"label": "1", "value": 82},
+    {"label": "2", "value": 76},
+    {"label": "3", "value": 60},
+    {"label": "4", "value": 48},
+    {"label": "5", "value": 52},
+    {"label": "6", "value": 67},
+    {"label": "7", "value": 95},
+    {"label": "8", "value": 91},
+    {"label": "9", "value": 68},
+    {"label": "10", "value": 55},
+    {"label": "11", "value": 62},
+    {"label": "12", "value": 79}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "A calendar-like energy dial makes the annual cycle visible. Clockwise month positions communicate recurrence, proportional radial stems show demand, and direct labels preserve precise readings.",
+  "necessary_reconstruction": "Construct a new visualization directly from the target data. Establish the twelve-position cyclic layout and a shared radial zero baseline; no reference design is supplied.",
+  "rejection_reason": "",
+  "image_prompt": "Create a clean editorial visualization titled exactly '年度用能的季节节律'. Use a twelve-month energy dial on a warm white background. Place month labels exactly '1' through '12' clockwise around a closed outer rim, with '1' at twelve o'clock and equal 30-degree spacing, including between '12' and '1'. Draw twelve slim teal radial lollipops with identical stem widths and dot sizes. Use the named DemandLinear100 scale: 0–100 GWh, linear, with 0 GWh at a common inner circular baseline; each stem extends outward by the same length per GWh. Add subtle concentric rings labelled 0, 25, 50, 75, and 100 GWh, positioned to avoid annotation collisions. Label each endpoint with its exact demand: month 1: 82 GWh; 2: 76 GWh; 3: 60 GWh; 4: 48 GWh; 5: 52 GWh; 6: 67 GWh; 7: 95 GWh; 8: 91 GWh; 9: 68 GWh; 10: 55 GWh; 11: 62 GWh; 12: 79 GWh. Keep month labels visually distinct from value annotations. Leave generous central whitespace containing '周期：12个月'. Use uniform color, no filled wedges, no endpoint-connecting polygon, no arrows, and no perspective distortion. Add the footer '来源：用户提供的合成实验数据，非真实观测'. Prioritize readable Chinese typography and precise geometry."
+}

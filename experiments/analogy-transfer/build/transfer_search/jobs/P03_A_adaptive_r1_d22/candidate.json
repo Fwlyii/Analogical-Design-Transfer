@@ -1,0 +1,168 @@
+{
+  "id": "P03_A_adaptive_r1_d22",
+  "option": {
+    "source_id": "S03",
+    "mechanism_id": "M2",
+    "decision": "transfer",
+    "carrier": "Seasonal rail dispatch board",
+    "family": "Shared-baseline annual panorama with paired interpretive captions",
+    "composition": "Arrange twelve month columns across one wide dispatch board. Above the common chart, place two equally sized caption panels: 'Cycle-boundary low' and 'Midyear crest'. Connect their matching outlines to the relevant columns without extracting separate plots. Route the calendar-return arrow beneath the month labels. Include the title, scale key, and synthetic-data note.",
+    "mapping": [
+      "Shared evidence field → one chronological bar chart containing every monthly demand.",
+      "Contrasting selected regions → the minimum vicinity and maximum vicinity.",
+      "Paired spotlights → equally weighted outlines and caption panels, identified by matching symbols.",
+      "Interpretive captions → descriptive readings of the observed annual profile.",
+      "Common context → one demand axis and an explicit M12-to-next-year-M01 calendar link."
+    ],
+    "encoding_plan": [
+      "Set x = month order at equal spacing. Draw bars of width 0.6 month units from y = 0 to y = demand. Use a shared GWh axis from 0 to U, where U = max(100, 20 × ceil(maximum demand / 20)), with ticks every 20 GWh.",
+      "Label every bar with its month identifier and supplied demand: 38, 42, 55, 63, 72, 81, 88, 85, 69, 54, 45, and 40 GWh. Bar height alone encodes magnitude; color and outline symbols identify commentary.",
+      "Select the maximum-demand month and its immediate cyclic successor for the high spotlight: currently M07 and M08. Caption: 'Midyear crest: M07 88 GWh; M08 85 GWh; difference 3 GWh'.",
+      "Select the minimum-demand month and its immediate cyclic predecessor for the low spotlight: currently M01 and M12. Outline both endpoint bars with the same symbol and connect them to one caption: 'Cycle-boundary low: M12 40 GWh; M01 38 GWh'.",
+      "Give both caption panels identical dimensions and outline weights. Keep all unselected bars fully visible. Mark the captions as descriptive pattern readings; assign no weather, holiday, or causal explanation.",
+      "Draw a dashed return arrow outside the quantitative plot from the M12 position to the M01 position, labeled 'M12 → next-year M01: calendar adjacency'. Do not duplicate a demand value as a next-year observation.",
+      "Recompute extreme selections and caption wording after value changes; break ties by lowest month order. Preserve missing calendar slots and never substitute another month for a missing immediate neighbor. Include 'Synthetic development data'."
+    ],
+    "rationale": "This untested mechanism supports two contrasting readings within one shared evidence field. Its common baseline improves direct monthly comparison, while paired captions emphasize the crest and boundary low. The organization differs materially from the radial overview and enlarged inset; no rendering or probe success is claimed for this branch.",
+    "conflicts": [
+      "The linear panorama requires an explicit calendar-return connector to communicate cyclic adjacency.",
+      "One synthetic annual profile supports descriptive patterns, not causal explanations or verified recurrence."
+    ]
+  },
+  "scene": {
+    "title": "Demand on the annual line",
+    "subtitle": "Monthly demand · one annual profile · paired readings within a shared calendar",
+    "carrier": "Seasonal rail dispatch board",
+    "family": "Shared-baseline annual panorama with paired interpretive captions",
+    "description": "A railway dispatch board presents all months on one baseline. Equal caption panels connect to the minimum and maximum; matching dashed outlines identify their immediate calendar neighbors. A return track makes the year boundary explicit.",
+    "background": "#F3F0E7",
+    "art_svg": "<g font-family=\"sans-serif\"><defs><marker id=\"calendar_arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9\" fill=\"none\" stroke=\"#A5BEBD\" stroke-width=\"1.5\"/></marker></defs><rect x=\"80\" y=\"174\" width=\"1400\" height=\"772\" rx=\"20\" fill=\"#172F38\"/><rect x=\"96\" y=\"190\" width=\"1368\" height=\"740\" rx=\"12\" fill=\"none\" stroke=\"#3A5158\"/><g fill=\"#7B8D8F\"><circle cx=\"109\" cy=\"202\" r=\"3\"/><circle cx=\"1451\" cy=\"202\" r=\"3\"/><circle cx=\"109\" cy=\"918\" r=\"3\"/><circle cx=\"1451\" cy=\"918\" r=\"3\"/></g><g stroke=\"#6C8387\" stroke-width=\"2\" fill=\"none\"><path d=\"M120 286 V335 M108 335 H132\"/><rect x=\"105\" y=\"218\" width=\"30\" height=\"68\" rx=\"14\"/><circle cx=\"120\" cy=\"237\" r=\"7\"/><circle cx=\"120\" cy=\"267\" r=\"7\"/><path d=\"M1420 326 V265 Q1420 250 1435 238 M1435 326 V278 Q1435 264 1447 253\"/></g><rect x=\"160\" y=\"205\" width=\"580\" height=\"134\" rx=\"8\" fill=\"#203B43\" stroke=\"#69C9BF\" stroke-width=\"2\"/><rect x=\"810\" y=\"205\" width=\"580\" height=\"134\" rx=\"8\" fill=\"#203B43\" stroke=\"#F0B17C\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"234\" r=\"13\" fill=\"#172F38\" stroke=\"#69C9BF\" stroke-width=\"2\"/><path d=\"M845 221 L858 234 L845 247 L832 234 Z\" fill=\"#172F38\" stroke=\"#F0B17C\" stroke-width=\"2\"/><text x=\"195\" y=\"239\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#69C9BF\">A</text><text x=\"845\" y=\"239\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#F0B17C\">B</text><text x=\"222\" y=\"241\" font-size=\"23\" font-weight=\"600\" fill=\"#F3F3E9\">Low-side approach</text><text x=\"872\" y=\"241\" font-size=\"23\" font-weight=\"600\" fill=\"#F3F3E9\">Crest and departure</text><text x=\"185\" y=\"317\" font-size=\"16\" fill=\"#BFCFD0\">Solid: minimum · dashed: previous calendar slot</text><text x=\"835\" y=\"317\" font-size=\"16\" fill=\"#BFCFD0\">Solid: maximum · dashed: next calendar slot</text><line x1=\"173\" y1=\"792\" x2=\"1410\" y2=\"792\" stroke=\"#687F83\" stroke-width=\"3\"/><path d=\"M1363 873 V878 Q1363 896 1345 896 H248 Q230 896 230 878 V873\" fill=\"none\" stroke=\"#A5BEBD\" stroke-width=\"2\" stroke-dasharray=\"7 5\" marker-end=\"url(#calendar_arrow)\"/><text x=\"820\" y=\"925\" text-anchor=\"middle\" font-size=\"17\" fill=\"#C5D3D1\">M12 → next-year M01 · calendar adjacency</text><text x=\"125\" y=\"925\" font-size=\"13\" fill=\"#A9BDBE\">Synthetic development data</text></g>",
+    "layers": [
+      {
+        "id": "shared_scale",
+        "selector": "all",
+        "x": "0",
+        "y": "0",
+        "template_svg": "<g font-family=\"sans-serif\" opacity=\"{{=max(0,1-i)}}\"><path d=\"M173 460 H1410 M173 620 H1410\" fill=\"none\" stroke=\"#40575E\" stroke-width=\"1\" stroke-dasharray=\"3 6\"/><path d=\"M173 460 V780 H1410\" fill=\"none\" stroke=\"#A3B7B8\" stroke-width=\"1.5\"/><path d=\"M166 460 H173 M166 620 H173 M166 780 H173\" fill=\"none\" stroke=\"#A3B7B8\" stroke-width=\"1.5\"/><g text-anchor=\"end\" fill=\"#CFDAD8\" font-size=\"16\"><text x=\"153\" y=\"434\">GWh</text><text x=\"153\" y=\"466\">{{max_demand}}</text><text x=\"153\" y=\"626\">{{=max_demand/2}}</text><text x=\"153\" y=\"786\">0</text></g></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "monthly_dispatch",
+        "selector": "all",
+        "x": "230+103*(order-1)",
+        "y": "460",
+        "template_svg": "<g font-family=\"sans-serif\"><rect id=\"demand_column\" x=\"-28\" y=\"0\" width=\"56\" height=\"320\" fill=\"#DCE8DF\"/><text x=\"0\" y=\"{{=306-320*demand/max(max_demand,0.000001)}}\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"600\" fill=\"#F4F5EC\">{{demand}}</text><path d=\"M-14 324 V337 M14 324 V337\" fill=\"none\" stroke=\"#718B8D\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"332\" r=\"5\" fill=\"#172F38\" stroke=\"#C0D3CE\" stroke-width=\"2\"/><text x=\"0\" y=\"358\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"600\" fill=\"#E4EBE5\">{{id}}</text></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "demand_column",
+            "channel": "fill_height",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 320,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "low_spotlight",
+        "selector": "all",
+        "x": "0",
+        "y": "0",
+        "template_svg": "<g font-family=\"sans-serif\" opacity=\"{{=max(0,1-abs(i-imin_demand))}}\"><text x=\"185\" y=\"283\" font-size=\"27\" font-weight=\"600\" fill=\"#F4F5EC\">{{id}} · {{demand}} GWh</text><path d=\"M450 339 V358 H{{=226+103*(order-1)}} V424\" fill=\"none\" stroke=\"#69C9BF\" stroke-width=\"2\"/><rect x=\"{{=184+103*(order-1)}}\" y=\"424\" width=\"84\" height=\"414\" rx=\"6\" fill=\"none\" stroke=\"#69C9BF\" stroke-width=\"2\"/><rect x=\"{{=184+103*((order+10)%12)}}\" y=\"424\" width=\"84\" height=\"414\" rx=\"6\" fill=\"none\" stroke=\"#69C9BF\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"{{=215+103*(order-1)}}\" cy=\"850\" r=\"12\" fill=\"#172F38\" stroke=\"#69C9BF\" stroke-width=\"2\"/><circle cx=\"{{=215+103*((order+10)%12)}}\" cy=\"850\" r=\"12\" fill=\"#172F38\" stroke=\"#69C9BF\" stroke-width=\"2\"/><g text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#69C9BF\"><text x=\"{{=215+103*(order-1)}}\" y=\"855\">A</text><text x=\"{{=215+103*((order+10)%12)}}\" y=\"855\">A</text></g></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "crest_spotlight",
+        "selector": "all",
+        "x": "0",
+        "y": "0",
+        "template_svg": "<g font-family=\"sans-serif\" opacity=\"{{=max(0,1-abs(i-imax_demand))}}\"><text x=\"835\" y=\"283\" font-size=\"27\" font-weight=\"600\" fill=\"#F4F5EC\">{{id}} · {{demand}} GWh</text><path d=\"M1100 339 V376 H{{=234+103*(order-1)}} V424\" fill=\"none\" stroke=\"#F0B17C\" stroke-width=\"2\"/><rect x=\"{{=192+103*(order-1)}}\" y=\"424\" width=\"84\" height=\"414\" rx=\"6\" fill=\"none\" stroke=\"#F0B17C\" stroke-width=\"2\"/><rect x=\"{{=192+103*(order%12)}}\" y=\"424\" width=\"84\" height=\"414\" rx=\"6\" fill=\"none\" stroke=\"#F0B17C\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><path d=\"M{{=245+103*(order-1)}} 837 L{{=258+103*(order-1)}} 850 L{{=245+103*(order-1)}} 863 L{{=232+103*(order-1)}} 850 Z\" fill=\"#172F38\" stroke=\"#F0B17C\" stroke-width=\"2\"/><path d=\"M{{=245+103*(order%12)}} 837 L{{=258+103*(order%12)}} 850 L{{=245+103*(order%12)}} 863 L{{=232+103*(order%12)}} 850 Z\" fill=\"#172F38\" stroke=\"#F0B17C\" stroke-width=\"2\"/><g text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#F0B17C\"><text x=\"{{=245+103*(order-1)}}\" y=\"855\">B</text><text x=\"{{=245+103*(order%12)}}\" y=\"855\">B</text></g></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Bar heights share a zero-to-maximum scale; ticks and exact labels update with demand.",
+      "Month order fixes calendar positions. Missing months leave gaps; companion outlines never substitute another observation.",
+      "Captions report the selected extrema. Neighbor values remain labeled in the shared plot rather than duplicated in captions.",
+      "Extrema use engine index statistics; first-occurrence ties resolve to the lowest month index for the supplied chronological order.",
+      "The return track indicates calendar adjacency, not an observed next-year demand. Captions describe the supplied profile without causal claims."
+    ]
+  },
+  "checks": {
+    "rendered": false,
+    "execution_pass": false,
+    "errors": [
+      "ValueError: Unsupported layout expression"
+    ],
+    "warnings": [],
+    "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "error_categories": [
+      "layout"
+    ],
+    "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+  },
+  "review": {
+    "observed_mechanism": "Not visually assessed because rendering failed",
+    "matched_mechanism_ids": [],
+    "readability": "unassessed",
+    "aesthetics": "unassessed",
+    "task_fit": "unassessed",
+    "mechanism_visible": "unassessed",
+    "data_adaptation": "unassessed",
+    "problems": [
+      "ValueError: Unsupported layout expression"
+    ],
+    "repair_route": "render",
+    "instructions": [
+      "ValueError: Unsupported layout expression"
+    ],
+    "verdict": "unassessed"
+  },
+  "review_origin": "execution_gate_only",
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported layout expression"
+        ],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "error_categories": [
+          "layout"
+        ],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported layout expression"
+        ],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "error_categories": [
+          "layout"
+        ],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    }
+  ],
+  "folder": "jobs/P03_A_adaptive_r1_d22"
+}

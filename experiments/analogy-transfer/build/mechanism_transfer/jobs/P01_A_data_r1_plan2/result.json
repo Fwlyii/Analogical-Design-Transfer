@@ -1,0 +1,56 @@
+{
+  "options": [
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "data_first",
+      "carrier": "Oil-stock audit ledger",
+      "family": "Common-baseline horizontal bars",
+      "composition": "A single ledger headed 'Regional oil stock' contains four aligned rows: North, East, South, West. Region names appear left, bars occupy one shared plotting area, and exact values follow their endpoints. A common ruler sits below. Footer: 'Synthetic development data'.",
+      "mapping": [
+        "Ledger row → region.",
+        "Bar length from the shared zero baseline → stock.",
+        "Common ruler → million barrels; row order implies no hierarchy."
+      ],
+      "encoding_plan": [
+        "Declare a linear shared scale of 0–100 million barrels, with ticks every 20; 100 is a display bound, not capacity.",
+        "Use a 400-pixel plotting width, 12-pixel bar thickness and 48-pixel row spacing. All bars start at the same zero position.",
+        "Compute length as 4 × stock pixels: North 96, East 232, South 316, West 172.",
+        "Use one fill color and label endpoints 24.0, 58.0, 79.0 and 43.0.",
+        "Repair rendering by omitting letter-spacing from SVG attributes, styles and shared text templates; use supported rectangles, lines and text.",
+        "Generate rows and lengths from records. After rendering succeeds, rerun value and cardinality probes to verify recomputed lengths, complete region coverage and an axis positioned below the final row. Expand and relabel the common domain consistently if probe values exceed it."
+      ],
+      "rationale": "Aligned lengths directly support the requested comparison. Preserve the previous shared scale, labels and ordering: the recorded failures identify an SVG compatibility problem, while independent reviews had no image from which to diagnose layout.",
+      "conflicts": [
+        "No successful render or mutation probe establishes readability or binding correctness yet."
+      ]
+    },
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "data_first",
+      "carrier": "Oil-stock counting drawers",
+      "family": "Faceted unit matrices",
+      "composition": "Four shallow counting drawers form a two-by-two arrangement: North and East above South and West. Each has a region heading, exact stock label and identical square matrix. The title and shared unit legend span the scene; the synthetic-data note appears below.",
+      "mapping": [
+        "Drawer → region; placement is reading order, not geography.",
+        "Fully filled square → 1 million barrels.",
+        "Identical 100-position matrices → the same zero-based reference scale."
+      ],
+      "encoding_plan": [
+        "Declare 'Shared scale: 0–100 million barrels; one full square = 1 million barrels'. Empty matrices represent zero; 100 is not storage capacity.",
+        "Use ten rows and ten columns per drawer, with 8-pixel squares and 2-pixel gaps. Keep all unfilled positions lightly outlined.",
+        "Fill from left to right along the bottom row, then upward: North two full rows plus four cells; East five plus eight; South seven plus nine; West four plus three.",
+        "Use one fill color and print the exact respective values: 24.0, 58.0, 79.0 and 43.0 million barrels.",
+        "Render with supported rectangles and ordinary text; remove letter-spacing throughout SVG attributes, styles and shared templates.",
+        "Bind matrices and drawers to records. After compatibility repair, rerun both probe types. Fractional values use floor(stock) full cells plus a proportionally filled next cell. Additional regions add equal-sized drawers; values above 100 require the same expanded, relabeled matrix range everywhere."
+      ],
+      "rationale": "Repeated equal units provide a meaningfully different organization from aligned bars. Preserve the common matrix geometry and exact labels; the available checks support repairing rendering rather than attributing failure to this arrangement.",
+      "conflicts": [
+        "Separate matrices require more counting than aligned endpoints.",
+        "Rendering, readability and responses to changed data remain unverified."
+      ]
+    }
+  ],
+  "selection_explanation": "Prefer the ledger for direct regional comparison; retain counting drawers as the count-based alternative. Both previous candidates and all supplied internal probes failed on unsupported letter-spacing. Independent visual reviews observed no image. Route repair to rendering compatibility, then check data bindings and visual readability; no supplied observation establishes a layout defect."
+}

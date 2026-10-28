@@ -1,0 +1,49 @@
+{
+  "target_id": "oil_hierarchy",
+  "title": "Oil stocks across the supply hierarchy",
+  "decision": "reconstruct",
+  "task_summary": "Show actual parent-child supply relationships and compare stock while distinguishing aggregate parents from leaves.",
+  "vehicle_name": "oil barrel",
+  "analogy_summary": "OneZoom inspires the recursively branching organization. Fresh oil-barrel glyphs carry stock through a common fill-height scale. Outgoing branches identify aggregate parents, and terminal barrels identify leaves. Borrowing is limited to hierarchical organization; the reference's organic geometry, imagery and palette are released.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M16 18 C16 6 84 6 84 18 L84 82 C84 94 16 94 16 82 Z\" fill=\"#FFF3DD\"/><rect x=\"25\" y=\"34\" width=\"31\" height=\"41\" fill=\"#FFFDF7\"/><rect id=\"stock_fill\" x=\"25\" y=\"34\" width=\"31\" height=\"41\" fill=\"#D78832\"/><rect x=\"25\" y=\"34\" width=\"31\" height=\"41\" fill=\"none\" stroke=\"#68364F\" stroke-width=\"1.4\"/><path d=\"M16 18 C16 6 84 6 84 18 L84 82 C84 94 16 94 16 82 Z\" fill=\"none\" stroke=\"#68364F\" stroke-width=\"2.5\"/><ellipse cx=\"50\" cy=\"18\" rx=\"34\" ry=\"9\" fill=\"#F1D8B3\" stroke=\"#68364F\" stroke-width=\"2.5\"/><ellipse cx=\"63\" cy=\"17\" rx=\"4\" ry=\"2.2\" fill=\"#68364F\"/><path d=\"M16 25 C32 33 68 33 84 25\" fill=\"none\" stroke=\"#68364F\" stroke-width=\"2.5\"/><path d=\"M16 77 C32 85 68 85 84 77\" fill=\"none\" stroke=\"#68364F\" stroke-width=\"2.5\"/><path d=\"M68 42 C65 47 61 51 61 56 C61 65 75 65 75 56 C75 51 71 47 68 42 Z\" fill=\"#68364F\"/><line x1=\"23\" y1=\"75\" x2=\"58\" y2=\"75\" stroke=\"#68364F\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "hierarchy",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "parent",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "stock_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 150,
+      "range_min": 0,
+      "range_max": 41
+    }
+  ],
+  "palette": [
+    "#D78832",
+    "#68364F",
+    "#FFF3DD"
+  ],
+  "annotations": [
+    "Synthetic data. Connections follow the supplied parent column.",
+    "Aggregate parents: Total, North, South. Leaves: N1, N2, S1, S2.",
+    "Fill height shows stock on a shared 0–150 million barrels scale, measured from the window's bottom line. Barrel outlines are decorative, not capacity estimates.",
+    "Parent stocks include their descendants; do not sum across hierarchy levels."
+  ]
+}

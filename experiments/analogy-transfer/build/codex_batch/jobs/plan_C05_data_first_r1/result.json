@@ -1,0 +1,80 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "hierarchy",
+  "vehicle": "A three-tier energy organization board with meter cards",
+  "visual_parts": [
+    "Title: 能源供应的组织层级",
+    "Seven equal-sized meter cards arranged in three organizational levels",
+    "A horizontal quantity bar and exact GWh label inside each card",
+    "Six uniform directed parent-to-child connectors",
+    "Footer attribution: 合成实验数据（用户提供）"
+  ],
+  "retained_relationships": [
+    "Total contains North and South.",
+    "North contains N1 and N2; South contains S1 and S2.",
+    "Levels remain Total=0, North=1, South=1, N1=2, N2=2, S1=2, S2=2.",
+    "Parent quantities equal their immediate children’s sums: 120=70+50, 70=30+40, 50=20+30.",
+    "Equal quantities receive equal bar lengths."
+  ],
+  "released_elements": [],
+  "conflicts": [],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "Meter-card quantity bars",
+      "channel": "Horizontal length",
+      "scale": "EnergyLength: linear domain [0,120] GWh mapped to [0,W], with identical W in every card; baseline 0 GWh at each bar’s left edge.",
+      "reason": "A common scale preserves magnitude comparisons across all organizational levels."
+    },
+    {
+      "field": "values and unit",
+      "component": "Meter-card annotations",
+      "channel": "Numeric text followed by GWh",
+      "scale": "EnergyLiteral: identity formatting in GWh; reference baseline 0 GWh, without rounding or normalization.",
+      "reason": "Exact annotations preserve every supplied quantity and its unit."
+    },
+    {
+      "field": "labels",
+      "component": "Meter-card headings",
+      "channel": "Text",
+      "scale": "Nominal identity mapping; quantitative baseline not applicable.",
+      "reason": "Retains Total, North, South, N1, N2, S1, and S2 exactly."
+    },
+    {
+      "field": "levels",
+      "component": "Organizational rows",
+      "channel": "Vertical rank",
+      "scale": "OrganizationDepth: ordinal rows 0, 1, 2 from top to bottom; reference baseline level 0. Total→0; North, South→1; N1, N2, S1, S2→2.",
+      "reason": "Shows organizational depth without treating row spacing as a measured quantity."
+    },
+    {
+      "field": "edges",
+      "component": "Directed connectors",
+      "channel": "Connectivity and arrow direction",
+      "scale": "ParentChild: exact directed adjacency; uniform stroke width; quantitative baseline not applicable.",
+      "reason": "Arrowheads identify children, while connector width carries no quantity."
+    }
+  ],
+  "data_bindings": [
+    {"label": "Total", "value": 120},
+    {"label": "North", "value": 70},
+    {"label": "South", "value": 50},
+    {"label": "N1", "value": 30},
+    {"label": "N2", "value": 40},
+    {"label": "S1", "value": 20},
+    {"label": "S2", "value": 30}
+  ],
+  "topology": [
+    {"from_index": 0, "to_index": 1},
+    {"from_index": 0, "to_index": 2},
+    {"from_index": 1, "to_index": 3},
+    {"from_index": 1, "to_index": 4},
+    {"from_index": 2, "to_index": 5},
+    {"from_index": 2, "to_index": 6}
+  ],
+  "intervals": [],
+  "design_summary": "Build a readable organization board whose meter cards connect energy quantities to their organizational owners. Three rows expose depth, arrows preserve membership, and identical bar scales support comparison. A note explains that parent quantities aggregate their children and should not be added again across levels.",
+  "necessary_reconstruction": "Construct the layout directly from the supplied hierarchy: center each parent above its children and give every equal-sized card an independent quantity bar using the same zero-based scale.",
+  "rejection_reason": "",
+  "image_prompt": "Create a clean landscape infographic titled exactly “能源供应的组织层级”. Use a fresh energy-meter organization-board composition on an ivory background with dark text and teal quantity bars. Arrange seven identical rectangular cards in three rows: Total centered at level 0; North left and South right at level 1; N1, N2, S1, S2 from left to right at level 2, each pair centered beneath its parent. Label rows 0, 1, 2 as organizational levels. Card headings and annotations must be exactly Total — 120 GWh; North — 70 GWh; South — 50 GWh; N1 — 30 GWh; N2 — 40 GWh; S1 — 20 GWh; S2 — 30 GWh. Inside every card, draw an identical-width horizontal meter track with ticks at 0, 60, 120 GWh. Use the named EnergyLength linear scale from 0 to 120 GWh, baseline 0 at the track’s left edge; filled length equals value/120 times track width. Connect exactly Total→North, Total→South, North→N1, North→N2, South→S1, South→S2 using six thin uniform connectors with arrowheads at the children. Keep connectors visually separate from the quantity bars. Card area, connector width, and color must not encode magnitude. Use generous spacing and readable typography. Include the note “箭头表示组织隶属；父节点值为子节点合计，跨层级不可重复相加。” Include footer attribution “合成实验数据（用户提供）”."
+}

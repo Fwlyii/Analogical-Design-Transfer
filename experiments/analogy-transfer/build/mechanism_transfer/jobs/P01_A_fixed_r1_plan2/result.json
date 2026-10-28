@@ -1,0 +1,65 @@
+{
+  "options": [
+    {
+      "source_id": "S01",
+      "mechanism_id": "M1",
+      "decision": "reject",
+      "carrier": "Pneumatic workshop manifold",
+      "family": "Single-root horseshoe branching frame",
+      "composition": "Rejected M1 proposal: a left-side inlet divides into thick curved upper and lower arms surrounding an open center. Repeated smaller connected tubes end in peripheral nozzle clusters. DATA-FIRST FALLBACK, outside M1: four horizontal bars with region labels on the left, one shared scale below, and a units heading above.",
+      "mapping": [
+        "Base → dataset container; no measured total is implied.",
+        "Major arms → no supplied intermediate regional groups.",
+        "Branch junctions → missing nested subdivisions.",
+        "Fine terminal clusters → regions only if their parent subdivisions were supplied.",
+        "Central opening → comparison space; empty space supplies no hierarchy."
+      ],
+      "encoding_plan": [
+        "Do not instantiate the rejected branching scene. Tube thickness, branching count and curved path length have no supported stock encoding.",
+        "DATA-FIRST FALLBACK: use a linear horizontal domain of 0–80 million barrels, with ticks at 0, 20, 40, 60 and 80.",
+        "Set x(value) = 140 + 4 × value pixels. All bars begin at x=140; endpoints are North 236, East 372, South 456 and West 312.",
+        "Place rows at y=80, 132, 184 and 236 in supplied order. Use equal 18-pixel bar heights, one neutral color, and endpoint labels 24.0, 58.0, 79.0 and 43.0.",
+        "Caption: Synthetic development data. Use explicit text coordinates and omit the unsupported letter-spacing attribute before any future render.",
+        "After rendering repair, rerun the value and cardinality probes. Bind lengths directly to stock and allocate one row per supplied record; flag values outside the declared domain."
+      ],
+      "rationale": "The proposed horseshoe retains M1's nested connectivity, repeated terminal branching and open center, but the flat regional records cannot populate its hierarchy. The fallback preserves the previously specified shared zero-based scale and exact values without claiming a successful mechanism transfer.",
+      "conflicts": [
+        "M1 requires nested subdivision; the target explicitly declares a flat relation.",
+        "Inventing intermediate groups, regional members or stock-unit branches would manufacture hierarchy.",
+        "The fallback satisfies comparison only by waiving M1 retention.",
+        "The prior render and both internal probes failed on letter-spacing; no visual or probe success was established."
+      ]
+    },
+    {
+      "source_id": "S01",
+      "mechanism_id": "M1",
+      "decision": "reject",
+      "carrier": "Subterranean service tunnels",
+      "family": "Serial trunk with staggered branching terraces",
+      "composition": "Rejected M1 proposal: an entrance feeds a curved trunk descending the left boundary. Four staggered major arms extend around a central opening, with repeated smaller connected tunnels ending in chamber clusters along the outer terraces. DATA-FIRST FALLBACK, outside M1: four vertical lollipops on one bottom baseline, with a shared left axis and region labels below.",
+      "mapping": [
+        "Base → dataset container.",
+        "Four major arms → North, East, South and West as peers.",
+        "Branch junctions → unavailable subdivisions within each region.",
+        "Fine terminal clusters → unavailable members of those subdivisions.",
+        "Central opening → clear comparison space; terracing represents neither rank nor time."
+      ],
+      "encoding_plan": [
+        "Do not instantiate the rejected tunnel scene. Tunnel width, depth, branch count and chamber area encode no stock quantity.",
+        "DATA-FIRST FALLBACK: use a linear vertical domain of 0–80 million barrels, with ticks at 0, 20, 40, 60 and 80.",
+        "Set y(value) = 400 − 4 × value pixels. Place North, East, South and West at x=100, 220, 340 and 460.",
+        "Draw equal-width stems from y=400 to endpoint centers at y=304, 168, 84 and 228 respectively. Use equal 5-pixel-radius circles and one neutral color.",
+        "Label endpoints 24.0, 58.0, 79.0 and 43.0; label the axis Stock (million barrels). Caption: Synthetic development data.",
+        "Omit letter-spacing and position text explicitly before any future render. Then rerun value and cardinality probes, preserving the shared scale and allocating one stem per actual record without generating descendants."
+      ],
+      "rationale": "A serial trunk with staggered arms differs structurally from the horseshoe's enclosing bifurcation while retaining M1's abstract operation. Assigning regions to major arms still leaves the required repeated subdivisions unsupported. The fallback retains the previously specified vertical comparison encoding.",
+      "conflicts": [
+        "A dataset container and four peers do not supply M1's repeated nested subdivision.",
+        "Adding terminal chambers would invent regional membership; decorative branches would not resolve the semantic conflict.",
+        "The fallback explicitly waives M1 and is not a successful transfer.",
+        "Independent visual review observed no rendered mechanism, and both internal probes stopped at the same rendering error."
+      ]
+    }
+  ],
+  "selection_explanation": "Both branches retain S01/M1 as the evaluated mechanism and reject transfer because its hierarchy requirement conflicts with the flat target. Their organizations differ: enclosing bifurcation versus a serial trunk with staggered arms. Actual checks route implementation repair to removing letter-spacing; the visual observations and failed probes justify no perceptual or data-change robustness claims. Preserve the declared scale, record order and exact bindings in the labeled fallbacks. Rendering repair cannot supply the missing hierarchy."
+}

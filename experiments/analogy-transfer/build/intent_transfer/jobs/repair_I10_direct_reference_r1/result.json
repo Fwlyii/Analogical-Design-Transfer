@@ -1,0 +1,65 @@
+{
+  "target_id": "server_hierarchy",
+  "title": "Server Organization and Load",
+  "decision": "reject",
+  "task_summary": "Preserve the seven nodes, six supplied parent–child links and shared load scale; distinguish hierarchy levels and clear rack captions.",
+  "vehicle_name": "server cabinet",
+  "analogy_summary": "The supplied preview supports repeated cabinets, explicit branching and comparable load gauges. This candidate retains those ideas with a fresh flat-front cabinet and level accents. The cited original artwork is not visible here, so source-specific borrowing remains unverified.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [
+    "The hierarchy renderer fixes connector routes and caption positions. Changing cabinet geometry or bindings cannot clear the vertical links crossing the rack captions."
+  ],
+  "rejection_reason": "The complete repair requires connector-routing or caption-offset controls that this grammar does not expose. The supplied candidate preserves valid encodings and adds level accents, but the reported caption overlap remains unresolved.",
+  "glyph_svg": "<g><rect x=\"18\" y=\"91\" width=\"14\" height=\"6\" rx=\"1\" fill=\"#4A433D\"/><rect x=\"68\" y=\"91\" width=\"14\" height=\"6\" rx=\"1\" fill=\"#4A433D\"/><rect x=\"10\" y=\"5\" width=\"80\" height=\"87\" rx=\"4\" fill=\"#EEE6D9\" stroke=\"#4A433D\" stroke-width=\"2\"/><rect id=\"level_accent\" x=\"15\" y=\"10\" width=\"70\" height=\"8\" rx=\"1\" fill=\"#D9892B\"/><rect x=\"15\" y=\"10\" width=\"70\" height=\"8\" rx=\"1\" fill=\"none\" stroke=\"#4A433D\" stroke-width=\"1\"/><rect x=\"18\" y=\"24\" width=\"43\" height=\"14\" rx=\"2\" fill=\"#D4C7B5\" stroke=\"#4A433D\" stroke-width=\"1\"/><rect x=\"18\" y=\"44\" width=\"43\" height=\"14\" rx=\"2\" fill=\"#D4C7B5\" stroke=\"#4A433D\" stroke-width=\"1\"/><rect x=\"18\" y=\"64\" width=\"43\" height=\"14\" rx=\"2\" fill=\"#D4C7B5\" stroke=\"#4A433D\" stroke-width=\"1\"/><path d=\"M24 28V34 M29 28V34 M34 28V34 M39 28V34 M24 48V54 M29 48V54 M34 48V54 M39 48V54 M24 68V74 M29 68V74 M34 68V74 M39 68V74\" fill=\"none\" stroke=\"#4A433D\" stroke-width=\"1.5\"/><circle cx=\"53\" cy=\"31\" r=\"2\" fill=\"#4A433D\"/><circle cx=\"53\" cy=\"51\" r=\"2\" fill=\"#4A433D\"/><circle cx=\"53\" cy=\"71\" r=\"2\" fill=\"#4A433D\"/><line x1=\"64\" y1=\"22\" x2=\"64\" y2=\"84\" stroke=\"#A79B89\" stroke-width=\"1\"/><rect x=\"69\" y=\"24\" width=\"10\" height=\"58\" fill=\"#FAF7F0\"/><rect id=\"load_fill\" x=\"69\" y=\"24\" width=\"10\" height=\"58\" fill=\"#8D3CB3\"/><rect x=\"68\" y=\"23\" width=\"12\" height=\"60\" rx=\"1\" fill=\"none\" stroke=\"#4A433D\" stroke-width=\"1\"/><line x1=\"66\" y1=\"82\" x2=\"83\" y2=\"82\" stroke=\"#4A433D\" stroke-width=\"2\"/><path d=\"M20 86H57\" fill=\"none\" stroke=\"#A79B89\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "hierarchy",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "parent",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "load",
+      "unit": "requests per second",
+      "component_id": "load_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 58
+    },
+    {
+      "field": "parent",
+      "unit": "identifier",
+      "component_id": "level_accent",
+      "channel": "color",
+      "scale": "categorical",
+      "domain_min": 0,
+      "domain_max": 3,
+      "range_min": 0,
+      "range_max": 3
+    }
+  ],
+  "palette": [
+    "#D9892B",
+    "#287CA5",
+    "#4B8B64",
+    "#4B8B64"
+  ],
+  "annotations": [
+    "Edges follow the supplied parent field.",
+    "Purple fill: 0–100 requests per second; the bottom dark line marks zero.",
+    "Accent legend: amber = Cluster; blue = racks; green = servers.",
+    "Parent categories: empty → amber; Cluster → blue; RackA and RackB → green.",
+    "Cabinet dimensions and hardware details are decorative. Synthetic data.",
+    "Unresolved: fixed vertical connectors cross rack captions."
+  ]
+}

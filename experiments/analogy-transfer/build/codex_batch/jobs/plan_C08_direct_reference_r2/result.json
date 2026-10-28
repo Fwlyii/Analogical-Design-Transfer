@@ -1,0 +1,72 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "stock",
+  "vehicle": "Six independent oil-storage tanks with equal capacity and calibrated fill windows.",
+  "visual_parts": [
+    "Six equally sized tanks arranged left to right, A through F",
+    "Straight-sided measurement windows with aligned bottoms and tops",
+    "Amber oil fills",
+    "Circular region badges and broad, curved gray tank outlines",
+    "Shared capacity guide, exact value labels, synthetic-data notice and source credit"
+  ],
+  "retained_relationships": [
+    "Circular badges remain visually associated with larger curved forms.",
+    "Repeated motifs and generous white space support comparison across objects."
+  ],
+  "released_elements": [
+    "Rooted tree topology and branching ancestry",
+    "Branch thickness and length as potential quantitative cues",
+    "Biological photographs, taxonomic labels and evolutionary dates",
+    "The reference image's specific arrangement and silhouettes"
+  ],
+  "conflicts": [
+    "Connected branches would imply hierarchy or shared flow absent from the stock dataset.",
+    "Unequal tank sizes would imply unequal capacities; every tank must represent capacity 100 million barrels.",
+    "Curved measurement windows would distort fill-area comparisons; use constant-width rectangular interiors."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Circular tank badges",
+      "channel": "Text identity and horizontal placement",
+      "scale": "RegionOrder: categorical A, B, C, D, E, F with equal spacing; quantitative baseline not applicable.",
+      "reason": "Preserves label order without introducing hierarchy or connectivity."
+    },
+    {
+      "field": "values",
+      "component": "Oil inside each measurement window",
+      "channel": "Vertical fill height",
+      "scale": "StockHeight: shared linear domain 0–100 million barrels mapped to 0–H; baseline 0 at the aligned window bottoms.",
+      "reason": "Encodes absolute stock against the same capacity for every region."
+    },
+    {
+      "field": "values",
+      "component": "Value labels beneath the tanks",
+      "channel": "Numeric text",
+      "scale": "ExactStockText: identity mapping in million barrels; baseline 0, with no rounding or normalization.",
+      "reason": "Makes all supplied values directly readable."
+    },
+    {
+      "field": "capacity",
+      "component": "Equal window tops and shared capacity guide",
+      "channel": "Vertical position",
+      "scale": "StockHeight: shared linear domain 0–100 million barrels; baseline 0 at each window bottom, capacity 100 at height H.",
+      "reason": "Shows a common capacity while leaving unfilled space visible."
+    }
+  ],
+  "data_bindings": [
+    {"label": "A", "value": 22},
+    {"label": "B", "value": 36},
+    {"label": "C", "value": 41},
+    {"label": "D", "value": 58},
+    {"label": "E", "value": 64},
+    {"label": "F", "value": 79},
+    {"label": "capacity", "value": 100}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "For “区域战略石油储备”, reconstruct the reference's curved forms and circular insets as six independent storage tanks. Equal capacities and aligned fill windows make stocks comparable. Mark the quantities as synthetic experimental fixtures and retain source attribution.",
+  "necessary_reconstruction": "Replace the branching tree with a single row of independent vessels. Establish a shared zero baseline and linear capacity scale; keep curved styling outside the rectangular measurement windows.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh editorial infographic titled “区域战略石油储备”. Subtitle: “Synthetic experimental fixtures · million barrels”. Arrange six independent, equally sized oil-storage tanks in one horizontal row, labeled A, B, C, D, E, F using circular badges. Draw broad curved gray outer silhouettes and constant-width rectangular measurement windows. Align all window bottoms at a visible zero baseline and all window tops at capacity 100 million barrels. Use the named shared linear StockHeight scale, 0–100 million barrels, with baseline 0; render amber fill heights exactly proportional to A=22, B=36, C=41, D=58, E=64, F=79. Print each exact stock beneath its tank. Label the shared upper guide “Capacity per tank: 100 million barrels”. Keep unfilled interiors pale and clearly visible. Use white space, restrained gray contours and circular inset motifs inspired by the reference, with a new composition and newly drawn tank forms. Do not connect tanks or introduce pipes, arrows, branches, hierarchy, perspective distortion or variable tank dimensions. Include a small legible credit: “Visual inspiration: OneZoom Tree of Life — OneZoom; Yan Wong; James Rosindell and contributors — https://www.onezoom.org/”."
+}

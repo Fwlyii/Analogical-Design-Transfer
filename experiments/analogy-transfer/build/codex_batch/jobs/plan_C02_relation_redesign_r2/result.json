@@ -1,0 +1,129 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "interval",
+  "vehicle": "Calendar-year × duration plot with start-to-end connectors and capacity-scaled circular endpoint markers.",
+  "visual_parts": [
+    "Shared calendar axis from 2020 to 2026.",
+    "Linear duration axis from 0 to 6 years.",
+    "Six connectors from exact start-year anchors to end-year markers.",
+    "Circular markers with area proportional to project capacity in MW.",
+    "Direct project labels, calibrated size legend, synthetic-data note, and source attribution."
+  ],
+  "retained_relationships": [
+    "ESSENTIAL: Each entity connects its supplied start year to its supplied end year.",
+    "ESSENTIAL: Duration equals end minus start; concurrent projects remain concurrent on the shared calendar axis.",
+    "ESSENTIAL: Each entity retains an independent magnitude, translated from the source's death-magnitude role to project capacity in MW.",
+    "OPTIONAL, RETAINED: Endpoint height redundantly represents duration.",
+    "OPTIONAL, RETAINED: Direct labels identify individual entities."
+  ],
+  "released_elements": [
+    "OPTIONAL: Geographic categories and composite region colors; the target supplies no category field.",
+    "OPTIONAL: Apparently logarithmic duration spacing, replaced by a linear scale for the 1–5-year duration range.",
+    "OPTIONAL: Poppies, botanical styling, remembrance symbolism, war labels, original palette, gradient, border, and composition."
+  ],
+  "conflicts": [
+    "The reference does not establish whether magnitude controls flower area or diameter. The reconstruction explicitly calibrates circle area.",
+    "P1 and P4 share the 2020 start anchor; P3 and P6 share the 2022 start anchor. Separate curved routes must preserve those exact coordinates.",
+    "Connector curvature has no quantitative meaning. Connectors represent individual intervals, not directed project dependencies."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "start",
+      "component": "Connector origin on the duration-zero baseline",
+      "channel": "horizontal position",
+      "scale": "CalendarYear: linear, domain [2020, 2026], reference baseline 2020",
+      "reason": "Preserves exact construction start years and shared starts."
+    },
+    {
+      "field": "end",
+      "component": "Endpoint-marker center",
+      "channel": "horizontal position",
+      "scale": "CalendarYear: linear, domain [2020, 2026], reference baseline 2020",
+      "reason": "Preserves exact end years and temporal overlap."
+    },
+    {
+      "field": "end - start",
+      "component": "Endpoint-marker center",
+      "channel": "vertical position",
+      "scale": "DurationYears: linear, domain [0, 6] years, baseline 0 years",
+      "reason": "Displays elapsed durations of 2, 3, 1, 5, 2, and 4 years without inclusive-year counting."
+    },
+    {
+      "field": "values",
+      "component": "Filled endpoint circle",
+      "channel": "area",
+      "scale": "CapacityArea: linear area scale, domain [0, 150] MW, baseline 0 MW maps to zero area; radius proportional to square root of capacity",
+      "reason": "Makes capacity independent of interval length and establishes an explicit magnitude calibration."
+    },
+    {
+      "field": "labels",
+      "component": "Direct project annotation",
+      "channel": "text",
+      "scale": "ProjectIdentity: nominal identity mapping; quantitative baseline not applicable",
+      "reason": "Preserves P1–P6 without inventing categories."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "P1",
+      "value": 45
+    },
+    {
+      "label": "P2",
+      "value": 120
+    },
+    {
+      "label": "P3",
+      "value": 80
+    },
+    {
+      "label": "P4",
+      "value": 150
+    },
+    {
+      "label": "P5",
+      "value": 65
+    },
+    {
+      "label": "P6",
+      "value": 100
+    }
+  ],
+  "topology": [],
+  "intervals": [
+    {
+      "label": "P1",
+      "start": 2020,
+      "end": 2022
+    },
+    {
+      "label": "P2",
+      "start": 2021,
+      "end": 2024
+    },
+    {
+      "label": "P3",
+      "start": 2022,
+      "end": 2023
+    },
+    {
+      "label": "P4",
+      "start": 2020,
+      "end": 2025
+    },
+    {
+      "label": "P5",
+      "start": 2023,
+      "end": 2025
+    },
+    {
+      "label": "P6",
+      "start": 2022,
+      "end": 2026
+    }
+  ],
+  "design_summary": "Typed target constraints: six labelled interval records, integer calendar-year endpoints, positive capacities measured in MW, and no supplied categories or graph edges. Preserve every record and derive duration solely as end minus start. Source alignment retains start-anchor → end-marker connections, duration height, independent magnitude, and temporal overlap. Fresh circular geometry and engineering typography distinguish the expression. Attribution: Poppy Field — Valentina D'Efilippo; Nicolas Pigelet, https://apostrophe.one/case-studies/poppy-field.",
+  "necessary_reconstruction": "Replace flowers with calibrated circles, remove unsupported geographic color semantics, and linearize duration. Preserve the source's temporal structure. Adjust connector curvature only to distinguish shared-start projects; never shift data anchors or marker centers.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh, precise infographic titled “风电项目建设区间”, with subtitle “合成实验数据”. Use an off-white background, dark slate typography, teal circular markers, thin gray curved connectors, and restrained gridlines. First enforce these typed constraints: six interval records; capacities in MW; elapsed duration=end−start; no project dependencies or geographic categories. Exact records in input order: P1, 45 MW, 2020–2022, duration 2 years; P2, 120 MW, 2021–2024, duration 3 years; P3, 80 MW, 2022–2023, duration 1 year; P4, 150 MW, 2020–2025, duration 5 years; P5, 65 MW, 2023–2025, duration 2 years; P6, 100 MW, 2022–2026, duration 4 years. Then apply the reference's temporal roles: each connector starts at (start year, 0 years) and terminates at a circle centered at (end year, duration). Use CalendarYear, a linear horizontal scale from 2020 to 2026 with reference baseline 2020; label every year. Use DurationYears, a linear vertical scale from 0 to 6 years with baseline zero and integer ticks, labelled “建设时长（年）”. Use CapacityArea, a linear circle-area scale from 0 to 150 MW with zero capacity mapping to zero area; radii must be proportional to square roots of capacity. Include an area legend labelled 45 MW, 100 MW, and 150 MW. Label every project with its exact identifier, capacity, and start–end years. Retain coincident start coordinates for P1/P4 and P3/P6; use distinct gentle curves and clear labels to separate their paths. Curvature and path length encode nothing; use no arrowheads. Keep endpoint centers unobscured and provide padding around axis boundaries. Include a small annotated P1 example explaining start anchor, end position, duration height, and capacity area. Release botanical forms, remembrance imagery, regional colors, and the source composition. Footer: “视觉关系参考：Poppy Field — Valentina D'Efilippo; Nicolas Pigelet” and “https://apostrophe.one/case-studies/poppy-field”."
+}

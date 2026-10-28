@@ -1,0 +1,51 @@
+{
+  "target_id": "energy_flow",
+  "title": "Energy through the network",
+  "decision": "reconstruct",
+  "task_summary": "Show Solar and Wind feeding Hub, then Hub feeding Factory and Homes, with energy quantities encoded on directed edges.",
+  "vehicle_name": "pipeline valve",
+  "analogy_summary": "Borrow the reference's connected paths as a visual cue for movement. Reconstruct that idea as discrete directed connections between new pipeline-valve glyphs. The geographic silhouette, continuous streamlines and density encoding do not transfer.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [
+    "Continuous wind streamlines would misrepresent this discrete energy network; use only the supplied directed edges."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect x=\"3\" y=\"62\" width=\"94\" height=\"16\" rx=\"2\" fill=\"#E7F0EB\" stroke=\"#173B48\" stroke-width=\"2.5\"/><rect x=\"11\" y=\"55\" width=\"8\" height=\"30\" rx=\"2\" fill=\"#157B85\" stroke=\"#173B48\" stroke-width=\"2\"/><rect x=\"81\" y=\"55\" width=\"8\" height=\"30\" rx=\"2\" fill=\"#157B85\" stroke=\"#173B48\" stroke-width=\"2\"/><path d=\"M36 55 H64 L73 64 V77 L63 86 H37 L27 77 V64 Z\" fill=\"#157B85\" stroke=\"#173B48\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"47\" y=\"34\" width=\"6\" height=\"15\" fill=\"#E7F0EB\" stroke=\"#173B48\" stroke-width=\"2\"/><rect x=\"40\" y=\"48\" width=\"20\" height=\"9\" rx=\"2\" fill=\"#D77A35\" stroke=\"#173B48\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"20\" r=\"15\" fill=\"none\" stroke=\"#D77A35\" stroke-width=\"4\"/><line x1=\"35\" y1=\"20\" x2=\"65\" y2=\"20\" stroke=\"#D77A35\" stroke-width=\"3\"/><line x1=\"50\" y1=\"5\" x2=\"50\" y2=\"35\" stroke=\"#D77A35\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"20\" r=\"4\" fill=\"#173B48\"/><circle cx=\"15\" cy=\"61\" r=\"1.5\" fill=\"#E7F0EB\"/><circle cx=\"15\" cy=\"79\" r=\"1.5\" fill=\"#E7F0EB\"/><circle cx=\"85\" cy=\"61\" r=\"1.5\" fill=\"#E7F0EB\"/><circle cx=\"85\" cy=\"79\" r=\"1.5\" fill=\"#E7F0EB\"/></g>",
+  "layout": {
+    "kind": "flow",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "source",
+    "target_field": "target"
+  },
+  "bindings": [
+    {
+      "field": "energy",
+      "unit": "GWh",
+      "component_id": "edge",
+      "channel": "stroke_width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 50,
+      "range_min": 0,
+      "range_max": 14
+    }
+  ],
+  "palette": [
+    "#157B85",
+    "#D77A35",
+    "#173B48",
+    "#E7F0EB"
+  ],
+  "annotations": [
+    "Synthetic data; arrows follow source → target.",
+    "Edge width represents energy (GWh), linearly from zero.",
+    "Valve glyphs mark nodes; their geometry does not encode capacity or valve opening."
+  ]
+}

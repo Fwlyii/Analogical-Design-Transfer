@@ -1,0 +1,146 @@
+{
+  "id": "P01_A_fixed_r1_d22",
+  "option": {
+    "source_id": "S01",
+    "mechanism_id": "M1",
+    "decision": "reject",
+    "carrier": "Subterranean service tunnels",
+    "family": "Serial trunk with staggered branching terraces",
+    "composition": "Rejected M1 proposal: an entrance feeds a curved trunk descending the left boundary. Four staggered major arms extend around a central opening, with repeated smaller connected tunnels ending in chamber clusters along the outer terraces. DATA-FIRST FALLBACK, outside M1: four vertical lollipops on one bottom baseline, with a shared left axis and region labels below.",
+    "mapping": [
+      "Base → dataset container.",
+      "Four major arms → North, East, South and West as peers.",
+      "Branch junctions → unavailable subdivisions within each region.",
+      "Fine terminal clusters → unavailable members of those subdivisions.",
+      "Central opening → clear comparison space; terracing represents neither rank nor time."
+    ],
+    "encoding_plan": [
+      "Do not instantiate the rejected tunnel scene. Tunnel width, depth, branch count and chamber area encode no stock quantity.",
+      "DATA-FIRST FALLBACK: use a linear vertical domain of 0–80 million barrels, with ticks at 0, 20, 40, 60 and 80.",
+      "Set y(value) = 400 − 4 × value pixels. Place North, East, South and West at x=100, 220, 340 and 460.",
+      "Draw equal-width stems from y=400 to endpoint centers at y=304, 168, 84 and 228 respectively. Use equal 5-pixel-radius circles and one neutral color.",
+      "Label endpoints 24.0, 58.0, 79.0 and 43.0; label the axis Stock (million barrels). Caption: Synthetic development data.",
+      "Omit letter-spacing and position text explicitly before any future render. Then rerun value and cardinality probes, preserving the shared scale and allocating one stem per actual record without generating descendants."
+    ],
+    "rationale": "A serial trunk with staggered arms differs structurally from the horseshoe's enclosing bifurcation while retaining M1's abstract operation. Assigning regions to major arms still leaves the required repeated subdivisions unsupported. The fallback retains the previously specified vertical comparison encoding.",
+    "conflicts": [
+      "A dataset container and four peers do not supply M1's repeated nested subdivision.",
+      "Adding terminal chambers would invent regional membership; decorative branches would not resolve the semantic conflict.",
+      "The fallback explicitly waives M1 and is not a successful transfer.",
+      "Independent visual review observed no rendered mechanism, and both internal probes stopped at the same rendering error."
+    ]
+  },
+  "scene": {
+    "title": "Oil stock, in view",
+    "subtitle": "Regional reserves in million barrels · one shared linear scale from zero",
+    "carrier": "Coastal survey quay",
+    "family": "Harbor panorama with aligned survey masts",
+    "description": "Regional stocks appear as slender survey masts rising from a common quay datum. Height encodes stock; identical beacon heads mark endpoints and carry exact values.",
+    "background": "#F6F2E9",
+    "art_svg": "<g><rect x=\"60\" y=\"155\" width=\"1440\" height=\"790\" rx=\"28\" fill=\"#E8EEEA\"/><path d=\"M60 720 Q390 675 720 711 T1500 690 L1500 917 Q1500 945 1472 945 L88 945 Q60 945 60 917 Z\" fill=\"#DDE7DF\"/><circle cx=\"1365\" cy=\"226\" r=\"43\" fill=\"#E8C994\"/><path d=\"M1180 232 Q1210 216 1240 232 M1255 205 Q1275 194 1295 205\" fill=\"none\" stroke=\"#B3C3B9\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60 850 Q340 836 600 854 T1120 850 T1500 855 L1500 917 Q1500 945 1472 945 L88 945 Q60 945 60 917 Z\" fill=\"#C7DCD5\"/><path d=\"M220 770 H1460 V845 H220 Z\" fill=\"#F5F3EB\"/><path d=\"M220 845 H1460 V857 H220 Z\" fill=\"#A7BAB0\"/><path d=\"M250 857 V891 M1430 857 V887\" fill=\"none\" stroke=\"#8FA89C\" stroke-width=\"14\"/><path d=\"M300 893 Q365 887 430 893 M520 912 Q630 905 740 912 M850 881 Q945 875 1040 881 M1135 908 Q1250 901 1365 908\" fill=\"none\" stroke=\"#96BAB0\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M88 883 Q140 849 205 877 L231 898 H88 Z\" fill=\"#A2B8AA\"/><path d=\"M110 866 L123 674 H154 L168 866 Z\" fill=\"#F8F5EA\" stroke=\"#8FA69A\" stroke-width=\"2\"/><path d=\"M118 744 H159 L163 797 H114 Z\" fill=\"#CFB082\"/><rect x=\"118\" y=\"649\" width=\"42\" height=\"26\" rx=\"2\" fill=\"#EACB92\" stroke=\"#6F8980\" stroke-width=\"2\"/><path d=\"M112 649 L139 628 L166 649 Z\" fill=\"#6F8980\"/><path d=\"M139 628 V617 M110 678 H168\" fill=\"none\" stroke=\"#6F8980\" stroke-width=\"3\"/><rect x=\"132\" y=\"829\" width=\"15\" height=\"37\" rx=\"7\" fill=\"#6F8980\"/><text x=\"95\" y=\"202\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#49665D\">HARBOR OBSERVATORY</text><text x=\"260\" y=\"258\" font-family=\"sans-serif\" font-size=\"19\" font-weight=\"600\" fill=\"#294A44\">Stock / million barrels</text><text x=\"260\" y=\"284\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#60776C\">Equal-width masts share one zero datum</text><text x=\"1450\" y=\"929\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#49665D\">Synthetic development data</text></g>",
+    "layers": [
+      {
+        "id": "shared_reference",
+        "selector": "all",
+        "x": "260",
+        "y": "770",
+        "template_svg": "<g><line x1=\"0\" y1=\"-450\" x2=\"0\" y2=\"0\" stroke=\"#A7BBB0\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-450\" x2=\"1160\" y2=\"-450\" stroke=\"#D0DCD3\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-337.5\" x2=\"1160\" y2=\"-337.5\" stroke=\"#D0DCD3\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-225\" x2=\"1160\" y2=\"-225\" stroke=\"#D0DCD3\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-112.5\" x2=\"1160\" y2=\"-112.5\" stroke=\"#D0DCD3\" stroke-width=\"1\"/><line x1=\"-8\" y1=\"0\" x2=\"1160\" y2=\"0\" stroke=\"#49665D\" stroke-width=\"2\"/><text x=\"-18\" y=\"6\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"19\" font-weight=\"600\" fill=\"#294A44\">0</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "stock_masts",
+        "selector": "all",
+        "x": "260+(i+0.5)*1160/n",
+        "y": "320",
+        "template_svg": "<g><rect id=\"stock_stem\" x=\"-3\" y=\"0\" width=\"6\" height=\"450\" fill=\"#294A4C\"/><line x1=\"-12\" y1=\"450\" x2=\"12\" y2=\"450\" stroke=\"#294A4C\" stroke-width=\"3\"/><text x=\"0\" y=\"495\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"600\" fill=\"#294A44\">{{id}}</text></g>",
+        "bindings": [
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_stem",
+            "channel": "fill_height",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 450,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "stock_beacons",
+        "selector": "all",
+        "x": "260+(i+0.5)*1160/n",
+        "y": "770-450*stock/max(0.000001,max_stock)",
+        "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#F6F2E9\" stroke=\"#294A4C\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"0\" r=\"3\" fill=\"#294A4C\"/><text x=\"0\" y=\"-23\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"29\" font-weight=\"700\" fill=\"#294A44\">{{stock}}</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Stock height uses one shared zero-to-maximum domain. Beacon positions follow the same linear mapping.",
+      "Beacon size is constant. The harbor artwork encodes no quantity, capacity, geography, or hierarchy.",
+      "M1 is omitted because the flat regional records do not support nested subdivision."
+    ]
+  },
+  "checks": {
+    "rendered": true,
+    "execution_pass": true,
+    "errors": [],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "encoded_cells": 4,
+    "edge_count": 0
+  },
+  "review": {
+    "observed_mechanism": "Four vertical lollipop marks encode stock through proportional heights above a shared zero baseline. Labels correctly show 24, 58, 79 and 43 million barrels. Harbor scenery surrounds the chart but does not participate in its encoding.",
+    "matched_mechanism_ids": [],
+    "readability": "clear",
+    "aesthetics": "coherent",
+    "task_fit": "appropriate",
+    "mechanism_visible": "absent",
+    "problems": [
+      "Intermediate horizontal gridlines lack numeric scale labels.",
+      "The bottom-left footer says 'fill_height', although the marks encode line length and endpoint height."
+    ],
+    "repair_route": "layout",
+    "instructions": [
+      "Add numeric labels beside the shared vertical axis while preserving the zero baseline and proportional heights.",
+      "Remove the bottom-left implementation footer and retain one synthetic-data note."
+    ],
+    "verdict": "revise"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 5,
+        "edge_count": 0
+      }
+    }
+  ],
+  "folder": "jobs/P01_A_fixed_r1_d22"
+}

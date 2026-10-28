@@ -1,0 +1,89 @@
+{
+  "decision": "transfer",
+  "target_relation": "hierarchy",
+  "vehicle": "A three-tier modular energy-management rack with branching supports and labeled module cards.",
+  "visual_parts": [
+    "Title: 能源供应的组织层级",
+    "Seven identical module cards arranged across three organizational levels",
+    "Six directed parent–child connectors with repeated forks",
+    "One directly labeled energy bar inside each card",
+    "A shared quantitative scale, synthetic-data note, and source-attribution footer"
+  ],
+  "retained_relationships": [
+    "One root recursively divides into subordinate groups.",
+    "Total is the parent of North and South.",
+    "North is the parent of N1 and N2; South is the parent of S1 and S2.",
+    "Shared parents establish sibling relationships; connected paths establish ancestry.",
+    "Internal groups carry aggregate annotations: 120 = 70 + 50; 70 = 30 + 40; 50 = 20 + 30."
+  ],
+  "released_elements": [
+    "Exact tree silhouette, organic trunk, curved branches, and original spatial arrangement",
+    "Leaf-shaped tips and organism photographs",
+    "Gray palette and photographic color accents",
+    "Biological labels, geological ages, and species annotations",
+    "Unconfirmed quantitative interpretations of branch thickness, length, and angle"
+  ],
+  "conflicts": [
+    "The source does not establish a quantitative branch-width scale. Energy therefore receives a separate explicit bar-length encoding.",
+    "Energy connectors could suggest physical flow. Label them as organizational parent–child relationships and keep their thickness constant."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Module-card headers",
+      "channel": "Direct text",
+      "scale": "Nominal identity mapping; no quantitative baseline applies.",
+      "reason": "Preserves every entity name without substituting source terminology."
+    },
+    {
+      "field": "values",
+      "component": "Bars inside module cards",
+      "channel": "Horizontal length",
+      "scale": "EnergyLinear120: linear domain [0, 120] GWh mapped to [0, 120] design units; baseline 0 GWh at every bar's left endpoint.",
+      "reason": "Provides comparable magnitudes across all levels using one scale."
+    },
+    {
+      "field": "values",
+      "component": "Annotations beside bars",
+      "channel": "Numeric text with GWh",
+      "scale": "EnergyIdentity: exact integer formatting in GWh, referenced to 0 GWh; fixed text size.",
+      "reason": "Retains exact quantities independently of visual estimation."
+    },
+    {
+      "field": "levels",
+      "component": "Module rows",
+      "channel": "Ordered vertical position",
+      "scale": "HierarchyLevel: ordinal rows 0, 1, 2 from top to bottom; reference baseline is level 0. Input-order assignments are [0, 1, 1, 2, 2, 2, 2].",
+      "reason": "Exposes nested organizational depth without implying measured distance."
+    },
+    {
+      "field": "edges",
+      "component": "Branching rack connectors",
+      "channel": "Connectivity and arrow direction",
+      "scale": "Directed parent–child adjacency; no quantitative baseline applies.",
+      "reason": "Copies all six directed relationships; connector geometry carries no energy magnitude."
+    }
+  ],
+  "data_bindings": [
+    {"label": "Total", "value": 120},
+    {"label": "North", "value": 70},
+    {"label": "South", "value": 50},
+    {"label": "N1", "value": 30},
+    {"label": "N2", "value": 40},
+    {"label": "S1", "value": 20},
+    {"label": "S2", "value": 30}
+  ],
+  "topology": [
+    {"from_index": 0, "to_index": 1},
+    {"from_index": 0, "to_index": 2},
+    {"from_index": 1, "to_index": 3},
+    {"from_index": 1, "to_index": 4},
+    {"from_index": 2, "to_index": 5},
+    {"from_index": 2, "to_index": 6}
+  ],
+  "intervals": [],
+  "design_summary": "Transfer recursive branching and shared-parent structure into a modular rack. Fixed-size cards show organizational identity; consistently scaled bars show GWh. Internal values summarize descendants and must not be summed again across levels. Preserve OneZoom attribution while creating a fresh composition.",
+  "necessary_reconstruction": "No relational reconstruction is necessary. Replace the visual carrier and introduce an explicit quantitative scale while preserving every node and edge.",
+  "rejection_reason": "",
+  "image_prompt": "Create a clean editorial visualization titled '能源供应的组织层级'. Use a fresh three-tier modular energy-management rack: cream background, dark plum structural supports, teal bars, and restrained copper mounting details. Seven identical rectangular cards: Total at the top; North and South beneath; N1 and N2 beneath North, S1 and S2 beneath South. Draw exactly six thin directed connectors: Total→North, Total→South, North→N1, North→N2, South→S1, South→S2. Repeated forks must make shared parents and recursive subdivision clear. Add no extra nodes or cross-links. Label connectors collectively '组织层级：上级 → 下级'. Place these exact quantities on their cards: Total 120 GWh; North 70 GWh; South 50 GWh; N1 30 GWh; N2 40 GWh; S1 20 GWh; S2 30 GWh. Each card contains a horizontal bar using EnergyLinear120: 0–120 GWh maps to 0–120 design units, with a marked 0 GWh left baseline and identical scaling everywhere. Include a shared scale labeled 'EnergyLinear120 · GWh'. Card sizes, connector widths, spacing, and colors do not encode quantities. Explain briefly that parent values summarize their children. Add '合成实验数据' visibly. Footer attribution: 'Relational reference: OneZoom Tree of Life — OneZoom; Yan Wong; James Rosindell and contributors — https://www.onezoom.org/'. Avoid copying the source silhouette, leaves, organism photographs, or biological annotations."
+}

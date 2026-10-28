@@ -1,0 +1,59 @@
+{
+  "options": [
+    {
+      "source_id": "S03",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Print-registration alignment bench",
+      "family": "Linear diverging tracks",
+      "composition": "Four horizontal tracks occupy one shared plotting field with a prominent vertical zero guide. Two equally sized caption cards below the field spotlight North and West through clearly routed leaders. A restrained bench frame supplies the theme without obscuring measurements.",
+      "mapping": [
+        "Shared plot → all four records on one signed horizontal scale.",
+        "Contrasting regions → North's largest increase and West's largest decrease.",
+        "Captions → qualified gains-focused and declines-focused readings.",
+        "Paired spotlights → identical endpoint outlines, leader styling and caption-card dimensions."
+      ],
+      "encoding_plan": [
+        "Title: Signed net change (million barrels). Row order: North, East, South, West; row centers y=120, 200, 280, 360.",
+        "Use x=500+8×change pixels, with domain -25 to +25, ticks every 5 and a bold zero guide at x=500.",
+        "Draw equal-thickness segments from zero to endpoints: North 644, East 404, South 556, West 316 pixels. Segment length encodes absolute magnitude; left/right position encodes negative/positive sign.",
+        "Directly label North +18, East -12, South +7 and West -23. Teal and orange reinforce sign; signed labels and zero-relative positions remain sufficient without color.",
+        "North caption: Observed: +18, largest increase. Proposed reading: A gains-focused account might foreground North.",
+        "West caption: Observed: -23, largest decrease. Proposed reading: A declines-focused account might foreground West.",
+        "Use fixed-size spotlights that do not alter segment lengths. Footer: Synthetic development data. Selective emphasis does not establish causes.",
+        "Render repair: omit letter-spacing from SVG attributes and styles; use basic shapes and text. Rerender before assessing visual quality.",
+        "For value probes, recompute a symmetric domain D=max(5,5×ceil(maximum absolute change/5)) and x=500+200×change/D. Rebind extrema, captions and leaders. For cardinality probes, generate every row and expand the canvas."
+      ],
+      "rationale": "A common zero supports direct signed comparison, while equal paired annotations expose two readings of the same evidence. Negative changes use leftward displacement. This is an unverified repair proposal.",
+      "conflicts": []
+    },
+    {
+      "source_id": "S03",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Spoked mechanical trim wheel",
+      "family": "Radial deviations around a shared zero ring",
+      "composition": "A single open wheel contains four category spokes and concentric signed references. The zero ring remains visually dominant. Matching caption cards flank the wheel, with labeled leaders connecting North and West to their respective interpretations; all spokes remain visible together.",
+      "mapping": [
+        "Shared plot → one wheel with a common zero ring and identical radial scales.",
+        "Contrasting regions → North's outward deviation and West's inward deviation.",
+        "Captions → qualified gains-focused and declines-focused readings.",
+        "Paired spotlights → equal endpoint halos and equally weighted caption connections."
+      ],
+      "encoding_plan": [
+        "Title: Signed net change (million barrels). Place North, East, South and West clockwise from the top. Angle identifies category only.",
+        "Set the zero radius to 120 pixels and endpoint radius r=120+3×change. The domain -25 to +25 occupies radii 45 to 195 pixels.",
+        "Draw constant-width radial segments from the zero ring to endpoints: North 174, East 84, South 141 and West 51 pixels. Segment lengths are 54, 36, 21 and 69 pixels.",
+        "Label the zero ring 0 million barrels. State outward = positive and inward = negative. Use thin reference rings every 5 units, with signed labels on a diagonal ruler away from category spokes.",
+        "Directly label North +18, East -12, South +7 and West -23. Use teal for positive and orange for negative; encode no values through disk area, wedge size or liquid volume.",
+        "North caption: Observed: +18, largest increase. Proposed reading: A gains-focused account might foreground North.",
+        "West caption: Observed: -23, largest decrease. Proposed reading: A declines-focused account might foreground West. Use identical fixed-size halos. Footer: Synthetic development data. Causes are unspecified.",
+        "Render repair: omit letter-spacing from SVG attributes and styles; use basic shapes and text. Check ruler labels and leaders for overlap after rerendering.",
+        "For value probes, use D=max(5,5×ceil(maximum absolute change/5)) and r=120+75×change/D, keeping all radii positive. Rebind extrema and captions. For cardinality probes, redistribute category spokes evenly and reflow labels without dropping records."
+      ],
+      "rationale": "Radial organization provides a distinct shared evidence field while retaining the same paired framing mechanism. Sign is displacement relative to an explicit zero ring. Cross-spoke readability remains unverified.",
+      "conflicts": []
+    }
+  ],
+  "selection_explanation": "Both branches retain S03/M2 and differ in spatial organization. Previous render checks and both internal probes failed on unsupported letter-spacing; independent visual reviews observed no rendered image. The supported repair route is rendering, with no evidence warranting a mechanism change. Preserve the planned shared zero, full record coverage and equal spotlights; remove the offending attribute, then rerun rendering and probes. Transfer denotes proposed mechanism fit, not verified execution. No essential requirement conflict is established."
+}

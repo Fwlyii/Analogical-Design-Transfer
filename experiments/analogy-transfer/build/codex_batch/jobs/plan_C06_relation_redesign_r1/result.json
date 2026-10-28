@@ -1,0 +1,125 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "flow",
+  "vehicle": "Streamline-inspired Sankey diagram",
+  "visual_parts": [
+    "Seven labelled nodes arranged in three schematic columns: Solar and Wind; Grid; Homes, Industry, Transit, and Storage.",
+    "Six curved ribbons with aligned interior traces, one ribbon per directed input edge.",
+    "An opaque Grid junction where incoming traces terminate and outgoing traces begin.",
+    "Explicit arrowheads, exact edge labels, and a shared ribbon-width legend.",
+    "Chinese title, synthetic-data notice, and source attribution."
+  ],
+  "retained_relationships": [
+    "Essential source relation: neighboring traces share local orientations and form coherent bands. Preserve this within each edge ribbon.",
+    "Essential to the transferred flow reading: tangent continuity makes each connection visually traceable. Preserve smooth paths between labelled endpoints.",
+    "Optional source relation, partially retained: orientations and curvature vary spatially. Use gentle bends to connect schematic nodes without implying geographic locations.",
+    "Essential target relations: preserve all six directed edges and conservation at Grid; incoming and outgoing energy each total 100 GWh."
+  ],
+  "released_elements": [
+    "Optional source relation: paths bend around circulation centers. Remove circulation because the target graph contains no cycles.",
+    "Optional source relation: spatial variation occurs across a geographic domain. Replace geography with source–junction–terminal columns.",
+    "Release the United States silhouette, exact curls, geographic arrangement, grayscale palette, dark geographic field, and original image proportions.",
+    "Release uncalibrated brightness, spacing, and apparent thickness variation as possible quantitative cues."
+  ],
+  "conflicts": [
+    "A continuous spatial field does not identify discrete nodes and edges; reconstruct it as six explicit graph connections.",
+    "Static trace orientation does not establish direction; add arrowheads to every ribbon.",
+    "The reference provides no visible magnitude scale; introduce a shared zero-based linear ribbon-width scale.",
+    "Continuous strands crossing Grid could imply unsupported Solar-to-terminal or Wind-to-terminal allocations; terminate traces at the opaque junction.",
+    "Circulation motifs would imply unsupported cycles; use smooth bends without loops."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "target.values",
+      "component": "Six edge ribbons",
+      "channel": "Ribbon width measured perpendicular to the local path",
+      "scale": "energy_width_linear: width = 0.8 display units per GWh; domain [0, 60] GWh maps to [0, 48] display units; baseline 0 GWh = zero width",
+      "reason": "Provides comparable energy magnitudes and additive widths at Grid. Keep width constant along each ribbon except at its separately styled arrowhead."
+    },
+    {
+      "field": "target.values and target.unit",
+      "component": "Edge value annotations",
+      "channel": "Numeric text",
+      "scale": "energy_text_identity: display the unchanged integer followed by GWh; baseline 0 GWh; no normalization or offset",
+      "reason": "Preserves exact quantities independently of visual estimation."
+    },
+    {
+      "field": "target.nodes",
+      "component": "Node labels and schematic columns",
+      "channel": "Text identity and categorical position",
+      "scale": "node_stage_nominal: sources, Grid junction, terminals; no quantitative baseline",
+      "reason": "Makes the graph readable without assigning geographic or temporal meaning to position."
+    },
+    {
+      "field": "target.edges",
+      "component": "Ribbon endpoints and arrowheads",
+      "channel": "Connectivity and explicit direction",
+      "scale": "directed_edge_identity: source index to destination index; no quantitative baseline",
+      "reason": "Preserves the exact directed topology."
+    },
+    {
+      "field": "target.labels",
+      "component": "Edge captions",
+      "channel": "Verbatim text",
+      "scale": "edge_label_nominal: exact input strings; no quantitative baseline",
+      "reason": "Keeps every connection identifiable."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "Solar→Grid",
+      "value": 60
+    },
+    {
+      "label": "Wind→Grid",
+      "value": 40
+    },
+    {
+      "label": "Grid→Homes",
+      "value": 35
+    },
+    {
+      "label": "Grid→Industry",
+      "value": 25
+    },
+    {
+      "label": "Grid→Transit",
+      "value": 20
+    },
+    {
+      "label": "Grid→Storage",
+      "value": 20
+    }
+  ],
+  "topology": [
+    {
+      "from_index": 0,
+      "to_index": 2
+    },
+    {
+      "from_index": 1,
+      "to_index": 2
+    },
+    {
+      "from_index": 2,
+      "to_index": 3
+    },
+    {
+      "from_index": 2,
+      "to_index": 4
+    },
+    {
+      "from_index": 2,
+      "to_index": 5
+    },
+    {
+      "from_index": 2,
+      "to_index": 6
+    }
+  ],
+  "intervals": [],
+  "design_summary": "Typed constraints first: a synthetic directed acyclic flow graph has seven nominal nodes and six directed edges carrying nonnegative ratio-scale energy quantities in GWh. No time interval, geographic coordinates, or source-to-terminal allocation is supplied. Preserve labels, quantities, connectivity, and energy balance at Grid. Then align source roles: coherent trace bands become edge ribbons, local tangents support path continuity, and schematic node positions replace geographic placement. Ribbon width carries quantity; arrows carry direction; interior traces remain decorative.",
+  "necessary_reconstruction": "Retain the reference’s coherent curved bands while replacing its continuous geographic field with a discrete Sankey graph. The smallest justified changes are explicit nodes, calibrated ribbon widths, arrowheads, and an opaque Grid junction. Remove optional circulation and geographic clipping because they would introduce unsupported relationships.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh editorial visualization titled “能源从来源到终端的流动”. Mark it “Synthetic experimental fixtures · GWh”. Use a warm ivory background, muted teal ribbons, and fine pale interior traces suggesting locally coherent flow. Arrange Solar above Wind on the left, Grid in the center, and Homes, Industry, Transit, Storage from top to bottom on the right. Draw exactly six directed ribbons: Solar→Grid 60 GWh; Wind→Grid 40 GWh; Grid→Homes 35 GWh; Grid→Industry 25 GWh; Grid→Transit 20 GWh; Grid→Storage 20 GWh. Use the shared scale energy_width_linear, baseline 0 GWh = zero width, with widths respectively 48, 32, 28, 20, 16, 16 display units. Measure widths perpendicular to each path and preserve them along the curved ribbon bodies. Include explicit arrowheads and a width legend naming the scale and zero baseline. Display every edge label and value exactly. Use gentle bends without loops or crossings. End incoming traces at an opaque Grid junction and begin outgoing traces independently; do not show source-specific allocations through Grid. Interior traces, color, brightness, and node dimensions have no independent quantitative meaning. Do not add edges, geographical boundaries, time axes, or circulation centers. Include a legible footer: “Visual reference: Wind Map — Fernanda Viégas; Martin Wattenberg — https://www.bewitched.com/windmap.html”."
+}

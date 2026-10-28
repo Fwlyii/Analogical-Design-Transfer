@@ -1,0 +1,71 @@
+{
+  "target_id": "battery_profiles",
+  "title": "Battery energy, temperature and chemistry",
+  "decision": "reconstruct",
+  "task_summary": "Compare energy and temperature independently across five batteries and identify chemistry.",
+  "vehicle_name": "Battery with separate thermometer",
+  "analogy_summary": "Battery interior fill represents energy; an adjacent thermometer represents temperature. A colored battery band identifies chemistry.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect x=\"26\" y=\"10\" width=\"18\" height=\"8\" rx=\"2\" fill=\"#596270\"/><rect x=\"10\" y=\"18\" width=\"50\" height=\"68\" rx=\"5\" fill=\"#F7F8FA\"/><rect id=\"chemistry_band\" x=\"11\" y=\"20\" width=\"48\" height=\"8\" fill=\"#7B61A8\"/><rect id=\"energy_fill\" x=\"18\" y=\"33\" width=\"34\" height=\"47\" fill=\"#3478B5\"/><rect x=\"18\" y=\"33\" width=\"34\" height=\"47\" fill=\"none\" stroke=\"#9AA5B1\" stroke-width=\"1\"/><rect x=\"10\" y=\"18\" width=\"50\" height=\"68\" rx=\"5\" fill=\"none\" stroke=\"#303A46\" stroke-width=\"2\"/><line x1=\"11\" y1=\"28\" x2=\"59\" y2=\"28\" stroke=\"#303A46\" stroke-width=\"1\"/><path d=\"M77 74 V26 A6 6 0 0 1 89 26 V74 A10 10 0 1 1 77 74 Z\" fill=\"#F7F8FA\"/><rect id=\"temperature_fill\" x=\"80\" y=\"28\" width=\"6\" height=\"47\" fill=\"#D6604D\"/><circle cx=\"83\" cy=\"82\" r=\"7\" fill=\"#D6604D\"/><path d=\"M77 74 V26 A6 6 0 0 1 89 26 V74 A10 10 0 1 1 77 74 Z\" fill=\"none\" stroke=\"#303A46\" stroke-width=\"2\"/><line x1=\"91\" y1=\"28\" x2=\"96\" y2=\"28\" stroke=\"#596270\" stroke-width=\"1\"/><line x1=\"91\" y1=\"51.5\" x2=\"96\" y2=\"51.5\" stroke=\"#596270\" stroke-width=\"1\"/><line x1=\"91\" y1=\"75\" x2=\"96\" y2=\"75\" stroke=\"#596270\" stroke-width=\"1\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "energy",
+      "unit": "kWh",
+      "component_id": "energy_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 47
+    },
+    {
+      "field": "temp",
+      "unit": "degrees C",
+      "component_id": "temperature_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 40,
+      "range_min": 0,
+      "range_max": 47
+    },
+    {
+      "field": "chemistry",
+      "unit": "category",
+      "component_id": "chemistry_band",
+      "channel": "color",
+      "scale": "categorical",
+      "domain_min": 0,
+      "domain_max": 2,
+      "range_min": 0,
+      "range_max": 2
+    }
+  ],
+  "palette": [
+    "#7B61A8",
+    "#3C8C73",
+    "#B89B45"
+  ],
+  "annotations": [
+    "Blue battery fill: absolute energy, 0–100 kWh; not charge percentage.",
+    "Orange thermometer column: temperature, 0–40 °C, measured upward from the 0 °C baseline above the bulb.",
+    "Compare each measure across batteries. Energy and temperature use independent scales and are not interchangeable.",
+    "Battery band color identifies chemistry. Synthetic data."
+  ]
+}

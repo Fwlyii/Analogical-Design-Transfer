@@ -1,0 +1,839 @@
+{
+  "id": "P03_A_adaptive_r1",
+  "case": "P03",
+  "condition": "A_adaptive",
+  "repeat": 1,
+  "dataset": "monthly_demand",
+  "source": "S03",
+  "retrieval_pool": [
+    {
+      "source_id": "S03",
+      "mechanism": {
+        "id": "M1",
+        "name": "Folded calendar with selective magnification",
+        "abstraction": "specific_operation",
+        "roles": [
+          "Calendar wheel: shared seasonal coordinate system.",
+          "Colored marks: observations distinguished by year.",
+          "Lenses: local detail and attention.",
+          "Title, legend, and annotations: subject identification and decoding."
+        ],
+        "relations": [
+          "Angular position relates marks to the annual cycle.",
+          "Radial position represents the stated search quantity; color distinguishes years.",
+          "Each lens connects enlarged marks to their location in the overview."
+        ],
+        "operation": "Hypothesis: fold multiple years onto a shared annual wheel, then enlarge selected regions in place. Surround the overview with decoding cues and a subject title.",
+        "purpose": "Make recurring calendar structure and local peak patterns inspectable within one scene.",
+        "invariants": [
+          "Retain a shared within-year coordinate system across years.",
+          "Keep year identity distinguishable.",
+          "Preserve the connection between enlarged details and their overview locations."
+        ],
+        "freedoms": [
+          "Release the apricot subject and the particular highlighted months.",
+          "Allow different palettes, typography, lens shapes, and annotation placement.",
+          "Do not require the pictured year range or decorative shadows."
+        ],
+        "conditions": [
+          "Observations have comparable positions within a recurring annual cycle.",
+          "Selected regions contain detail that benefits from enlargement."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": true,
+          "hierarchy": false,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "The image does not establish sampling frequency, radial scale, or a zero baseline.",
+          "The marks do not establish additive stacking.",
+          "Exact correspondence between enlarged and underlying marks cannot be verified visually."
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "source_id": "S03",
+      "mechanism": {
+        "id": "M2",
+        "name": "Paired interpretive framing within shared evidence",
+        "abstraction": "generalized_operation",
+        "roles": [
+          "Shared plot: common evidentiary context.",
+          "Selected regions: contrasting examples of prominence.",
+          "Captions: proposed interpretations.",
+          "Paired spotlights: parallel narrative anchors."
+        ],
+        "relations": [
+          "The common backdrop links the two examples without separating them into independent stories.",
+          "Different captions assign different meanings to visually prominent regions.",
+          "Similar spotlight treatment gives both interpretations visible emphasis."
+        ],
+        "operation": "Hypothesis: select two contrasting features from one evidence field and pair each with an interpretive caption, creating a two-part narrative while leaving the shared context visible.",
+        "purpose": "Suggest that one subject can exhibit multiple recognizable patterns, inviting readers to connect each interpretation with localized evidence.",
+        "invariants": [
+          "Keep both examples traceable to a common context.",
+          "Make each caption's visual referent clear.",
+          "Distinguish observed patterns from their proposed explanations."
+        ],
+        "freedoms": [
+          "Release the fruit subject and the holiday-versus-season categories.",
+          "Allow noncircular layouts and alternatives to magnifying lenses.",
+          "Change colors, positions, wording, and decorative treatments."
+        ],
+        "conditions": [
+          "At least two distinguishable features support a meaningful paired reading.",
+          "Interpretive labels remain qualified when evidence does not establish their explanation."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": false,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "The captions suggest cultural and seasonal readings but do not establish causes.",
+          "The image does not establish whether the two labeled patterns are independent or exhaustive."
+        ]
+      },
+      "conflicts": []
+    }
+  ],
+  "plans": [
+    {
+      "options": [
+        {
+          "source_id": "S03",
+          "mechanism_id": "M2",
+          "decision": "transfer",
+          "carrier": "Orbital monitoring station",
+          "family": "Polar annual profile with paired sector annotations",
+          "composition": "A central circular demand profile occupies the scene. Twelve month labels surround it clockwise. Two equally sized observation cards flank the profile, connected to brackets around the high-demand interval and the low-demand interval crossing the annual boundary. A radial scale and synthetic-data note sit below.",
+          "mapping": [
+            "Shared evidence field → all twelve monthly observations on one annual coordinate system.",
+            "Two contrasting features → M06–M08 demand crest and M12–M02 rollover trough.",
+            "Paired spotlights → matching sector brackets linked to the two observation cards.",
+            "Interpretive captions → descriptions of observed high and low intervals, without causal claims.",
+            "Monitoring-station carrier → decorative frame and observation cards; decoration encodes no additional data."
+          ],
+          "encoding_plan": [
+            "For month index m, place its point at angle 30 × (m − 1) degrees clockwise from twelve o'clock.",
+            "Encode demand d by radius r = R × d/100. Center means 0 GWh; outer scale limit is 100 GWh. Draw labeled rings at 20 GWh increments.",
+            "Connect consecutive monthly points with straight segments, including M12 to M01. This closure expresses annual cyclic order, not an observed next-year value.",
+            "Use equal-size points. Print each supplied demand value beside its point and each month ID at the corresponding outer angle.",
+            "Bracket M06–M08 over angles 135–225 degrees and M12–M02 over 315–360 plus 0–45 degrees. Brackets share radius, stroke weight, and angular span.",
+            "Use amber and blue only to associate each bracket with its card; color carries no demand magnitude.",
+            "Caption cards: 'Demand crest: M06–M08 = 81, 88, 85 GWh; maximum M07' and 'Rollover trough: M12–M02 = 40, 38, 42 GWh; minimum M01'.",
+            "Label the scene 'Monthly demand — synthetic development data'."
+          ],
+          "rationale": "The paired interpretation mechanism links two contrasting features to one visible annual profile. Circular organization makes the M12–M01 relationship immediate. Direct values support precise comparisons that radial position alone makes harder.",
+          "conflicts": []
+        },
+        {
+          "source_id": "S03",
+          "mechanism_id": "M2",
+          "decision": "transfer",
+          "carrier": "Annual rail dispatch board",
+          "family": "Cartesian monthly profile with an explicit cycle-return lane",
+          "composition": "A wide demand chart fills the upper scene, with twelve station-like month badges along its baseline. A separate dashed return lane beneath the badges connects the final month to the first. Two matching caption cards occupy the bottom row. The low-interval card connects to both ends of the chart, while the high-interval card connects to its central feature.",
+          "mapping": [
+            "Shared evidence field → one Cartesian chart containing every monthly observation.",
+            "Two contrasting features → the central M06–M08 crest and the boundary-spanning M12–M02 trough.",
+            "Paired spotlights → matching highlight outlines, with the trough outline split between chart edges.",
+            "Interpretive captions → crest and rollover-trough readings, each traceable to its observations.",
+            "Rail carrier → month badges and return lane expressing order; lane geometry carries no demand quantity."
+          ],
+          "encoding_plan": [
+            "Within a plot of width W and height H, set x = W × (m − 1)/11 and height above baseline = H × d/100.",
+            "Use a common linear vertical scale from 0 to 100 GWh with labeled ticks every 20 GWh.",
+            "Draw equal-size monthly points and solid straight segments from M01 through M12. Label every point with its supplied demand value.",
+            "Draw a dashed arrow below the plot from M12 to M01, labeled 'Annual order continues: M12 → next-year M01'. It represents succession only; add no future observation.",
+            "Outline M06–M08 as one highlighted interval. Outline M01–M02 and M12 as two pieces of one rollover interval, linked to the same caption card.",
+            "Give both features identical outline weight and both cards identical dimensions. Amber and blue identify annotation groups only.",
+            "Caption cards: 'Demand crest: M06–M08 = 81, 88, 85 GWh' and 'Rollover trough: M12–M02 = 40, 38, 42 GWh'. Identify M07 as the maximum and M01 as the minimum.",
+            "Label the chart 'Demand (GWh)' and 'Monthly demand — synthetic development data'."
+          ],
+          "rationale": "The shared baseline supports direct monthly magnitude comparison. Paired annotations preserve the common evidentiary context, while the separate return lane makes cyclic succession explicit without inventing next-year measurements.",
+          "conflicts": []
+        }
+      ],
+      "selection_explanation": "Both branches use M2 because the supplied profile supports two contrasting features. Their organizations differ: closed polar coordinates versus a Cartesian chart with a semantic return lane. M1's multiple-year folding and year distinctions lack supplied data, and twelve labeled observations provide limited justification for magnification. No previous trials were supplied; these choices reflect structural fit, not demonstrated performance."
+    },
+    {
+      "options": [
+        {
+          "source_id": "S03",
+          "mechanism_id": "M2",
+          "decision": "transfer",
+          "carrier": "Annual demand museum: circular rotunda",
+          "family": "Polar annual profile with paired perimeter exhibits",
+          "composition": "A central circular exhibit contains all twelve monthly demand points. Month labels surround its perimeter. Two equally sized interpretation plaques flank the exhibit, linked to matching brackets around the crest and the boundary-spanning trough. Scale labels, a cycle-continuity note and the synthetic-data attribution complete the scene.",
+          "mapping": [
+            "Shared evidence field → one annual demand profile.",
+            "Contrasting features → the highest and lowest three-month cyclic windows.",
+            "Paired spotlights → equally weighted interval brackets and interpretation plaques.",
+            "Caption referents → explicit links from each plaque to its monthly observations.",
+            "Museum carrier → exhibit frame and plaques; decoration carries no quantitative meaning."
+          ],
+          "encoding_plan": [
+            "For month m, set angle θ = 30 × (m − 1) degrees clockwise from twelve o'clock. For demand d, set radius r = R × d/100; x = cx + r sin θ and y = cy − r cos θ.",
+            "Use a zero-centered scale with labeled rings at 20, 40, 60, 80 and 100 GWh. Draw equal-size points and label each with its bound demand value; place M01–M12 at their corresponding perimeter angles.",
+            "Connect adjacent months with straight segments. Make the M12–M01 segment dashed and label it 'Annual order continues to next-year M01; no next-year measurement supplied'.",
+            "Select complete three-month cyclic windows by maximum and minimum mean demand. Break ties by smallest starting month index. Current selections are M06–M08 and M12–M02.",
+            "Bracket M06–M08 over 135–225 degrees and M12–M02 over 315–360 plus 0–45 degrees. Use identical bracket radius, span and stroke weight; two accent colors identify annotation groups only.",
+            "Current plaques read 'Demand crest: M06–M08 = 81, 88, 85 GWh; maximum M07 = 88 GWh' and 'Rollover trough: M12–M02 = 40, 38, 42 GWh; minimum M01 = 38 GWh'. Generate memberships, values and extrema from records.",
+            "Preserve the twelve calendar positions when records are missing; show gaps and omit unsupported segments and windows. Recompute the scale if changed values exceed its domain.",
+            "Render with basic SVG shapes, paths and plain text. Omit letter-spacing, markerUnits and marker definitions. Title the scene 'Monthly demand — synthetic development data'."
+          ],
+          "rationale": "Proposed transfer, awaiting validation. M2 supports two contrasting observations in a shared context without causal claims. Retain the circular organization from P03_A_adaptive_r1_d11 because its failure was unsupported letter-spacing, not demonstrated layout failure. The new museum carrier changes presentation while preserving the mechanism.",
+          "conflicts": []
+        },
+        {
+          "source_id": "S03",
+          "mechanism_id": "M2",
+          "decision": "transfer",
+          "carrier": "Annual demand museum: linear gallery",
+          "family": "Cartesian monthly profile with a separate cycle-return corridor",
+          "composition": "A wide gallery display presents twelve months on a shared horizontal axis and demand on a shared vertical scale. Beneath it, a narrow return corridor connects the last month to the first. Two matching interpretation plaques form a bottom row: one links to the central crest, and the other links to both ends of the boundary-spanning trough.",
+          "mapping": [
+            "Shared evidence field → one Cartesian display containing all monthly observations.",
+            "Contrasting features → the highest and lowest three-month cyclic windows.",
+            "Paired spotlights → matched highlight bands linked to equal-sized plaques.",
+            "Common context → continuous month order and a shared quantitative baseline.",
+            "Museum carrier → display wall, plaques and return corridor; corridor geometry encodes succession only."
+          ],
+          "encoding_plan": [
+            "Within plot width W and height H, set x = x0 + W × (m − 1)/11 and y = y0 − H × d/100, where y0 is the zero baseline.",
+            "Label the vertical axis 'Demand (GWh)' with ticks at 0, 20, 40, 60, 80 and 100. Place M01–M12 below their positions, use equal-size points and print each bound demand value beside its point.",
+            "Connect M01 through M12 with straight segments. Below the axis, draw a dashed return path from M12 to M01 with an explicit triangular arrowhead, labeled 'Annual order continues: M12 → next-year M01; no future value plotted'.",
+            "Select maximum-mean and minimum-mean complete three-month cyclic windows, breaking ties by smallest starting month index. Current selections are M06–M08 and M12–M02.",
+            "Use equal-opacity, full-height highlight bands bounded halfway between month positions. The trough band is split between M12 and M01–M02; connect both pieces to the same plaque. Highlight color identifies groups and does not encode magnitude.",
+            "Current plaques read 'Demand crest: M06–M08 = 81, 88, 85 GWh; maximum M07 = 88 GWh' and 'Rollover trough: M12–M02 = 40, 38, 42 GWh; minimum M01 = 38 GWh'. Recompute all annotations from records.",
+            "Keep calendar positions fixed under missing-record changes; show gaps rather than zero values or stretched spacing. Recompute the quantitative domain when changed values require it.",
+            "Use basic SVG paths, shapes and plain text, with explicit arrowhead geometry and no marker definitions, markerUnits or letter-spacing. Include 'Monthly demand — synthetic development data'."
+          ],
+          "rationale": "Proposed transfer, awaiting validation. Shared vertical position supports monthly comparisons, while the return corridor states cyclic succession. Retain the Cartesian organization from P03_A_adaptive_r1_d12 and repair its unsupported markerUnits attribute using explicit arrow geometry. The split trough remains traceable to one shared display.",
+          "conflicts": []
+        }
+      ],
+      "selection_explanation": "Both branches retain M2; their circular and Cartesian organizations differ structurally. M1 has no demonstrated need here for year differentiation or selective magnification. Both previous renders failed before an image existed, and their value/cardinality probes repeated the same renderer errors. Independent reviews therefore supply no visual evidence for changing mechanism or layout. Repair rendering first, then repeat visual review and both probes to assess bindings, readability and cyclic continuity. Neither proposal is claimed as a validated transfer."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "P03_A_adaptive_r1_d11",
+      "option": {
+        "source_id": "S03",
+        "mechanism_id": "M2",
+        "decision": "transfer",
+        "carrier": "Orbital monitoring station",
+        "family": "Polar annual profile with paired sector annotations",
+        "composition": "A central circular demand profile occupies the scene. Twelve month labels surround it clockwise. Two equally sized observation cards flank the profile, connected to brackets around the high-demand interval and the low-demand interval crossing the annual boundary. A radial scale and synthetic-data note sit below.",
+        "mapping": [
+          "Shared evidence field → all twelve monthly observations on one annual coordinate system.",
+          "Two contrasting features → M06–M08 demand crest and M12–M02 rollover trough.",
+          "Paired spotlights → matching sector brackets linked to the two observation cards.",
+          "Interpretive captions → descriptions of observed high and low intervals, without causal claims.",
+          "Monitoring-station carrier → decorative frame and observation cards; decoration encodes no additional data."
+        ],
+        "encoding_plan": [
+          "For month index m, place its point at angle 30 × (m − 1) degrees clockwise from twelve o'clock.",
+          "Encode demand d by radius r = R × d/100. Center means 0 GWh; outer scale limit is 100 GWh. Draw labeled rings at 20 GWh increments.",
+          "Connect consecutive monthly points with straight segments, including M12 to M01. This closure expresses annual cyclic order, not an observed next-year value.",
+          "Use equal-size points. Print each supplied demand value beside its point and each month ID at the corresponding outer angle.",
+          "Bracket M06–M08 over angles 135–225 degrees and M12–M02 over 315–360 plus 0–45 degrees. Brackets share radius, stroke weight, and angular span.",
+          "Use amber and blue only to associate each bracket with its card; color carries no demand magnitude.",
+          "Caption cards: 'Demand crest: M06–M08 = 81, 88, 85 GWh; maximum M07' and 'Rollover trough: M12–M02 = 40, 38, 42 GWh; minimum M01'.",
+          "Label the scene 'Monthly demand — synthetic development data'."
+        ],
+        "rationale": "The paired interpretation mechanism links two contrasting features to one visible annual profile. Circular organization makes the M12–M01 relationship immediate. Direct values support precise comparisons that radial position alone makes harder.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "Monthly demand — synthetic development data",
+        "subtitle": "An annual signal orbit with paired observations of the crest and rollover trough",
+        "carrier": "Orbital monitoring station",
+        "family": "Polar annual profile with paired sector annotations",
+        "description": "Equal-size points locate monthly demand on a shared radial scale. Outer instrument strips provide aligned length comparisons within each month label. Matching observation wings connect to contrasting sectors of the same annual scene.",
+        "background": "#0B1826",
+        "art_svg": "<g><defs><radialGradient id=\"station-glow\"><stop offset=\"0\" stop-color=\"#173342\"/><stop offset=\"1\" stop-color=\"#0B1826\"/></radialGradient></defs><path d=\"M70 198H345L390 243V837L345 882H70M1500 198H1235L1210 223V857L1235 882H1500\" fill=\"none\" stroke=\"#243C49\" stroke-width=\"2\"/><text x=\"70\" y=\"172\" fill=\"#92ABB6\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"3\">ANNUAL SIGNAL OBSERVATORY</text><text x=\"1500\" y=\"172\" text-anchor=\"end\" fill=\"#92ABB6\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"3\">DEMAND / GWh</text><circle cx=\"800\" cy=\"540\" r=\"315\" fill=\"url(#station-glow)\"/><path d=\"M800 540L602 342A280 280 0 0 1 998 342Z\" fill=\"#76C9E8\" fill-opacity=\"0.055\"/><path d=\"M800 540L998 738A280 280 0 0 1 602 738Z\" fill=\"#F0BE70\" fill-opacity=\"0.055\"/><circle cx=\"800\" cy=\"540\" r=\"300\" fill=\"none\" stroke=\"#3C5663\" stroke-width=\"1.5\"/><circle cx=\"800\" cy=\"540\" r=\"307\" fill=\"none\" stroke=\"#1E3543\" stroke-width=\"1\"/><path d=\"M797 234L808 240L797 246\" fill=\"none\" stroke=\"#E4EDEB\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M602 342A280 280 0 0 1 998 342\" fill=\"none\" stroke=\"#76C9E8\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M595 349L609 335M991 335L1005 349\" fill=\"none\" stroke=\"#76C9E8\" stroke-width=\"2\"/><path d=\"M998 738A280 280 0 0 1 602 738\" fill=\"none\" stroke=\"#F0BE70\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M991 745L1005 731M595 731L609 745\" fill=\"none\" stroke=\"#F0BE70\" stroke-width=\"2\"/><path d=\"M602 342H385V480H340\" fill=\"none\" stroke=\"#76C9E8\" stroke-width=\"1.5\"/><path d=\"M998 738H1205V590H1230\" fill=\"none\" stroke=\"#F0BE70\" stroke-width=\"1.5\"/><circle cx=\"602\" cy=\"342\" r=\"5\" fill=\"#0B1826\" stroke=\"#76C9E8\" stroke-width=\"2\"/><circle cx=\"998\" cy=\"738\" r=\"5\" fill=\"#0B1826\" stroke=\"#F0BE70\" stroke-width=\"2\"/><rect x=\"70\" y=\"425\" width=\"270\" height=\"220\" rx=\"15\" fill=\"#102634\" stroke=\"#355968\"/><rect x=\"1230\" y=\"425\" width=\"270\" height=\"220\" rx=\"15\" fill=\"#102634\" stroke=\"#675840\"/><path d=\"M91 425H155M1251 425H1315\" stroke-width=\"4\" stroke-linecap=\"round\" stroke=\"#76C9E8\"/><path d=\"M1251 425H1315\" stroke-width=\"4\" stroke-linecap=\"round\" stroke=\"#F0BE70\"/><circle cx=\"100\" cy=\"458\" r=\"7\" fill=\"none\" stroke=\"#76C9E8\" stroke-width=\"1.5\"/><path d=\"M89 458H111M100 447V469\" stroke=\"#76C9E8\" stroke-width=\"1\"/><circle cx=\"1260\" cy=\"458\" r=\"7\" fill=\"none\" stroke=\"#F0BE70\" stroke-width=\"1.5\"/><path d=\"M1249 458H1271M1260 447V469\" stroke=\"#F0BE70\" stroke-width=\"1\"/><text x=\"120\" y=\"463\" fill=\"#76C9E8\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"1.7\">BOUNDARY WATCH</text><text x=\"1280\" y=\"463\" fill=\"#F0BE70\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"1.7\">MIDYEAR WATCH</text><text x=\"92\" y=\"504\" fill=\"#EAF1EE\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"600\">Rollover trough</text><text x=\"1252\" y=\"504\" fill=\"#EAF1EE\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"600\">Demand crest</text><text x=\"92\" y=\"535\" fill=\"#A7C1CD\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"1.1\">DECEMBER–FEBRUARY</text><text x=\"1252\" y=\"535\" fill=\"#CEBEA4\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"1.1\">JUNE–AUGUST</text><text x=\"92\" y=\"570\" fill=\"#C5D3D8\" font-family=\"sans-serif\" font-size=\"16\"><tspan x=\"92\" dy=\"0\">Lower demand on either side</tspan><tspan x=\"92\" dy=\"24\">of the annual boundary.</tspan></text><text x=\"1252\" y=\"570\" fill=\"#C5D3D8\" font-family=\"sans-serif\" font-size=\"16\"><tspan x=\"1252\" dy=\"0\">Higher demand around</tspan><tspan x=\"1252\" dy=\"24\">the middle of the year.</tspan></text><text x=\"92\" y=\"625\" fill=\"#76C9E8\" font-family=\"sans-serif\" font-size=\"11\" letter-spacing=\"1.2\">OBSERVED PATTERN</text><text x=\"1252\" y=\"625\" fill=\"#F0BE70\" font-family=\"sans-serif\" font-size=\"11\" letter-spacing=\"1.2\">OBSERVED PATTERN</text><text x=\"800\" y=\"159\" text-anchor=\"middle\" fill=\"#AFC3CB\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"2\">CLOCKWISE ANNUAL LOOP</text><text x=\"800\" y=\"948\" text-anchor=\"middle\" fill=\"#91AAB6\" font-family=\"sans-serif\" font-size=\"13\">The closed orbit links the last month to the first; it does not add a next-year observation.</text></g>",
+        "layers": [
+          {
+            "id": "shared_radial_reference",
+            "selector": "all",
+            "x": "800",
+            "y": "540",
+            "template_svg": "<g><g fill=\"none\" stroke=\"#294552\" stroke-width=\"1\"><circle cx=\"0\" cy=\"0\" r=\"49\"/><circle cx=\"0\" cy=\"0\" r=\"98\"/><circle cx=\"0\" cy=\"0\" r=\"147\"/><circle cx=\"0\" cy=\"0\" r=\"196\"/><circle cx=\"0\" cy=\"0\" r=\"245\"/><path d=\"M0 -245V245M-245 0H245M-122.5 -212.18L122.5 212.18M-212.18 -122.5L212.18 122.5M-212.18 122.5L212.18 -122.5M-122.5 212.18L122.5 -212.18\" stroke=\"#203C49\"/></g><circle cx=\"0\" cy=\"0\" r=\"3\" fill=\"#95ABB6\"/><g fill=\"#809AA7\" font-family=\"sans-serif\" font-size=\"11\" text-anchor=\"middle\"><text x=\"0\" y=\"20\">0</text><text x=\"47\" y=\"24\">20</text><text x=\"95\" y=\"37\">40</text><text x=\"142\" y=\"49\">60</text><text x=\"189\" y=\"62\">80</text><text x=\"237\" y=\"75\">100 GWh</text></g></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "monthly_polar_observations",
+            "selector": "all",
+            "x": "800+245*(demand/100)*sin(2*pi*(order-1)/12)",
+            "y": "540-245*(demand/100)*cos(2*pi*(order-1)/12)",
+            "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#0B1826\" stroke=\"#64838F\" stroke-width=\"1\"/><circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#EAF1DE\"/><text x=\"0\" y=\"-16\" text-anchor=\"middle\" fill=\"#F0F4E9\" stroke=\"#0B1826\" stroke-width=\"3\" paint-order=\"stroke\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"600\">{{demand}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "monthly_instrument_labels",
+            "selector": "all",
+            "x": "800+350*sin(2*pi*(order-1)/12)",
+            "y": "540-350*cos(2*pi*(order-1)/12)",
+            "template_svg": "<g><text x=\"0\" y=\"0\" text-anchor=\"middle\" fill=\"#E5EEEF\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"600\" letter-spacing=\"1\">{{id}}</text><text x=\"0\" y=\"19\" text-anchor=\"middle\" fill=\"#A8BEC7\" font-family=\"sans-serif\" font-size=\"12\">{{demand}} GWh</text><rect x=\"-40\" y=\"29\" width=\"80\" height=\"5\" rx=\"2\" fill=\"#233E4B\"/><rect id=\"demand_strip\" x=\"-40\" y=\"29\" width=\"80\" height=\"5\" fill=\"#DCE8D6\"/><line x1=\"-40\" y1=\"25\" x2=\"-40\" y2=\"38\" stroke=\"#DCE8D6\" stroke-width=\"1.5\"/></g>",
+            "bindings": [
+              {
+                "field": "demand",
+                "second_field": "",
+                "unit": "GWh",
+                "element_id": "demand_strip",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 80,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Synthetic development data. Both radial position and instrument-strip length encode demand on a fixed 0–100 GWh scale; this scale is not capacity.",
+          "Equal-size markers encode no additional metric. Blue and amber associate the paired observation cards with equal-span annual sectors.",
+          "Neighboring demand points remain unjoined because the layer grammar cannot reference adjacent records. The closed directional orbit visibly preserves the annual cycle.",
+          "The shared scale is overprinted at identical coordinates by the all-record reference layer."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "No image was rendered; no visual mechanism can be observed.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "Missing visual output prevents assessment of labels, quantitative marks, hierarchy, cyclic continuity, and thematic integration. Ratings reflect missing output."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace the unsupported letter-spacing attribute in the SVG, then rerun rendering.",
+          "Inspect the rendered image for 12 ordered month labels, accurate demand encoding in GWh, comparable marks, and a visible month 12–month 1 connection."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P03_A_adaptive_r1_d11"
+    },
+    {
+      "id": "P03_A_adaptive_r1_d12",
+      "option": {
+        "source_id": "S03",
+        "mechanism_id": "M2",
+        "decision": "transfer",
+        "carrier": "Annual rail dispatch board",
+        "family": "Cartesian monthly profile with an explicit cycle-return lane",
+        "composition": "A wide demand chart fills the upper scene, with twelve station-like month badges along its baseline. A separate dashed return lane beneath the badges connects the final month to the first. Two matching caption cards occupy the bottom row. The low-interval card connects to both ends of the chart, while the high-interval card connects to its central feature.",
+        "mapping": [
+          "Shared evidence field → one Cartesian chart containing every monthly observation.",
+          "Two contrasting features → the central M06–M08 crest and the boundary-spanning M12–M02 trough.",
+          "Paired spotlights → matching highlight outlines, with the trough outline split between chart edges.",
+          "Interpretive captions → crest and rollover-trough readings, each traceable to its observations.",
+          "Rail carrier → month badges and return lane expressing order; lane geometry carries no demand quantity."
+        ],
+        "encoding_plan": [
+          "Within a plot of width W and height H, set x = W × (m − 1)/11 and height above baseline = H × d/100.",
+          "Use a common linear vertical scale from 0 to 100 GWh with labeled ticks every 20 GWh.",
+          "Draw equal-size monthly points and solid straight segments from M01 through M12. Label every point with its supplied demand value.",
+          "Draw a dashed arrow below the plot from M12 to M01, labeled 'Annual order continues: M12 → next-year M01'. It represents succession only; add no future observation.",
+          "Outline M06–M08 as one highlighted interval. Outline M01–M02 and M12 as two pieces of one rollover interval, linked to the same caption card.",
+          "Give both features identical outline weight and both cards identical dimensions. Amber and blue identify annotation groups only.",
+          "Caption cards: 'Demand crest: M06–M08 = 81, 88, 85 GWh' and 'Rollover trough: M12–M02 = 40, 38, 42 GWh'. Identify M07 as the maximum and M01 as the minimum.",
+          "Label the chart 'Demand (GWh)' and 'Monthly demand — synthetic development data'."
+        ],
+        "rationale": "The shared baseline supports direct monthly magnitude comparison. Paired annotations preserve the common evidentiary context, while the separate return lane makes cyclic succession explicit without inventing next-year measurements.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "The annual demand line",
+        "subtitle": "Monthly demand · Synthetic development data · Shared scale: 0–100 GWh",
+        "carrier": "Annual rail dispatch board",
+        "family": "Cartesian monthly profile with an explicit cycle-return lane",
+        "description": "One shared demand profile supports two matched readings: a midyear crest and a trough spanning the year boundary. Station badges and a separate return track make annual succession explicit.",
+        "background": "#F4F1E8",
+        "art_svg": "<g><defs><marker id=\"cycle_arrow\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0 L8 4 L0 8 Z\" fill=\"#647675\"/></marker></defs><rect x=\"70\" y=\"156\" width=\"231\" height=\"29\" rx=\"5\" fill=\"#203F3D\"/><text x=\"86\" y=\"176\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"1.4\" fill=\"#FFFDF7\">ANNUAL RAIL DISPATCH</text><g stroke=\"#A6B5AD\" stroke-width=\"2\"><path d=\"M1130 179 H1500 M1130 185 H1500\"/><path d=\"M1150 174 V190 M1190 174 V190 M1230 174 V190 M1270 174 V190 M1310 174 V190 M1350 174 V190 M1390 174 V190 M1430 174 V190 M1470 174 V190\"/></g><rect x=\"1260\" y=\"153\" width=\"82\" height=\"23\" rx=\"5\" fill=\"#203F3D\"/><path d=\"M1272 159 H1284 V168 H1272 Z M1291 159 H1303 V168 H1291 Z M1310 159 H1322 V168 H1310 Z\" fill=\"#F4F1E8\"/><circle cx=\"1277\" cy=\"178\" r=\"5\" fill=\"#203F3D\"/><circle cx=\"1325\" cy=\"178\" r=\"5\" fill=\"#203F3D\"/><rect x=\"70\" y=\"202\" width=\"1430\" height=\"594\" rx=\"18\" fill=\"#FFFCF5\" stroke=\"#CFD7CB\" stroke-width=\"1.5\"/><text x=\"104\" y=\"239\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" letter-spacing=\"1\" fill=\"#203F3D\">DEMAND / GWh</text><text x=\"1465\" y=\"239\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"1.2\" fill=\"#67766F\">ONE SHARED ANNUAL PROFILE</text><rect x=\"145\" y=\"278\" width=\"202\" height=\"406\" rx=\"14\" fill=\"#EAF1F5\" stroke=\"#39779B\" stroke-width=\"2\"/><rect x=\"1343\" y=\"278\" width=\"94\" height=\"406\" rx=\"14\" fill=\"#EAF1F5\" stroke=\"#39779B\" stroke-width=\"2\"/><rect x=\"700\" y=\"278\" width=\"310\" height=\"406\" rx=\"14\" fill=\"#FBF0DC\" stroke=\"#B67B2E\" stroke-width=\"2\"/><text x=\"246\" y=\"267\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1.2\" fill=\"#39779B\">ROLLOVER LOW</text><text x=\"1390\" y=\"267\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1.2\" fill=\"#39779B\">LOW</text><text x=\"855\" y=\"267\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1.2\" fill=\"#A56B24\">MIDYEAR HIGH</text><path d=\"M1390 689 V704 Q1390 720 1374 720 H206 Q190 720 190 704 V689\" fill=\"none\" stroke=\"#647675\" stroke-width=\"2\" stroke-dasharray=\"7 6\" marker-end=\"url(#cycle_arrow)\"/><text x=\"213\" y=\"753\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1.2\" fill=\"#647675\">ANNUAL ORDER CONTINUES</text><text x=\"1420\" y=\"753\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#475D59\">M12 → next-year M01</text><path d=\"M145 480 H90 V790 H430 V815 M1437 480 H1472 V790 H430\" fill=\"none\" stroke=\"#39779B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"145\" cy=\"480\" r=\"3.5\" fill=\"#39779B\"/><circle cx=\"1437\" cy=\"480\" r=\"3.5\" fill=\"#39779B\"/><path d=\"M855 684 V805 H1140 V815\" fill=\"none\" stroke=\"#FFFCF5\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M855 684 V805 H1140 V815\" fill=\"none\" stroke=\"#B67B2E\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"855\" cy=\"684\" r=\"3.5\" fill=\"#B67B2E\"/><rect x=\"140\" y=\"815\" width=\"580\" height=\"125\" rx=\"12\" fill=\"#FFFCF5\" stroke=\"#39779B\" stroke-width=\"2\"/><rect x=\"850\" y=\"815\" width=\"580\" height=\"125\" rx=\"12\" fill=\"#FFFCF5\" stroke=\"#B67B2E\" stroke-width=\"2\"/><circle cx=\"167\" cy=\"841\" r=\"5\" fill=\"#39779B\"/><circle cx=\"877\" cy=\"841\" r=\"5\" fill=\"#B67B2E\"/><text x=\"183\" y=\"846\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"1.4\" fill=\"#39779B\">ROLLOVER TROUGH</text><text x=\"893\" y=\"846\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"1.4\" fill=\"#A56B24\">MIDYEAR CREST</text><text x=\"165\" y=\"875\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#203F3D\">M12 → M01 → M02</text><text x=\"875\" y=\"875\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#203F3D\">M06 → M07 → M08</text><text x=\"165\" y=\"901\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#475D59\">A low interval spans the year boundary.</text><text x=\"875\" y=\"901\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#475D59\">Three adjacent months form the crest.</text><text x=\"165\" y=\"923\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#67766F\">M01 is the observed annual minimum.</text><text x=\"875\" y=\"923\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#67766F\">M07 is the observed annual maximum.</text></g>",
+        "layers": [
+          {
+            "id": "shared_calibration",
+            "selector": "all",
+            "x": "0",
+            "y": "0",
+            "template_svg": "<g><g fill=\"none\" stroke=\"#DEE4DA\" stroke-width=\"1\"><path d=\"M142 300 H1438 M142 364 H1438 M142 428 H1438 M142 492 H1438 M142 556 H1438\"/></g><g font-family=\"sans-serif\" font-size=\"12\" text-anchor=\"end\" fill=\"#63726A\"><text x=\"125\" y=\"304\">100</text><text x=\"125\" y=\"368\">80</text><text x=\"125\" y=\"432\">60</text><text x=\"125\" y=\"496\">40</text><text x=\"125\" y=\"560\">20</text><text x=\"125\" y=\"624\">0</text></g><path d=\"M142 620 H1438\" fill=\"none\" stroke=\"#294D47\" stroke-width=\"2\"/><path d=\"M142 628 H1438\" fill=\"none\" stroke=\"#9DAC9F\" stroke-width=\"1\"/></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "monthly_demand_stems",
+            "selector": "all",
+            "x": "190+1200*(order-min_order)/max(1,max_order-min_order)",
+            "y": "620",
+            "template_svg": "<g><rect id=\"demand_stem\" x=\"-4\" y=\"-320\" width=\"8\" height=\"320\" rx=\"3\" fill=\"#285650\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"23\" stroke=\"#526D61\" stroke-width=\"1.5\"/><circle cx=\"0\" cy=\"4\" r=\"4\" fill=\"#FFFCF5\" stroke=\"#285650\" stroke-width=\"2\"/><rect x=\"-32\" y=\"23\" width=\"64\" height=\"32\" rx=\"6\" fill=\"#FFFCF5\" stroke=\"#A6B4A7\" stroke-width=\"1.2\"/><text x=\"0\" y=\"44\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#203F3D\">{{id}}</text></g>",
+            "bindings": [
+              {
+                "field": "demand",
+                "second_field": "",
+                "unit": "GWh",
+                "element_id": "demand_stem",
+                "channel": "fill_height",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 320,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "observed_endpoints",
+            "selector": "all",
+            "x": "190+1200*(order-min_order)/max(1,max_order-min_order)",
+            "y": "620-320*demand/100",
+            "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"7\" fill=\"#285650\" stroke=\"#FFFCF5\" stroke-width=\"3\"/><text x=\"0\" y=\"-17\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#203F3D\">{{demand}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "The shared profile uses bound stems and equal-size endpoints; adjacent observations are not joined by interpolating segments.",
+          "The dashed return lane expresses cyclic succession only and adds no next-year measurement.",
+          "Blue and amber identify paired annotations, not additional metrics. Crest and trough describe observations without asserting causes."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute markerUnits"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "No image was rendered; no visual mechanism is observable.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute markerUnits.",
+          "Labels, quantitative marks, hierarchy, cyclic continuity and thematic integration cannot be assessed."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace markerUnits in the SVG marker definition with supported markup; use explicit arrowhead paths if necessary.",
+          "Render again, then inspect monthly demand comparisons, GWh labeling and the month 12-to-1 connection."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute markerUnits"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute markerUnits"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P03_A_adaptive_r1_d12"
+    },
+    {
+      "id": "P03_A_adaptive_r1_d21",
+      "option": {
+        "source_id": "S03",
+        "mechanism_id": "M2",
+        "decision": "transfer",
+        "carrier": "Annual demand museum: circular rotunda",
+        "family": "Polar annual profile with paired perimeter exhibits",
+        "composition": "A central circular exhibit contains all twelve monthly demand points. Month labels surround its perimeter. Two equally sized interpretation plaques flank the exhibit, linked to matching brackets around the crest and the boundary-spanning trough. Scale labels, a cycle-continuity note and the synthetic-data attribution complete the scene.",
+        "mapping": [
+          "Shared evidence field → one annual demand profile.",
+          "Contrasting features → the highest and lowest three-month cyclic windows.",
+          "Paired spotlights → equally weighted interval brackets and interpretation plaques.",
+          "Caption referents → explicit links from each plaque to its monthly observations.",
+          "Museum carrier → exhibit frame and plaques; decoration carries no quantitative meaning."
+        ],
+        "encoding_plan": [
+          "For month m, set angle θ = 30 × (m − 1) degrees clockwise from twelve o'clock. For demand d, set radius r = R × d/100; x = cx + r sin θ and y = cy − r cos θ.",
+          "Use a zero-centered scale with labeled rings at 20, 40, 60, 80 and 100 GWh. Draw equal-size points and label each with its bound demand value; place M01–M12 at their corresponding perimeter angles.",
+          "Connect adjacent months with straight segments. Make the M12–M01 segment dashed and label it 'Annual order continues to next-year M01; no next-year measurement supplied'.",
+          "Select complete three-month cyclic windows by maximum and minimum mean demand. Break ties by smallest starting month index. Current selections are M06–M08 and M12–M02.",
+          "Bracket M06–M08 over 135–225 degrees and M12–M02 over 315–360 plus 0–45 degrees. Use identical bracket radius, span and stroke weight; two accent colors identify annotation groups only.",
+          "Current plaques read 'Demand crest: M06–M08 = 81, 88, 85 GWh; maximum M07 = 88 GWh' and 'Rollover trough: M12–M02 = 40, 38, 42 GWh; minimum M01 = 38 GWh'. Generate memberships, values and extrema from records.",
+          "Preserve the twelve calendar positions when records are missing; show gaps and omit unsupported segments and windows. Recompute the scale if changed values exceed its domain.",
+          "Render with basic SVG shapes, paths and plain text. Omit letter-spacing, markerUnits and marker definitions. Title the scene 'Monthly demand — synthetic development data'."
+        ],
+        "rationale": "Proposed transfer, awaiting validation. M2 supports two contrasting observations in a shared context without causal claims. Retain the circular organization from P03_A_adaptive_r1_d11 because its failure was unsupported letter-spacing, not demonstrated layout failure. The new museum carrier changes presentation while preserving the mechanism.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "Monthly demand — synthetic development data",
+        "subtitle": "Follow the museum promenade clockwise. Every exhibit uses the same demand scale.",
+        "carrier": "Annual demand museum: circular rotunda",
+        "family": "Cyclic exhibit ring with paired interpretation plaques",
+        "description": "Monthly demand appears as comparable, zero-based columns around one museum rotunda. Matching brackets and plaques identify the midyear crest and the trough spanning the annual boundary.",
+        "background": "#F5F1E7",
+        "art_svg": "<g font-family=\"sans-serif\"><text x=\"70\" y=\"185\" font-size=\"13\" font-weight=\"700\" fill=\"#53676A\">THE SEASONAL COLLECTION</text><line x1=\"70\" y1=\"202\" x2=\"345\" y2=\"202\" stroke=\"#C6BEAD\" stroke-width=\"1\"/><text x=\"70\" y=\"236\" font-size=\"23\" fill=\"#203C46\">One year, one gallery</text><text x=\"70\" y=\"264\" font-size=\"14\" fill=\"#64716E\">Two readings of shared evidence.</text><circle cx=\"780\" cy=\"550\" r=\"360\" fill=\"#E9E3D6\" stroke=\"#BEB6A5\" stroke-width=\"2\"/><circle cx=\"780\" cy=\"550\" r=\"230\" fill=\"#F9F6EE\" stroke=\"#D3CBBB\" stroke-width=\"2\"/><path d=\"M780 182 A368 368 0 1 1 596 231.3\" fill=\"none\" stroke=\"#AAA795\" stroke-width=\"2\"/><path d=\"M596 231.3 A368 368 0 0 1 780 182\" fill=\"none\" stroke=\"#53676A\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><polygon points=\"780,182 769,176 769,188\" fill=\"#53676A\"/><polygon points=\"1119,409 1104,398 1117,392\" fill=\"#AAA795\"/><polygon points=\"441,691 456,702 443,708\" fill=\"#AAA795\"/><path d=\"M504.2 274.2 A390 390 0 0 1 1055.8 274.2\" fill=\"none\" stroke=\"#4C7198\" stroke-width=\"4\"/><line x1=\"498.2\" y1=\"268.2\" x2=\"510.2\" y2=\"280.2\" stroke=\"#4C7198\" stroke-width=\"4\"/><line x1=\"1049.8\" y1=\"280.2\" x2=\"1061.8\" y2=\"268.2\" stroke=\"#4C7198\" stroke-width=\"4\"/><path d=\"M1055.8 825.8 A390 390 0 0 1 504.2 825.8\" fill=\"none\" stroke=\"#AE713B\" stroke-width=\"4\"/><line x1=\"1049.8\" y1=\"819.8\" x2=\"1061.8\" y2=\"831.8\" stroke=\"#AE713B\" stroke-width=\"4\"/><line x1=\"498.2\" y1=\"831.8\" x2=\"510.2\" y2=\"819.8\" stroke=\"#AE713B\" stroke-width=\"4\"/><path d=\"M350 492 H397 Q420 492 420 469 V300 Q420 274.2 446 274.2 H504.2\" fill=\"none\" stroke=\"#4C7198\" stroke-width=\"2\"/><path d=\"M1055.8 825.8 H1135 Q1160 825.8 1160 800 V584 Q1160 558 1186 558 H1210\" fill=\"none\" stroke=\"#AE713B\" stroke-width=\"2\"/><rect x=\"65\" y=\"425\" width=\"285\" height=\"245\" rx=\"8\" fill=\"#FFFDFA\" stroke=\"#C9C2B4\" stroke-width=\"1.5\"/><rect x=\"1210\" y=\"425\" width=\"285\" height=\"245\" rx=\"8\" fill=\"#FFFDFA\" stroke=\"#C9C2B4\" stroke-width=\"1.5\"/><line x1=\"89\" y1=\"451\" x2=\"131\" y2=\"451\" stroke=\"#4C7198\" stroke-width=\"4\"/><line x1=\"1234\" y1=\"451\" x2=\"1276\" y2=\"451\" stroke=\"#AE713B\" stroke-width=\"4\"/><text x=\"89\" y=\"482\" font-size=\"15\" font-weight=\"700\" fill=\"#4C7198\">ROLLOVER TROUGH</text><text x=\"89\" y=\"520\" font-size=\"20\" fill=\"#203C46\">A quieter threshold</text><text x=\"89\" y=\"552\" font-size=\"15\" fill=\"#53676A\">Lower demand surrounds</text><text x=\"89\" y=\"575\" font-size=\"15\" fill=\"#53676A\">the opening of the cycle.</text><line x1=\"89\" y1=\"596\" x2=\"326\" y2=\"596\" stroke=\"#E0D9CC\"/><text x=\"89\" y=\"621\" font-size=\"13\" fill=\"#64716E\">Trace the blue bracket across</text><text x=\"89\" y=\"642\" font-size=\"13\" fill=\"#64716E\">the annual boundary.</text><text x=\"1234\" y=\"482\" font-size=\"15\" font-weight=\"700\" fill=\"#AE713B\">MIDYEAR CREST</text><text x=\"1234\" y=\"520\" font-size=\"20\" fill=\"#203C46\">The busy middle</text><text x=\"1234\" y=\"552\" font-size=\"15\" fill=\"#53676A\">Higher demand occupies</text><text x=\"1234\" y=\"575\" font-size=\"15\" fill=\"#53676A\">the middle of the cycle.</text><line x1=\"1234\" y1=\"596\" x2=\"1471\" y2=\"596\" stroke=\"#E0D9CC\"/><text x=\"1234\" y=\"621\" font-size=\"13\" fill=\"#64716E\">Trace the ochre bracket around</text><text x=\"1234\" y=\"642\" font-size=\"13\" fill=\"#64716E\">the opposite gallery arc.</text><path d=\"M722 490 V450 Q722 422 750 422 H810 Q838 422 838 450 V490 M735 490 V455 Q735 440 750 440 Q765 440 765 455 V490 M795 490 V455 Q795 440 810 440 Q825 440 825 455 V490 M765 490 V447 Q765 432 780 432 Q795 432 795 447 V490\" fill=\"none\" stroke=\"#B6A68B\" stroke-width=\"2\"/><line x1=\"714\" y1=\"496\" x2=\"846\" y2=\"496\" stroke=\"#B6A68B\" stroke-width=\"3\"/><text x=\"780\" y=\"533\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#71807A\">THE ANNUAL ROTUNDA</text><text x=\"780\" y=\"568\" text-anchor=\"middle\" font-size=\"27\" fill=\"#203C46\">Demand in the round</text><text x=\"780\" y=\"599\" text-anchor=\"middle\" font-size=\"15\" fill=\"#53676A\">Clockwise position follows month order.</text><text x=\"780\" y=\"624\" text-anchor=\"middle\" font-size=\"15\" fill=\"#53676A\">Column height shows demand.</text><path d=\"M685 666 Q780 699 875 666 M694 677 Q780 706 866 677\" fill=\"none\" stroke=\"#C8BDA8\" stroke-width=\"5\"/><line x1=\"70\" y1=\"759\" x2=\"112\" y2=\"759\" stroke=\"#53676A\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><text x=\"70\" y=\"792\" font-size=\"16\" font-weight=\"700\" fill=\"#203C46\">The year returns</text><text x=\"70\" y=\"820\" font-size=\"14\" fill=\"#64716E\">Year-end leads to next year's</text><text x=\"70\" y=\"842\" font-size=\"14\" fill=\"#64716E\">opening month. The dashed passage</text><text x=\"70\" y=\"864\" font-size=\"14\" fill=\"#64716E\">shows order; no future value is supplied.</text><text x=\"1210\" y=\"803\" font-size=\"14\" font-weight=\"700\" fill=\"#203C46\">Read each exhibit</text><text x=\"1210\" y=\"831\" font-size=\"14\" fill=\"#64716E\">Month above; exact demand below.</text><text x=\"1210\" y=\"853\" font-size=\"14\" fill=\"#64716E\">Every column begins at zero.</text><text x=\"1210\" y=\"875\" font-size=\"14\" fill=\"#64716E\">Plaque colors identify focus regions.</text><text x=\"70\" y=\"932\" font-size=\"12\" fill=\"#7B8075\">Synthetic development data · Descriptive seasonal observations</text></g>",
+        "layers": [
+          {
+            "id": "monthly_exhibits",
+            "selector": "all",
+            "x": "780+285*sin(2*pi*(order-1)/12)",
+            "y": "550-285*cos(2*pi*(order-1)/12)",
+            "template_svg": "<g font-family=\"sans-serif\"><rect x=\"-47\" y=\"-69\" width=\"94\" height=\"138\" rx=\"7\" fill=\"#FFFEFA\" stroke=\"#C9C2B4\" stroke-width=\"1.5\"/><text x=\"0\" y=\"-49\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#203C46\">{{id}}</text><rect id=\"exhibit_demand\" x=\"-10\" y=\"-42\" width=\"20\" height=\"78\" rx=\"1\" fill=\"#2D7376\"/><line x1=\"-27\" y1=\"36\" x2=\"29\" y2=\"36\" stroke=\"#73827C\" stroke-width=\"1.5\"/><text x=\"-38\" y=\"40\" font-size=\"10\" fill=\"#73827C\">0</text><text x=\"0\" y=\"58\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#203C46\">{{demand}} GWh</text></g>",
+            "bindings": [
+              {
+                "field": "demand",
+                "second_field": "",
+                "unit": "GWh",
+                "element_id": "exhibit_demand",
+                "channel": "fill_height",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 78,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Demand uses a shared automatic column scale. Architectural circles encode no quantitative magnitude.",
+          "Calendar positions remain fixed by order on a twelve-month cycle; missing records leave empty positions.",
+          "Equal brackets identify M12–M02 and M06–M08. Plaque interpretations describe the supplied data; rolling-window optima are not automatically recomputed.",
+          "The dashed year-end passage expresses cyclic succession, not a measured next-year demand."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 12,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Common-scale bars and exact demand labels occupy clockwise monthly plaques around an annual ring. Blue and ochre brackets connect contrasting seasonal regions to interpretive captions. A dashed arrow links M12 toward M01.",
+        "matched_mechanism_ids": [
+          "S03.M2"
+        ],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "clear",
+        "problems": [
+          "The lower-right guide says plaque colors identify focus regions, but the month plaques have identical styling; brackets and callout headings carry those colors.",
+          "Technical encoding and execution footers distract from the otherwise coherent museum presentation."
+        ],
+        "repair_route": "layout",
+        "instructions": [
+          "Change the lower-right guide to say that bracket and heading colors identify focus regions.",
+          "Remove the fill_height/domain line and execution-review footer; retain the synthetic-data note."
+        ],
+        "verdict": "revise"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 12,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 12,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P03_A_adaptive_r1_d21"
+    },
+    {
+      "id": "P03_A_adaptive_r1_d22",
+      "option": {
+        "source_id": "S03",
+        "mechanism_id": "M2",
+        "decision": "transfer",
+        "carrier": "Annual demand museum: linear gallery",
+        "family": "Cartesian monthly profile with a separate cycle-return corridor",
+        "composition": "A wide gallery display presents twelve months on a shared horizontal axis and demand on a shared vertical scale. Beneath it, a narrow return corridor connects the last month to the first. Two matching interpretation plaques form a bottom row: one links to the central crest, and the other links to both ends of the boundary-spanning trough.",
+        "mapping": [
+          "Shared evidence field → one Cartesian display containing all monthly observations.",
+          "Contrasting features → the highest and lowest three-month cyclic windows.",
+          "Paired spotlights → matched highlight bands linked to equal-sized plaques.",
+          "Common context → continuous month order and a shared quantitative baseline.",
+          "Museum carrier → display wall, plaques and return corridor; corridor geometry encodes succession only."
+        ],
+        "encoding_plan": [
+          "Within plot width W and height H, set x = x0 + W × (m − 1)/11 and y = y0 − H × d/100, where y0 is the zero baseline.",
+          "Label the vertical axis 'Demand (GWh)' with ticks at 0, 20, 40, 60, 80 and 100. Place M01–M12 below their positions, use equal-size points and print each bound demand value beside its point.",
+          "Connect M01 through M12 with straight segments. Below the axis, draw a dashed return path from M12 to M01 with an explicit triangular arrowhead, labeled 'Annual order continues: M12 → next-year M01; no future value plotted'.",
+          "Select maximum-mean and minimum-mean complete three-month cyclic windows, breaking ties by smallest starting month index. Current selections are M06–M08 and M12–M02.",
+          "Use equal-opacity, full-height highlight bands bounded halfway between month positions. The trough band is split between M12 and M01–M02; connect both pieces to the same plaque. Highlight color identifies groups and does not encode magnitude.",
+          "Current plaques read 'Demand crest: M06–M08 = 81, 88, 85 GWh; maximum M07 = 88 GWh' and 'Rollover trough: M12–M02 = 40, 38, 42 GWh; minimum M01 = 38 GWh'. Recompute all annotations from records.",
+          "Keep calendar positions fixed under missing-record changes; show gaps rather than zero values or stretched spacing. Recompute the quantitative domain when changed values require it.",
+          "Use basic SVG paths, shapes and plain text, with explicit arrowhead geometry and no marker definitions, markerUnits or letter-spacing. Include 'Monthly demand — synthetic development data'."
+        ],
+        "rationale": "Proposed transfer, awaiting validation. Shared vertical position supports monthly comparisons, while the return corridor states cyclic succession. Retain the Cartesian organization from P03_A_adaptive_r1_d12 and repair its unsupported markerUnits attribute using explicit arrow geometry. The split trough remains traceable to one shared display.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "The year in demand",
+        "subtitle": "Monthly demand — synthetic development data · One shared display, two seasonal readings",
+        "carrier": "Annual demand museum",
+        "family": "Cartesian monthly stem profile with a cycle-return corridor",
+        "description": "A framed gallery display compares monthly demand on a shared zero baseline. Matched amber and blue highlights connect a central crest and a boundary-spanning trough to two interpretation plaques. A separate return corridor makes annual succession explicit.",
+        "background": "#F4F0E7",
+        "art_svg": "<g font-family=\"sans-serif\"><rect x=\"76\" y=\"160\" width=\"1424\" height=\"523\" rx=\"12\" fill=\"#E4DED2\"/><rect x=\"70\" y=\"153\" width=\"1424\" height=\"523\" rx=\"12\" fill=\"#EDE7DB\" stroke=\"#C9C0AF\" stroke-width=\"1.5\"/><rect x=\"83\" y=\"166\" width=\"1398\" height=\"497\" rx=\"6\" fill=\"#FFFCF6\" stroke=\"#D8D0C2\"/><path d=\"M102 180 H1462\" fill=\"none\" stroke=\"#E5DED2\"/><text x=\"125\" y=\"201\" font-size=\"12\" fill=\"#78756B\">ANNUAL COLLECTION</text><text x=\"1445\" y=\"201\" text-anchor=\"end\" font-size=\"12\" fill=\"#78756B\">SHARED DISPLAY</text><text x=\"125\" y=\"227\" font-size=\"17\" font-weight=\"600\" fill=\"#263F43\">Demand (GWh)</text><text x=\"1445\" y=\"227\" text-anchor=\"end\" font-size=\"13\" fill=\"#78756B\">Height compares demand · labels give exact values</text><rect x=\"125\" y=\"240\" width=\"220\" height=\"385\" fill=\"#397A8E\" fill-opacity=\"0.10\" stroke=\"#397A8E\" stroke-opacity=\"0.35\"/><rect x=\"1335\" y=\"240\" width=\"110\" height=\"385\" fill=\"#397A8E\" fill-opacity=\"0.10\" stroke=\"#397A8E\" stroke-opacity=\"0.35\"/><rect x=\"675\" y=\"240\" width=\"330\" height=\"385\" fill=\"#B57B31\" fill-opacity=\"0.10\" stroke=\"#B57B31\" stroke-opacity=\"0.35\"/><path d=\"M125 663 V672 H345 V663 M1335 663 V672 H1445 V663\" fill=\"none\" stroke=\"#397A8E\" stroke-width=\"2\"/><path d=\"M675 663 V672 H1005 V663\" fill=\"none\" stroke=\"#B57B31\" stroke-width=\"2\"/><path d=\"M125 672 H105 V795 H420 V821 M1445 672 H1480 V795 H1158 M1142 795 H420\" fill=\"none\" stroke=\"#397A8E\" stroke-width=\"1.5\"/><path d=\"M840 672 V683 H1150 V738 M1150 758 V821\" fill=\"none\" stroke=\"#B57B31\" stroke-width=\"1.5\"/><circle cx=\"840\" cy=\"672\" r=\"3\" fill=\"#B57B31\"/><circle cx=\"125\" cy=\"672\" r=\"3\" fill=\"#397A8E\"/><circle cx=\"1445\" cy=\"672\" r=\"3\" fill=\"#397A8E\"/><text x=\"125\" y=\"708\" font-size=\"12\" fill=\"#78756B\">ZERO BASELINE ABOVE</text><path d=\"M1390 684 V724 Q1390 748 1366 748 H204 Q180 748 180 724 V688\" fill=\"none\" stroke=\"#E5DED2\" stroke-width=\"12\"/><path d=\"M1390 684 V724 Q1390 748 1366 748 H204 Q180 748 180 724 V688\" fill=\"none\" stroke=\"#737C76\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><circle cx=\"1390\" cy=\"684\" r=\"3\" fill=\"#737C76\"/><polygon points=\"180,681 174,693 186,693\" fill=\"#737C76\"/><text x=\"760\" y=\"705\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"600\" fill=\"#465853\">Annual order continues</text><text x=\"760\" y=\"728\" text-anchor=\"middle\" font-size=\"14\" fill=\"#69736B\">Closing month → next-year opening month · no future value plotted</text><rect x=\"130\" y=\"827\" width=\"590\" height=\"122\" rx=\"6\" fill=\"#E1DBCE\"/><rect x=\"860\" y=\"827\" width=\"590\" height=\"122\" rx=\"6\" fill=\"#E1DBCE\"/><rect x=\"125\" y=\"821\" width=\"590\" height=\"122\" rx=\"6\" fill=\"#FFFCF6\" stroke=\"#CFC7B7\"/><rect x=\"855\" y=\"821\" width=\"590\" height=\"122\" rx=\"6\" fill=\"#FFFCF6\" stroke=\"#CFC7B7\"/><rect x=\"145\" y=\"843\" width=\"5\" height=\"75\" rx=\"2\" fill=\"#397A8E\"/><rect x=\"875\" y=\"843\" width=\"5\" height=\"75\" rx=\"2\" fill=\"#B57B31\"/><circle cx=\"420\" cy=\"821\" r=\"3\" fill=\"#397A8E\"/><circle cx=\"1150\" cy=\"821\" r=\"3\" fill=\"#B57B31\"/><text x=\"167\" y=\"856\" font-size=\"23\" font-weight=\"600\" fill=\"#285B6A\">Rollover trough</text><text x=\"167\" y=\"885\" font-size=\"17\" fill=\"#455653\">The closing and opening months read together.</text><text x=\"167\" y=\"910\" font-size=\"17\" fill=\"#68736A\">A low-demand interval spanning the year boundary.</text><text x=\"897\" y=\"856\" font-size=\"23\" font-weight=\"600\" fill=\"#976326\">Demand crest</text><text x=\"897\" y=\"885\" font-size=\"17\" fill=\"#455653\">The middle of the year forms a sustained crest.</text><text x=\"897\" y=\"910\" font-size=\"17\" fill=\"#68736A\">Its rise and easing share one common baseline.</text></g>",
+        "layers": [
+          {
+            "id": "monthly_demand_stems",
+            "selector": "all",
+            "x": "180+(order-1)*110",
+            "y": "625",
+            "template_svg": "<g font-family=\"sans-serif\"><line x1=\"-55\" y1=\"0\" x2=\"55\" y2=\"0\" stroke=\"#79847D\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#79847D\" stroke-width=\"1.5\"/><rect id=\"demand_stem\" x=\"-5\" y=\"-350\" width=\"10\" height=\"350\" rx=\"3\" fill=\"#304F51\"/><text x=\"0\" y=\"31\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"600\" fill=\"#304744\">{{id}}</text></g>",
+            "bindings": [
+              {
+                "field": "demand",
+                "second_field": "",
+                "unit": "GWh",
+                "element_id": "demand_stem",
+                "channel": "fill_height",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 350,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "monthly_tips_and_values",
+            "selector": "all",
+            "x": "180+(order-1)*110",
+            "y": "625-350*demand/max(max_demand,1)",
+            "template_svg": "<g font-family=\"sans-serif\"><circle cx=\"0\" cy=\"0\" r=\"6\" fill=\"#FFFCF6\" stroke=\"#304F51\" stroke-width=\"2\"/><text x=\"0\" y=\"-15\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#263F43\">{{demand}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Stem heights share an automatic zero-based demand scale. Calendar positions use order, so missing months leave gaps.",
+          "Amber and blue identify interpretation groups; their equal-opacity bands do not encode demand magnitude.",
+          "The highlighted windows match the supplied year. Cross-row rolling-window selection is unavailable in this schema; changed values require reselection of the bands and captions.",
+          "Independent stems replace connected segments because templates cannot access neighboring records. The return corridor explicitly preserves annual cyclic succession.",
+          "Plaques describe observed patterns without attributing causes."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 12,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "One monthly lollipop chart supplies two contrasting readings: blue highlights group M12 and M01–M02 as a rollover trough, while amber highlights M06–M08 as a crest. Leaders connect each feature to its caption. A dashed return arrow communicates M12→M01 continuity; proportional heights and accurate value labels support comparison.",
+        "matched_mechanism_ids": [
+          "S03.M2"
+        ],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "clear",
+        "problems": [
+          "The return arrow overlaps the 'ZERO BASELINE ABOVE' note.",
+          "Long callout leaders crowd the annotation band beneath the chart.",
+          "Technical footer text distracts from the seasonal reading."
+        ],
+        "repair_route": "layout",
+        "instructions": [
+          "Move the baseline note clear of the return arrow.",
+          "Simplify the callout leaders while preserving both highlighted intervals and the M12→M01 connection.",
+          "Remove implementation diagnostics from the footer; retain the synthetic-data disclosure."
+        ],
+        "verdict": "revise"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 12,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 12,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P03_A_adaptive_r1_d22"
+    }
+  ],
+  "archive_ids": [
+    "P03_A_adaptive_r1_d21",
+    "P03_A_adaptive_r1_d22"
+  ],
+  "selected_id": "P03_A_adaptive_r1_d21",
+  "selected_folder": "jobs/P03_A_adaptive_r1_d21",
+  "final_source": "S03",
+  "source_audit": {
+    "inheritance": "clear",
+    "expression_reuse": "low_visible_overlap",
+    "source_specific_details": [
+      "Both arrange months clockwise around an annual circle, placing the year boundary near the top and midyear below.",
+      "Both emphasize year-boundary and midyear regions. The source uses circular magnifiers; the candidate uses perimeter brackets and side annotations."
+    ],
+    "new_expression": [
+      "A museum rotunda, exhibit cards, architectural decoration, and a cream background establish a different visual identity.",
+      "Upright teal bars with exact GWh labels replace radial, multicolored year tiles.",
+      "Blue and ochre brackets identify a rollover trough and midyear crest, adapting the seasonal interpretation to the supplied demand.",
+      "A dashed directional passage explicitly communicates the M12-to-M01 cycle."
+    ],
+    "problems": [
+      "Separate card baselines make the seasonal profile less immediately visible; exact labels support comparison.",
+      "Inheritance is strongest in cyclic ordering and seasonal emphasis. The source's radial magnitude encoding, year colors, and magnification mechanism are absent."
+    ],
+    "judgment_limits": "Visible comparison only. All twelve displayed values match the supplied records; execution metadata does not establish complete perceptual correctness. No provenance, originality, or legal conclusion is inferred."
+  },
+  "heldout_probes": [
+    {
+      "kind": "heldout_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 12,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "heldout_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 12,
+        "edge_count": 0
+      }
+    }
+  ],
+  "completed_at": "2026-10-28T00:11:32+08:00",
+  "status": "completed",
+  "scope": "same-model-screened development evidence"
+}

@@ -1,0 +1,71 @@
+{
+  "target_id": "monthly_demand",
+  "title": "Monthly Demand Cycle",
+  "decision": "reconstruct",
+  "task_summary": "Compare monthly demand and read annual seasonality. Preserve order, including M12→M01 recurrence; use recognizable mechanical gauges and an executable demand binding in GWh.",
+  "vehicle_name": "Mechanical spring gauge with a linear travel window",
+  "analogy_summary": "Preserve R2 by separating month position around the annual ring from demand-dependent indicator length. Essential R1 lacks applicable multiple views, so this is partial borrowing and a new design, not a full transfer. Reconstruction introduces a mechanical carrier and an explicit shared numerical scale.",
+  "preserved_rule_ids": ["R2"],
+  "released_rule_ids": ["R1", "R3", "R4"],
+  "alignment": [
+    {
+      "source_rule_id": "R1",
+      "target_role": "Temporal correspondence across views",
+      "realization": "Released: the target supplies one demand series and one view. Repeated monthly gauges do not constitute multiple aspects of the same complete sequence."
+    },
+    {
+      "source_rule_id": "R2",
+      "target_role": "Separate temporal position and demand magnitude",
+      "realization": "Radial layout positions gauges using order. Inside every gauge, demand_indicator extends horizontally from the same local zero reference x=22, using the identical 0–100 GWh scale and 0–56 length range."
+    },
+    {
+      "source_rule_id": "R3",
+      "target_role": "Consecutive temporal sections",
+      "realization": "Released: ordered monthly observations appear as separate gauges, not adjoining intervals. No interval boundaries or durations are encoded."
+    },
+    {
+      "source_rule_id": "R4",
+      "target_role": "Categorical state distinctions",
+      "realization": "Released: no categorical states are supplied. Fixed colors identify instrument parts without encoding categories."
+    }
+  ],
+  "conflicts": [
+    "Releasing essential R1 limits the result to partial borrowing.",
+    "The renderer cannot rotate a dial needle; a straight mechanical travel indicator provides the minimum executable replacement.",
+    "The reference establishes neither recurrence nor a numerical scale. Annual closure comes from target metadata; the zero baseline and scale are new design choices."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g stroke=\"#17333F\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><rect x=\"43\" y=\"75\" width=\"14\" height=\"17\" rx=\"2\" fill=\"#B7C8CC\"/><rect x=\"39\" y=\"88\" width=\"22\" height=\"7\" rx=\"2\" fill=\"#216869\"/><line x1=\"44\" y1=\"82\" x2=\"56\" y2=\"82\"/><line x1=\"44\" y1=\"85\" x2=\"56\" y2=\"85\"/><circle cx=\"50\" cy=\"42\" r=\"37\" fill=\"#216869\"/><circle cx=\"50\" cy=\"42\" r=\"32\" fill=\"#F2F0E6\"/><line x1=\"28\" y1=\"27\" x2=\"34\" y2=\"27\"/><polyline points=\"34,27 37,22 41,32 45,22 49,32 53,22 57,32 61,22 64,27\" fill=\"none\"/><line x1=\"64\" y1=\"27\" x2=\"72\" y2=\"27\"/><line x1=\"28\" y1=\"23\" x2=\"28\" y2=\"31\"/><line x1=\"72\" y1=\"23\" x2=\"72\" y2=\"31\"/><rect x=\"21\" y=\"44\" width=\"58\" height=\"10\" rx=\"1\" fill=\"#B7C8CC\" stroke=\"none\"/><rect id=\"demand_indicator\" x=\"22\" y=\"45\" width=\"56\" height=\"8\" fill=\"#D96B27\" stroke=\"none\"/><rect x=\"21\" y=\"44\" width=\"58\" height=\"10\" rx=\"1\" fill=\"none\"/><line x1=\"22\" y1=\"37\" x2=\"22\" y2=\"57\" stroke-width=\"2\"/><line x1=\"33.2\" y1=\"39\" x2=\"33.2\" y2=\"42\"/><line x1=\"44.4\" y1=\"39\" x2=\"44.4\" y2=\"42\"/><line x1=\"55.6\" y1=\"39\" x2=\"55.6\" y2=\"42\"/><line x1=\"66.8\" y1=\"39\" x2=\"66.8\" y2=\"42\"/><line x1=\"78\" y1=\"37\" x2=\"78\" y2=\"42\"/><circle cx=\"33\" cy=\"65\" r=\"2.5\" fill=\"#B7C8CC\"/><line x1=\"31.5\" y1=\"65\" x2=\"34.5\" y2=\"65\"/><circle cx=\"67\" cy=\"65\" r=\"2.5\" fill=\"#B7C8CC\"/><line x1=\"65.5\" y1=\"65\" x2=\"68.5\" y2=\"65\"/></g>",
+  "layout": {
+    "kind": "radial",
+    "columns": 1,
+    "radius": 255,
+    "order_field": "order",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "demand",
+      "unit": "GWh",
+      "component_id": "demand_indicator",
+      "channel": "width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 56
+    }
+  ],
+  "palette": ["#17333F", "#216869", "#F2F0E6", "#B7C8CC", "#D96B27"],
+  "annotations": [
+    "Annual cycle: M01→M02→…→M12→M01.",
+    "Orange travel length = demand; left baseline = 0 GWh.",
+    "Every gauge: 0–100 GWh; ticks every 20 GWh.",
+    "Case and spring are decorative.",
+    "Partial borrowing: R2 preserved; essential R1 released."
+  ]
+}

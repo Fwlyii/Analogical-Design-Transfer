@@ -1,0 +1,21 @@
+{
+  "observed_mechanism": "Equal-sized, flat-colored month plates form a clockwise square loop. Numeric readings support exact comparison; perimeter arrows and an explicit M12→M01 connection communicate annual recurrence.",
+  "matched_mechanism_ids": ["S06.M1"],
+  "readability": "clear",
+  "aesthetics": "mixed",
+  "task_fit": "appropriate",
+  "mechanism_visible": "clear",
+  "data_adaptation": "problems",
+  "problems": [
+    "Plate colors disagree with the legend: minimum M01 is teal at 38.0 in the base and cardinality images, and blue at 26.6 in the values probe, while both legend minima are purple.",
+    "The values probe correctly updates readings and extrema to 26.6–109.35. The cardinality probe correctly preserves the missing M02 slot and cyclic order, but its subtitle still promises an exact reading on every plate.",
+    "Central legend lettering appears overprinted. Repeated source notes and the detached lower-left unit label weaken the hierarchy."
+  ],
+  "repair_route": "render",
+  "instructions": [
+    "Use identical normalization and color mapping for plate fills and legend, including both endpoints, across all datasets.",
+    "Adapt the subtitle when months are missing while retaining their calendar positions.",
+    "Render the legend once and consolidate redundant units and source notes."
+  ],
+  "verdict": "revise"
+}

@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "properties": {
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "mechanism_id": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "transfer",
+              "partial",
+              "reject",
+              "data_first"
+            ]
+          },
+          "carrier": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "composition": {
+            "type": "string"
+          },
+          "mapping": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "encoding_plan": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "source_id",
+          "mechanism_id",
+          "decision",
+          "carrier",
+          "family",
+          "composition",
+          "mapping",
+          "encoding_plan",
+          "rationale",
+          "conflicts"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "selection_explanation": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "options",
+    "selection_explanation"
+  ],
+  "additionalProperties": false
+}

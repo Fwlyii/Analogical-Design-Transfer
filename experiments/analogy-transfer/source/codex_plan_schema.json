@@ -1,0 +1,175 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": [
+        "transfer",
+        "reconstruct",
+        "reject"
+      ]
+    },
+    "target_relation": {
+      "type": "string",
+      "enum": [
+        "stock",
+        "interval",
+        "hierarchy",
+        "cyclic",
+        "flow",
+        "multivariate",
+        "signed",
+        "unknown"
+      ]
+    },
+    "vehicle": {
+      "type": "string"
+    },
+    "visual_parts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "retained_relationships": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "released_elements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "field_channel_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "component": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "component",
+          "channel",
+          "scale",
+          "reason"
+        ]
+      }
+    },
+    "data_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ]
+      }
+    },
+    "topology": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "from_index": {
+            "type": "integer"
+          },
+          "to_index": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "from_index",
+          "to_index"
+        ]
+      }
+    },
+    "intervals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "start",
+          "end"
+        ]
+      }
+    },
+    "design_summary": {
+      "type": "string"
+    },
+    "necessary_reconstruction": {
+      "type": "string"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "image_prompt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision",
+    "target_relation",
+    "vehicle",
+    "visual_parts",
+    "retained_relationships",
+    "released_elements",
+    "conflicts",
+    "field_channel_bindings",
+    "data_bindings",
+    "topology",
+    "intervals",
+    "design_summary",
+    "necessary_reconstruction",
+    "rejection_reason",
+    "image_prompt"
+  ]
+}

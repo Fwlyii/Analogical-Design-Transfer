@@ -1,0 +1,48 @@
+{
+  "title": "The annual energy depot",
+  "subtitle": "Monthly demand (GWh) · Synthetic development data",
+  "carrier": "Annual energy depot",
+  "family": "Cartesian monthly columns with paired interpretive spotlights",
+  "description": "Open depot bays share one demand scale. Matching caption panels identify the annual low and high within the common plot. A returning calendar rail connects year end to the next year's start.",
+  "background": "#F5F2EA",
+  "art_svg": "<g><defs><linearGradient id=\"energy-fill\" x1=\"0%\" y1=\"100%\" x2=\"0%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#24656D\"/><stop offset=\"100%\" stop-color=\"#63AEA1\"/></linearGradient><marker id=\"calendar-arrow\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 Z\" fill=\"#637C77\"/></marker></defs><rect x=\"190\" y=\"180\" width=\"470\" height=\"110\" rx=\"12\" fill=\"#FFFCF5\" stroke=\"#B87340\" stroke-width=\"2\"/><rect x=\"895\" y=\"180\" width=\"470\" height=\"110\" rx=\"12\" fill=\"#FFFCF5\" stroke=\"#B87340\" stroke-width=\"2\"/><g font-family=\"sans-serif\" fill=\"#173F45\"><text x=\"215\" y=\"218\" font-size=\"24\" font-weight=\"700\">Annual low · {{argmin_demand}}</text><text x=\"215\" y=\"252\" font-size=\"17\" fill=\"#657672\">Lowest observed monthly demand</text><text x=\"920\" y=\"218\" font-size=\"24\" font-weight=\"700\">Annual high · {{argmax_demand}}</text><text x=\"920\" y=\"252\" font-size=\"17\" fill=\"#657672\">Highest observed monthly demand</text></g><rect x=\"125\" y=\"408\" width=\"1350\" height=\"410\" rx=\"8\" fill=\"#EDF3EB\" stroke=\"#C7D6CC\"/><path d=\"M115 408 L164 368 H1436 L1485 408 Z\" fill=\"#DCE8DE\" stroke=\"#A8BDB2\" stroke-width=\"2\"/><path d=\"M800 375 L788 390 H799 L793 402 L813 384 H802 L809 375 Z\" fill=\"#B87340\"/><g font-family=\"sans-serif\"><text x=\"155\" y=\"394\" fill=\"#45655F\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"2\">ANNUAL ENERGY DEPOT</text><text x=\"1435\" y=\"394\" text-anchor=\"end\" fill=\"#45655F\" font-size=\"13\">Demand · shared scale</text><text x=\"142\" y=\"775\" text-anchor=\"end\" fill=\"#45655F\" font-size=\"12\">zero</text></g><path d=\"M199 850 H1387\" fill=\"none\" stroke=\"#637C77\" stroke-width=\"2\"/><path d=\"M575 844 L583 850 L575 856 M1007 844 L1015 850 L1007 856\" fill=\"none\" stroke=\"#637C77\" stroke-width=\"2\"/><path d=\"M1387 850 H1460 Q1490 850 1490 880 V904 Q1490 930 1464 930 H110 Q80 930 80 900 V880 Q80 850 110 850 H190\" fill=\"none\" stroke=\"#637C77\" stroke-width=\"2\" stroke-dasharray=\"7 6\" marker-end=\"url(#calendar-arrow)\"/><text x=\"800\" y=\"914\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#45655F\">Year end → next year start · calendar continuity</text></g>",
+  "layers": [
+    {
+      "id": "monthly-depot-bays",
+      "selector": "all",
+      "x": "155+(order-1)*108",
+      "y": "470",
+      "template_svg": "<g><path d=\"M0 -46 V300 M108 -46 V300\" fill=\"none\" stroke=\"#CFDCD2\" stroke-width=\"1\"/><path d=\"M0 -46 H108\" fill=\"none\" stroke=\"#A8BDB2\" stroke-width=\"2\"/><rect id=\"demand-column\" x=\"20\" y=\"0\" width=\"48\" height=\"300\" rx=\"3\" fill=\"url(#energy-fill)\"/><line x1=\"0\" y1=\"300\" x2=\"108\" y2=\"300\" stroke=\"#173F45\" stroke-width=\"2\"/><rect x=\"34\" y=\"304\" width=\"20\" height=\"5\" rx=\"2\" fill=\"#8BA99D\"/><text x=\"44\" y=\"{{=300-300*demand/max(max_demand,0.000001)-12}}\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#173F45\">{{demand}} GWh</text><text x=\"44\" y=\"337\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#173F45\">{{id}}</text><line x1=\"44\" y1=\"349\" x2=\"44\" y2=\"374\" stroke=\"#A8BDB2\"/><circle cx=\"44\" cy=\"380\" r=\"5\" fill=\"#F5F2EA\" stroke=\"#45655F\" stroke-width=\"2\"/></g>",
+      "bindings": [
+        {
+          "field": "demand",
+          "second_field": "",
+          "unit": "GWh",
+          "element_id": "demand-column",
+          "channel": "fill_height",
+          "domain_mode": "auto",
+          "domain_min": 0,
+          "domain_max": 1,
+          "extent": 300,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "paired-interpretive-spotlights",
+      "selector": "all",
+      "x": "155+(order-1)*108",
+      "y": "470",
+      "template_svg": "<g fill=\"none\" stroke=\"#B87340\" stroke-width=\"2\"><g opacity=\"{{=1-min(1,abs(i-imin_demand))}}\"><rect x=\"7\" y=\"-44\" width=\"74\" height=\"358\" rx=\"10\"/><path d=\"M44 -44 V-144 H{{=425-155-(order-1)*108}} V-180\"/><circle cx=\"44\" cy=\"-44\" r=\"4\" fill=\"#FFFCF5\"/></g><g opacity=\"{{=1-min(1,abs(i-imax_demand))}}\"><rect x=\"7\" y=\"-44\" width=\"74\" height=\"358\" rx=\"10\"/><path d=\"M44 -44 V-122 H{{=1130-155-(order-1)*108}} V-180\"/><circle cx=\"44\" cy=\"-44\" r=\"4\" fill=\"#FFFCF5\"/></g></g>",
+      "bindings": [],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "Demand columns rise from a shared zero baseline; the largest demand sets the common 300-pixel extent.",
+    "Month positions follow order on the annual calendar. Missing months retain their empty calendar positions.",
+    "Both spotlights and their captions update with the extrema. Ties use the records selected by the engine's extrema statistics.",
+    "The calendar rail expresses sequence and annual continuity, not additional demand."
+  ]
+}

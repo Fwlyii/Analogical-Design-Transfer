@@ -1,0 +1,81 @@
+{
+  "target_id": "monthly_demand",
+  "title": "Annual Demand Cycle",
+  "decision": "reconstruct",
+  "task_summary": "Compare monthly demand in GWh and read its annual seasonal pattern. Preserve the supplied month order and the semantic closure from M12 to M01. Use recognizable satellite glyphs with executable demand bindings.",
+  "vehicle_name": "satellite",
+  "analogy_summary": "Monthly satellites occupy ordered positions around a circle. Each satellite contains an identically scaled gauge whose top position represents demand. The minimum reconstruction replaces the source marks with satellites and relocates magnitude to their internal gauges. This is partial borrowing/new design, not a full transfer: the single supplied cycle cannot instantiate essential rule R3.",
+  "preserved_rule_ids": [
+    "R1",
+    "R2"
+  ],
+  "released_rule_ids": [
+    "R3",
+    "R4"
+  ],
+  "alignment": [
+    {
+      "source_rule_id": "R1",
+      "target_role": "Annual month order and cyclic closure",
+      "realization": "The radial layout uses order, keeping all twelve months equally spaced and placing M12 adjacent to M01. This preserves cyclic phase ordering; comparison and alignment across multiple years cannot be demonstrated with the supplied single cycle."
+    },
+    {
+      "source_rule_id": "R2",
+      "target_role": "Comparable monthly demand",
+      "realization": "The demand-level rectangle uses fill_height on a common linear 0–90 GWh scale. Its bottom remains at local y=79; increasing demand moves its top upward by the same amount per GWh in every satellite. Month position and decorative colors remain independent of magnitude."
+    },
+    {
+      "source_rule_id": "R3",
+      "target_role": "Cycle identity",
+      "realization": "Released under the single-cycle exception. No year field or multiple cycles are supplied, so no ordered cycle-color binding is invented."
+    },
+    {
+      "source_rule_id": "R4",
+      "target_role": "Selective seasonal emphasis",
+      "realization": "Released. The complete annual overview remains visible without local lenses, enlarged months, or unsupported causal labels."
+    }
+  ],
+  "conflicts": [
+    "Releasing essential R3 requires reconstruction even though its single-cycle exception applies.",
+    "R1 preserves cyclic ordering here, but its cross-cycle alignment function is untested because only one annual cycle is available.",
+    "Radial glyph centers encode phase only. Magnitude moves to a shared local gauge scale, so the satellites' orbital distances do not represent demand."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><line x1=\"27\" y1=\"52\" x2=\"36\" y2=\"52\" stroke=\"#374151\" stroke-width=\"4\"/><line x1=\"64\" y1=\"52\" x2=\"73\" y2=\"52\" stroke=\"#374151\" stroke-width=\"4\"/><rect x=\"3\" y=\"33\" width=\"25\" height=\"39\" rx=\"1\" fill=\"#374151\" stroke=\"#202833\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"33\" width=\"25\" height=\"39\" rx=\"1\" fill=\"#374151\" stroke=\"#202833\" stroke-width=\"1.5\"/><path d=\"M11 34V71 M20 34V71 M4 46H27 M4 59H27 M80 34V71 M89 34V71 M73 46H96 M73 59H96\" fill=\"none\" stroke=\"#AAB2BC\" stroke-width=\"1\"/><line x1=\"50\" y1=\"19\" x2=\"50\" y2=\"27\" stroke=\"#374151\" stroke-width=\"3\"/><path d=\"M36 10 Q50 31 64 10 Z\" fill=\"#D9DDE1\" stroke=\"#374151\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"16\" x2=\"56\" y2=\"4\" stroke=\"#374151\" stroke-width=\"1.5\"/><circle cx=\"56\" cy=\"4\" r=\"2\" fill=\"#C86139\"/><polygon points=\"44,83 56,83 59,92 41,92\" fill=\"#D9DDE1\" stroke=\"#374151\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"26\" width=\"30\" height=\"58\" rx=\"3\" fill=\"#F7F2EB\"/><rect x=\"40\" y=\"31\" width=\"20\" height=\"48\" fill=\"#FFFDF9\"/><rect id=\"demand-level\" x=\"40\" y=\"31\" width=\"20\" height=\"48\" fill=\"#C86139\"/><rect x=\"40\" y=\"31\" width=\"20\" height=\"48\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><path d=\"M37 31H40 M37 55H40 M60 31H63 M60 55H63\" fill=\"none\" stroke=\"#374151\" stroke-width=\"1\"/><line x1=\"37\" y1=\"79\" x2=\"63\" y2=\"79\" stroke=\"#202833\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"26\" width=\"30\" height=\"58\" rx=\"3\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "radial",
+    "columns": 1,
+    "radius": 255,
+    "order_field": "order",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "demand",
+      "unit": "GWh",
+      "component_id": "demand-level",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 90,
+      "range_min": 0,
+      "range_max": 48
+    }
+  ],
+  "palette": [
+    "#C86139",
+    "#374151",
+    "#D9DDE1",
+    "#F7F2EB"
+  ],
+  "annotations": [
+    "Months follow the supplied order; M12 adjoins M01.",
+    "Gauge top = demand. Bottom baseline: 0 GWh; full height: 90 GWh.",
+    "Satellite dimensions, orbital radius, and panel colors are decorative.",
+    "Single annual cycle: partial borrowing/new design, not a full transfer."
+  ]
+}

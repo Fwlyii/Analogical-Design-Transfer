@@ -1,0 +1,769 @@
+{
+  "id": "P02_A_fixed_r1",
+  "case": "P02",
+  "condition": "A_fixed",
+  "repeat": 1,
+  "dataset": "signed_changes",
+  "source": "S01",
+  "retrieval_pool": [
+    {
+      "source_id": "S01",
+      "mechanism": {
+        "id": "M1",
+        "name": "Repeated branching turns subdivision into an expanding scene",
+        "abstraction": "specific_operation",
+        "roles": [
+          "Base: encompassing entry point.",
+          "Branch junctions: visible subdivisions.",
+          "Fine terminal clusters: local differentiation.",
+          "Central opening: space separating the sweeping arms."
+        ],
+        "relations": [
+          "Smaller branching structures attach to larger connected structures.",
+          "Broad interior paths connect separated peripheral clusters."
+        ],
+        "operation": "Expand a connected branching structure into thick curved arms, repeat smaller branching motifs toward its ends, and distribute these clusters around an open center.",
+        "purpose": "Support a visual progression from one encompassing base toward many differentiated groups while retaining their connection within one scene.",
+        "invariants": [
+          "Preserve nested branch connectivity.",
+          "Keep the major structure readable alongside repeated local detail."
+        ],
+        "freedoms": [
+          "Orientation, curvature, spacing, color, and terminal glyphs may change.",
+          "Botanical styling and biological labels can be replaced with other forms and subject matter."
+        ],
+        "conditions": [
+          "The represented relationships must support nested subdivision.",
+          "Local detail must remain visually subordinate enough for the overall structure to be followed."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": true,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "Repeated motifs suggest continuity of subdivision but do not establish exact self-similarity.",
+          "Branch thickness has no clearly readable quantitative encoding."
+        ]
+      },
+      "conflicts": [
+        "Required hierarchy absent"
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "options": [
+        {
+          "source_id": "S01",
+          "mechanism_id": "M1",
+          "decision": "reject",
+          "carrier": "Rail-switch concourse",
+          "family": "Bilateral branching fan",
+          "composition": "Candidate M1 scene: one encompassing entrance divides into thick curved arms sweeping around a central opening, with repeated smaller switches toward regional terminals. The supplied records cannot populate the nested switches. DATA-FIRST FALLBACK: four horizontal diverging bars sharing a vertical zero line.",
+          "mapping": [
+            "Base → the complete set of regional observations.",
+            "Branch junctions → unavailable nested subdivisions; leave unresolved.",
+            "Fine terminal clusters → would require groups beneath the regions; none are supplied.",
+            "Central opening → whitespace between sweeping arms; zero remains a separate numeric reference."
+          ],
+          "encoding_plan": [
+            "Do not construct the candidate's unsupported junctions or repeated terminal groups. Branch thickness has no quantitative meaning.",
+            "DATA-FIRST FALLBACK: rows follow North, East, South, West. Use a common change axis from −25 to +25 million barrels.",
+            "Set zero at x=100 px and x=100+4×change. Bars end at North 172, East 52, South 128, West 8 px.",
+            "Label bars +18, −12, +7, −23 million barrels. Horizontal direction encodes sign; length from zero encodes absolute change. Use no liquid-volume encoding.",
+            "Caption: Synthetic development data."
+          ],
+          "rationale": "M1 requires nested subdivision. These four flat regional observations support signed comparison but cannot justify repeated branching.",
+          "conflicts": [
+            "Required hierarchy absent.",
+            "Adding intermediate switches or subordinate regional clusters would fabricate relationships."
+          ]
+        },
+        {
+          "source_id": "S01",
+          "mechanism_id": "M1",
+          "decision": "reject",
+          "carrier": "Orbital communications array",
+          "family": "Annular branching network",
+          "composition": "Candidate M1 scene: an encompassing gateway feeds curved arms around an open center; smaller branching relays repeat outward toward peripheral terminal clusters. This radial organization requires unavailable nested groups. DATA-FIRST FALLBACK: four vertical stems on one horizontal zero baseline, with regions spaced across the page.",
+          "mapping": [
+            "Base → the complete observation set represented by the gateway.",
+            "Branch junctions → unavailable parent–child groups represented by relays.",
+            "Fine terminal clusters → require differentiated descendants absent from the records.",
+            "Central opening → spatial separation of the curved arms, with no implied numeric magnitude."
+          ],
+          "encoding_plan": [
+            "Do not invent relay levels or duplicate observations to fill terminal clusters. Arm width and curvature carry no values.",
+            "DATA-FIRST FALLBACK: place North, East, South, West at equally spaced category positions. Use a shared vertical change axis from −25 to +25 million barrels.",
+            "On a 200 px-high plotting area, set zero at y=100 px and y=100−4×change. Endpoint heights are North 28, East 148, South 72, West 192 px.",
+            "Draw equal-sized endpoint circles and stems connecting each endpoint to zero. Above/below encodes sign; distance from zero encodes absolute change. Label +18, −12, +7, −23 million barrels.",
+            "Caption: Synthetic development data."
+          ],
+          "rationale": "The annular layout changes scene organization while retaining M1's nested branching requirement. Radial placement cannot supply the missing hierarchy.",
+          "conflicts": [
+            "Required hierarchy absent.",
+            "Gateway–relay–terminal nesting would assert unsupported relationships."
+          ]
+        }
+      ],
+      "selection_explanation": "Both branches retain S01/M1 as the proposed mechanism and reject its transfer because the required hierarchy is absent. The labeled data-first fallbacks provide exact signed comparisons around zero; neither is claimed as a successful M1 transfer."
+    },
+    {
+      "options": [
+        {
+          "source_id": "S01",
+          "mechanism_id": "M1",
+          "decision": "reject",
+          "carrier": "Theater lighting distribution canopy",
+          "family": "Bilateral branching fan",
+          "composition": "Conditional M1 scene: a bottom-center distribution hub feeds two thick curved arms surrounding an open stage. Smaller cable forks repeat toward peripheral fixture clusters. Required subdivisions are unavailable, so this scene cannot be populated faithfully. DATA-FIRST FALLBACK: a flat lighting-control display with four horizontal diverging bars, regional names on the left, signed values on the right, and a shared vertical zero line.",
+          "mapping": [
+            "Base → the complete regional observation set.",
+            "Branch junctions → required intermediate groups; none are supplied.",
+            "Fine terminal clusters → required within-group descendants; none are supplied.",
+            "Central opening → separation between the sweeping arms, without quantitative meaning.",
+            "Fallback row → one region; bar displacement from zero → its signed change."
+          ],
+          "encoding_plan": [
+            "Retain M1 as the assessed mechanism. Do not render invented cable forks, duplicate records, or treat cable thickness as magnitude.",
+            "DATA-FIRST FALLBACK: use plot-local x from 0 to 200 px for −25 to +25 million barrels. Draw the explicit zero line at x=100 and ticks every 5 million barrels.",
+            "Order rows North, East, South, West at y=24, 64, 104, 144 px. Draw equal-height bars between x=100 and x=100+4×change: endpoints 172, 52, 128, 8 px.",
+            "Place regional names in a separate left column and labels +18, −12, +7, −23 in a right column. Direction encodes sign; length encodes absolute change. No liquid-volume marks.",
+            "Put units above the plot and 'Synthetic development data' below it. Omit SVG letter-spacing from every text element; use explicit text positions.",
+            "After rendering repair, rerun value and cardinality probes: recompute endpoints and signed labels from records, maintain one row per record, and expand the symmetric domain if any magnitude exceeds 25. These checks remain pending."
+          ],
+          "rationale": "The bilateral canopy retains M1's connected, repeated branching operation, but flat regional changes cannot supply its required nested subdivisions. The fallback preserves exact signed comparison without claiming mechanism transfer.",
+          "conflicts": [
+            "Required hierarchy absent.",
+            "Fixture subclusters would assert unsupported relationships.",
+            "Fixing the renderer cannot resolve the missing hierarchy."
+          ]
+        },
+        {
+          "source_id": "S01",
+          "mechanism_id": "M1",
+          "decision": "reject",
+          "carrier": "Exhibition circulation pavilion",
+          "family": "Asymmetric courtyard branching tree",
+          "composition": "Conditional M1 scene: a lower-left entrance feeds unequal curved corridor arms sweeping around an offset courtyard. Repeated smaller corridor forks lead to peripheral exhibit clusters, preserving a rooted structure without closed circulation loops. These subdivisions lack data support. DATA-FIRST FALLBACK: a gallery status panel with four vertical stems, regions arranged horizontally, and a shared horizontal zero baseline.",
+          "mapping": [
+            "Base → the complete observation set at the entrance.",
+            "Branch junctions → required nested gallery groupings; none are supplied.",
+            "Fine terminal clusters → required subordinate exhibits or observations; none are supplied.",
+            "Central opening → the courtyard separating major arms, with no numerical encoding.",
+            "Fallback column → one region; endpoint height relative to zero → its signed change."
+          ],
+          "encoding_plan": [
+            "Retain M1's nested connectivity and subordinate local detail in the conditional design only. Do not construct unsupported gallery levels; corridor width and path length carry no values.",
+            "DATA-FIRST FALLBACK: use plot-local y from 0 to 200 px for +25 to −25 million barrels. Draw a horizontal zero baseline at y=100 and axis ticks every 5 million barrels.",
+            "Place North, East, South, West at x=30, 90, 150, 210 px. Set y=100−4×change: endpoint heights 28, 148, 72, 192 px.",
+            "Draw equal-sized endpoint circles with stems connecting them to zero. Above/below encodes sign; vertical distance encodes absolute change. Place +18, −12, +7, −23 beside the endpoints and regional names below the plot.",
+            "Place units above and 'Synthetic development data' below the category labels. Omit SVG letter-spacing throughout and position text explicitly.",
+            "After rendering repair, rerun value and cardinality probes: derive every endpoint and label from change, update category spacing for the record count, and expand the symmetric domain when necessary. No probe success is established."
+          ],
+          "rationale": "The offset courtyard changes scene organization from a bilateral fan while preserving M1's operation. It still requires unavailable hierarchy. The vertical fallback offers a distinct comparison layout with the same explicit zero and common scale.",
+          "conflicts": [
+            "Required hierarchy absent.",
+            "Nested galleries or terminal exhibit clusters would fabricate subdivisions.",
+            "Spatial organization alone cannot establish parent–child relationships."
+          ]
+        }
+      ],
+      "selection_explanation": "Both branches retain S01/M1 and reject transfer because nested subdivision is essential but absent. Both previous renders and all supplied internal probes failed on unsupported SVG letter-spacing; independent visual reviews observed no image. Repair that rendering fault first, then verify zero, labels, bindings and record coverage. Preserve the sound signed-encoding specifications, without treating them as visually validated. The explicitly labeled fallbacks are data-first alternatives, not successful M1 transfers."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "P02_A_fixed_r1_d11",
+      "option": {
+        "source_id": "S01",
+        "mechanism_id": "M1",
+        "decision": "reject",
+        "carrier": "Rail-switch concourse",
+        "family": "Bilateral branching fan",
+        "composition": "Candidate M1 scene: one encompassing entrance divides into thick curved arms sweeping around a central opening, with repeated smaller switches toward regional terminals. The supplied records cannot populate the nested switches. DATA-FIRST FALLBACK: four horizontal diverging bars sharing a vertical zero line.",
+        "mapping": [
+          "Base → the complete set of regional observations.",
+          "Branch junctions → unavailable nested subdivisions; leave unresolved.",
+          "Fine terminal clusters → would require groups beneath the regions; none are supplied.",
+          "Central opening → whitespace between sweeping arms; zero remains a separate numeric reference."
+        ],
+        "encoding_plan": [
+          "Do not construct the candidate's unsupported junctions or repeated terminal groups. Branch thickness has no quantitative meaning.",
+          "DATA-FIRST FALLBACK: rows follow North, East, South, West. Use a common change axis from −25 to +25 million barrels.",
+          "Set zero at x=100 px and x=100+4×change. Bars end at North 172, East 52, South 128, West 8 px.",
+          "Label bars +18, −12, +7, −23 million barrels. Horizontal direction encodes sign; length from zero encodes absolute change. Use no liquid-volume encoding.",
+          "Caption: Synthetic development data."
+        ],
+        "rationale": "M1 requires nested subdivision. These four flat regional observations support signed comparison but cannot justify repeated branching.",
+        "conflicts": [
+          "Required hierarchy absent.",
+          "Adding intermediate switches or subordinate regional clusters would fabricate relationships."
+        ]
+      },
+      "scene": {
+        "title": "The change observatory",
+        "subtitle": "Regional net changes measured from a shared zero · Direction shows sign; length shows magnitude",
+        "carrier": "Observatory calibration window",
+        "family": "Shared-zero diverging bars",
+        "description": "Four regional readings sit within one observatory instrument. Bars extend left for decreases and right for increases, measured against a continuous zero meridian.",
+        "background": "#F3EFE6",
+        "art_svg": "<g><path d=\"M90 240 Q790 80 1490 240 L1490 884 Q1490 910 1464 910 L116 910 Q90 910 90 884 Z\" fill=\"#233D43\"/><path d=\"M130 226 Q790 103 1450 226\" fill=\"none\" stroke=\"#B9A375\" stroke-width=\"2\"/><rect x=\"110\" y=\"240\" width=\"1360\" height=\"650\" rx=\"18\" fill=\"#FBF9F3\"/><path d=\"M128 300 H1452\" fill=\"none\" stroke=\"#D8DDD7\" stroke-width=\"1\"/><text x=\"600\" y=\"222\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" letter-spacing=\"3\" fill=\"#E8DFC9\">DECREASE</text><text x=\"1060\" y=\"222\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" letter-spacing=\"3\" fill=\"#E8DFC9\">INCREASE</text><text x=\"830\" y=\"190\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"3\" fill=\"#D9C595\">OBSERVATION WINDOW</text><text x=\"170\" y=\"278\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"2\" fill=\"#64716E\">REGION</text><text x=\"830\" y=\"278\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"2\" fill=\"#233D43\">ZERO MERIDIAN</text><text x=\"1410\" y=\"278\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"2\" fill=\"#64716E\">MILLION BARRELS</text><path d=\"M1377 161 V181 M1367 171 H1387 M1371 165 L1383 177 M1371 177 L1383 165\" fill=\"none\" stroke=\"#A68F60\" stroke-width=\"1.5\"/><path d=\"M1435 190 V202 M1429 196 H1441\" fill=\"none\" stroke=\"#A68F60\" stroke-width=\"1.5\"/><path d=\"M142 908 V920 H200 M1438 908 V920 H1380\" fill=\"none\" stroke=\"#B9A375\" stroke-width=\"3\"/><text x=\"140\" y=\"946\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#68736D\">Synthetic development data</text><text x=\"1460\" y=\"946\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#68736D\">Signed displacement from zero</text></g>",
+        "layers": [
+          {
+            "id": "regional_readings",
+            "selector": "all",
+            "x": "830",
+            "y": "350+i*145",
+            "template_svg": "<g><line x1=\"-400\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#D8DDD7\" stroke-width=\"1.5\"/><line x1=\"-400\" y1=\"-5\" x2=\"-400\" y2=\"5\" stroke=\"#AAB6AF\" stroke-width=\"1.5\"/><line x1=\"400\" y1=\"-5\" x2=\"400\" y2=\"5\" stroke=\"#AAB6AF\" stroke-width=\"1.5\"/><rect id=\"change_bar\" x=\"0\" y=\"-20\" width=\"1\" height=\"40\" rx=\"3\" fill=\"#28736C\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"95\" stroke=\"#233D43\" stroke-width=\"2.5\"/><text x=\"11\" y=\"49\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#64716E\">0</text><text x=\"-660\" y=\"8\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"600\" fill=\"#233D43\">{{id}}</text><text x=\"580\" y=\"9\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"27\" font-weight=\"600\" fill=\"#233D43\">{{change}}</text></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "change_bar",
+                "channel": "signed_width",
+                "domain_mode": "fixed",
+                "domain_min": -25,
+                "domain_max": 25,
+                "extent": 400,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Shared signed scale spans −25 to +25 million barrels, with zero at canvas x=830.",
+          "Negative values extend left of zero; no liquid-volume encoding is used.",
+          "Flat regional observations are shown without invented subdivisions or branching."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "No candidate image rendered; no visual mechanism is observable.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "Missing image prevents assessment of labels, quantitative marks, hierarchy, and thematic integration."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace letter-spacing in SVG text styling, then rerender.",
+          "Verify an explicit zero and signed changes: North +18, East -12, South +7, West -23 million barrels. Do not encode negatives as negative liquid volumes."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P02_A_fixed_r1_d11"
+    },
+    {
+      "id": "P02_A_fixed_r1_d12",
+      "option": {
+        "source_id": "S01",
+        "mechanism_id": "M1",
+        "decision": "reject",
+        "carrier": "Orbital communications array",
+        "family": "Annular branching network",
+        "composition": "Candidate M1 scene: an encompassing gateway feeds curved arms around an open center; smaller branching relays repeat outward toward peripheral terminal clusters. This radial organization requires unavailable nested groups. DATA-FIRST FALLBACK: four vertical stems on one horizontal zero baseline, with regions spaced across the page.",
+        "mapping": [
+          "Base → the complete observation set represented by the gateway.",
+          "Branch junctions → unavailable parent–child groups represented by relays.",
+          "Fine terminal clusters → require differentiated descendants absent from the records.",
+          "Central opening → spatial separation of the curved arms, with no implied numeric magnitude."
+        ],
+        "encoding_plan": [
+          "Do not invent relay levels or duplicate observations to fill terminal clusters. Arm width and curvature carry no values.",
+          "DATA-FIRST FALLBACK: place North, East, South, West at equally spaced category positions. Use a shared vertical change axis from −25 to +25 million barrels.",
+          "On a 200 px-high plotting area, set zero at y=100 px and y=100−4×change. Endpoint heights are North 28, East 148, South 72, West 192 px.",
+          "Draw equal-sized endpoint circles and stems connecting each endpoint to zero. Above/below encodes sign; distance from zero encodes absolute change. Label +18, −12, +7, −23 million barrels.",
+          "Caption: Synthetic development data."
+        ],
+        "rationale": "The annular layout changes scene organization while retaining M1's nested branching requirement. Radial placement cannot supply the missing hierarchy.",
+        "conflicts": [
+          "Required hierarchy absent.",
+          "Gateway–relay–terminal nesting would assert unsupported relationships."
+        ]
+      },
+      "scene": {
+        "title": "Drafting the change",
+        "subtitle": "Regional net changes · million barrels · A shared zero separates gains from losses",
+        "carrier": "Drafting table with a shared datum rail",
+        "family": "Cartesian signed stems",
+        "description": "Four regional changes rise or fall from one horizontal zero on an illustrated drafting board. Stem length represents magnitude; direction represents sign.",
+        "background": "#F2EEE5",
+        "art_svg": "<g><ellipse cx=\"825\" cy=\"937\" rx=\"618\" ry=\"12\" fill=\"#DDD8CC\"/><rect x=\"185\" y=\"178\" width=\"1280\" height=\"752\" rx=\"24\" fill=\"#23484A\"/><rect x=\"197\" y=\"190\" width=\"1256\" height=\"728\" rx=\"17\" fill=\"#315658\"/><path d=\"M209 216V895M1441 216V895\" fill=\"none\" stroke=\"#527172\" stroke-width=\"2\"/><rect x=\"220\" y=\"218\" width=\"1210\" height=\"680\" rx=\"3\" fill=\"#FCF9F1\"/><path d=\"M220 540H1430V895Q1430 898 1427 898H223Q220 898 220 895Z\" fill=\"#E8EEEA\"/><path d=\"M1393 218H1430V255Z\" fill=\"#E0DBCE\"/><path d=\"M1393 218V255H1430\" fill=\"none\" stroke=\"#C6C1B4\" stroke-width=\"1.5\"/><g fill=\"#C7AC70\" stroke=\"#183A3C\" stroke-width=\"2\"><rect x=\"345\" y=\"195\" width=\"50\" height=\"40\" rx=\"6\"/><rect x=\"1255\" y=\"195\" width=\"50\" height=\"40\" rx=\"6\"/></g><g fill=\"#E5D3A9\"><circle cx=\"370\" cy=\"207\" r=\"4\"/><circle cx=\"1280\" cy=\"207\" r=\"4\"/></g><g font-family=\"sans-serif\"><text x=\"260\" y=\"265\" font-size=\"15\" font-weight=\"700\" letter-spacing=\"3\" fill=\"#355757\">THE DATUM SHEET</text><text x=\"1388\" y=\"265\" text-anchor=\"end\" font-size=\"12\" letter-spacing=\"2\" fill=\"#657777\">COMMON SCALE</text><text x=\"260\" y=\"303\" font-size=\"13\" letter-spacing=\"1.5\" fill=\"#7A6757\">UPWARD / GAIN</text><text x=\"260\" y=\"807\" font-size=\"13\" letter-spacing=\"1.5\" fill=\"#59716B\">DOWNWARD / LOSS</text><text x=\"77\" y=\"526\" font-size=\"19\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#23484A\">ZERO</text><text x=\"77\" y=\"550\" font-size=\"12\" letter-spacing=\"2\" fill=\"#58706E\">DATUM</text><text x=\"220\" y=\"958\" font-size=\"13\" fill=\"#6C756E\">Synthetic development data</text><text x=\"1430\" y=\"958\" text-anchor=\"end\" font-size=\"13\" fill=\"#6C756E\">Direction gives sign · Length gives magnitude</text></g><path d=\"M153 540H1430\" fill=\"none\" stroke=\"#23484A\" stroke-width=\"2.5\"/><path d=\"M220 531V549M1430 531V549\" fill=\"none\" stroke=\"#23484A\" stroke-width=\"2.5\"/><g stroke=\"#AAB6AC\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M242 242H253M247.5 236.5V247.5M1397 874H1408M1402.5 868.5V879.5\"/></g><path d=\"M83 727L127 622L143 629L99 734Z\" fill=\"#D3B578\"/><path d=\"M83 727L82 751L99 734Z\" fill=\"#E6D6B7\"/><path d=\"M82 751L84 738L90 741Z\" fill=\"#23484A\"/><path d=\"M127 622L132 610Q134 606 139 608L145 611Q150 613 148 618L143 629Z\" fill=\"#657C77\"/><path d=\"M91 726L134 624\" stroke=\"#F0D99E\" stroke-width=\"3\" fill=\"none\"/></g>",
+        "layers": [
+          {
+            "id": "regional_changes",
+            "selector": "all",
+            "x": "240+(i+0.5)*1160/n",
+            "y": "540",
+            "template_svg": "<g><rect id=\"change_stem\" x=\"-10\" y=\"0\" width=\"20\" height=\"0\" rx=\"2\" fill=\"#B65B3F\"/><circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#FCF9F1\" stroke=\"#23484A\" stroke-width=\"2\"/><text x=\"0\" y=\"312\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"700\" fill=\"#23484A\">{{id}}</text><text x=\"0\" y=\"341\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#485E59\">{{change}} million barrels</text></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "change_stem",
+                "channel": "signed_height",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 230,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "All regions share one zero and an automatically adapting signed scale.",
+          "The drafting board represents signed displacement; no liquid volume or hierarchy is implied."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "No candidate image rendered; no visual mechanism, labels, or quantitative marks can be observed.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "Missing visual output prevents assessment of readability, coherence, zero reference, signed values, hierarchy, and thematic integration."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace the unsupported letter-spacing attribute in the SVG, then rerender.",
+          "Verify the rendered chart compares North +18, East -12, South +7, and West -23 million barrels around an explicit zero.",
+          "Represent negative changes with signed positions or directions, never negative liquid volumes."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P02_A_fixed_r1_d12"
+    },
+    {
+      "id": "P02_A_fixed_r1_d21",
+      "option": {
+        "source_id": "S01",
+        "mechanism_id": "M1",
+        "decision": "reject",
+        "carrier": "Theater lighting distribution canopy",
+        "family": "Bilateral branching fan",
+        "composition": "Conditional M1 scene: a bottom-center distribution hub feeds two thick curved arms surrounding an open stage. Smaller cable forks repeat toward peripheral fixture clusters. Required subdivisions are unavailable, so this scene cannot be populated faithfully. DATA-FIRST FALLBACK: a flat lighting-control display with four horizontal diverging bars, regional names on the left, signed values on the right, and a shared vertical zero line.",
+        "mapping": [
+          "Base → the complete regional observation set.",
+          "Branch junctions → required intermediate groups; none are supplied.",
+          "Fine terminal clusters → required within-group descendants; none are supplied.",
+          "Central opening → separation between the sweeping arms, without quantitative meaning.",
+          "Fallback row → one region; bar displacement from zero → its signed change."
+        ],
+        "encoding_plan": [
+          "Retain M1 as the assessed mechanism. Do not render invented cable forks, duplicate records, or treat cable thickness as magnitude.",
+          "DATA-FIRST FALLBACK: use plot-local x from 0 to 200 px for −25 to +25 million barrels. Draw the explicit zero line at x=100 and ticks every 5 million barrels.",
+          "Order rows North, East, South, West at y=24, 64, 104, 144 px. Draw equal-height bars between x=100 and x=100+4×change: endpoints 172, 52, 128, 8 px.",
+          "Place regional names in a separate left column and labels +18, −12, +7, −23 in a right column. Direction encodes sign; length encodes absolute change. No liquid-volume marks.",
+          "Put units above the plot and 'Synthetic development data' below it. Omit SVG letter-spacing from every text element; use explicit text positions.",
+          "After rendering repair, rerun value and cardinality probes: recompute endpoints and signed labels from records, maintain one row per record, and expand the symmetric domain if any magnitude exceeds 25. These checks remain pending."
+        ],
+        "rationale": "The bilateral canopy retains M1's connected, repeated branching operation, but flat regional changes cannot supply its required nested subdivisions. The fallback preserves exact signed comparison without claiming mechanism transfer.",
+        "conflicts": [
+          "Required hierarchy absent.",
+          "Fixture subclusters would assert unsupported relationships.",
+          "Fixing the renderer cannot resolve the missing hierarchy."
+        ]
+      },
+      "scene": {
+        "title": "Regional net change",
+        "subtitle": "Million barrels · signed displacement from a shared zero",
+        "carrier": "Letterpress proofing bench",
+        "family": "Horizontal diverging ledger",
+        "description": "An oversized press proof aligns regional changes along a central registration rule. Bars extend left for decreases and right for increases; their lengths share one magnitude scale.",
+        "background": "#F2EDE3",
+        "art_svg": "<g font-family=\"sans-serif\"><rect x=\"70\" y=\"175\" width=\"1430\" height=\"770\" rx=\"26\" fill=\"#233E47\"/><rect x=\"109\" y=\"218\" width=\"1352\" height=\"691\" rx=\"10\" fill=\"#142D35\"/><path d=\"M140 235 H1375 L1420 280 V885 H140 Z\" fill=\"#FFFCF5\"/><path d=\"M1375 235 V280 H1420\" fill=\"#E9E0CE\" stroke=\"#C8BEAB\" stroke-width=\"1.5\"/><text x=\"145\" y=\"207\" font-size=\"17\" fill=\"#F4EEE1\">THE CHANGE PRESS</text><text x=\"1420\" y=\"207\" text-anchor=\"end\" font-size=\"14\" fill=\"#C4D1CF\">REGIONAL FIELD PROOF</text><circle cx=\"94\" cy=\"248\" r=\"9\" fill=\"#A8BAB8\"/><line x1=\"89\" y1=\"248\" x2=\"99\" y2=\"248\" stroke=\"#233E47\" stroke-width=\"2\"/><circle cx=\"1476\" cy=\"248\" r=\"9\" fill=\"#A8BAB8\"/><line x1=\"1471\" y1=\"248\" x2=\"1481\" y2=\"248\" stroke=\"#233E47\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"871\" r=\"9\" fill=\"#A8BAB8\"/><line x1=\"89\" y1=\"871\" x2=\"99\" y2=\"871\" stroke=\"#233E47\" stroke-width=\"2\"/><circle cx=\"1476\" cy=\"871\" r=\"9\" fill=\"#A8BAB8\"/><line x1=\"1471\" y1=\"871\" x2=\"1481\" y2=\"871\" stroke=\"#233E47\" stroke-width=\"2\"/><line x1=\"116\" y1=\"290\" x2=\"116\" y2=\"830\" stroke=\"#60777B\" stroke-width=\"5\"/><line x1=\"1454\" y1=\"290\" x2=\"1454\" y2=\"830\" stroke=\"#60777B\" stroke-width=\"5\"/><text x=\"190\" y=\"281\" font-size=\"18\" fill=\"#6D736D\">A common reference for every region</text><line x1=\"190\" y1=\"299\" x2=\"1360\" y2=\"299\" stroke=\"#D8D0C1\" stroke-width=\"1\"/><text x=\"190\" y=\"330\" font-size=\"14\" fill=\"#596A6C\">REGION</text><text x=\"650\" y=\"330\" text-anchor=\"middle\" font-size=\"14\" fill=\"#596A6C\">DECREASE</text><path d=\"M557 325 H512 M520 318 L512 325 L520 332\" fill=\"none\" stroke=\"#596A6C\" stroke-width=\"1.5\"/><text x=\"840\" y=\"326\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#233E47\">ZERO</text><text x=\"840\" y=\"347\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6D736D\">no change</text><text x=\"1020\" y=\"330\" text-anchor=\"middle\" font-size=\"14\" fill=\"#596A6C\">INCREASE</text><path d=\"M1103 325 H1148 M1140 318 L1148 325 L1140 332\" fill=\"none\" stroke=\"#596A6C\" stroke-width=\"1.5\"/><text x=\"1360\" y=\"326\" text-anchor=\"end\" font-size=\"14\" fill=\"#596A6C\">NET CHANGE</text><text x=\"1360\" y=\"347\" text-anchor=\"end\" font-size=\"12\" fill=\"#6D736D\">million barrels</text><line x1=\"840\" y1=\"365\" x2=\"840\" y2=\"854\" stroke=\"#233E47\" stroke-width=\"2\"/><path d=\"M161 252 H175 M168 245 V259 M1385 861 H1399 M1392 854 V868\" fill=\"none\" stroke=\"#A99C86\" stroke-width=\"1.5\"/><text x=\"145\" y=\"927\" font-size=\"15\" fill=\"#D5DEDA\">Synthetic development data</text><text x=\"1420\" y=\"927\" text-anchor=\"end\" font-size=\"15\" fill=\"#D5DEDA\">Direction shows sign · length shows magnitude</text></g>",
+        "layers": [
+          {
+            "id": "regional_impressions",
+            "selector": "all",
+            "x": "150",
+            "y": "400+i*420/max(1,n-1)",
+            "template_svg": "<g font-family=\"sans-serif\"><line x1=\"350\" y1=\"0\" x2=\"1030\" y2=\"0\" stroke=\"#E4DED2\" stroke-width=\"1\"/><line x1=\"40\" y1=\"58\" x2=\"1210\" y2=\"58\" stroke=\"#E4DED2\" stroke-width=\"1\"/><text x=\"40\" y=\"9\" font-size=\"27\" font-weight=\"600\" fill=\"#233E47\">{{id}}</text><rect id=\"change_impression\" x=\"690\" y=\"-18\" width=\"0\" height=\"36\" fill=\"#176D78\"/><line x1=\"690\" y1=\"-26\" x2=\"690\" y2=\"26\" stroke=\"#233E47\" stroke-width=\"2\"/><text x=\"1210\" y=\"10\" text-anchor=\"end\" font-size=\"29\" font-weight=\"600\" fill=\"#233E47\">{{change}}</text></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "change_impression",
+                "channel": "signed_width",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 340,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "M1 is rejected because the records contain no nested subdivisions; the scene uses the signed-comparison fallback.",
+          "Every record receives one bound bar and its exact value. Negative changes extend left of zero.",
+          "Press hardware and paper details are decorative and encode no quantities."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Horizontal bars extend from a shared explicit zero: left indicates decrease, right indicates increase, and proportional length shows magnitude. Exact values match all four records. A press-and-paper frame provides decorative context.",
+        "matched_mechanism_ids": [],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "clear",
+        "problems": [
+          "Encoding/domain metadata and the review-status footer add distracting implementation text below the figure."
+        ],
+        "repair_route": "layout",
+        "instructions": [
+          "Remove the technical text beneath the frame; retain the units, direction cues, and one synthetic-data note."
+        ],
+        "verdict": "revise"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P02_A_fixed_r1_d21"
+    },
+    {
+      "id": "P02_A_fixed_r1_d22",
+      "option": {
+        "source_id": "S01",
+        "mechanism_id": "M1",
+        "decision": "reject",
+        "carrier": "Exhibition circulation pavilion",
+        "family": "Asymmetric courtyard branching tree",
+        "composition": "Conditional M1 scene: a lower-left entrance feeds unequal curved corridor arms sweeping around an offset courtyard. Repeated smaller corridor forks lead to peripheral exhibit clusters, preserving a rooted structure without closed circulation loops. These subdivisions lack data support. DATA-FIRST FALLBACK: a gallery status panel with four vertical stems, regions arranged horizontally, and a shared horizontal zero baseline.",
+        "mapping": [
+          "Base → the complete observation set at the entrance.",
+          "Branch junctions → required nested gallery groupings; none are supplied.",
+          "Fine terminal clusters → required subordinate exhibits or observations; none are supplied.",
+          "Central opening → the courtyard separating major arms, with no numerical encoding.",
+          "Fallback column → one region; endpoint height relative to zero → its signed change."
+        ],
+        "encoding_plan": [
+          "Retain M1's nested connectivity and subordinate local detail in the conditional design only. Do not construct unsupported gallery levels; corridor width and path length carry no values.",
+          "DATA-FIRST FALLBACK: use plot-local y from 0 to 200 px for +25 to −25 million barrels. Draw a horizontal zero baseline at y=100 and axis ticks every 5 million barrels.",
+          "Place North, East, South, West at x=30, 90, 150, 210 px. Set y=100−4×change: endpoint heights 28, 148, 72, 192 px.",
+          "Draw equal-sized endpoint circles with stems connecting them to zero. Above/below encodes sign; vertical distance encodes absolute change. Place +18, −12, +7, −23 beside the endpoints and regional names below the plot.",
+          "Place units above and 'Synthetic development data' below the category labels. Omit SVG letter-spacing throughout and position text explicitly.",
+          "After rendering repair, rerun value and cardinality probes: derive every endpoint and label from change, update category spacing for the record count, and expand the symmetric domain when necessary. No probe success is established."
+        ],
+        "rationale": "The offset courtyard changes scene organization from a bilateral fan while preserving M1's operation. It still requires unavailable hierarchy. The vertical fallback offers a distinct comparison layout with the same explicit zero and common scale.",
+        "conflicts": [
+          "Required hierarchy absent.",
+          "Nested galleries or terminal exhibit clusters would fabricate subdivisions.",
+          "Spatial organization alone cannot establish parent–child relationships."
+        ]
+      },
+      "scene": {
+        "title": "Impressions of change",
+        "subtitle": "Regional net changes aligned to a shared zero · million barrels",
+        "carrier": "Printmaker's registration press",
+        "family": "Shared-zero vertical register",
+        "description": "A warm paper proof sits within an illustrated printing press. Regional stems extend above or below one common zero; their lengths show the magnitude of change.",
+        "background": "#E9E2D3",
+        "art_svg": "<g><rect x=\"82\" y=\"170\" width=\"1410\" height=\"770\" rx=\"8\" fill=\"#D5CBB9\"/><path d=\"M70 155 H1454 L1500 201 V930 H70 Z\" fill=\"#FCFAF3\" stroke=\"#C9BEAA\" stroke-width=\"1.5\"/><path d=\"M1454 155 V201 H1500\" fill=\"#E8DFCF\" stroke=\"#C9BEAA\" stroke-width=\"1.5\"/><rect x=\"105\" y=\"188\" width=\"1320\" height=\"84\" rx=\"13\" fill=\"#263D40\"/><path d=\"M120 201 H1410\" fill=\"none\" stroke=\"#536768\" stroke-width=\"2\"/><circle cx=\"132\" cy=\"230\" r=\"10\" fill=\"#83918B\"/><circle cx=\"132\" cy=\"230\" r=\"3\" fill=\"#263D40\"/><circle cx=\"1398\" cy=\"230\" r=\"10\" fill=\"#83918B\"/><circle cx=\"1398\" cy=\"230\" r=\"3\" fill=\"#263D40\"/><text x=\"165\" y=\"222\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#FCFAF3\">THE REGIONAL REGISTER</text><text x=\"165\" y=\"248\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#C9D4CF\">A printmaker’s study of direction and distance</text><text x=\"1355\" y=\"222\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#FCFAF3\">NET CHANGE</text><text x=\"1355\" y=\"248\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#C9D4CF\">million barrels</text><path d=\"M105 312 V295 H122 M1425 312 V295 H1408 M105 858 V875 H122 M1425 858 V875 H1408\" fill=\"none\" stroke=\"#B58162\" stroke-width=\"2\"/><line x1=\"285\" y1=\"310\" x2=\"285\" y2=\"865\" stroke=\"#E3DACB\" stroke-width=\"1\"/><text x=\"130\" y=\"354\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#215D63\">GAIN</text><text x=\"130\" y=\"380\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#756E62\">Above zero</text><text x=\"130\" y=\"718\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#215D63\">LOSS</text><text x=\"130\" y=\"744\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#756E62\">Below zero</text><path d=\"M105 895 H1425\" fill=\"none\" stroke=\"#D8CEBD\" stroke-width=\"1\"/><text x=\"125\" y=\"919\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#756E62\">Synthetic development data</text><text x=\"1425\" y=\"919\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#756E62\">Direction gives the sign. Distance gives the magnitude.</text></g>",
+        "layers": [
+          {
+            "id": "shared_zero",
+            "selector": "all",
+            "x": "0",
+            "y": "555",
+            "template_svg": "<g><line x1=\"310\" y1=\"0\" x2=\"1430\" y2=\"0\" stroke=\"#8B8272\" stroke-width=\"1.5\"/><line x1=\"310\" y1=\"-7\" x2=\"310\" y2=\"7\" stroke=\"#8B8272\" stroke-width=\"1.5\"/><line x1=\"1430\" y1=\"-7\" x2=\"1430\" y2=\"7\" stroke=\"#8B8272\" stroke-width=\"1.5\"/><text x=\"130\" y=\"-5\" font-family=\"sans-serif\" font-size=\"30\" font-weight=\"600\" fill=\"#263D40\">0</text><text x=\"130\" y=\"22\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#756E62\">No net change</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "regional_stems",
+            "selector": "all",
+            "x": "320+(i+0.5)*1100/n",
+            "y": "555",
+            "template_svg": "<g><line x1=\"0\" y1=\"-210\" x2=\"0\" y2=\"210\" stroke=\"#E4DDD0\" stroke-width=\"1\"/><rect id=\"change_stem\" x=\"-6\" y=\"0\" width=\"12\" height=\"1\" rx=\"3\" fill=\"#215D63\"/><line x1=\"-13\" y1=\"0\" x2=\"13\" y2=\"0\" stroke=\"#263D40\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"0\" r=\"3\" fill=\"#263D40\"/><line x1=\"-22\" y1=\"258\" x2=\"22\" y2=\"258\" stroke=\"#B58162\" stroke-width=\"2\"/><text x=\"0\" y=\"294\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"23\" font-weight=\"600\" fill=\"#263D40\">{{id}}</text></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "change_stem",
+                "channel": "signed_height",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 210,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "regional_endpoints",
+            "selector": "all",
+            "x": "320+(i+0.5)*1100/n",
+            "y": "555-210*change/max(0.000001,max(abs(min_change),abs(max_change)))",
+            "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#FCFAF3\" stroke=\"#215D63\" stroke-width=\"3\"/><text x=\"20\" y=\"7\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"600\" fill=\"#215D63\">{{change}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "M1 is rejected because the records contain no nested subdivisions; no hierarchy is invented.",
+          "Signed stem heights and endpoint positions share a symmetric, automatically adapting scale about zero.",
+          "Endpoint circles have constant size. Color is decorative; no secondary metric or liquid volume is encoded.",
+          "Category positions recompute from the record count. Coincident reference guides form one shared zero line."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": false,
+        "errors": [
+          "Layer origin outside plot area: North",
+          "Layer origin outside plot area: East",
+          "Layer origin outside plot area: South",
+          "Layer origin outside plot area: West"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Four stems extend from a shared zero baseline. Direction encodes sign, proportional length encodes magnitude, and endpoint labels show all values correctly. A gain/zero/loss sidebar explains direction within a coherent print-register theme.",
+        "matched_mechanism_ids": [
+          "S02.M2"
+        ],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "partial",
+        "problems": [
+          "The spatial lesson explains sign, but magnitude receives only a footer sentence rather than an isolated visual demonstration.",
+          "Execution reports all four origins outside the declared plot area, although the rendered stems visibly meet zero."
+        ],
+        "repair_route": "layout",
+        "instructions": [
+          "Reconcile declared plot bounds and layer coordinate transforms so every zero-baseline origin passes validation; preserve the visible proportional lengths.",
+          "Add a compact zero-to-tip length example in the left decoding column to demonstrate magnitude alongside sign."
+        ],
+        "verdict": "revise"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": false,
+            "errors": [
+              "Layer origin outside plot area: North",
+              "Layer origin outside plot area: East",
+              "Layer origin outside plot area: South",
+              "Layer origin outside plot area: West"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": false,
+            "errors": [
+              "Layer origin outside plot area: North",
+              "Layer origin outside plot area: East",
+              "Layer origin outside plot area: South",
+              "Layer origin outside plot area: West",
+              "Layer origin outside plot area: Added1"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P02_A_fixed_r1_d22"
+    }
+  ],
+  "archive_ids": [
+    "P02_A_fixed_r1_d21"
+  ],
+  "selected_id": "P02_A_fixed_r1_d21",
+  "selected_folder": "jobs/P02_A_fixed_r1_d21",
+  "final_source": "S01",
+  "source_audit": {
+    "inheritance": "absent",
+    "expression_reuse": "low_visible_overlap",
+    "source_specific_details": [
+      "The source uses a curving trunk, recursive branches, circular labels, leaf shapes, and organism photo insets.",
+      "The candidate shows none of these distinctive structures; its rectangular, row-based layout has a different silhouette."
+    ],
+    "new_expression": [
+      "A press-like frame surrounds a paper panel with aligned regional rows.",
+      "Bars extend left or right from an explicit shared zero, correctly encoding signed change without implying negative liquid volume.",
+      "Proportional bar lengths and numeric labels represent all four supplied values."
+    ],
+    "problems": [],
+    "judgment_limits": "Visible renders support this comparison; they do not establish provenance, originality, or copyright legality. Execution metadata does not establish complete perceptual correctness."
+  },
+  "heldout_probes": [
+    {
+      "kind": "heldout_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "heldout_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 7,
+        "edge_count": 0
+      }
+    }
+  ],
+  "completed_at": "2026-10-27T21:27:48+08:00",
+  "status": "completed",
+  "scope": "same-model-screened development evidence"
+}

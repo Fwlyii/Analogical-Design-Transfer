@@ -1,0 +1,143 @@
+{
+  "id": "P02_A_adaptive_r1_d21",
+  "option": {
+    "source_id": "S01",
+    "mechanism_id": "M2",
+    "decision": "transfer",
+    "carrier": "Regional post-office sorting board",
+    "family": "Aligned horizontal signed comparison",
+    "composition": "Four horizontal rows connect illustrated regional postboxes to one shared measurement scaffold. A prominent vertical zero rail separates decreases on the left from increases on the right. Postboxes occupy a separate label gutter; quantitative strokes occupy the main board.",
+    "mapping": [
+      "Connected structure → common zero rail, signed axis and row guides establishing a shared comparison scale.",
+      "Concrete landmarks → four equal-size postbox illustrations with distinct directional pennants identifying North, East, South and West.",
+      "Adjacent labels → full region names beside postboxes and signed values beside measurement endpoints.",
+      "Local association → each postbox connects exclusively to its region’s row; illustrations are category identifiers, not additional regional data."
+    ],
+    "encoding_plan": [
+      "Use an 880 × 580 canvas. Set row centers to y = 140, 240, 340 and 440 in record order. Place postbox centers at x = 70 and region labels at x = 110.",
+      "Place zero at x = 480. Use x = 480 + 8 × change, with a shared domain of −25 to +25 million barrels spanning x = 280 through 680. Label ticks every 5, including an emphasized 0.",
+      "Draw constant-width horizontal strokes from zero to endpoints: North 624, East 384, South 536 and West 296 pixels. Their lengths are 144, 96, 56 and 184 pixels.",
+      "Rightward displacement encodes positive change; leftward displacement encodes negative change. Label endpoints +18, −12, +7 and −23. Place positive labels 10 pixels right of endpoints and negative labels 10 pixels left, aligned away from the strokes.",
+      "Use orange solid positive strokes and blue dashed negative strokes as redundant sign cues. Keep landmark and endpoint-marker sizes constant; encode no quantity through container fill or liquid volume.",
+      "Title the axis 'Net change (million barrels)' and include 'Synthetic development data'. Remove letter-spacing from all generated SVG attributes and styles, including shared text templates.",
+      "Bind endpoints and signed labels to records. After the rendering repair, rerun the previously failed value and cardinality probes. For changed values, use D = max(25, 5 × ceil(max(abs(change))/5)) and x = 480 + (200/D) × change. For changed cardinality, generate one row per record and increase canvas height."
+    ],
+    "rationale": "This proposed transfer preserves M2’s landmark-to-context association and the prior aligned organization. The shared baseline supports direct signed comparisons. The new postal carrier changes the thematic imagery; the observed failure requires repairing SVG text generation. Rendering and perceptual quality remain unverified.",
+    "conflicts": []
+  },
+  "scene": {
+    "title": "Regional changes, sorted",
+    "subtitle": "Net change · million barrels · Synthetic development data",
+    "carrier": "Regional post-office sorting board",
+    "family": "Aligned horizontal signed comparison",
+    "description": "Regional postboxes identify aligned comparison lanes. Bars extend from one shared zero rail: blue leftward for decreases and orange rightward for increases. Exact values sit beyond their endpoints.",
+    "background": "#EAEDE5",
+    "art_svg": "<g><defs><linearGradient id=\"postalSignedInk\" gradientUnits=\"userSpaceOnUse\" x1=\"490\" y1=\"0\" x2=\"1190\" y2=\"0\"><stop offset=\"0\" stop-color=\"#34758A\"/><stop offset=\"0.5\" stop-color=\"#34758A\"/><stop offset=\"0.5\" stop-color=\"#C3633D\"/><stop offset=\"1\" stop-color=\"#C3633D\"/></linearGradient></defs><rect x=\"79\" y=\"184\" width=\"1411\" height=\"755\" rx=\"22\" fill=\"#CCD3C9\"/><rect x=\"70\" y=\"170\" width=\"1420\" height=\"755\" rx=\"22\" fill=\"#FBF8EE\" stroke=\"#A9B7AA\" stroke-width=\"2\"/><path d=\"M92 170 H1468 Q1490 170 1490 192 V260 H70 V192 Q70 170 92 170Z\" fill=\"#284D47\"/><rect x=\"108\" y=\"195\" width=\"52\" height=\"37\" rx=\"4\" fill=\"#F3E8CB\"/><path d=\"M110 198 L134 216 L158 198 M110 230 L126 214 M158 230 L142 214\" fill=\"none\" stroke=\"#B46B43\" stroke-width=\"2\"/><text x=\"184\" y=\"214\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"700\" fill=\"#FFF9E9\">REGIONAL POST</text><text x=\"185\" y=\"239\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#CBD9CB\">The net-change sorting room</text><text x=\"950\" y=\"221\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FFF9E9\">Net change · million barrels</text><path d=\"M1340 204 Q1353 196 1366 204 T1392 204 T1418 204 M1340 216 Q1353 208 1366 216 T1392 216 T1418 216 M1340 228 Q1353 220 1366 228 T1392 228 T1418 228\" fill=\"none\" stroke=\"#9BB5A4\" stroke-width=\"2\"/><rect x=\"96\" y=\"330\" width=\"360\" height=\"540\" rx=\"14\" fill=\"#EFEBDD\"/><rect x=\"480\" y=\"330\" width=\"955\" height=\"540\" rx=\"14\" fill=\"#F2F4EC\"/><line x1=\"467\" y1=\"281\" x2=\"467\" y2=\"870\" stroke=\"#D3D8CA\" stroke-width=\"1\"/><text x=\"220\" y=\"297\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#54675A\">REGIONAL DESK</text><text x=\"688\" y=\"297\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#34758A\">← DECREASE</text><text x=\"950\" y=\"297\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#284D47\">ZERO</text><text x=\"1210\" y=\"297\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#C3633D\">INCREASE →</text><rect x=\"943\" y=\"330\" width=\"14\" height=\"540\" fill=\"#E0E7DB\"/><line x1=\"950\" y1=\"330\" x2=\"950\" y2=\"870\" stroke=\"#476257\" stroke-width=\"3\"/><circle cx=\"87\" cy=\"281\" r=\"4\" fill=\"#B5A274\"/><circle cx=\"1473\" cy=\"281\" r=\"4\" fill=\"#B5A274\"/><circle cx=\"87\" cy=\"892\" r=\"4\" fill=\"#B5A274\"/><circle cx=\"1473\" cy=\"892\" r=\"4\" fill=\"#B5A274\"/><line x1=\"110\" y1=\"889\" x2=\"1450\" y2=\"889\" stroke=\"#D3D8CA\"/><text x=\"111\" y=\"913\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#596D5F\">Read from the shared zero rail. Direction gives sign; length gives magnitude.</text><text x=\"1448\" y=\"913\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#708071\">Equal-size postboxes identify regions</text></g>",
+    "layers": [
+      {
+        "id": "regional_sorting_lanes",
+        "selector": "all",
+        "x": "110",
+        "y": "350+(i+0.5)*520/max(1,n)",
+        "template_svg": "<g><line x1=\"340\" y1=\"0\" x2=\"1320\" y2=\"0\" stroke=\"#CAD4C7\" stroke-width=\"1.5\"/><circle cx=\"340\" cy=\"0\" r=\"4\" fill=\"#FBF8EE\" stroke=\"#9CAD9C\" stroke-width=\"1.5\"/><path d=\"M12 -16 Q12 -31 38 -31 Q64 -31 64 -16Z\" fill=\"#A34E35\"/><rect x=\"12\" y=\"-17\" width=\"52\" height=\"43\" rx=\"4\" fill=\"#C56C48\" stroke=\"#974A34\" stroke-width=\"1.5\"/><line x1=\"17\" y1=\"-12\" x2=\"17\" y2=\"21\" stroke=\"#E5A17A\" stroke-width=\"2\"/><rect x=\"21\" y=\"-13\" width=\"34\" height=\"6\" rx=\"2\" fill=\"#3B443B\"/><rect x=\"25\" y=\"1\" width=\"26\" height=\"16\" rx=\"2\" fill=\"#FBF0D7\"/><path d=\"M26 2 L38 10 L50 2\" fill=\"none\" stroke=\"#BC9771\" stroke-width=\"1.2\"/><rect x=\"9\" y=\"26\" width=\"58\" height=\"6\" rx=\"2\" fill=\"#686D5C\"/><line x1=\"77\" y1=\"-32\" x2=\"77\" y2=\"32\" stroke=\"#718071\" stroke-width=\"2\"/><path d=\"M78 -29 H245 L233 -10 L245 9 H78Z\" fill=\"#DCE5DA\" stroke=\"#B9C7B5\"/><text x=\"90\" y=\"-3\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"700\" fill=\"#284D47\">{{id}}</text><text x=\"90\" y=\"28\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#687A68\">REGIONAL DESK</text><rect id=\"net_change_bar\" x=\"840\" y=\"-9\" width=\"0\" height=\"18\" rx=\"3\" fill=\"url(#postalSignedInk)\"/><line x1=\"840\" y1=\"-14\" x2=\"840\" y2=\"14\" stroke=\"#284D47\" stroke-width=\"3\"/><text x=\"840\" y=\"-23\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#476257\">0</text></g>",
+        "bindings": [
+          {
+            "field": "change",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "net_change_bar",
+            "channel": "signed_width",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 350,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "change_endpoints",
+        "selector": "all",
+        "x": "950+350*change/max(0.000000001,max(abs(min_change),abs(max_change)))",
+        "y": "350+(i+0.5)*520/max(1,n)",
+        "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"4.5\" fill=\"#FFF9EA\" stroke=\"#36574D\" stroke-width=\"2\"/></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "exact_change_labels",
+        "selector": "all",
+        "x": "950+350*change/max(0.000000001,max(abs(min_change),abs(max_change)))+64*(1-2*max(0,-change)/max(0.000000001,abs(change)))",
+        "y": "350+(i+0.5)*520/max(1,n)",
+        "template_svg": "<g><rect x=\"-52\" y=\"-21\" width=\"104\" height=\"42\" rx=\"7\" fill=\"#FFFCF3\" stroke=\"#D1D8C9\"/><text x=\"0\" y=\"8\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#284D47\">{{change}}</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "All records share an automatically scaled symmetric signed axis. Endpoint positions use the largest absolute change.",
+      "Postboxes and endpoint markers remain equal in size. Blue indicates negative change; orange indicates positive change.",
+      "Rows redistribute with record count. No letter-spacing attribute is used. Rendering and perturbation probes were not executed."
+    ]
+  },
+  "checks": {
+    "rendered": true,
+    "execution_pass": true,
+    "errors": [],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "encoded_cells": 4,
+    "edge_count": 0
+  },
+  "review": {
+    "observed_mechanism": "Equal-size postboxes identify regions. Endpoint circles encode signed change by horizontal position around a shared zero rail; numeric labels give exact values. Postal decoration does not encode magnitude.",
+    "matched_mechanism_ids": [],
+    "readability": "clear",
+    "aesthetics": "coherent",
+    "task_fit": "appropriate",
+    "mechanism_visible": "absent",
+    "problems": [
+      "None of the listed mechanisms is clearly instantiated.",
+      "The title says 'sorted', but values are not ordered.",
+      "The footer claims width/length encoding, yet only endpoint positions and full-row guides are visible."
+    ],
+    "repair_route": "mechanism",
+    "instructions": [
+      "In the plotting area, add distinct zero-to-value segments, or change the decoding text to describe distance from zero.",
+      "Order rows North, South, East, West, or remove 'sorted' from the title.",
+      "If mechanism transfer is required, visibly implement a listed operation through the marks or decoding structure; postal styling alone is insufficient."
+    ],
+    "verdict": "revise"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 5,
+        "edge_count": 0
+      }
+    }
+  ],
+  "folder": "jobs/P02_A_adaptive_r1_d21"
+}

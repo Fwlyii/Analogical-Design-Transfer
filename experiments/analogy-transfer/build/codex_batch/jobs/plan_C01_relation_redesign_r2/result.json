@@ -1,0 +1,75 @@
+{
+  "decision": "transfer",
+  "target_relation": "stock",
+  "vehicle": "Independent tree silhouettes with area proportional to accumulated stock",
+  "visual_parts": [
+    "Title: 区域战略石油储备",
+    "Six matching tree silhouettes arranged left to right as A, B, C, D, E, F",
+    "Exact stock labels beneath each silhouette",
+    "Separate outlined tree showing capacity: 100 million barrels",
+    "Synthetic-data notice and conceptual-source attribution"
+  ],
+  "retained_relationships": [
+    "Essential: nonnegative accumulated stock maps monotonically to tree-glyph size, implemented as proportional silhouette area.",
+    "Essential: the six labelled quantities remain independently comparable using one common scale."
+  ],
+  "released_elements": [
+    "Optional: branching hierarchy is a separate source interpretation and is not activated.",
+    "Optional: branch count, leaf count, and botanical detail carry no quantitative meaning."
+  ],
+  "conflicts": [
+    "A semantic branching hierarchy would introduce unsupported parent–child relationships; independent silhouettes avoid this conflict."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "target.values",
+      "component": "Six filled tree silhouettes",
+      "channel": "silhouette area",
+      "scale": "StockArea: linear domain [0, 100] million barrels; baseline 0 corresponds to zero area; area(v) = reference_area × v / 100.",
+      "reason": "Preserves proportional stock magnitude. Scale both silhouette dimensions by sqrt(v / 100), preserving identical shape."
+    },
+    {
+      "field": "target.labels",
+      "component": "Category positions and captions",
+      "channel": "horizontal position and text",
+      "scale": "CategoryOrder: nominal, equally spaced in input order A–F; quantitative baseline not applicable.",
+      "reason": "Identifies independent categories without implying hierarchy or flow."
+    },
+    {
+      "field": "target.values",
+      "component": "Stock captions",
+      "channel": "numeric text",
+      "scale": "StockText: identity formatting in million barrels; baseline 0; no rounding or normalization.",
+      "reason": "Makes every supplied quantity directly readable."
+    },
+    {
+      "field": "target.capacity",
+      "component": "Separate outlined capacity tree",
+      "channel": "enclosed silhouette area",
+      "scale": "StockArea: linear domain [0, 100] million barrels; baseline 0; capacity 100 encloses reference_area.",
+      "reason": "Provides a shared capacity reference using the same shape and area scale."
+    },
+    {
+      "field": "target.capacity",
+      "component": "Capacity caption",
+      "channel": "numeric text",
+      "scale": "StockText: identity formatting in million barrels; baseline 0.",
+      "reason": "Preserves the exact capacity value and unit."
+    }
+  ],
+  "data_bindings": [
+    {"label": "A", "value": 22},
+    {"label": "B", "value": 36},
+    {"label": "C", "value": 41},
+    {"label": "D", "value": 58},
+    {"label": "E", "value": 64},
+    {"label": "F", "value": 79},
+    {"label": "capacity", "value": 100}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Typed target constraints: six independent nonnegative stock quantities, unit million barrels, capacity 100, synthetic experimental fixtures, and no graph edges or intervals. Source alignment: preserve the essential stock-to-size relation through proportional tree area. Continuity comes from the tree metaphor and accumulated magnitude; divergence is limited to excluding the optional hierarchy interpretation.",
+  "necessary_reconstruction": "No essential reconstruction is required. Use separate, unconnected silhouettes with a simple trunk and unsegmented crown so branching does not imply data relationships.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh, clean visualization titled “区域战略石油储备”. Show six identical-shape green tree silhouettes on a common bottom baseline, equally spaced in order A, B, C, D, E, F. Encode stock using the entire filled silhouette area: A 22, B 36, C 41, D 58, E 64, F 79 million barrels. Use the named StockArea scale, linear from 0 to 100 million barrels with zero area at baseline 0. Uniformly scale each complete silhouette by sqrt(value/100) relative to a separate outlined capacity tree labelled “capacity: 100 million barrels”. The outline's enclosed silhouette area is the 100-unit reference. Use simple trunks and unsegmented crowns, with no connecting edges or hierarchical layout. Print all exact category values using StockText identity formatting, baseline 0, and display the unit “million barrels”. Keep color constant and nonquantitative. Mark “Synthetic experimental fixtures”. Include attribution: “Source concept: user conceptual example, not an author artwork”."
+}

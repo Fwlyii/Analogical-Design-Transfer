@@ -1,0 +1,51 @@
+{
+  "decision": "reject",
+  "target_relation": "signed",
+  "vehicle": "Oil-reserve tank glyphs (candidate replacement)",
+  "visual_parts": [],
+  "retained_relationships": [
+    "Exact signed values and input year order are retained in data_bindings.",
+    "No branching hierarchy or graph edges are inferred."
+  ],
+  "released_elements": [
+    "Tree imagery and any distinctive source styling would be excluded."
+  ],
+  "conflicts": [
+    "The source encodes nonnegative accumulated stock through size; the target encodes signed net changes in million barrels.",
+    "Negative changes cannot be represented by proportional glyph size with a zero-size baseline. Clipping would alter values; absolute-value sizing alone would erase direction.",
+    "Adding a sign channel or introducing a diverging layout would change the encoding organization beyond the required imagery-only substitution."
+  ],
+  "field_channel_bindings": [],
+  "data_bindings": [
+    {
+      "label": "2021",
+      "value": 12
+    },
+    {
+      "label": "2022",
+      "value": -7
+    },
+    {
+      "label": "2023",
+      "value": 18
+    },
+    {
+      "label": "2024",
+      "value": -10
+    },
+    {
+      "label": "2025",
+      "value": 6
+    },
+    {
+      "label": "2026",
+      "value": -2
+    }
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "For 储备净变化：包含下降, a tank-size substitution cannot faithfully preserve signed net changes while retaining the source encoding. Values are synthetic experimental fixtures, measured in million barrels. Source attribution: user conceptual example, not an author artwork.",
+  "necessary_reconstruction": "Permit a diverging tank-gauge design. Encode signed change by vertical endpoint position using the named Signed Net Change Linear Scale, measured in million barrels, with a shared baseline at 0; positive changes extend above and negative changes below. Keep years in input order. This requires relaxing the source-encoding retention constraint.",
+  "rejection_reason": "The required nonnegative stock-size encoding is incompatible with the target's signed changes under an imagery-only transfer.",
+  "image_prompt": ""
+}

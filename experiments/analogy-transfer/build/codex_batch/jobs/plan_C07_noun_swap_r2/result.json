@@ -1,0 +1,31 @@
+{
+  "decision": "reject",
+  "target_relation": "signed",
+  "vehicle": "Oil-reserve tank glyphs, considered as an imagery replacement",
+  "visual_parts": [],
+  "retained_relationships": [
+    "Input year order and year-to-signed-change associations.",
+    "No hierarchy is inferred from the reference tree."
+  ],
+  "released_elements": [],
+  "conflicts": [
+    "The source uses size to represent nonnegative accumulated stock; the target includes negative net changes.",
+    "Tank size cannot represent negative quantities. Absolute-value sizing would require an additional sign encoding and change the source encoding organization.",
+    "Interpreting branching as hierarchy would introduce relationships absent from the target."
+  ],
+  "field_channel_bindings": [],
+  "data_bindings": [
+    {"label": "2021", "value": 12},
+    {"label": "2022", "value": -7},
+    {"label": "2023", "value": 18},
+    {"label": "2024", "value": -10},
+    {"label": "2025", "value": 6},
+    {"label": "2026", "value": -2}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "For 储备净变化：包含下降, all synthetic fixture values are preserved in million barrels. An imagery-only replacement cannot faithfully express the signed relationship. Reference attribution: user conceptual example, not an author artwork.",
+  "necessary_reconstruction": "A faithful alternative would use tank-associated markers with vertical position on a named Signed Net Change Linear Scale, measured in million barrels with baseline 0. Positive changes would appear above zero and negative changes below. This requires changing the source size encoding and therefore exceeds the baseline condition.",
+  "rejection_reason": "Retaining nonnegative stock-size encoding while changing only imagery cannot represent the supplied signed net changes.",
+  "image_prompt": ""
+}

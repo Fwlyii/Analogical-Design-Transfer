@@ -1,0 +1,66 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "signed",
+  "vehicle": "A bidirectional reserve-change measuring board with a shared zero rail.",
+  "visual_parts": [
+    "Exact title: 储备净变化：包含下降",
+    "Six equal-width columns arranged chronologically",
+    "A prominent horizontal zero rail",
+    "Teal bars extending upward for increases and rust bars extending downward for decreases",
+    "Shared vertical axis labelled million barrels",
+    "Signed value labels at bar endpoints",
+    "Footer identifying the user-provided synthetic experimental fixtures"
+  ],
+  "retained_relationships": [
+    "Preserve year order from 2021 through 2026.",
+    "Preserve every magnitude and sign relative to zero.",
+    "Use identical vertical scaling for positive and negative changes.",
+    "Represent annual net changes without implying cumulative reserves or storage capacity."
+  ],
+  "released_elements": [],
+  "conflicts": [],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Year columns",
+      "channel": "Horizontal position",
+      "scale": "year_band: equally spaced categorical positions in input order",
+      "reason": "Keeps each change associated with its year."
+    },
+    {
+      "field": "values",
+      "component": "Change bars",
+      "channel": "Vertical endpoint position and extent from zero",
+      "scale": "reserve_change_linear: linear domain [-20, 20] million barrels; baseline 0 million barrels; equal distance per unit above and below zero",
+      "reason": "Makes magnitude and direction directly comparable."
+    },
+    {
+      "field": "sign(values)",
+      "component": "Change bars",
+      "channel": "Colour",
+      "scale": "change_sign: teal for values above baseline 0, rust for values below baseline 0",
+      "reason": "Reinforces the direction already expressed by position."
+    },
+    {
+      "field": "values",
+      "component": "Endpoint labels",
+      "channel": "Signed numeric text",
+      "scale": "signed_value_identity: unchanged values in million barrels, explicit positive and negative signs; reference baseline 0",
+      "reason": "Allows exact reading without estimating bar lengths."
+    }
+  ],
+  "data_bindings": [
+    {"label": "2021", "value": 12},
+    {"label": "2022", "value": -7},
+    {"label": "2023", "value": 18},
+    {"label": "2024", "value": -10},
+    {"label": "2025", "value": 6},
+    {"label": "2026", "value": -2}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Create a fresh reserve-change measuring board. A strong zero rail separates additions above from declines below; equal-width bars, common scaling, and signed endpoint labels support precise comparison.",
+  "necessary_reconstruction": "No reference design is supplied. Construct the measuring board directly from the signed data, using zero as the common comparison baseline.",
+  "rejection_reason": "",
+  "image_prompt": "Create a clean editorial data visualization titled exactly “储备净变化：包含下降”. Use a bidirectional reserve-change measuring board on a warm white background, with restrained instrument-style tick marks and generous spacing. Draw six equal-width, flat-ended bars in this exact left-to-right order: 2021 +12; 2022 -7; 2023 +18; 2024 -10; 2025 +6; 2026 -2. Use one shared linear vertical scale named reserve_change_linear, spanning -20 to +20 million barrels with baseline 0 and identical unit spacing in both directions. Show ticks every 5 units and emphasize the horizontal zero rail. Extend positive bars upward in teal and negative bars downward in rust. Position signed numeric labels just beyond each endpoint. Place year labels below the entire plotting area. Label the vertical axis exactly “million barrels”. Keep the carrier recognizable through calibrated marks, without tank-fill imagery, capacity bounds, cumulative totals, connectors, or perspective distortion. Add the footer “合成实验数据｜来源：用户提供”. Ensure all Chinese text and numeric labels are legible."
+}

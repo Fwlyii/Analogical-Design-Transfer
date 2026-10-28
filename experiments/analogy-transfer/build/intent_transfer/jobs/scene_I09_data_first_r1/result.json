@@ -1,0 +1,49 @@
+{
+  "target_id": "nasa_2015_2024",
+  "title": "Global temperature anomalies, 2015–2024",
+  "decision": "reconstruct",
+  "task_summary": "Compare annual temperature anomalies chronologically against the 1951–1980 baseline.",
+  "vehicle_name": "thermometer",
+  "analogy_summary": "Each thermometer’s liquid column rises from zero in proportion to the annual anomaly. Bulb size is fixed and decorative.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M40 69 V16 A10 10 0 0 1 60 16 V69 C66 73 69 79 68 85 C67 93 59 98 50 98 C41 98 33 93 32 85 C31 79 34 73 40 69 Z\" fill=\"#F3F6F8\"/><rect id=\"anomaly-column\" x=\"44\" y=\"14\" width=\"12\" height=\"60\" fill=\"#D86B45\"/><circle cx=\"50\" cy=\"83\" r=\"11\" fill=\"#D86B45\"/><path d=\"M40 69 V16 A10 10 0 0 1 60 16 V69 C66 73 69 79 68 85 C67 93 59 98 50 98 C41 98 33 93 32 85 C31 79 34 73 40 69 Z\" fill=\"none\" stroke=\"#293D48\" stroke-width=\"2\"/><line x1=\"65\" y1=\"14\" x2=\"73\" y2=\"14\" stroke=\"#293D48\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"34\" x2=\"73\" y2=\"34\" stroke=\"#293D48\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"54\" x2=\"73\" y2=\"54\" stroke=\"#293D48\" stroke-width=\"1.5\"/><line x1=\"36\" y1=\"74\" x2=\"75\" y2=\"74\" stroke=\"#293D48\" stroke-width=\"1.5\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "year",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "anomaly",
+      "unit": "degrees C relative to 1951-1980",
+      "component_id": "anomaly-column",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 1.5,
+      "range_min": 0,
+      "range_max": 60
+    }
+  ],
+  "palette": [
+    "#D86B45",
+    "#293D48",
+    "#F3F6F8"
+  ],
+  "annotations": [
+    "Read left to right in chronological order.",
+    "Zero anomaly (0 °C) equals the 1951–1980 mean; the long horizontal line marks zero.",
+    "Shared column scale: 0–1.5 °C, with ticks every 0.5 °C. Bulb size is decorative.",
+    "Source: NASA GISTEMP v4, annual J-D values."
+  ]
+}

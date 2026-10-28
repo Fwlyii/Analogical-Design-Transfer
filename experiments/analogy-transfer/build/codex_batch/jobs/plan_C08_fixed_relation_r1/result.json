@@ -1,0 +1,53 @@
+{
+  "decision": "reject",
+  "target_relation": "stock",
+  "vehicle": "",
+  "visual_parts": [],
+  "retained_relationships": [
+    "Required source invariant: connected parent–child branches encode nested membership.",
+    "Repeated forks express shared ancestry and ancestor–descendant relationships.",
+    "Smaller branches recursively subdivide larger groups."
+  ],
+  "released_elements": [],
+  "conflicts": [
+    "The target supplies independent regional stock quantities, without parent–child relationships or nested groups.",
+    "Capacity is a quantitative reference, not a hierarchical parent. Treating regions as descendants or inventing aggregate groups would introduce unsupported relationships."
+  ],
+  "field_channel_bindings": [],
+  "data_bindings": [
+    {
+      "label": "A",
+      "value": 22
+    },
+    {
+      "label": "B",
+      "value": 36
+    },
+    {
+      "label": "C",
+      "value": 41
+    },
+    {
+      "label": "D",
+      "value": 58
+    },
+    {
+      "label": "E",
+      "value": 64
+    },
+    {
+      "label": "F",
+      "value": 79
+    },
+    {
+      "label": "capacity",
+      "value": 100
+    }
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "区域战略石油储备 contains synthetic stock fixtures; all quantities, including capacity, use million barrels. No visual encoding is proposed. Source attribution: OneZoom Tree of Life, OneZoom; Yan Wong; James Rosindell and contributors, https://www.onezoom.org/.",
+  "necessary_reconstruction": "",
+  "rejection_reason": "No hierarchy-preserving carrier can express the supplied stock task without inventing nested relationships. Replacing branching with stock-level encoding would change the required source invariant.",
+  "image_prompt": ""
+}

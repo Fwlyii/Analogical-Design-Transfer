@@ -1,0 +1,71 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "cyclic",
+  "vehicle": "年度用能表盘：十二个月环绕排列，以径向直条展示月度用能。",
+  "visual_parts": [
+    "标题：年度用能的季节节律",
+    "十二等分月份环，1位于正上方，顺时针排列至12",
+    "共享零值圆环与十二根等宽径向直条",
+    "标有0、25、50、75、100 GWh的同心刻度环",
+    "各月直条末端的准确数值标签",
+    "中心说明：12个月周期",
+    "来源说明：用户提供的合成实验数据（monthly_demand）"
+  ],
+  "retained_relationships": [
+    "月份按1至12顺序排列，12之后回到1，周期为12个月。",
+    "十二个月的用能值共享相同线性尺度与零值基线。",
+    "完整保留月份标签、用能数值及GWh单位。"
+  ],
+  "released_elements": [],
+  "conflicts": [],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "月份环与径向直条",
+      "channel": "角位置",
+      "scale": "month-cycle-12：十二等分循环序数尺度；位置基准为月份1位于正上方0°，顺时针每月增加30°。",
+      "reason": "等间距排列呈现月序，并通过圆周闭合表达年度循环。"
+    },
+    {
+      "field": "values",
+      "component": "等宽径向直条",
+      "channel": "径向长度",
+      "scale": "demand-linear-GWh：线性尺度，定义域0至100 GWh；基线为内圆环上的0 GWh；半径r=r0+k×value，所有月份共用r0与k。",
+      "reason": "直条从相同零值圆环向外延伸，长度准确对应各月用能。"
+    },
+    {
+      "field": "values",
+      "component": "直条末端数值标签",
+      "channel": "数字文本",
+      "scale": "demand-identity-GWh：原值恒等显示，单位GWh，数值基准0 GWh，不归一化。",
+      "reason": "支持准确读取每个月的输入数值。"
+    },
+    {
+      "field": "period",
+      "component": "中心周期说明",
+      "channel": "数字文本",
+      "scale": "period-identity-month：原值恒等显示为12个月，数值基准0个月。",
+      "reason": "明确完整圆周代表的周期长度。"
+    }
+  ],
+  "data_bindings": [
+    {"label": "1", "value": 82},
+    {"label": "2", "value": 76},
+    {"label": "3", "value": 60},
+    {"label": "4", "value": 48},
+    {"label": "5", "value": 52},
+    {"label": "6", "value": 67},
+    {"label": "7", "value": 95},
+    {"label": "8", "value": 91},
+    {"label": "9", "value": 68},
+    {"label": "10", "value": 55},
+    {"label": "11", "value": 62},
+    {"label": "12", "value": 79}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "直接依据目标数据设计年度表盘。月份圆环表达循环，等宽直条的径向长度表达用能大小，准确标签支持读取。统一青蓝色承载数据，灰色刻度辅助比较，并清楚标注合成数据来源。",
+  "necessary_reconstruction": "从零建立十二等分月份环、共享零值圆环和线性径向长度尺度，形成可读的年度循环布局。",
+  "rejection_reason": "",
+  "image_prompt": "设计一幅清晰的中文年度用能图，标题严格为“年度用能的季节节律”。白色背景，深灰文字，青蓝色数据直条。采用年度表盘：月份标签严格为1、2、3、4、5、6、7、8、9、10、11、12，1在正上方，顺时针等间距排列，每月间隔30°，完整月份圆环表达12之后回到1。中心写“12个月周期”。十二根直条保持相同宽度，各自从同一个内圆环向外延伸；该内圆环明确标注0 GWh。径向长度使用统一的demand-linear-GWh线性尺度，范围0至100 GWh，长度正比于数值，零基线位于内圆环。绘制淡灰色25、50、75、100 GWh同心刻度环，在月份间隙设置可读刻度标注。逐月数据必须准确：1=82 GWh；2=76 GWh；3=60 GWh；4=48 GWh；5=52 GWh；6=67 GWh；7=95 GWh；8=91 GWh；9=68 GWh；10=55 GWh；11=62 GWh；12=79 GWh。每根直条末端放置水平、清晰且互不遮挡的原值标签；月份文字位于固定外圆周。颜色和宽度保持一致。底部注明“来源：用户提供的合成实验数据（monthly_demand）”。采用充足留白与清晰字体层级，形成新的视觉表达。"
+}

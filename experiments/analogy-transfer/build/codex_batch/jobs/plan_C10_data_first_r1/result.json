@@ -1,0 +1,73 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "interval",
+  "vehicle": "A wind-project construction timetable with interval strips and an aligned MW comparison column.",
+  "visual_parts": [
+    "Title: 风电项目建设区间",
+    "Six project rows in input order, P1–P6",
+    "Shared calendar axis from 2020 to 2026",
+    "Constant-height construction strips with labelled start and end markers",
+    "Separate horizontal MW bars with a shared zero baseline",
+    "Small, identical turbine symbols as nonquantitative decoration",
+    "Attribution: Synthetic experimental fixtures supplied by the user"
+  ],
+  "retained_relationships": [
+    "Each project retains its exact start year, end year, and MW value.",
+    "Shared calendar alignment preserves interval overlap and endpoint ordering.",
+    "MW bar lengths preserve relative magnitudes independently of construction duration.",
+    "Project rows retain the supplied order."
+  ],
+  "released_elements": [],
+  "conflicts": [],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Project rows",
+      "channel": "Vertical position and text",
+      "scale": "ProjectOrder: ordinal P1, P2, P3, P4, P5, P6; quantitative baseline not applicable",
+      "reason": "Maintains project identity and input order across both panels."
+    },
+    {
+      "field": "start",
+      "component": "Construction-strip left endpoint",
+      "channel": "Horizontal position",
+      "scale": "CalendarYear: linear [2020, 2026]; axis origin 2020; each interval begins at its supplied start",
+      "reason": "Places each construction start on a common calendar."
+    },
+    {
+      "field": "end",
+      "component": "Construction-strip right endpoint",
+      "channel": "Horizontal position",
+      "scale": "CalendarYear: linear [2020, 2026]; axis origin 2020; interval extent measured from its supplied start",
+      "reason": "Preserves exact endpoints and elapsed spans without adding an inclusive year."
+    },
+    {
+      "field": "values",
+      "component": "MW comparison bars and value labels",
+      "channel": "Horizontal length and exact numeric annotation",
+      "scale": "ProjectMW: linear [0, 150] MW; baseline 0 MW; annotations show unchanged input values",
+      "reason": "Compares MW values without conflating magnitude with construction duration."
+    }
+  ],
+  "data_bindings": [
+    {"label": "P1", "value": 45},
+    {"label": "P2", "value": 120},
+    {"label": "P3", "value": 80},
+    {"label": "P4", "value": 150},
+    {"label": "P5", "value": 65},
+    {"label": "P6", "value": 100}
+  ],
+  "topology": [],
+  "intervals": [
+    {"label": "P1", "start": 2020, "end": 2022},
+    {"label": "P2", "start": 2021, "end": 2024},
+    {"label": "P3", "start": 2022, "end": 2023},
+    {"label": "P4", "start": 2020, "end": 2025},
+    {"label": "P5", "start": 2023, "end": 2025},
+    {"label": "P6", "start": 2022, "end": 2026}
+  ],
+  "design_summary": "Use a spacious construction timetable: teal interval strips show when projects are under construction, while slate MW bars in a separate aligned column compare their supplied values. Exact endpoint and MW labels support precise reading. Identical turbine motifs connect the presentation to wind projects without encoding additional quantities.",
+  "necessary_reconstruction": "Create a fresh layout directly from the supplied interval data. Establish separate calendar and MW scales, align both panels by project, and retain the synthetic-data attribution.",
+  "rejection_reason": "",
+  "image_prompt": "Create a clean landscape visualization titled “风电项目建设区间”. Use a white background, charcoal typography, subtle annual gridlines, teal construction strips, and slate MW bars. Arrange six rows in this exact order: P1, P2, P3, P4, P5, P6. The main panel is a construction timetable using CalendarYear, a linear horizontal scale from 2020 to 2026 with axis origin 2020 and annual ticks. Draw constant-height strips with distinct start and end markers and exact endpoint labels: P1 2020–2022; P2 2021–2024; P3 2022–2023; P4 2020–2025; P5 2023–2025; P6 2022–2026. Strip extents run precisely between the supplied coordinates, without adding an inclusive year. Add a separate right-hand panel headed “项目数值（MW）”, aligned to the same rows. Use ProjectMW, a linear bar-length scale from 0 to 150 MW with a shared visible baseline at 0 MW and ticks at 0, 50, 100, 150. Display exact labels: P1 45 MW; P2 120 MW; P3 80 MW; P4 150 MW; P5 65 MW; P6 100 MW. Keep label space beyond the longest bar. Place small identical turbine motifs near the panel header as nonquantitative decoration. Include the footer “Synthetic experimental fixtures supplied by the user”. Maintain generous spacing, readable Chinese text, and clear separation of the calendar and MW scales."
+}

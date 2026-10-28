@@ -1,0 +1,65 @@
+{
+  "title": "The change bench",
+  "subtitle": "Regional net changes on one shared ruler · million barrels",
+  "carrier": "Magnetic workbench ruler",
+  "family": "Single-axis ordered point plot",
+  "description": "Identical magnetic markers locate each region’s signed change on a continuous ruler. A prominent zero notch separates decreases from increases; staggered annotation tags identify every marker.",
+  "background": "#F3EFE6",
+  "art_svg": "<g font-family='sans-serif'><rect x='96' y='176' width='10' height='10' rx='2' fill='#B87250'/><text x='122' y='187' font-size='16' fill='#566760'>ENERGY / REGIONAL BALANCE</text><text x='1470' y='187' text-anchor='end' font-size='16' fill='#566760'>MAGNETIC COMPARISON BENCH</text><rect x='112' y='249' width='1388' height='603' rx='30' fill='#DCD7CB'/><rect x='96' y='226' width='1400' height='608' rx='28' fill='#E7E6DC' stroke='#B7C0B5' stroke-width='2'/><rect x='144' y='263' width='1304' height='465' rx='16' fill='#FBF9F2' stroke='#CFD5C9'/><path d='M122 809 H1470 V837 Q1470 856 1450 856 H142 Q122 856 122 837 Z' fill='#C7CEC0'/><path d='M145 832 H1446' fill='none' stroke='#A4B2A4' stroke-width='2'/><g fill='#BCC7B9' stroke='#879B8D' stroke-width='1.5'><circle cx='121' cy='253' r='7'/><circle cx='1471' cy='253' r='7'/><circle cx='121' cy='794' r='7'/><circle cx='1471' cy='794' r='7'/></g><path d='M117 253 H125 M1467 253 H1475 M117 794 H125 M1467 794 H1475' stroke='#6E8578' stroke-width='1.5'/><text x='300' y='772' text-anchor='middle' font-size='18' fill='#53685D'>DECREASE</text><text x='1300' y='772' text-anchor='middle' font-size='18' fill='#53685D'>INCREASE</text><path d='M169 768 V785 Q169 801 185 801 Q201 801 201 785 V768' fill='none' stroke='#B87250' stroke-width='10'/><path d='M169 766 V774 M201 766 V774' fill='none' stroke='#314F43' stroke-width='10'/><text x='220' y='798' font-size='14' fill='#5F7066'>MAGNETIC DATUM</text><rect x='1215' y='786' width='211' height='28' rx='5' fill='#EDF0E6' stroke='#AEBBAA'/><circle cx='1228' cy='800' r='2' fill='#738C79'/><circle cx='1413' cy='800' r='2' fill='#738C79'/><text x='1320' y='805' text-anchor='middle' font-size='13' fill='#4C6555'>REGIONAL OBSERVATORY</text><text x='98' y='906' font-size='20' fill='#314F43'>Read left to right. Compare each marker with zero and with its neighbors.</text><text x='98' y='941' font-size='15' fill='#798178'>Synthetic development data</text></g>",
+  "layers": [
+    {
+      "id": "shared_ruler",
+      "selector": "all",
+      "x": "800",
+      "y": "620",
+      "template_svg": "<g font-family='sans-serif'><rect x='-560' y='-30' width='1120' height='91' rx='9' fill='#D7DFD4' stroke='#9AAE9D' stroke-width='1.5'/><rect x='-551' y='-22' width='1102' height='72' rx='5' fill='#E8EDE2'/><line x1='-535' y1='0' x2='535' y2='0' stroke='#8FA392' stroke-width='1.5'/><path d='M-500 25 V43 M-400 32 V43 M-300 32 V43 M-200 32 V43 M-100 32 V43 M100 32 V43 M200 32 V43 M300 32 V43 M400 32 V43 M500 25 V43' fill='none' stroke='#809584' stroke-width='1.5'/><path d='M-9 -43 H9 L0 -31 Z' fill='#B87250'/><line x1='0' y1='-30' x2='0' y2='77' stroke='#B87250' stroke-width='3'/><text x='0' y='106' text-anchor='middle' font-size='27' font-weight='700' fill='#314F43'>0</text><text x='0' y='133' text-anchor='middle' font-size='17' fill='#53685D'>No net change</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "signed_spans",
+      "selector": "all",
+      "x": "800",
+      "y": "620",
+      "template_svg": "<g><rect id='change_span' x='0' y='-3' width='0' height='6' fill='#314F43'/></g>",
+      "bindings": [
+        {
+          "field": "change",
+          "second_field": "",
+          "unit": "million barrels",
+          "element_id": "change_span",
+          "channel": "signed_width",
+          "domain_mode": "auto",
+          "domain_min": 0,
+          "domain_max": 1,
+          "extent": 500,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "magnetic_markers",
+      "selector": "all",
+      "x": "800+500*change/max(abs(min_change),abs(max_change),0.000001)",
+      "y": "620",
+      "template_svg": "<g><line x1='0' y1='-320' x2='0' y2='-15' stroke='#ACBBAE' stroke-width='1.5'/><circle cx='0' cy='0' r='15' fill='#FBF9F2' stroke='#AABBAA' stroke-width='1.5'/><circle cx='0' cy='0' r='10' fill='#314F43'/><circle cx='0' cy='0' r='3' fill='#E8EDE2'/></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "region_tags",
+      "selector": "all",
+      "x": "800+500*change/max(abs(min_change),abs(max_change),0.000001)",
+      "y": "300+230*i/max(1,n-1)",
+      "template_svg": "<g font-family='sans-serif'><rect x='-78' y='-22' width='156' height='54' rx='7' fill='#FBF9F2' stroke='#D4DCCF'/><text x='0' y='0' text-anchor='middle' font-size='20' font-weight='700' fill='#314F43'>{{id}}</text><text x='0' y='24' text-anchor='middle' font-size='18' fill='#53685D'>{{change}}</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "Marker position and bound signed spans use the same symmetric scale, centered on zero and normalized by the largest absolute change.",
+    "All markers share one horizontal axis. Annotation height follows record order and carries no quantitative meaning.",
+    "Coincident markers retain separate vertically staggered labels; dense record sets may require additional annotation space."
+  ]
+}

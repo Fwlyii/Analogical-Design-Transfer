@@ -1,0 +1,96 @@
+{
+  "decision": "transfer",
+  "target_relation": "interval",
+  "vehicle": "Wind-turbine construction badges with radial year tabs",
+  "visual_parts": [
+    "Title: 风电项目建设区间",
+    "Legend-first presentation followed by six independent radial badges in input order",
+    "A newly drawn three-blade turbine inside each circular badge",
+    "Repeated construction tabs surrounding each turbine",
+    "Constant-size project labels, capacity labels in MW, and exact start–end labels",
+    "Synthetic-data notice and source attribution"
+  ],
+  "retained_relationships": [
+    "Separate glyphs represent separate records.",
+    "Shape and hue distinguish categories.",
+    "Repeated radial motifs encode a count.",
+    "Overall glyph size encodes magnitude.",
+    "Legends explain the channels before the glyph gallery."
+  ],
+  "released_elements": [
+    "Flower imagery and original petal outlines",
+    "Film-specific fields and explanatory text",
+    "Original pastel palette, typography, and exact composition"
+  ],
+  "conflicts": [
+    "The retained glyph organization supplies no shared time axis, so interval overlap and endpoint alignment require reading labels.",
+    "Start and end years become categorical shape and hue codes; their temporal distances are not visually proportional.",
+    "Repeated tabs encode end minus start, while exact labels preserve both endpoints. Tab count represents elapsed years, not turbine quantity.",
+    "Capacity controls badge area independently of construction duration."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Badge captions and gallery cells",
+      "channel": "Text identity and input-order placement",
+      "scale": "ProjectIdentity: nominal; no quantitative baseline",
+      "reason": "Keep P1 through P6 identifiable and preserve input order."
+    },
+    {
+      "field": "start",
+      "component": "Construction-tab silhouette",
+      "channel": "Discrete shape",
+      "scale": "StartYearShape: 2020=rectangular, 2021=beveled, 2022=trapezoidal, 2023=pointed; calendar reference baseline 2020; shapes have no metric distance",
+      "reason": "Retain the source's categorical shape channel while recording exact start years."
+    },
+    {
+      "field": "end",
+      "component": "Badge interior and construction-tab fill",
+      "channel": "Discrete hue",
+      "scale": "EndYearHue: 2022=navy, 2023=burnt orange, 2024=emerald, 2025=plum, 2026=ochre; calendar reference baseline 2020; hues have no metric distance",
+      "reason": "Retain categorical color encoding with a different palette."
+    },
+    {
+      "field": "end - start",
+      "component": "Radial construction tabs",
+      "channel": "Repetition count",
+      "scale": "ElapsedYearCount: one tab per year of end minus start; baseline 0 years=0 tabs",
+      "reason": "Transfer repeated-motif encoding to interval length without counting endpoints inclusively."
+    },
+    {
+      "field": "values",
+      "component": "Circular badge envelope",
+      "channel": "Enclosed area",
+      "scale": "CapacityArea: area proportional to MW; baseline 0 MW=0 area; diameter=120×sqrt(value/150) display units",
+      "reason": "Encode capacity independently of tab count; use the circular envelope, not total colored ink, for size comparison."
+    },
+    {
+      "field": "start, end, values",
+      "component": "Exact numeric captions",
+      "channel": "Text",
+      "scale": "ExactValueText: identity formatting; calendar reference 2020 for dates and baseline 0 MW for capacity; text size remains constant",
+      "reason": "Make every supplied endpoint and capacity directly readable."
+    }
+  ],
+  "data_bindings": [
+    {"label": "P1", "value": 45},
+    {"label": "P2", "value": 120},
+    {"label": "P3", "value": 80},
+    {"label": "P4", "value": 150},
+    {"label": "P5", "value": 65},
+    {"label": "P6", "value": 100}
+  ],
+  "topology": [],
+  "intervals": [
+    {"label": "P1", "start": 2020, "end": 2022},
+    {"label": "P2", "start": 2021, "end": 2024},
+    {"label": "P3", "start": 2022, "end": 2023},
+    {"label": "P4", "start": 2020, "end": 2025},
+    {"label": "P5", "start": 2023, "end": 2025},
+    {"label": "P6", "start": 2022, "end": 2026}
+  ],
+  "design_summary": "Retain the source's legend-led multivariate glyph gallery and replace flowers with wind-turbine construction badges. Exact captions preserve intervals; categorical dates and radial duration counts retain the baseline organization with the stated comparison limitations.",
+  "necessary_reconstruction": "",
+  "rejection_reason": "",
+  "image_prompt": "Create an editorial infographic titled 风电项目建设区间, marked 合成实验数据. Preserve a legend-first organization followed by independent radial glyphs, using a fresh three-column, two-row gallery in P1–P6 order. Use newly drawn wind-turbine construction badges, crisp sans-serif typography, an ivory background, and navy, burnt orange, emerald, plum, and ochre accents. Each badge contains a fixed three-blade turbine and surrounding construction tabs. Tab silhouette encodes start year: 2020 rectangular, 2021 beveled, 2022 trapezoidal, 2023 pointed. Badge and tab hue encodes end year: 2022 navy, 2023 burnt orange, 2024 emerald, 2025 plum, 2026 ochre. Tab count equals end minus start, with zero years corresponding to zero tabs. Circular envelope area is proportional to capacity, with a zero-MW baseline and diameter 120×sqrt(MW/150) display units. Keep captions equally sized. Render these exact records: P1 — 45 MW — 2020–2022 — 2 tabs; P2 — 120 MW — 2021–2024 — 3 tabs; P3 — 80 MW — 2022–2023 — 1 tab; P4 — 150 MW — 2020–2025 — 5 tabs; P5 — 65 MW — 2023–2025 — 2 tabs; P6 — 100 MW — 2022–2026 — 4 tabs. Explain the four visual channels in compact legends. Include the note: 年份由类别编码表示；区间重叠请参照起止年份。 Preserve attribution in a readable footer: Encoding reference: Film Flowers — Shirley Wu — https://sxywu.com/filmflowers/. Create fresh turbine and construction motifs without copying the reference's flower marks, display text, palette, typography, or exact composition."
+}

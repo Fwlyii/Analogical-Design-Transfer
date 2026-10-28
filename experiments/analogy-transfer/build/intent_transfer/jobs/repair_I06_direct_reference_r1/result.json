@@ -1,0 +1,55 @@
+{
+  "target_id": "energy_flow",
+  "title": "Energy Through the Network",
+  "decision": "reconstruct",
+  "task_summary": "Show the four directed connections through Hub, with energy represented by proportional link widths.",
+  "vehicle_name": "pipeline valve",
+  "analogy_summary": "Borrow only the broad sense of movement and convergence associated with Wind Map. Preserve the discrete network and zero-based width encoding. Newly drawn valves align their pipe openings with node centers; narrower, muted links reduce crowding. Exact label offsets and separated arrival tips remain outside the available controls.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [
+    "A continuous field would misrepresent the supplied discrete connections.",
+    "Valve imagery is metaphorical; the records do not establish physical pipelines.",
+    "The contract exposes neither perpendicular value-label offsets nor independent arrowhead sizing and arrival-tip placement. Narrower links mitigate crowding, but the two requested clearance repairs cannot be guaranteed."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect x=\"3\" y=\"42\" width=\"27\" height=\"16\" rx=\"2\" fill=\"#E4EBF3\" stroke=\"#33465C\" stroke-width=\"2\"/><rect x=\"70\" y=\"42\" width=\"27\" height=\"16\" rx=\"2\" fill=\"#E4EBF3\" stroke=\"#33465C\" stroke-width=\"2\"/><rect x=\"18\" y=\"35\" width=\"8\" height=\"30\" rx=\"2\" fill=\"#8299B1\" stroke=\"#33465C\" stroke-width=\"2\"/><rect x=\"74\" y=\"35\" width=\"8\" height=\"30\" rx=\"2\" fill=\"#8299B1\" stroke=\"#33465C\" stroke-width=\"2\"/><circle cx=\"22\" cy=\"40\" r=\"1.5\" fill=\"#33465C\"/><circle cx=\"22\" cy=\"60\" r=\"1.5\" fill=\"#33465C\"/><circle cx=\"78\" cy=\"40\" r=\"1.5\" fill=\"#33465C\"/><circle cx=\"78\" cy=\"60\" r=\"1.5\" fill=\"#33465C\"/><rect x=\"47\" y=\"22\" width=\"6\" height=\"14\" fill=\"#33465C\"/><path d=\"M36 34 H64 L72 42 V58 L64 66 H36 L28 58 V42 Z\" fill=\"#E4EBF3\" stroke=\"#33465C\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"39\" y=\"29\" width=\"22\" height=\"8\" rx=\"2\" fill=\"#8299B1\" stroke=\"#33465C\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"50\" r=\"10\" fill=\"#8299B1\" stroke=\"#33465C\" stroke-width=\"2\"/><line x1=\"44\" y1=\"50\" x2=\"56\" y2=\"50\" stroke=\"#33465C\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"13\" r=\"10\" fill=\"none\" stroke=\"#B55D45\" stroke-width=\"3\"/><line x1=\"40\" y1=\"13\" x2=\"60\" y2=\"13\" stroke=\"#B55D45\" stroke-width=\"2\"/><line x1=\"50\" y1=\"3\" x2=\"50\" y2=\"23\" stroke=\"#B55D45\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"13\" r=\"3\" fill=\"#B55D45\"/></g>",
+  "layout": {
+    "kind": "flow",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "source",
+    "target_field": "target"
+  },
+  "bindings": [
+    {
+      "field": "energy",
+      "unit": "GWh",
+      "component_id": "edge",
+      "channel": "stroke_width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 50,
+      "range_min": 0,
+      "range_max": 6
+    }
+  ],
+  "palette": [
+    "#8299B1",
+    "#33465C",
+    "#E4EBF3",
+    "#B55D45"
+  ],
+  "annotations": [
+    "Arrows follow source → target.",
+    "Link width represents energy (GWh), proportional from zero.",
+    "Valve symbols mark nodes; their size encodes no quantity.",
+    "Synthetic data; discrete directed connections.",
+    "Diagonal label clearance and Hub tip separation remain renderer-limited."
+  ]
+}

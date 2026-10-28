@@ -1,0 +1,211 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>绘制器修正：同方案重放</title><style>body{font:16px/1.6 system-ui;background:#f4f3ee;color:#243746;max-width:1300px;margin:30px auto}article{background:white;padding:20px;margin:20px 0}img{max-width:100%}pre{white-space:pre-wrap}</style><h1>固定模型方案的程序修正验证</h1><p>没有重新生成设计，没有新增模型调用。以下只检验绘制器与检查器修正；不能作为创意方法改善的证据。</p><pre>{
+  &quot;time&quot;: &quot;2026-10-28T01:27:39+08:00&quot;,
+  &quot;model_calls&quot;: 0,
+  &quot;designs_replayed&quot;: 61,
+  &quot;old_rendered&quot;: 26,
+  &quot;revised_rendered&quot;: 59,
+  &quot;old_execution_pass&quot;: 21,
+  &quot;revised_contract_pass&quot;: 47,
+  &quot;revised_geometry_pass&quot;: 54,
+  &quot;rescued_letter_spacing_failures&quot;: 29,
+  &quot;selection_changes&quot;: [
+    {
+      &quot;unit&quot;: &quot;P02_A_data_r1&quot;,
+      &quot;old_selected&quot;: &quot;P02_A_data_r1_d21&quot;,
+      &quot;new_selected&quot;: &quot;P02_A_data_r1_d22&quot;,
+      &quot;old_verdict&quot;: &quot;revise&quot;,
+      &quot;new_verdict&quot;: &quot;keep&quot;,
+      &quot;scope&quot;: &quot;Selection-only diagnostic using unchanged saved reviews; no fresh quality evaluation&quot;
+    },
+    {
+      &quot;unit&quot;: &quot;P03_A_direct_r1&quot;,
+      &quot;old_selected&quot;: &quot;P03_A_direct_r1_d21&quot;,
+      &quot;new_selected&quot;: &quot;P03_A_direct_r1_d22&quot;,
+      &quot;old_verdict&quot;: &quot;revise&quot;,
+      &quot;new_verdict&quot;: &quot;keep&quot;,
+      &quot;scope&quot;: &quot;Selection-only diagnostic using unchanged saved reviews; no fresh quality evaluation&quot;
+    }
+  ],
+  &quot;scope&quot;: &quot;Post-hoc engineering replay, not method improvement evidence. Frozen model JSON and original outputs are preserved; old visual scores do not rate newly rendered images.&quot;
+}</pre>
+<article><h2>P01_A_adaptive_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_A_adaptive_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_A_adaptive_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_A_adaptive_r1_d12/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_A_adaptive_r1_d21</h2><p>原成图：False；修正后成图：True；新几何检查：False</p>
+<img loading="lazy" src="candidates/P01_A_adaptive_r1_d21/geometry/scene.png">
+<pre>[&quot;Unit mismatch: id&quot;, &quot;Unit mismatch: id&quot;, &quot;Unit mismatch: id&quot;, &quot;Unit mismatch: id&quot;]</pre></article>
+<article><h2>P01_A_adaptive_r1_d22</h2><p>原成图：False；修正后成图：True；新几何检查：False</p>
+<img loading="lazy" src="candidates/P01_A_adaptive_r1_d22/geometry/scene.png">
+<pre>[&quot;Unit mismatch: id&quot;, &quot;Unit mismatch: id&quot;, &quot;Unit mismatch: id&quot;, &quot;Unit mismatch: id&quot;, &quot;Unit mismatch: id&quot;, &quot;Unit mismatch: id&quot;, &quot;Unit mismatch: id&quot;, &quot;Unit mismatch: id&quot;]</pre></article>
+<article><h2>P01_A_data_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_A_data_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_A_data_r1_d12</h2><p>原成图：False；修正后成图：False；新几何检查：False</p>
+<pre>[&quot;Domain clips stock&quot;, &quot;Domain clips stock&quot;, &quot;ValueError: Magnitude channel requires nonnegative values and zero baseline&quot;]</pre></article>
+<article><h2>P01_A_data_r1_d21</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_A_data_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_A_data_r1_d22</h2><p>原成图：True；修正后成图：True；新几何检查：False</p>
+<img loading="lazy" src="candidates/P01_A_data_r1_d22/geometry/scene.png">
+<pre>[&quot;Data layer painted bounds outside canvas: data_layer_0_record_0&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_1&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_2&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_3&quot;]</pre></article>
+<article><h2>P01_A_direct_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_A_direct_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_A_direct_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_A_direct_r1_d12/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_A_direct_r1_d21</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_A_direct_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_A_direct_r1_d22</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_A_direct_r1_d22/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_A_fixed_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_A_fixed_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_A_fixed_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_A_fixed_r1_d12/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_A_fixed_r1_d21</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_A_fixed_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_A_fixed_r1_d22</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_A_fixed_r1_d22/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_B_feedback_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_B_feedback_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_B_feedback_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_B_feedback_r1_d12/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_B_feedback_r1_d21</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_B_feedback_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_B_feedback_r1_d22</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_B_feedback_r1_d22/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_B_fixed_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_B_fixed_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P01_B_fixed_r1_d12</h2><p>原成图：False；修正后成图：False；新几何检查：False</p>
+<pre>[&quot;Domain clips stock&quot;, &quot;Domain clips stock&quot;, &quot;ValueError: Magnitude channel requires nonnegative values and zero baseline&quot;]</pre></article>
+<article><h2>P01_B_fixed_r1_d21</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P01_B_fixed_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_adaptive_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_adaptive_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_adaptive_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_adaptive_r1_d12/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_adaptive_r1_d21</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_adaptive_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_adaptive_r1_d22</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_adaptive_r1_d22/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_data_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_data_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_data_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_data_r1_d12/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_data_r1_d21</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_data_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_data_r1_d22</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_data_r1_d22/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_direct_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_direct_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_direct_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_direct_r1_d12/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_direct_r1_d21</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_direct_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_direct_r1_d22</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_direct_r1_d22/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_fixed_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_fixed_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_fixed_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_fixed_r1_d12/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_fixed_r1_d21</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_fixed_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_A_fixed_r1_d22</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_A_fixed_r1_d22/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_B_feedback_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_B_feedback_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_B_feedback_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_B_feedback_r1_d12/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_B_fixed_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_B_fixed_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_B_fixed_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_B_fixed_r1_d12/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_B_fixed_r1_d21</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_B_fixed_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P02_B_fixed_r1_d22</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P02_B_fixed_r1_d22/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_A_adaptive_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_A_adaptive_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_A_adaptive_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_A_adaptive_r1_d12/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_A_adaptive_r1_d21</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_A_adaptive_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_A_adaptive_r1_d22</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_A_adaptive_r1_d22/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_A_direct_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_A_direct_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_A_direct_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_A_direct_r1_d12/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_A_direct_r1_d21</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_A_direct_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_A_direct_r1_d22</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_A_direct_r1_d22/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_A_fixed_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_A_fixed_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_A_fixed_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：False</p>
+<img loading="lazy" src="candidates/P03_A_fixed_r1_d12/geometry/scene.png">
+<pre>[&quot;Data layer painted bounds outside canvas: data_layer_0_record_0&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_1&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_2&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_3&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_4&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_5&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_6&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_7&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_8&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_9&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_10&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_11&quot;]</pre></article>
+<article><h2>P03_A_fixed_r1_d21</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_A_fixed_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_A_fixed_r1_d22</h2><p>原成图：True；修正后成图：True；新几何检查：False</p>
+<img loading="lazy" src="candidates/P03_A_fixed_r1_d22/geometry/scene.png">
+<pre>[&quot;Data layer painted bounds outside canvas: data_layer_0_record_0&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_1&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_2&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_3&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_4&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_5&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_6&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_7&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_8&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_9&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_10&quot;, &quot;Data layer painted bounds outside canvas: data_layer_0_record_11&quot;]</pre></article>
+<article><h2>P03_B_feedback_r1_d11</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_B_feedback_r1_d11/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_B_feedback_r1_d12</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_B_feedback_r1_d12/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_B_feedback_r1_d21</h2><p>原成图：False；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_B_feedback_r1_d21/geometry/scene.png">
+<pre>[]</pre></article>
+<article><h2>P03_B_feedback_r1_d22</h2><p>原成图：True；修正后成图：True；新几何检查：True</p>
+<img loading="lazy" src="candidates/P03_B_feedback_r1_d22/geometry/scene.png">
+<pre>[]</pre></article></html>

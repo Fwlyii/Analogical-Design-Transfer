@@ -1,0 +1,65 @@
+{
+  "decision": "transfer",
+  "target_relation": "stock",
+  "vehicle": "Six equal-capacity oil storage tanks shown as flat cutaway gauges.",
+  "visual_parts": [
+    "Title: 区域战略石油储备",
+    "Six identical straight-sided tank interiors, ordered A–F",
+    "Amber oil fills rising from a shared zero baseline",
+    "Exact stock labels with unit million barrels",
+    "Shared capacity boundary labelled capacity: 100 million barrels",
+    "Synthetic-fixture note and conceptual-reference attribution"
+  ],
+  "retained_relationships": [
+    "Nonnegative accumulated stock is expressed through increasing visual extent.",
+    "Identical tank widths make fill height and filled area proportional to stock.",
+    "All six stocks share the same zero baseline and capacity."
+  ],
+  "released_elements": [
+    "Tree silhouette, foliage and trunk",
+    "Branching structure and any implied hierarchy",
+    "Uncalibrated variation in overall glyph size"
+  ],
+  "conflicts": [
+    "Branching could suggest relationships absent from the target; the tanks remain unconnected.",
+    "Perspective or curved interiors could distort fill comparisons; use flat, constant-width interiors."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "Oil fills and exact value annotations",
+      "channel": "Vertical fill height with numeric text",
+      "scale": "StockHeight: linear domain [0, 100] million barrels, baseline 0; StockText: identity formatting in million barrels, reference baseline 0.",
+      "reason": "Shows accumulated stock proportionally while retaining every exact value."
+    },
+    {
+      "field": "capacity",
+      "component": "Identical tank interiors and shared upper boundary",
+      "channel": "Vertical extent and boundary position",
+      "scale": "StockHeight: linear domain [0, 100] million barrels, baseline 0; capacity 100 defines full interior height.",
+      "reason": "Provides one common capacity reference for all regions."
+    },
+    {
+      "field": "labels",
+      "component": "Region labels beneath tanks",
+      "channel": "Horizontal categorical position and text",
+      "scale": "RegionOrder: categorical sequence A, B, C, D, E, F with equal spacing; quantitative baseline not applicable.",
+      "reason": "Preserves input order without implying flow or hierarchy."
+    }
+  ],
+  "data_bindings": [
+    {"label": "A", "value": 22},
+    {"label": "B", "value": 36},
+    {"label": "C", "value": 41},
+    {"label": "D", "value": 58},
+    {"label": "E", "value": 64},
+    {"label": "F", "value": 79},
+    {"label": "capacity", "value": 100}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Transfer the reference’s stock-to-size relationship into oil fill heights. Equal tank dimensions and a shared 0–100 million barrels scale support direct comparison across A–F.",
+  "necessary_reconstruction": "",
+  "rejection_reason": "",
+  "image_prompt": "Design a clean infographic titled “区域战略石油储备”. Compose six identical oil-storage tank cutaway gauges horizontally, labelled A, B, C, D, E, F in that order. Use flat orthographic geometry with straight-sided, constant-width interiors. All interiors share a zero baseline and the same full height. Apply the named StockHeight linear scale: 0 million barrels at the bottom and 100 million barrels at the top. Amber fills must occupy exactly 22%, 36%, 41%, 58%, 64%, and 79% of the respective tank interiors. Display exact stock annotations 22, 36, 41, 58, 64, 79 and the shared unit “million barrels”. Label the shared upper boundary “capacity: 100 million barrels”. Use restrained charcoal outlines, a warm white background and generous spacing. Keep color constant across tanks. Avoid perspective, connecting lines and branching. Include “Synthetic experimental fixtures — not real observations” and attribution “Conceptual reference: user conceptual example, not an author artwork”. Create a fresh composition using the reference’s nonnegative-stock encoding principle."
+}

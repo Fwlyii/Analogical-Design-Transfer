@@ -1,0 +1,49 @@
+{
+  "title": "The year in demand",
+  "subtitle": "Monthly demand — synthetic development data · One shared display, two seasonal readings",
+  "carrier": "Annual demand museum",
+  "family": "Cartesian monthly stem profile with a cycle-return corridor",
+  "description": "A framed gallery display compares monthly demand on a shared zero baseline. Matched amber and blue highlights connect a central crest and a boundary-spanning trough to two interpretation plaques. A separate return corridor makes annual succession explicit.",
+  "background": "#F4F0E7",
+  "art_svg": "<g font-family=\"sans-serif\"><rect x=\"76\" y=\"160\" width=\"1424\" height=\"523\" rx=\"12\" fill=\"#E4DED2\"/><rect x=\"70\" y=\"153\" width=\"1424\" height=\"523\" rx=\"12\" fill=\"#EDE7DB\" stroke=\"#C9C0AF\" stroke-width=\"1.5\"/><rect x=\"83\" y=\"166\" width=\"1398\" height=\"497\" rx=\"6\" fill=\"#FFFCF6\" stroke=\"#D8D0C2\"/><path d=\"M102 180 H1462\" fill=\"none\" stroke=\"#E5DED2\"/><text x=\"125\" y=\"201\" font-size=\"12\" fill=\"#78756B\">ANNUAL COLLECTION</text><text x=\"1445\" y=\"201\" text-anchor=\"end\" font-size=\"12\" fill=\"#78756B\">SHARED DISPLAY</text><text x=\"125\" y=\"227\" font-size=\"17\" font-weight=\"600\" fill=\"#263F43\">Demand (GWh)</text><text x=\"1445\" y=\"227\" text-anchor=\"end\" font-size=\"13\" fill=\"#78756B\">Height compares demand · labels give exact values</text><rect x=\"125\" y=\"240\" width=\"220\" height=\"385\" fill=\"#397A8E\" fill-opacity=\"0.10\" stroke=\"#397A8E\" stroke-opacity=\"0.35\"/><rect x=\"1335\" y=\"240\" width=\"110\" height=\"385\" fill=\"#397A8E\" fill-opacity=\"0.10\" stroke=\"#397A8E\" stroke-opacity=\"0.35\"/><rect x=\"675\" y=\"240\" width=\"330\" height=\"385\" fill=\"#B57B31\" fill-opacity=\"0.10\" stroke=\"#B57B31\" stroke-opacity=\"0.35\"/><path d=\"M125 663 V672 H345 V663 M1335 663 V672 H1445 V663\" fill=\"none\" stroke=\"#397A8E\" stroke-width=\"2\"/><path d=\"M675 663 V672 H1005 V663\" fill=\"none\" stroke=\"#B57B31\" stroke-width=\"2\"/><path d=\"M125 672 H105 V795 H420 V821 M1445 672 H1480 V795 H1158 M1142 795 H420\" fill=\"none\" stroke=\"#397A8E\" stroke-width=\"1.5\"/><path d=\"M840 672 V683 H1150 V738 M1150 758 V821\" fill=\"none\" stroke=\"#B57B31\" stroke-width=\"1.5\"/><circle cx=\"840\" cy=\"672\" r=\"3\" fill=\"#B57B31\"/><circle cx=\"125\" cy=\"672\" r=\"3\" fill=\"#397A8E\"/><circle cx=\"1445\" cy=\"672\" r=\"3\" fill=\"#397A8E\"/><text x=\"125\" y=\"708\" font-size=\"12\" fill=\"#78756B\">ZERO BASELINE ABOVE</text><path d=\"M1390 684 V724 Q1390 748 1366 748 H204 Q180 748 180 724 V688\" fill=\"none\" stroke=\"#E5DED2\" stroke-width=\"12\"/><path d=\"M1390 684 V724 Q1390 748 1366 748 H204 Q180 748 180 724 V688\" fill=\"none\" stroke=\"#737C76\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><circle cx=\"1390\" cy=\"684\" r=\"3\" fill=\"#737C76\"/><polygon points=\"180,681 174,693 186,693\" fill=\"#737C76\"/><text x=\"760\" y=\"705\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"600\" fill=\"#465853\">Annual order continues</text><text x=\"760\" y=\"728\" text-anchor=\"middle\" font-size=\"14\" fill=\"#69736B\">Closing month → next-year opening month · no future value plotted</text><rect x=\"130\" y=\"827\" width=\"590\" height=\"122\" rx=\"6\" fill=\"#E1DBCE\"/><rect x=\"860\" y=\"827\" width=\"590\" height=\"122\" rx=\"6\" fill=\"#E1DBCE\"/><rect x=\"125\" y=\"821\" width=\"590\" height=\"122\" rx=\"6\" fill=\"#FFFCF6\" stroke=\"#CFC7B7\"/><rect x=\"855\" y=\"821\" width=\"590\" height=\"122\" rx=\"6\" fill=\"#FFFCF6\" stroke=\"#CFC7B7\"/><rect x=\"145\" y=\"843\" width=\"5\" height=\"75\" rx=\"2\" fill=\"#397A8E\"/><rect x=\"875\" y=\"843\" width=\"5\" height=\"75\" rx=\"2\" fill=\"#B57B31\"/><circle cx=\"420\" cy=\"821\" r=\"3\" fill=\"#397A8E\"/><circle cx=\"1150\" cy=\"821\" r=\"3\" fill=\"#B57B31\"/><text x=\"167\" y=\"856\" font-size=\"23\" font-weight=\"600\" fill=\"#285B6A\">Rollover trough</text><text x=\"167\" y=\"885\" font-size=\"17\" fill=\"#455653\">The closing and opening months read together.</text><text x=\"167\" y=\"910\" font-size=\"17\" fill=\"#68736A\">A low-demand interval spanning the year boundary.</text><text x=\"897\" y=\"856\" font-size=\"23\" font-weight=\"600\" fill=\"#976326\">Demand crest</text><text x=\"897\" y=\"885\" font-size=\"17\" fill=\"#455653\">The middle of the year forms a sustained crest.</text><text x=\"897\" y=\"910\" font-size=\"17\" fill=\"#68736A\">Its rise and easing share one common baseline.</text></g>",
+  "layers": [
+    {
+      "id": "monthly_demand_stems",
+      "selector": "all",
+      "x": "180+(order-1)*110",
+      "y": "625",
+      "template_svg": "<g font-family=\"sans-serif\"><line x1=\"-55\" y1=\"0\" x2=\"55\" y2=\"0\" stroke=\"#79847D\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#79847D\" stroke-width=\"1.5\"/><rect id=\"demand_stem\" x=\"-5\" y=\"-350\" width=\"10\" height=\"350\" rx=\"3\" fill=\"#304F51\"/><text x=\"0\" y=\"31\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"600\" fill=\"#304744\">{{id}}</text></g>",
+      "bindings": [
+        {
+          "field": "demand",
+          "second_field": "",
+          "unit": "GWh",
+          "element_id": "demand_stem",
+          "channel": "fill_height",
+          "domain_mode": "auto",
+          "domain_min": 0,
+          "domain_max": 1,
+          "extent": 350,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "monthly_tips_and_values",
+      "selector": "all",
+      "x": "180+(order-1)*110",
+      "y": "625-350*demand/max(max_demand,1)",
+      "template_svg": "<g font-family=\"sans-serif\"><circle cx=\"0\" cy=\"0\" r=\"6\" fill=\"#FFFCF6\" stroke=\"#304F51\" stroke-width=\"2\"/><text x=\"0\" y=\"-15\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#263F43\">{{demand}}</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "Stem heights share an automatic zero-based demand scale. Calendar positions use order, so missing months leave gaps.",
+    "Amber and blue identify interpretation groups; their equal-opacity bands do not encode demand magnitude.",
+    "The highlighted windows match the supplied year. Cross-row rolling-window selection is unavailable in this schema; changed values require reselection of the bands and captions.",
+    "Independent stems replace connected segments because templates cannot access neighboring records. The return corridor explicitly preserves annual cyclic succession.",
+    "Plaques describe observed patterns without attributing causes."
+  ]
+}

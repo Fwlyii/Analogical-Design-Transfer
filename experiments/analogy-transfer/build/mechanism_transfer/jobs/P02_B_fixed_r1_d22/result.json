@@ -1,0 +1,75 @@
+{
+  "title": "Signed net change (million barrels)",
+  "subtitle": "One shared zero ring. Outward means gain; inward means decline.",
+  "carrier": "Open mechanical trim wheel",
+  "family": "Radial signed positions with companion diverging bars",
+  "description": "A mechanical wheel holds every category in one evidence field. Matching caption plates offer qualified gains-focused and declines-focused readings of its outer and inner regions.",
+  "background": "#F2EFE6",
+  "art_svg": "<g><rect x='355' y='175' width='885' height='760' rx='36' fill='#FAF8F2' stroke='#D9DDD4'/><text x='70' y='169' font-family='sans-serif' font-size='13' font-weight='700' fill='#576863'>MECHANICAL TRIM STUDY</text><text x='800' y='165' text-anchor='middle' font-family='sans-serif' font-size='13' fill='#576863'>Angle identifies category only</text><circle cx='800' cy='540' r='265' fill='none' stroke='#D4D8CF' stroke-width='8'/><path d='M 625 365 L 775 515 M 825 515 L 975 365 M 625 715 L 775 565 M 825 565 L 975 715' fill='none' stroke='#E1E4DC' stroke-width='12'/><path d='M 625 365 L 775 515 M 825 515 L 975 365 M 625 715 L 775 565 M 825 565 L 975 715' fill='none' stroke='#CFD5CA' stroke-width='1'/><circle cx='612' cy='353' r='8' fill='#FAF8F2' stroke='#AAB7AD' stroke-width='2'/><circle cx='988' cy='353' r='8' fill='#FAF8F2' stroke='#AAB7AD' stroke-width='2'/><circle cx='612' cy='727' r='8' fill='#FAF8F2' stroke='#AAB7AD' stroke-width='2'/><circle cx='988' cy='727' r='8' fill='#FAF8F2' stroke='#AAB7AD' stroke-width='2'/><path d='M 608 353 H 616 M 984 353 H 992 M 608 727 H 616 M 984 727 H 992' stroke='#AAB7AD' stroke-width='2'/><circle cx='800' cy='540' r='23' fill='#EEEFE7' stroke='#B7C2B6' stroke-width='2'/><circle cx='800' cy='540' r='5' fill='#6E8076'/><path d='M 1255 330 H 1110 L 1010 350 H 950' fill='none' stroke='#3B8279' stroke-width='2'/><circle cx='950' cy='350' r='10' fill='none' stroke='#3B8279' stroke-width='2'/><path d='M 315 700 H 440 L 620 600 L 685 580' fill='none' stroke='#B77245' stroke-width='2'/><circle cx='685' cy='580' r='10' fill='none' stroke='#B77245' stroke-width='2'/><rect x='1255' y='245' width='245' height='190' rx='16' fill='#EAF2EA' stroke='#B9CEC2'/><path d='M 1277 268 H 1322' stroke='#3B8279' stroke-width='4'/><text x='1277' y='298' font-family='sans-serif' font-size='15' font-weight='700' fill='#285F59'>GAINS-FOCUSED READING</text><text x='1277' y='326' font-family='sans-serif' font-size='14' fill='#334E45'><tspan x='1277' dy='0'>Observed: outward positions</tspan><tspan x='1277' dy='20'>represent net increases.</tspan><tspan x='1277' dy='29'>An account might foreground</tspan><tspan x='1277' dy='20'>this outer region.</tspan></text><rect x='70' y='645' width='245' height='190' rx='16' fill='#F5EBDD' stroke='#D9C5AD'/><path d='M 92 668 H 137' stroke='#B77245' stroke-width='4'/><text x='92' y='698' font-family='sans-serif' font-size='15' font-weight='700' fill='#8B542F'>DECLINES-FOCUSED READING</text><text x='92' y='726' font-family='sans-serif' font-size='14' fill='#66503B'><tspan x='92' dy='0'>Observed: inward positions</tspan><tspan x='92' dy='20'>represent net decreases.</tspan><tspan x='92' dy='29'>An account might foreground</tspan><tspan x='92' dy='20'>this inner region.</tspan></text><text x='800' y='793' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#7A887E'>OPEN MECHANICAL HOUSING</text><text x='70' y='949' font-family='sans-serif' font-size='14' fill='#66746C'>Synthetic development data. Interpretations describe selective emphasis; causes are unspecified.</text></g>",
+  "layers": [
+    {
+      "id": "shared_zero_ring",
+      "selector": "all",
+      "x": "800",
+      "y": "540",
+      "template_svg": "<g><circle cx='0' cy='0' r='150' fill='none' stroke='#344F47' stroke-width='3.5'/><path d='M 106 -106 L 126 -126 H 176' fill='none' stroke='#344F47' stroke-width='1.5'/><text x='181' y='-122' font-family='sans-serif' font-size='17' font-weight='700' fill='#344F47'>0</text><text x='181' y='-103' font-family='sans-serif' font-size='12' fill='#576B60'>million barrels</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "category_zero_anchors",
+      "selector": "all",
+      "x": "800+150*sin(2*pi*i/n)",
+      "y": "540-150*cos(2*pi*i/n)",
+      "template_svg": "<g><circle cx='0' cy='0' r='5' fill='#FAF8F2' stroke='#344F47' stroke-width='2'/></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "radial_midpoints",
+      "selector": "all",
+      "x": "800+(150+37.5*change/max(1,max(abs(min_change),abs(max_change))))*sin(2*pi*i/n)",
+      "y": "540-(150+37.5*change/max(1,max(abs(min_change),abs(max_change))))*cos(2*pi*i/n)",
+      "template_svg": "<g><circle cx='0' cy='0' r='3' fill='#344F47'/></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "radial_endpoints",
+      "selector": "all",
+      "x": "800+(150+75*change/max(1,max(abs(min_change),abs(max_change))))*sin(2*pi*i/n)",
+      "y": "540-(150+75*change/max(1,max(abs(min_change),abs(max_change))))*cos(2*pi*i/n)",
+      "template_svg": "<g><circle cx='0' cy='0' r='13' fill='#FAF8F2' stroke='#263F39' stroke-width='2.5'/><circle cx='0' cy='0' r='4' fill='#263F39'/></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "record_labels_and_signed_bars",
+      "selector": "all",
+      "x": "800+310*sin(2*pi*i/n)",
+      "y": "540-310*cos(2*pi*i/n)",
+      "template_svg": "<g><rect x='-105' y='-36' width='210' height='104' rx='13' fill='#FAF8F2' stroke='#C9D1C5'/><text x='0' y='-12' text-anchor='middle' font-family='sans-serif' font-size='20' font-weight='700' fill='#263F39'>{{id}}</text><text x='0' y='13' text-anchor='middle' font-family='sans-serif' font-size='14' fill='#465E51'>{{change}} million barrels</text><line x1='-72' y1='40' x2='72' y2='40' stroke='#D1D9CC' stroke-width='1.5'/><rect id='change_bar' x='0' y='35' width='0' height='10' rx='2' fill='#344F47'/><line x1='0' y1='27' x2='0' y2='53' stroke='#263F39' stroke-width='2'/><text x='-86' y='45' text-anchor='middle' font-family='sans-serif' font-size='18' fill='#B77245'>−</text><text x='86' y='45' text-anchor='middle' font-family='sans-serif' font-size='18' fill='#3B8279'>+</text><text x='0' y='64' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#576B60'>0</text></g>",
+      "bindings": [
+        {
+          "field": "change",
+          "second_field": "",
+          "unit": "million barrels",
+          "element_id": "change_bar",
+          "channel": "signed_width",
+          "domain_mode": "auto",
+          "domain_min": 0,
+          "domain_max": 1,
+          "extent": 70,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "Radial displacement uses a shared scale: radius = 150 + 75 × change / max(1, maximum absolute change). Endpoint sizes are constant.",
+    "Zero anchors, midpoint dots and endpoint outlines indicate radial displacement. Bound diverging bars provide continuous signed-length comparisons for every record.",
+    "Caption leaders identify the outer gain region and inner decline region. These qualified readings do not assert causes or fixed regional extrema.",
+    "The pale mechanical rim is decorative. Category positions redistribute evenly when record count changes."
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "P03_A_adaptive_r1_d12",
+  "option": {
+    "source_id": "S03",
+    "mechanism_id": "M2",
+    "decision": "transfer",
+    "carrier": "Annual rail dispatch board",
+    "family": "Cartesian monthly profile with an explicit cycle-return lane",
+    "composition": "A wide demand chart fills the upper scene, with twelve station-like month badges along its baseline. A separate dashed return lane beneath the badges connects the final month to the first. Two matching caption cards occupy the bottom row. The low-interval card connects to both ends of the chart, while the high-interval card connects to its central feature.",
+    "mapping": [
+      "Shared evidence field → one Cartesian chart containing every monthly observation.",
+      "Two contrasting features → the central M06–M08 crest and the boundary-spanning M12–M02 trough.",
+      "Paired spotlights → matching highlight outlines, with the trough outline split between chart edges.",
+      "Interpretive captions → crest and rollover-trough readings, each traceable to its observations.",
+      "Rail carrier → month badges and return lane expressing order; lane geometry carries no demand quantity."
+    ],
+    "encoding_plan": [
+      "Within a plot of width W and height H, set x = W × (m − 1)/11 and height above baseline = H × d/100.",
+      "Use a common linear vertical scale from 0 to 100 GWh with labeled ticks every 20 GWh.",
+      "Draw equal-size monthly points and solid straight segments from M01 through M12. Label every point with its supplied demand value.",
+      "Draw a dashed arrow below the plot from M12 to M01, labeled 'Annual order continues: M12 → next-year M01'. It represents succession only; add no future observation.",
+      "Outline M06–M08 as one highlighted interval. Outline M01–M02 and M12 as two pieces of one rollover interval, linked to the same caption card.",
+      "Give both features identical outline weight and both cards identical dimensions. Amber and blue identify annotation groups only.",
+      "Caption cards: 'Demand crest: M06–M08 = 81, 88, 85 GWh' and 'Rollover trough: M12–M02 = 40, 38, 42 GWh'. Identify M07 as the maximum and M01 as the minimum.",
+      "Label the chart 'Demand (GWh)' and 'Monthly demand — synthetic development data'."
+    ],
+    "rationale": "The shared baseline supports direct monthly magnitude comparison. Paired annotations preserve the common evidentiary context, while the separate return lane makes cyclic succession explicit without inventing next-year measurements.",
+    "conflicts": []
+  },
+  "scene": {
+    "title": "The annual demand line",
+    "subtitle": "Monthly demand · Synthetic development data · Shared scale: 0–100 GWh",
+    "carrier": "Annual rail dispatch board",
+    "family": "Cartesian monthly profile with an explicit cycle-return lane",
+    "description": "One shared demand profile supports two matched readings: a midyear crest and a trough spanning the year boundary. Station badges and a separate return track make annual succession explicit.",
+    "background": "#F4F1E8",
+    "art_svg": "<g><defs><marker id=\"cycle_arrow\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0 L8 4 L0 8 Z\" fill=\"#647675\"/></marker></defs><rect x=\"70\" y=\"156\" width=\"231\" height=\"29\" rx=\"5\" fill=\"#203F3D\"/><text x=\"86\" y=\"176\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"1.4\" fill=\"#FFFDF7\">ANNUAL RAIL DISPATCH</text><g stroke=\"#A6B5AD\" stroke-width=\"2\"><path d=\"M1130 179 H1500 M1130 185 H1500\"/><path d=\"M1150 174 V190 M1190 174 V190 M1230 174 V190 M1270 174 V190 M1310 174 V190 M1350 174 V190 M1390 174 V190 M1430 174 V190 M1470 174 V190\"/></g><rect x=\"1260\" y=\"153\" width=\"82\" height=\"23\" rx=\"5\" fill=\"#203F3D\"/><path d=\"M1272 159 H1284 V168 H1272 Z M1291 159 H1303 V168 H1291 Z M1310 159 H1322 V168 H1310 Z\" fill=\"#F4F1E8\"/><circle cx=\"1277\" cy=\"178\" r=\"5\" fill=\"#203F3D\"/><circle cx=\"1325\" cy=\"178\" r=\"5\" fill=\"#203F3D\"/><rect x=\"70\" y=\"202\" width=\"1430\" height=\"594\" rx=\"18\" fill=\"#FFFCF5\" stroke=\"#CFD7CB\" stroke-width=\"1.5\"/><text x=\"104\" y=\"239\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" letter-spacing=\"1\" fill=\"#203F3D\">DEMAND / GWh</text><text x=\"1465\" y=\"239\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"1.2\" fill=\"#67766F\">ONE SHARED ANNUAL PROFILE</text><rect x=\"145\" y=\"278\" width=\"202\" height=\"406\" rx=\"14\" fill=\"#EAF1F5\" stroke=\"#39779B\" stroke-width=\"2\"/><rect x=\"1343\" y=\"278\" width=\"94\" height=\"406\" rx=\"14\" fill=\"#EAF1F5\" stroke=\"#39779B\" stroke-width=\"2\"/><rect x=\"700\" y=\"278\" width=\"310\" height=\"406\" rx=\"14\" fill=\"#FBF0DC\" stroke=\"#B67B2E\" stroke-width=\"2\"/><text x=\"246\" y=\"267\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1.2\" fill=\"#39779B\">ROLLOVER LOW</text><text x=\"1390\" y=\"267\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1.2\" fill=\"#39779B\">LOW</text><text x=\"855\" y=\"267\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1.2\" fill=\"#A56B24\">MIDYEAR HIGH</text><path d=\"M1390 689 V704 Q1390 720 1374 720 H206 Q190 720 190 704 V689\" fill=\"none\" stroke=\"#647675\" stroke-width=\"2\" stroke-dasharray=\"7 6\" marker-end=\"url(#cycle_arrow)\"/><text x=\"213\" y=\"753\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1.2\" fill=\"#647675\">ANNUAL ORDER CONTINUES</text><text x=\"1420\" y=\"753\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#475D59\">M12 → next-year M01</text><path d=\"M145 480 H90 V790 H430 V815 M1437 480 H1472 V790 H430\" fill=\"none\" stroke=\"#39779B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"145\" cy=\"480\" r=\"3.5\" fill=\"#39779B\"/><circle cx=\"1437\" cy=\"480\" r=\"3.5\" fill=\"#39779B\"/><path d=\"M855 684 V805 H1140 V815\" fill=\"none\" stroke=\"#FFFCF5\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M855 684 V805 H1140 V815\" fill=\"none\" stroke=\"#B67B2E\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"855\" cy=\"684\" r=\"3.5\" fill=\"#B67B2E\"/><rect x=\"140\" y=\"815\" width=\"580\" height=\"125\" rx=\"12\" fill=\"#FFFCF5\" stroke=\"#39779B\" stroke-width=\"2\"/><rect x=\"850\" y=\"815\" width=\"580\" height=\"125\" rx=\"12\" fill=\"#FFFCF5\" stroke=\"#B67B2E\" stroke-width=\"2\"/><circle cx=\"167\" cy=\"841\" r=\"5\" fill=\"#39779B\"/><circle cx=\"877\" cy=\"841\" r=\"5\" fill=\"#B67B2E\"/><text x=\"183\" y=\"846\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"1.4\" fill=\"#39779B\">ROLLOVER TROUGH</text><text x=\"893\" y=\"846\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"1.4\" fill=\"#A56B24\">MIDYEAR CREST</text><text x=\"165\" y=\"875\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#203F3D\">M12 → M01 → M02</text><text x=\"875\" y=\"875\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#203F3D\">M06 → M07 → M08</text><text x=\"165\" y=\"901\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#475D59\">A low interval spans the year boundary.</text><text x=\"875\" y=\"901\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#475D59\">Three adjacent months form the crest.</text><text x=\"165\" y=\"923\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#67766F\">M01 is the observed annual minimum.</text><text x=\"875\" y=\"923\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#67766F\">M07 is the observed annual maximum.</text></g>",
+    "layers": [
+      {
+        "id": "shared_calibration",
+        "selector": "all",
+        "x": "0",
+        "y": "0",
+        "template_svg": "<g><g fill=\"none\" stroke=\"#DEE4DA\" stroke-width=\"1\"><path d=\"M142 300 H1438 M142 364 H1438 M142 428 H1438 M142 492 H1438 M142 556 H1438\"/></g><g font-family=\"sans-serif\" font-size=\"12\" text-anchor=\"end\" fill=\"#63726A\"><text x=\"125\" y=\"304\">100</text><text x=\"125\" y=\"368\">80</text><text x=\"125\" y=\"432\">60</text><text x=\"125\" y=\"496\">40</text><text x=\"125\" y=\"560\">20</text><text x=\"125\" y=\"624\">0</text></g><path d=\"M142 620 H1438\" fill=\"none\" stroke=\"#294D47\" stroke-width=\"2\"/><path d=\"M142 628 H1438\" fill=\"none\" stroke=\"#9DAC9F\" stroke-width=\"1\"/></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "monthly_demand_stems",
+        "selector": "all",
+        "x": "190+1200*(order-min_order)/max(1,max_order-min_order)",
+        "y": "620",
+        "template_svg": "<g><rect id=\"demand_stem\" x=\"-4\" y=\"-320\" width=\"8\" height=\"320\" rx=\"3\" fill=\"#285650\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"23\" stroke=\"#526D61\" stroke-width=\"1.5\"/><circle cx=\"0\" cy=\"4\" r=\"4\" fill=\"#FFFCF5\" stroke=\"#285650\" stroke-width=\"2\"/><rect x=\"-32\" y=\"23\" width=\"64\" height=\"32\" rx=\"6\" fill=\"#FFFCF5\" stroke=\"#A6B4A7\" stroke-width=\"1.2\"/><text x=\"0\" y=\"44\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#203F3D\">{{id}}</text></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "demand_stem",
+            "channel": "fill_height",
+            "domain_mode": "fixed",
+            "domain_min": 0,
+            "domain_max": 100,
+            "extent": 320,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "observed_endpoints",
+        "selector": "all",
+        "x": "190+1200*(order-min_order)/max(1,max_order-min_order)",
+        "y": "620-320*demand/100",
+        "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"7\" fill=\"#285650\" stroke=\"#FFFCF5\" stroke-width=\"3\"/><text x=\"0\" y=\"-17\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#203F3D\">{{demand}}</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "The shared profile uses bound stems and equal-size endpoints; adjacent observations are not joined by interpolating segments.",
+      "The dashed return lane expresses cyclic succession only and adds no next-year measurement.",
+      "Blue and amber identify paired annotations, not additional metrics. Crest and trough describe observations without asserting causes."
+    ]
+  },
+  "checks": {
+    "rendered": false,
+    "execution_pass": false,
+    "errors": [
+      "ValueError: Unsupported SVG attribute markerUnits"
+    ],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+  },
+  "review": {
+    "observed_mechanism": "No image was rendered; no visual mechanism is observable.",
+    "matched_mechanism_ids": [],
+    "readability": "poor",
+    "aesthetics": "weak",
+    "task_fit": "poor",
+    "mechanism_visible": "absent",
+    "problems": [
+      "Rendering failed: ValueError: Unsupported SVG attribute markerUnits.",
+      "Labels, quantitative marks, hierarchy, cyclic continuity and thematic integration cannot be assessed."
+    ],
+    "repair_route": "render",
+    "instructions": [
+      "Remove or replace markerUnits in the SVG marker definition with supported markup; use explicit arrowhead paths if necessary.",
+      "Render again, then inspect monthly demand comparisons, GWh labeling and the month 12-to-1 connection."
+    ],
+    "verdict": "reject"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute markerUnits"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute markerUnits"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    }
+  ],
+  "folder": "jobs/P03_A_adaptive_r1_d12"
+}

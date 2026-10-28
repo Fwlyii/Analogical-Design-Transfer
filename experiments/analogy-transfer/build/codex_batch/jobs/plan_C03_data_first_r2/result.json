@@ -1,0 +1,85 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "multivariate",
+  "vehicle": "储能设备诊断面板：六行设备记录，每行并列呈现能量条、化学类别和温度点尺。",
+  "visual_parts": [
+    "标题“储能设备的多变量画像”",
+    "按 B1、B2、B3、B4、B5、B6 排列的六个对齐行",
+    "能量列：带公共零基线的水平条及精确 kWh 标注",
+    "类别列：LFP、NMC 文字标签及冗余颜色编码",
+    "温度列：公共刻度上的圆点及精确 °C 标注",
+    "页脚“合成实验数据 · 用户提供 · C03 · generation_repetition: 2”"
+  ],
+  "retained_relationships": [
+    "每行绑定同一设备的能量、化学类别和温度。",
+    "保留输入设备顺序。",
+    "B1、B3、B5 对应 LFP；B2、B4、B6 对应 NMC。",
+    "能量和温度分别使用共享线性尺度，支持各变量内部的跨设备比较。"
+  ],
+  "released_elements": [],
+  "conflicts": [],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "设备行及左侧行名",
+      "channel": "垂直位置与文字",
+      "scale": "Device_order：按输入顺序排列的名义尺度；无数量基线",
+      "reason": "通过固定行对齐维持设备与各字段的对应关系。"
+    },
+    {
+      "field": "values",
+      "component": "能量水平条",
+      "channel": "水平长度",
+      "scale": "Energy_linear：线性尺度，定义域 [0, 100] kWh，基线 0 kWh",
+      "reason": "统一起点和尺度准确表达能量大小；100 kWh 仅为绘图上限。"
+    },
+    {
+      "field": "values",
+      "component": "能量条末端标签",
+      "channel": "数值文字",
+      "scale": "Energy_identity：原值映射，单位 kWh，数值参照基线 0 kWh",
+      "reason": "直接保留全部能量值，便于精确读取。"
+    },
+    {
+      "field": "category",
+      "component": "类别标签、能量条及温度圆点",
+      "channel": "文字与颜色",
+      "scale": "Chemistry_nominal：LFP 为蓝色，NMC 为橙色；无数量基线",
+      "reason": "类别文字与颜色共同表达化学类别，不赋予类别大小或等级。"
+    },
+    {
+      "field": "secondary",
+      "component": "温度点尺",
+      "channel": "水平位置",
+      "scale": "Temperature_linear：线性尺度，定义域 [0, 50] °C，基线 0 °C",
+      "reason": "圆点位置呈现摄氏温度差异；零点是坐标参照，不表达绝对温度比例。"
+    },
+    {
+      "field": "secondary",
+      "component": "温度圆点旁标签",
+      "channel": "数值文字",
+      "scale": "Temperature_identity：原值映射，单位 °C，数值参照基线 0 °C",
+      "reason": "直接保留全部温度值及单位。"
+    }
+  ],
+  "data_bindings": [
+    {"label": "B1 · kWh", "value": 42},
+    {"label": "B2 · kWh", "value": 68},
+    {"label": "B3 · kWh", "value": 53},
+    {"label": "B4 · kWh", "value": 85},
+    {"label": "B5 · kWh", "value": 36},
+    {"label": "B6 · kWh", "value": 73},
+    {"label": "B1 · °C", "value": 26},
+    {"label": "B2 · °C", "value": 32},
+    {"label": "B3 · °C", "value": 29},
+    {"label": "B4 · °C", "value": 40},
+    {"label": "B5 · °C", "value": 24},
+    {"label": "B6 · °C", "value": 35}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "从目标数据直接设计一张设备诊断面板。六行对齐同时保留设备身份、能量、类别和温度；两组独立且明确标注的定量尺度支持准确比较。以文字和颜色表达类别，保留合成数据说明与用户来源 attribution。",
+  "necessary_reconstruction": "无参考设计；从目标字段建立行布局、独立定量尺度和类别编码。绘图上限不代表设备额定容量或温度安全阈值。",
+  "rejection_reason": "",
+  "image_prompt": "设计一张清晰、简洁的中文储能设备诊断面板，标题为“储能设备的多变量画像”。采用横向画幅、白色背景、深灰文字和细浅灰辅助线。主体分为设备、能量 (kWh)、化学类别、温度 (°C) 四列，六行按 B1、B2、B3、B4、B5、B6 自上而下排列。准确数据为：B1，42 kWh，LFP，26 °C；B2，68 kWh，NMC，32 °C；B3，53 kWh，LFP，29 °C；B4，85 kWh，NMC，40 °C；B5，36 kWh，LFP，24 °C；B6，73 kWh，NMC，35 °C。能量使用等厚水平条，所有条从共同的 0 kWh 基线开始，Energy_linear 线性尺度为 0–100 kWh，刻度为 0、20、40、60、80、100，条末端标注准确数值与单位。温度使用等大圆点，Temperature_linear 线性位置尺度为 0–50 °C，参照基线为 0 °C，刻度为 0、10、20、30、40、50，圆点旁标注准确数值与单位。两组坐标各自清晰标注，禁止跨列连线。LFP 使用蓝色，NMC 使用橙色，同时逐行显示原始类别文字。可以在标题旁放一个等大、无数据编码的电池轮廓图标，强化设备面板意象。不要添加额定容量、安全区、阈值、误差区间或趋势线。页脚注明“合成实验数据 · 用户提供 · C03 · generation_repetition: 2”，并用小字注明“坐标上限仅用于绘图”。采用新设计的版式和图形表达，保证文字与数值可读。"
+}

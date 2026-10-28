@@ -1,0 +1,221 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "target_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "transfer",
+        "reconstruct",
+        "reject"
+      ]
+    },
+    "task_summary": {
+      "type": "string"
+    },
+    "vehicle_name": {
+      "type": "string"
+    },
+    "analogy_summary": {
+      "type": "string"
+    },
+    "preserved_rule_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "released_rule_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "alignment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_rule_id": {
+            "type": "string"
+          },
+          "target_role": {
+            "type": "string"
+          },
+          "realization": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_rule_id",
+          "target_role",
+          "realization"
+        ]
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "glyph_svg": {
+      "type": "string"
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "row",
+            "grid",
+            "radial",
+            "hierarchy",
+            "interval",
+            "flow"
+          ]
+        },
+        "columns": {
+          "type": "integer"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "order_field": {
+          "type": "string"
+        },
+        "parent_field": {
+          "type": "string"
+        },
+        "start_field": {
+          "type": "string"
+        },
+        "end_field": {
+          "type": "string"
+        },
+        "source_field": {
+          "type": "string"
+        },
+        "target_field": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "columns",
+        "radius",
+        "order_field",
+        "parent_field",
+        "start_field",
+        "end_field",
+        "source_field",
+        "target_field"
+      ]
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "component_id": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "height",
+              "width",
+              "fill_height",
+              "radius",
+              "color",
+              "stroke_width",
+              "signed_height",
+              "signed_width"
+            ]
+          },
+          "scale": {
+            "type": "string",
+            "enum": [
+              "linear",
+              "area",
+              "categorical",
+              "signed"
+            ]
+          },
+          "domain_min": {
+            "type": "number"
+          },
+          "domain_max": {
+            "type": "number"
+          },
+          "range_min": {
+            "type": "number"
+          },
+          "range_max": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "field",
+          "unit",
+          "component_id",
+          "channel",
+          "scale",
+          "domain_min",
+          "domain_max",
+          "range_min",
+          "range_max"
+        ]
+      }
+    },
+    "palette": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "target_id",
+    "title",
+    "decision",
+    "task_summary",
+    "vehicle_name",
+    "analogy_summary",
+    "preserved_rule_ids",
+    "released_rule_ids",
+    "alignment",
+    "conflicts",
+    "rejection_reason",
+    "glyph_svg",
+    "layout",
+    "bindings",
+    "palette",
+    "annotations"
+  ]
+}

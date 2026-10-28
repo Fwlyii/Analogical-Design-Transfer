@@ -1,0 +1,57 @@
+{
+  "options": [
+    {
+      "source_id": "S04",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Regional freight banners",
+      "family": "Shared-baseline banner landscape",
+      "composition": "Four upright freight banners occupy one continuous dispatch-yard field, ordered North, East, South, West. Their lower edges share zero. South forms the tallest landmark, while every smaller banner remains unobstructed. A decoding band spans the scene below.",
+      "mapping": [
+        "Repeated banner → one regional stock record.",
+        "Continuous dispatch-yard field → shared comparison context without hierarchy.",
+        "Banner height → stock; South supplies the largest factual landmark.",
+        "Lower band → thematic explanation, scale, units and exact values."
+      ],
+      "encoding_plan": [
+        "Declare one linear vertical scale from 0 to 100 million barrels, with aligned gridlines every 20.",
+        "Use 3 pixels per million barrels: North 72 px, East 174 px, South 237 px and West 129 px. Give every banner the same 48 px width.",
+        "Use rectangular banner bodies with inset cloth seams. Keep every thematic detail within the encoded extent; the upper edge is the exact value endpoint.",
+        "Use equal horizontal spacing in input order. Position conveys neither geography nor another quantitative attribute. Use a flat elevation without perspective.",
+        "Use the same dark fill for all banners and pale field guides. Label every region; annotate South with '79 million barrels — largest stock'. Add no decorative record-like marks.",
+        "The lower band lists all four exact values, explains that freight banners symbolize regional inventory, and states 'Synthetic development data'.",
+        "Remove letter-spacing from attributes, inline styles and inherited text styling. Place text using explicit coordinates.",
+        "Bind heights and labels to records and derive the largest-stock annotation from current values. On value changes, recompute endpoints; on cardinality changes, extend the field while preserving widths and scale. Represent zero with a labeled baseline mark. These checks remain pending."
+      ],
+      "rationale": "The repeated banners form a collective scene, and stock-controlled height creates interpretable prominence. This preserves the previous proposal's direct baseline comparison while introducing a new thematic carrier. Transfer is proposed, not visually verified.",
+      "conflicts": []
+    },
+    {
+      "source_id": "S04",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Regional cargo manifests on a dispatch wall",
+      "family": "Distributed unit-grid landscape",
+      "composition": "Four cargo-manifest glyphs occupy a two-by-two arrangement on one continuous dispatch wall: North and East above South and West. Each contains an identical stock tally grid. South's greater filled mass supplies the annotated landmark among the other manifests. A decoding band runs along the right side.",
+      "mapping": [
+        "Repeated manifest → one regional stock record.",
+        "Continuous dispatch wall → collective inventory context.",
+        "Filled tally cells → stock magnitude and visual prominence; cells are quantity units, not records.",
+        "Side band → counting rule, shared reference scale and factual readout."
+      ],
+      "encoding_plan": [
+        "Give every manifest an identical 10-by-10 grid with the same declared 0–100 million-barrel scale. Zero is empty; each fully filled cell represents 1 million barrels.",
+        "Use 8 px square cells on a 10 px pitch throughout. Fill left to right, then bottom to top: North 24 cells, East 58, South 79 and West 43.",
+        "Show faint unfilled cells and label row boundaries from 0 through 100 in increments of 10. Explain that 100 is the comparison reference, not regional storage capacity.",
+        "Keep manifest frames, cell sizes and fill color identical. Filled cell area alone encodes quantity. Tile positions follow input order and encode neither geography nor rank.",
+        "Label all four regions and values. Annotate only South as '79 million barrels — largest stock'; keep the other manifests equally readable.",
+        "The side band explains the cargo-manifest metaphor, repeats the exact values and units, and states 'Synthetic development data'.",
+        "Remove letter-spacing throughout text styling and use explicit text coordinates.",
+        "Generate grids, fills and labels from records. For fractional values, fill the corresponding fraction of the next cell horizontally. Recompute landmark annotations after value changes; reflow manifests after cardinality changes without resizing cells or changing individual scales. These checks remain pending."
+      ],
+      "rationale": "Repeated manifests and unequal filled masses retain M2's collective field and landmarks. Distributed counting grids provide a meaningfully different organization from aligned banner heights, although comparison requires more counting. Transfer is proposed, not visually verified.",
+      "conflicts": []
+    }
+  ],
+  "selection_explanation": "Prefer the banner branch for direct stock comparison; retain the manifest branch as the distributed alternative. Both preserve S04/M2. Both previous renders and all supplied internal probes failed on unsupported letter-spacing. The visual reviews observed no image, so they establish no perceptual success or failure. Repair typography first, then render and repeat value/cardinality checks. The new carriers are thematic proposals, not fixes justified by observed visual defects. No essential requirement conflict is evident."
+}

@@ -1,0 +1,102 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "stock",
+  "vehicle": "Six equal-capacity storage tanks with circular annotation badges",
+  "visual_parts": [
+    "Title: 区域战略石油储备",
+    "Six identical rectangular tank interiors arranged left to right as A, B, C, D, E, F",
+    "Oil fill rising from a shared zero baseline",
+    "Circular value badges with short local annotation leaders",
+    "Shared capacity marker and unit label",
+    "Synthetic-data notice and source-attribution footer"
+  ],
+  "retained_relationships": [
+    "Essential target constraints: six nonnegative stock quantities, their exact region associations, common capacity 100 million barrels, and input order.",
+    "Useful source relation retained: direct labels and numerical annotations remain unambiguously associated with individual visual objects.",
+    "Useful source relation retained: repeated outlined objects establish membership in one named collection, without introducing regional subgroups."
+  ],
+  "released_elements": [
+    "Source-essential for its original hierarchy: ancestry-bearing connectivity and parent–child containment. These meanings are excluded from the stock adaptation.",
+    "Source-optional: recursive subdivision detail, exact branch geometry, leaf endpoints, photographs, palette, and orientation.",
+    "Biological names, geological ages, species counts, and the original tree silhouette."
+  ],
+  "conflicts": [
+    "Typed target constraints come first: the data describe bounded stocks, with no supplied hierarchy, directed edges, intervals, or temporal sequence.",
+    "Source forks assert ancestry, which would invent relationships among regions. Flattening the layout removes this conflict.",
+    "Source branch thickness and distance have unconfirmed quantitative meanings and cannot encode reserve quantities.",
+    "Circular liquid fills would complicate proportional comparison; circles therefore carry annotations while constant-width rectangular interiors encode stocks."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Tank labels",
+      "channel": "Text and horizontal position",
+      "scale": "Nominal categories A–F in input order; no quantitative baseline",
+      "reason": "Preserves exact identities and order without implying rank or lineage."
+    },
+    {
+      "field": "values",
+      "component": "Oil inside each rectangular tank",
+      "channel": "Vertical fill height",
+      "scale": "ReserveStockLinear: domain 0–100 million barrels; baseline 0 at the common tank bottom; 100 at the common top",
+      "reason": "Equal widths and heights make fill height and filled area proportional to stock."
+    },
+    {
+      "field": "values",
+      "component": "Circular value badges",
+      "channel": "Numeric text",
+      "scale": "ReserveValueIdentity: exact million-barrel values, no rounding; reference baseline 0",
+      "reason": "Preserves exact quantities alongside the visual comparison."
+    },
+    {
+      "field": "capacity",
+      "component": "Identical tank tops and shared capacity annotation",
+      "channel": "Vertical position and numeric text",
+      "scale": "ReserveStockLinear: domain 0–100 million barrels; baseline 0; common capacity endpoint 100",
+      "reason": "Uses the supplied capacity as the shared per-region ceiling, not an aggregate stock."
+    },
+    {
+      "field": "unit",
+      "component": "Shared measurement caption",
+      "channel": "Text",
+      "scale": "Literal text: million barrels; no quantitative baseline",
+      "reason": "Retains the supplied unit."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "A",
+      "value": 22
+    },
+    {
+      "label": "B",
+      "value": 36
+    },
+    {
+      "label": "C",
+      "value": 41
+    },
+    {
+      "label": "D",
+      "value": 58
+    },
+    {
+      "label": "E",
+      "value": 64
+    },
+    {
+      "label": "F",
+      "value": 79
+    },
+    {
+      "label": "capacity",
+      "value": 100
+    }
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Represent six synthetic regional stocks against a common capacity of 100 million barrels. Preserve the reference’s circular annotation vocabulary and direct object–label associations. Reconstruct its ancestry layout as a flat collection of calibrated storage tanks, keeping all quantities directly comparable.",
+  "necessary_reconstruction": "Replace the connected tree with six independent, equal-sized rectangular tank interiors on one baseline. Retain circular badges and short curved annotation leaders locally. Remove recursive forks and unsupported nesting; keep circle size, tank width, and leader stroke constant. This changes the relational scaffold required by the target while preserving useful annotation relationships.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh editorial stock visualization titled “区域战略石油储备”. Show six identical upright storage tanks in one horizontal row, labeled A, B, C, D, E, F. Their straight-sided rectangular interiors share a zero baseline and a linear 0–100 million barrels scale. Fill heights must be exactly 22, 36, 41, 58, 64, and 79 on that scale. Use constant tank widths so filled areas are proportional too. Show exact values in equal-sized outlined circular badges, each connected only to its own tank by a short curved annotation leader. Include a shared “capacity = 100 million barrels per region” annotation and “Synthetic experimental fixtures”. Use warm off-white, slate outlines, and amber oil fills. Preserve generous whitespace and clear direct labels. Do not draw inter-region branches, arrows, biological imagery, nested groups, perspective distortion, or variable tank sizes. Footer: “Visual reference: OneZoom Tree of Life — OneZoom; Yan Wong; James Rosindell and contributors — https://www.onezoom.org/”."
+}

@@ -1,0 +1,50 @@
+{
+  "target_id": "nasa_2015_2024",
+  "title": "Global temperature anomalies, 2015–2024",
+  "decision": "reconstruct",
+  "task_summary": "Compare annual temperature anomalies chronologically against the 1951–1980 mean.",
+  "vehicle_name": "thermometer",
+  "analogy_summary": "Borrow the chronological repetition and consistent annual marks of Warming Stripes by Ed Hawkins and the University of Reading. Reconstruct the color-only stripes as recognizable thermometers with comparable liquid heights, using a fresh plum palette.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M42 66 V16 A8 8 0 0 1 58 16 V66 A17 17 0 1 1 42 66 Z\" fill=\"#FBF7F2\"/><rect x=\"46\" y=\"15\" width=\"8\" height=\"54\" fill=\"#E9DDE7\"/><circle cx=\"50\" cy=\"82\" r=\"11\" fill=\"#8A3C70\"/><rect x=\"46\" y=\"69\" width=\"8\" height=\"13\" fill=\"#8A3C70\"/><rect id=\"anomaly_liquid\" x=\"46\" y=\"15\" width=\"8\" height=\"54\" fill=\"#8A3C70\"/><path d=\"M42 66 V16 A8 8 0 0 1 58 16 V66 A17 17 0 1 1 42 66 Z\" fill=\"none\" stroke=\"#352C36\" stroke-width=\"2.5\"/><path d=\"M62 15 H68 M62 28.5 H68 M62 42 H68 M62 55.5 H68\" fill=\"none\" stroke=\"#746774\" stroke-width=\"1.5\"/><line x1=\"62\" y1=\"69\" x2=\"74\" y2=\"69\" stroke=\"#352C36\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "year",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "anomaly",
+      "unit": "degrees C relative to 1951-1980",
+      "component_id": "anomaly_liquid",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 1.4,
+      "range_min": 0,
+      "range_max": 54
+    }
+  ],
+  "palette": [
+    "#8A3C70",
+    "#E9DDE7",
+    "#FBF7F2",
+    "#352C36"
+  ],
+  "annotations": [
+    "Left to right: 2015–2024. Source: NASA GISTEMP v4.",
+    "Zero anomaly (0 °C) equals the 1951–1980 mean; all displayed anomalies are positive.",
+    "Liquid height uses a shared 0–1.4 °C scale. The long lower tick marks zero; ticks are 0.35 °C apart.",
+    "The fixed bulb and neck are decorative; only liquid height above zero encodes anomaly."
+  ]
+}

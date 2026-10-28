@@ -1,0 +1,71 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "cyclic",
+  "vehicle": "Annual energy clock with twelve radial measuring stems",
+  "visual_parts": [
+    "Title: 年度用能的季节节律",
+    "Twelve equally spaced month labels around a closed circular frame",
+    "Constant-width teal stems with endpoint dots",
+    "Concentric guides labelled 0, 25, 50, 75 and 100 GWh",
+    "Exact demand labels beside stem endpoints",
+    "Footer attributing the synthetic fixtures to the user"
+  ],
+  "retained_relationships": [
+    "Period is exactly 12 months.",
+    "Months proceed clockwise in input order, with 12 adjacent to 1.",
+    "Stem lengths preserve demand magnitudes and ratios against a common zero baseline.",
+    "Every supplied month label, value and GWh unit is preserved."
+  ],
+  "released_elements": [],
+  "conflicts": [],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Month positions",
+      "channel": "Angular position",
+      "scale": "Cyclic month scale: twelve equal 30-degree steps clockwise; angular baseline is label 1 at twelve o'clock.",
+      "reason": "Makes annual ordering and December–January adjacency readable."
+    },
+    {
+      "field": "values",
+      "component": "Radial stems and endpoint dots",
+      "channel": "Radial length and endpoint position",
+      "scale": "Linear demand scale: domain 0–100 GWh; baseline 0 GWh at radius 80 px; length = value × 2.4 px/GWh.",
+      "reason": "Provides proportional magnitude comparison without encoding demand through wedge area."
+    },
+    {
+      "field": "values",
+      "component": "Endpoint annotations",
+      "channel": "Numeric text",
+      "scale": "Identity demand scale in GWh; reference baseline 0 GWh; display supplied integers without rounding.",
+      "reason": "Supports exact reading alongside the radial comparison."
+    },
+    {
+      "field": "period",
+      "component": "Closed circular month frame",
+      "channel": "Full-cycle angular extent",
+      "scale": "Annual phase scale: 12 months = 360 degrees; baseline is the position of month 1, returning after twelve monthly steps.",
+      "reason": "Expresses recurrence across the year boundary."
+    }
+  ],
+  "data_bindings": [
+    {"label": "1", "value": 82},
+    {"label": "2", "value": 76},
+    {"label": "3", "value": 60},
+    {"label": "4", "value": 48},
+    {"label": "5", "value": 52},
+    {"label": "6", "value": 67},
+    {"label": "7", "value": 95},
+    {"label": "8", "value": 91},
+    {"label": "9", "value": 68},
+    {"label": "10", "value": 55},
+    {"label": "11", "value": 62},
+    {"label": "12", "value": 79}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "A twelve-month energy clock combines circular ordering with proportional radial stems. Exact annotations reveal monthly demand while the closed frame communicates annual recurrence.",
+  "necessary_reconstruction": "Construct a fresh composition directly from the target fixtures; no reference design is supplied.",
+  "rejection_reason": "",
+  "image_prompt": "Create a clear 1024 × 1024 editorial data visualization on a warm white background. Title exactly: 年度用能的季节节律. Use a twelve-month energy clock centered at (512, 550). Place month labels exactly 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 at radius 360 px, clockwise in equal 30-degree steps, with 1 at twelve o'clock. Include a fine closed circular frame to communicate period = 12 months and adjacency between 12 and 1. Center text: 月份. Encode demand with constant-width teal radial stems beginning at the zero-baseline circle of radius 80 px. Use the named linear demand scale 0–100 GWh, with stem length exactly 2.4 px per GWh. Draw restrained guide circles at radii 80, 140, 200, 260 and 320 px, labelled 0, 25, 50, 75 and 100 GWh in a gap between spokes. Add equal-size endpoint dots and upright exact value annotations with units. Month/value pairs in order: 1: 82 GWh; 2: 76 GWh; 3: 60 GWh; 4: 48 GWh; 5: 52 GWh; 6: 67 GWh; 7: 95 GWh; 8: 91 GWh; 9: 68 GWh; 10: 55 GWh; 11: 62 GWh; 12: 79 GWh. Keep annotations distinct from outer month labels. Use uniform color, width and dot size; encode magnitude only through radial length and position. Do not connect endpoints or add graph arrows. Footer exactly: 数据来源：用户提供的合成实验数据（非真实观测）. Use crisp Chinese typography and generous spacing."
+}

@@ -1,0 +1,641 @@
+{
+  "id": "P03_A_direct_r1_d21",
+  "option": {
+    "source_id": "none",
+    "mechanism_id": "none",
+    "decision": "partial",
+    "carrier": "Looping music sequencer",
+    "family": "Aligned monthly bars with a calendar return path",
+    "composition": "A wide sequencer panel contains twelve equally spaced month channels. Teal bars rise from one zero baseline against horizontal gridlines. Values sit above bars and month names below. A slim arrowed playback path returns from December to January beneath the labels. Brackets identify Jun–Aug and the boundary-spanning Dec–Feb window. One compact footer reads Demand (GWh) · Synthetic development data.",
+    "mapping": [
+      "Reference circular month sequence → ordered sequencer channels plus a return path.",
+      "Reference radial demand extent → vertical bar length from a shared baseline.",
+      "Reference magnified seasonal regions → calendar-window brackets with exact values.",
+      "Reference year colors → uniform teal because the target contains one annual series."
+    ],
+    "encoding_plan": [
+      "Use a 1040 × 520 px canvas. For month index m, place its channel at x = 100 + 80 × (m − 1), with baseline y = 340. Bind positions to order, independently of record-array position.",
+      "Let D = max(100, 20 × ceil(maximum observed demand / 20)). Draw each bar 26 px wide and 240 × demand / D px tall. Place ticks every 20 GWh and numeric labels 10 px above bar tops. Initially D = 100.",
+      "Keep twelve calendar slots. For an absent record, draw no demand bar or numeric value; label the slot missing below its month. Show an observed-record count that updates from 12/12 to 11/12 when February is removed.",
+      "Route the calendar path from December around the right margin, leftward at y = 445, then upward to January. Label it Dec → Jan · next calendar year. Its geometry carries only temporal adjacency.",
+      "Bracket Jun–Aug above the plot. Place paired Dec and Jan–Feb brackets below the month labels, visually joined by the return path. Generate window labels from current records: initially Jun–Aug: 81, 88, 85 and Dec–Feb: 40, 38, 42. With February absent, use Dec–Feb: 40, 38, missing · 2/3 observed.",
+      "Recompute bar heights, value labels and maximum/minimum outlines whenever demands change. Keep calendar-window names fixed and regenerate their contents. Use one footer at y = 495 and no detached duplicate legends."
+    ],
+    "rationale": "Preserves the prior design's visually clear common baseline, exact labels and calendar closure while replacing railway decoration with a compact sequencer. The supplied value probe supports retaining those bindings. Explicit missing slots and regenerated window labels repair the cardinality failure identified by visual review.",
+    "conflicts": [
+      "Calendar closure depends on the return path because the primary arrangement is linear.",
+      "Channel spacing and playback-path length encode neither demand nor month duration.",
+      "The return path denotes calendar continuation without supplying a next-year January measurement.",
+      "The target supports neither year-based color nor holiday explanations."
+    ]
+  },
+  "scene": {
+    "title": "Demand, on repeat",
+    "subtitle": "Twelve monthly channels reveal the seasonal rise and fall; the calendar loops back to January.",
+    "carrier": "Looping music sequencer",
+    "family": "Aligned monthly bars with a calendar return path",
+    "description": "A sequencer connects monthly demand bars, playback pads and an explicit December-to-January return cable. Fixed calendar slots preserve missing months. Brackets frame summer and the boundary-spanning winter window.",
+    "background": "#F4F1E8",
+    "art_svg": "<g font-family=\"sans-serif\"><defs><linearGradient id=\"deck\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#203E44\"/><stop offset=\"1\" stop-color=\"#112B31\"/></linearGradient><marker id=\"returnArrow\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M1 1L9 5L1 9Z\" fill=\"#E2B475\"/></marker></defs><rect x=\"70\" y=\"187\" width=\"1410\" height=\"734\" rx=\"28\" fill=\"#DCD9CF\"/><rect x=\"70\" y=\"178\" width=\"1410\" height=\"734\" rx=\"28\" fill=\"url(#deck)\"/><rect x=\"81\" y=\"189\" width=\"1388\" height=\"712\" rx=\"21\" fill=\"none\" stroke=\"#496267\" stroke-width=\"1\"/><g fill=\"#75918F\"><circle cx=\"99\" cy=\"207\" r=\"3\"/><circle cx=\"1451\" cy=\"207\" r=\"3\"/><circle cx=\"99\" cy=\"883\" r=\"3\"/><circle cx=\"1451\" cy=\"883\" r=\"3\"/></g><path d=\"M119 211L132 219L119 227Z\" fill=\"#64CABB\"/><text x=\"148\" y=\"225\" fill=\"#ECF2E9\" font-size=\"17\" font-weight=\"700\" letter-spacing=\"2\">ANNUAL SEQUENCER</text><text x=\"1400\" y=\"224\" text-anchor=\"end\" fill=\"#B0C7C2\" font-size=\"14\">Shared zero baseline · one annual series</text><path d=\"M111 244H1439\" stroke=\"#426066\"/><g fill=\"#17343A\"><rect x=\"164\" y=\"320\" width=\"82\" height=\"440\" rx=\"9\"/><rect x=\"269\" y=\"320\" width=\"82\" height=\"440\" rx=\"9\"/><rect x=\"374\" y=\"320\" width=\"82\" height=\"440\" rx=\"9\"/><rect x=\"479\" y=\"320\" width=\"82\" height=\"440\" rx=\"9\"/><rect x=\"584\" y=\"320\" width=\"82\" height=\"440\" rx=\"9\"/><rect x=\"689\" y=\"320\" width=\"82\" height=\"440\" rx=\"9\"/><rect x=\"794\" y=\"320\" width=\"82\" height=\"440\" rx=\"9\"/><rect x=\"899\" y=\"320\" width=\"82\" height=\"440\" rx=\"9\"/><rect x=\"1004\" y=\"320\" width=\"82\" height=\"440\" rx=\"9\"/><rect x=\"1109\" y=\"320\" width=\"82\" height=\"440\" rx=\"9\"/><rect x=\"1214\" y=\"320\" width=\"82\" height=\"440\" rx=\"9\"/><rect x=\"1319\" y=\"320\" width=\"82\" height=\"440\" rx=\"9\"/></g><path d=\"M164 675H1401\" stroke=\"#89AAA4\" stroke-width=\"1.5\"/><g fill=\"none\" stroke=\"#668983\" stroke-width=\"1.2\"><path d=\"M180 686h50v16h-50Z M285 686h50v16h-50Z M390 686h50v16h-50Z M495 686h50v16h-50Z M600 686h50v16h-50Z M705 686h50v16h-50Z M810 686h50v16h-50Z M915 686h50v16h-50Z M1020 686h50v16h-50Z M1125 686h50v16h-50Z M1230 686h50v16h-50Z M1335 686h50v16h-50Z\"/></g><g fill=\"#EDF1E8\" font-size=\"17\" font-weight=\"600\" text-anchor=\"middle\"><text x=\"205\" y=\"724\">Jan</text><text x=\"310\" y=\"724\">Feb</text><text x=\"415\" y=\"724\">Mar</text><text x=\"520\" y=\"724\">Apr</text><text x=\"625\" y=\"724\">May</text><text x=\"730\" y=\"724\">Jun</text><text x=\"835\" y=\"724\">Jul</text><text x=\"940\" y=\"724\">Aug</text><text x=\"1045\" y=\"724\">Sep</text><text x=\"1150\" y=\"724\">Oct</text><text x=\"1255\" y=\"724\">Nov</text><text x=\"1360\" y=\"724\">Dec</text></g><g fill=\"#E2B475\" font-size=\"13\" text-anchor=\"middle\"><text x=\"205\" y=\"747\">missing</text><text x=\"310\" y=\"747\">missing</text><text x=\"415\" y=\"747\">missing</text><text x=\"520\" y=\"747\">missing</text><text x=\"625\" y=\"747\">missing</text><text x=\"730\" y=\"747\">missing</text><text x=\"835\" y=\"747\">missing</text><text x=\"940\" y=\"747\">missing</text><text x=\"1045\" y=\"747\">missing</text><text x=\"1150\" y=\"747\">missing</text><text x=\"1255\" y=\"747\">missing</text><text x=\"1360\" y=\"747\">missing</text></g><path d=\"M689 288V278H981V288\" fill=\"none\" stroke=\"#A7CEC4\" stroke-width=\"1.5\"/><text x=\"835\" y=\"267\" text-anchor=\"middle\" fill=\"#BED9D0\" font-size=\"14\">Jun–Aug</text><path d=\"M164 762V772H351V762 M1319 762V772H1401V762\" fill=\"none\" stroke=\"#E2B475\" stroke-width=\"1.8\"/><text x=\"258\" y=\"801\" text-anchor=\"middle\" fill=\"#E2B475\" font-size=\"14\">Dec–Feb window</text><path d=\"M1401 772H1416Q1440 772 1440 796V820Q1440 850 1410 850H154Q124 850 124 820V796Q124 772 148 772H164\" fill=\"none\" stroke=\"#E2B475\" stroke-width=\"2.5\" marker-end=\"url(#returnArrow)\"/><path d=\"M800 844L790 850L800 856\" fill=\"none\" stroke=\"#E2B475\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"785\" y=\"883\" text-anchor=\"middle\" fill=\"#E6C79D\" font-size=\"16\">December → January · next calendar year</text><text x=\"90\" y=\"946\" fill=\"#54655F\" font-size=\"15\">Demand (GWh) · Synthetic development data</text></g>",
+    "layers": [
+      {
+        "id": "monthly_channels",
+        "selector": "all",
+        "x": "205+105*(order-1)",
+        "y": "325",
+        "template_svg": "<g font-family=\"sans-serif\"><path d=\"M-38 0H38 M-38 87.5H38 M-38 175H38 M-38 262.5H38\" fill=\"none\" stroke=\"#335158\" stroke-width=\"1\"/><rect id=\"demand_level\" x=\"-17\" y=\"0\" width=\"34\" height=\"350\" rx=\"3\" fill=\"#64CABB\"/><line x1=\"-41\" y1=\"350\" x2=\"41\" y2=\"350\" stroke=\"#A1BDB5\" stroke-width=\"1.5\"/><circle cx=\"0\" cy=\"369\" r=\"4\" fill=\"#64CABB\"/><rect x=\"-39\" y=\"409\" width=\"78\" height=\"23\" fill=\"#17343A\"/><text x=\"0\" y=\"422\" text-anchor=\"middle\" fill=\"#9CB9B2\" font-size=\"12\">{{id}}</text></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "demand_level",
+            "channel": "fill_height",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 350,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "demand_readouts",
+        "selector": "all",
+        "x": "205+105*(order-1)",
+        "y": "675-350*demand/max(0.000000001,max_demand)",
+        "template_svg": "<g font-family=\"sans-serif\"><text x=\"0\" y=\"-13\" text-anchor=\"middle\" fill=\"#F3F4EB\" font-size=\"19\" font-weight=\"600\">{{demand}}</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Positions use the supplied month index, preserving calendar slots when records disappear or reorder.",
+      "Each available record replaces its slot’s missing label with its identifier and lights its playback pad. Missing demand remains visibly unmeasured.",
+      "Bars share an adaptive zero-to-maximum scale. Exact readouts follow their bar tops.",
+      "Brackets mark calendar windows; their measurements remain on the corresponding channels. The return arrow denotes calendar continuity, not another January measurement."
+    ]
+  },
+  "checks": {
+    "rendered": true,
+    "execution_pass": true,
+    "errors": [],
+    "warnings": [],
+    "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "layer_bounds": [
+      {
+        "id": "data_layer_0_record_0",
+        "x": 164.0,
+        "y": 324.5,
+        "width": 82.0,
+        "height": 432.5
+      },
+      {
+        "id": "data_layer_0_record_1",
+        "x": 269.0,
+        "y": 324.5,
+        "width": 82.0,
+        "height": 432.5
+      },
+      {
+        "id": "data_layer_0_record_2",
+        "x": 374.0,
+        "y": 324.5,
+        "width": 82.0,
+        "height": 432.5
+      },
+      {
+        "id": "data_layer_0_record_3",
+        "x": 479.0,
+        "y": 324.5,
+        "width": 82.0,
+        "height": 432.5
+      },
+      {
+        "id": "data_layer_0_record_4",
+        "x": 584.0,
+        "y": 324.5,
+        "width": 82.0,
+        "height": 432.5
+      },
+      {
+        "id": "data_layer_0_record_5",
+        "x": 689.0,
+        "y": 324.5,
+        "width": 82.0,
+        "height": 432.5
+      },
+      {
+        "id": "data_layer_0_record_6",
+        "x": 794.0,
+        "y": 324.5,
+        "width": 82.0,
+        "height": 432.5
+      },
+      {
+        "id": "data_layer_0_record_7",
+        "x": 899.0,
+        "y": 324.5,
+        "width": 82.0,
+        "height": 432.5
+      },
+      {
+        "id": "data_layer_0_record_8",
+        "x": 1004.0,
+        "y": 324.5,
+        "width": 82.0,
+        "height": 432.5
+      },
+      {
+        "id": "data_layer_0_record_9",
+        "x": 1109.0,
+        "y": 324.5,
+        "width": 82.0,
+        "height": 432.5
+      },
+      {
+        "id": "data_layer_0_record_10",
+        "x": 1214.0,
+        "y": 324.5,
+        "width": 82.0,
+        "height": 432.5
+      },
+      {
+        "id": "data_layer_0_record_11",
+        "x": 1319.0,
+        "y": 324.5,
+        "width": 82.0,
+        "height": 432.5
+      },
+      {
+        "id": "data_layer_1_record_0",
+        "x": 182.8330078125,
+        "y": 496.7620849609375,
+        "width": 44.697265625,
+        "height": 14.37109375
+      },
+      {
+        "id": "data_layer_1_record_1",
+        "x": 287.4150390625,
+        "y": 480.8529968261719,
+        "width": 45.115234375,
+        "height": 14.37109375
+      },
+      {
+        "id": "data_layer_1_record_2",
+        "x": 393.02734375,
+        "y": 429.1484375,
+        "width": 44.5029296875,
+        "height": 14.37109375
+      },
+      {
+        "id": "data_layer_1_record_3",
+        "x": 497.740234375,
+        "y": 397.33026123046875,
+        "width": 44.7900390625,
+        "height": 14.37109375
+      },
+      {
+        "id": "data_layer_1_record_4",
+        "x": 602.8330078125,
+        "y": 361.5347900390625,
+        "width": 44.697265625,
+        "height": 14.37109375
+      },
+      {
+        "id": "data_layer_1_record_5",
+        "x": 707.7216796875,
+        "y": 325.7393493652344,
+        "width": 44.80859375,
+        "height": 14.37109375
+      },
+      {
+        "id": "data_layer_1_record_6",
+        "x": 812.7216796875,
+        "y": 297.8984375,
+        "width": 44.80859375,
+        "height": 14.37109375
+      },
+      {
+        "id": "data_layer_1_record_7",
+        "x": 917.7216796875,
+        "y": 309.83026123046875,
+        "width": 44.80859375,
+        "height": 14.37109375
+      },
+      {
+        "id": "data_layer_1_record_8",
+        "x": 1022.740234375,
+        "y": 373.46661376953125,
+        "width": 44.7900390625,
+        "height": 14.37109375
+      },
+      {
+        "id": "data_layer_1_record_9",
+        "x": 1128.02734375,
+        "y": 433.1257019042969,
+        "width": 44.5029296875,
+        "height": 14.37109375
+      },
+      {
+        "id": "data_layer_1_record_10",
+        "x": 1232.4150390625,
+        "y": 468.9211730957031,
+        "width": 45.115234375,
+        "height": 14.37109375
+      },
+      {
+        "id": "data_layer_1_record_11",
+        "x": 1337.4150390625,
+        "y": 488.80755615234375,
+        "width": 45.115234375,
+        "height": 14.37109375
+      }
+    ],
+    "encoded_cells": 12,
+    "edge_count": 0,
+    "error_categories": [],
+    "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+  },
+  "review": {
+    "observed_mechanism": "Base: chronological bars use a shared zero baseline and direct values; an amber return path explicitly connects December to next January. Brackets identify summer and cross-year windows. Value probe: heights and labels update correctly, with June highest at 109.35. Cardinality probe: February becomes an explicit missing slot, preserving calendar order and wraparound. Range captions remain valid.",
+    "matched_mechanism_ids": [],
+    "readability": "clear",
+    "aesthetics": "coherent",
+    "task_fit": "appropriate",
+    "mechanism_visible": "absent",
+    "data_adaptation": "consistent",
+    "problems": [
+      "The sequencer framing does not establish a listed mechanism. Window captions identify dates without supplying contrasting interpretations.",
+      "Repeated unit and source footers leave excessive space below the chart."
+    ],
+    "repair_route": "mechanism",
+    "instructions": [
+      "Develop the two highlighted windows into localized evidence paired with contrasting interpretive captions, deriving claims from current records.",
+      "Consolidate units and source information into one footer and trim the lower margin."
+    ],
+    "verdict": "revise"
+  },
+  "review_origin": "same_model_visual",
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "layer_bounds": [
+          {
+            "id": "data_layer_0_record_0",
+            "x": 164.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_1",
+            "x": 269.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_2",
+            "x": 374.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_3",
+            "x": 479.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_4",
+            "x": 584.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_5",
+            "x": 689.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_6",
+            "x": 794.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_7",
+            "x": 899.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_8",
+            "x": 1004.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_9",
+            "x": 1109.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_10",
+            "x": 1214.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_11",
+            "x": 1319.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_1_record_0",
+            "x": 183.064453125,
+            "y": 562.7589721679688,
+            "width": 44.3544921875,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_1",
+            "x": 288.02734375,
+            "y": 466.4355163574219,
+            "width": 43.900390625,
+            "height": 14.3525390625
+          },
+          {
+            "id": "data_layer_1_record_2",
+            "x": 392.4150390625,
+            "y": 489.48077392578125,
+            "width": 44.697265625,
+            "height": 14.3525390625
+          },
+          {
+            "id": "data_layer_1_record_3",
+            "x": 491.22314453125,
+            "y": 416.00543212890625,
+            "width": 57.4990234375,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_4",
+            "x": 603.02734375,
+            "y": 486.58154296875,
+            "width": 44.5400390625,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_5",
+            "x": 695.4853515625,
+            "y": 297.8984375,
+            "width": 69.8466796875,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_6",
+            "x": 812.8330078125,
+            "y": 394.4004821777344,
+            "width": 43.955078125,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_7",
+            "x": 910.93505859375,
+            "y": 335.04547119140625,
+            "width": 57.787109375,
+            "height": 14.3525390625
+          },
+          {
+            "id": "data_layer_1_record_8",
+            "x": 1022.4150390625,
+            "y": 493.3031005859375,
+            "width": 44.5126953125,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_9",
+            "x": 1127.8330078125,
+            "y": 414.5650939941406,
+            "width": 44.390625,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_10",
+            "x": 1232.4150390625,
+            "y": 518.268798828125,
+            "width": 44.697265625,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_11",
+            "x": 1337.4150390625,
+            "y": 500.664794921875,
+            "width": 45.115234375,
+            "height": 14.37109375
+          }
+        ],
+        "encoded_cells": 12,
+        "edge_count": 0,
+        "error_categories": [],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "layer_bounds": [
+          {
+            "id": "data_layer_0_record_0",
+            "x": 164.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_1",
+            "x": 374.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_2",
+            "x": 479.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_3",
+            "x": 584.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_4",
+            "x": 689.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_5",
+            "x": 794.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_6",
+            "x": 899.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_7",
+            "x": 1004.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_8",
+            "x": 1109.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_9",
+            "x": 1214.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_0_record_10",
+            "x": 1319.0,
+            "y": 324.5,
+            "width": 82.0,
+            "height": 432.5
+          },
+          {
+            "id": "data_layer_1_record_0",
+            "x": 182.8330078125,
+            "y": 496.7620849609375,
+            "width": 44.697265625,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_1",
+            "x": 393.02734375,
+            "y": 429.1484375,
+            "width": 44.5029296875,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_2",
+            "x": 497.740234375,
+            "y": 397.33026123046875,
+            "width": 44.7900390625,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_3",
+            "x": 602.8330078125,
+            "y": 361.5347900390625,
+            "width": 44.697265625,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_4",
+            "x": 707.7216796875,
+            "y": 325.7393493652344,
+            "width": 44.80859375,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_5",
+            "x": 812.7216796875,
+            "y": 297.8984375,
+            "width": 44.80859375,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_6",
+            "x": 917.7216796875,
+            "y": 309.83026123046875,
+            "width": 44.80859375,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_7",
+            "x": 1022.740234375,
+            "y": 373.46661376953125,
+            "width": 44.7900390625,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_8",
+            "x": 1128.02734375,
+            "y": 433.1257019042969,
+            "width": 44.5029296875,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_9",
+            "x": 1232.4150390625,
+            "y": 468.9211730957031,
+            "width": 45.115234375,
+            "height": 14.37109375
+          },
+          {
+            "id": "data_layer_1_record_10",
+            "x": 1337.4150390625,
+            "y": 488.80755615234375,
+            "width": 45.115234375,
+            "height": 14.37109375
+          }
+        ],
+        "encoded_cells": 11,
+        "edge_count": 0,
+        "error_categories": [],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    }
+  ],
+  "folder": "jobs/P03_A_direct_r1_d21"
+}

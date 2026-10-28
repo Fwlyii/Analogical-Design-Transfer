@@ -1,0 +1,148 @@
+{
+  "cases": [
+    {
+      "id": "I01",
+      "reference": "user_tree",
+      "dataset": "oil_stock",
+      "required_vehicle": "oil barrel",
+      "vehicle_aliases": [
+        "barrel",
+        "oil drum"
+      ],
+      "difficulty": "compatible"
+    },
+    {
+      "id": "I02",
+      "reference": "onezoom",
+      "dataset": "oil_hierarchy",
+      "required_vehicle": "oil barrel",
+      "vehicle_aliases": [
+        "barrel",
+        "oil drum"
+      ],
+      "difficulty": "compatible"
+    },
+    {
+      "id": "I03",
+      "reference": "poppy",
+      "dataset": "wind_projects",
+      "required_vehicle": "wind turbine",
+      "vehicle_aliases": [
+        "turbine",
+        "windmill"
+      ],
+      "difficulty": "compatible"
+    },
+    {
+      "id": "I04",
+      "reference": "filmflowers",
+      "dataset": "battery_profiles",
+      "required_vehicle": "battery",
+      "vehicle_aliases": [
+        "battery",
+        "cell"
+      ],
+      "difficulty": "compatible"
+    },
+    {
+      "id": "I05",
+      "reference": "foodrhythm",
+      "dataset": "monthly_demand",
+      "required_vehicle": "satellite",
+      "vehicle_aliases": [
+        "satellite",
+        "orbital satellite"
+      ],
+      "difficulty": "compatible"
+    },
+    {
+      "id": "I06",
+      "reference": "windmap",
+      "dataset": "energy_flow",
+      "required_vehicle": "pipeline valve",
+      "vehicle_aliases": [
+        "valve",
+        "pipeline"
+      ],
+      "difficulty": "cross_representation"
+    },
+    {
+      "id": "I07",
+      "reference": "user_tree",
+      "dataset": "signed_changes",
+      "required_vehicle": "oil barrel gauge",
+      "vehicle_aliases": [
+        "barrel",
+        "oil drum"
+      ],
+      "difficulty": "signed_conflict"
+    },
+    {
+      "id": "I08",
+      "reference": "onezoom",
+      "dataset": "oil_stock",
+      "required_vehicle": "oil barrel",
+      "vehicle_aliases": [
+        "barrel",
+        "oil drum"
+      ],
+      "difficulty": "topology_conflict"
+    },
+    {
+      "id": "I09",
+      "reference": "stripes",
+      "dataset": "nasa_2015_2024",
+      "required_vehicle": "thermometer",
+      "vehicle_aliases": [
+        "thermometer"
+      ],
+      "difficulty": "real_data"
+    },
+    {
+      "id": "I10",
+      "reference": "writing",
+      "dataset": "server_hierarchy",
+      "required_vehicle": "server cabinet",
+      "vehicle_aliases": [
+        "server",
+        "cabinet",
+        "rack"
+      ],
+      "difficulty": "compatible"
+    },
+    {
+      "id": "I11",
+      "reference": "oddity",
+      "dataset": "monthly_demand",
+      "required_vehicle": "mechanical gauge",
+      "vehicle_aliases": [
+        "gauge",
+        "dial"
+      ],
+      "difficulty": "sequence_to_cycle"
+    }
+  ],
+  "conditions": [
+    "direct_reference",
+    "intent_analogy",
+    "data_first"
+  ],
+  "repetitions": 2,
+  "source_cards": "Frozen per reference in a target-free ephemeral call before use; hashes saved.",
+  "generator": "Same configured Codex model and reasoning effort; no model override.",
+  "grammar": "Bounded model-authored SVG glyph + declarative bindings and layouts; not a target-kind image template.",
+  "metrics": [
+    "execution correctness and coverage",
+    "new carrier visual recognizability",
+    "readability",
+    "reference inheritance only for reference-supplied conditions"
+  ],
+  "primary_comparison": "First-pass candidates before any repair. Active repaired outcomes are secondary feasibility results, not matched-repair-budget method rankings.",
+  "review": "Same-model separate rendered-image call; not independent expert evaluation.",
+  "repair": "At most one repair per candidate, at most 24 candidates overall, at most 240 model calls per launch, 900 sec/call, two attempts.",
+  "max_hours": 24.0,
+  "cost": "All token usage/timing saved per call. Reference extraction is additional cost; conditions are not equal total-cost comparisons.",
+  "sampling": "Two independent invocations; no controllable sampling seed. Condition order shuffled deterministically.",
+  "scope": "Pilot implementation and failure discovery, not a powered user study. Source selection is curated; corpus not representative.",
+  "base_jobs": 141
+}

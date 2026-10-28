@@ -1,0 +1,122 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "flow",
+  "vehicle": "An energy-distribution manifold drawn as a proportional Sankey diagram.",
+  "visual_parts": [
+    "Title: 能源从来源到终端的流动",
+    "Left source nodes: Solar and Wind.",
+    "Central junction: Grid.",
+    "Right terminal nodes: Homes, Industry, Transit, and Storage.",
+    "Six directed ribbons with proportional widths and exact edge labels.",
+    "A flow-width legend and attribution to the user-supplied synthetic experimental fixtures."
+  ],
+  "retained_relationships": [
+    "Every directed edge and its GWh quantity.",
+    "Input node order and edge order.",
+    "Solar and Wind feed Grid; Grid distributes energy to four terminals.",
+    "Total inflow equals total outflow at Grid."
+  ],
+  "released_elements": [],
+  "conflicts": [],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "Six flow ribbons",
+      "channel": "Width perpendicular to each ribbon's centerline",
+      "scale": "FlowWidth_GWh: linear, 3 pixels per GWh; baseline 0 GWh = 0 pixels.",
+      "reason": "A shared scale makes all six flows quantitatively comparable."
+    },
+    {
+      "field": "values and unit",
+      "component": "Ribbon annotations",
+      "channel": "Numeric text followed by GWh",
+      "scale": "FlowLabel_GWh: identity scale; baseline 0 GWh; preserve input integers.",
+      "reason": "Direct annotations preserve exact quantities alongside proportional widths."
+    },
+    {
+      "field": "labels",
+      "component": "Ribbon annotations",
+      "channel": "Exact text",
+      "scale": "Nominal identity mapping; quantitative baseline not applicable.",
+      "reason": "Each quantity remains attached to its original edge label."
+    },
+    {
+      "field": "nodes",
+      "component": "Node labels and fixed-size energy pictograms",
+      "channel": "Text and categorical shape",
+      "scale": "Nominal identity mapping; quantitative baseline not applicable.",
+      "reason": "The carrier remains recognizable without making icon size an additional quantity encoding."
+    },
+    {
+      "field": "edges",
+      "component": "Ribbon connections and direction markers",
+      "channel": "Connectivity and left-to-right direction",
+      "scale": "Exact directed adjacency mapping using zero-based input indices; quantitative baseline not applicable.",
+      "reason": "Preserves all source-to-destination relationships."
+    },
+    {
+      "field": "Source, junction, and terminal roles",
+      "component": "Three node columns",
+      "channel": "Horizontal position",
+      "scale": "Ordinal stages: source, Grid, terminal; quantitative baseline not applicable.",
+      "reason": "Organizes the routing without implying travel time or physical distance."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "Solar→Grid",
+      "value": 60
+    },
+    {
+      "label": "Wind→Grid",
+      "value": 40
+    },
+    {
+      "label": "Grid→Homes",
+      "value": 35
+    },
+    {
+      "label": "Grid→Industry",
+      "value": 25
+    },
+    {
+      "label": "Grid→Transit",
+      "value": 20
+    },
+    {
+      "label": "Grid→Storage",
+      "value": 20
+    }
+  ],
+  "topology": [
+    {
+      "from_index": 0,
+      "to_index": 2
+    },
+    {
+      "from_index": 1,
+      "to_index": 2
+    },
+    {
+      "from_index": 2,
+      "to_index": 3
+    },
+    {
+      "from_index": 2,
+      "to_index": 4
+    },
+    {
+      "from_index": 2,
+      "to_index": 5
+    },
+    {
+      "from_index": 2,
+      "to_index": 6
+    }
+  ],
+  "intervals": [],
+  "design_summary": "Two source ribbons enter a central Grid manifold, which distributes four ribbons to vertically ordered terminals. Width encodes GWh on one zero-based linear scale. Exact labels support precise reading, while small energy pictograms establish the carrier. Outgoing ribbons share a neutral color because source-specific allocations to terminals are unspecified.",
+  "necessary_reconstruction": "Create the layout directly from the supplied flow graph, establishing proportional ribbon widths, a balanced central junction, and readable annotations.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh, clean editorial energy-flow infographic on a white 1600 × 1100 canvas. Title exactly: 能源从来源到终端的流动. Arrange Solar above Wind on the left, Grid as a central vertical distribution manifold, and Homes, Industry, Transit, Storage from top to bottom on the right. Use small, equally sized energy pictograms beside exact node names. Draw precisely six directed Sankey ribbons: Solar→Grid, Wind→Grid, Grid→Homes, Grid→Industry, Grid→Transit, Grid→Storage. Use the named FlowWidth_GWh linear scale with baseline 0 GWh = 0 pixels and 3 pixels per GWh: ribbon widths respectively 180, 120, 105, 75, 60, 60 pixels, measured perpendicular to each centerline. Keep widths constant along each edge; make the Grid junction conserve combined width. Use smooth routing and small fixed-size direction chevrons within ribbons. Color the Solar input muted gold, the Wind input teal, and all outgoing flows slate blue. Keep source colors from continuing through Grid as invented source-to-terminal allocations. Label every ribbon clearly with these exact strings: Solar→Grid · 60 GWh; Wind→Grid · 40 GWh; Grid→Homes · 35 GWh; Grid→Industry · 25 GWh; Grid→Transit · 20 GWh; Grid→Storage · 20 GWh. Use generous whitespace and legible dark typography. Include a compact legend stating FlowWidth_GWh: 3 px/GWh; zero baseline: 0 GWh = 0 px. Horizontal spacing indicates routing stages only. Footer attribution: User-supplied synthetic experimental fixtures · C06 · generation_repetition 1. Preserve every edge and label."
+}

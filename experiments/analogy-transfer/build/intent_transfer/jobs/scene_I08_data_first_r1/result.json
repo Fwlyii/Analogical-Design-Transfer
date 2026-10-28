@@ -1,0 +1,44 @@
+{
+  "target_id": "oil_stock",
+  "title": "Regional oil stocks",
+  "decision": "reconstruct",
+  "task_summary": "Compare regional stock using one shared zero-based scale.",
+  "vehicle_name": "Oil barrel",
+  "analogy_summary": "Identical oil barrels frame stock as liquid height. Taller fills indicate larger regional stocks.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M22 20 C22 8 78 8 78 20 L78 82 C78 94 22 94 22 82 Z\" fill=\"#F4F0E8\"/><rect id=\"stock_fill\" x=\"23\" y=\"30\" width=\"54\" height=\"52\" fill=\"#C67A36\"/><path d=\"M22 20 L22 82 C22 94 78 94 78 82 L78 20\" fill=\"none\" stroke=\"#303B44\" stroke-width=\"2.5\"/><ellipse cx=\"50\" cy=\"20\" rx=\"28\" ry=\"9\" fill=\"#F4F0E8\" stroke=\"#303B44\" stroke-width=\"2.5\"/><ellipse cx=\"64\" cy=\"19\" rx=\"4\" ry=\"2.5\" fill=\"none\" stroke=\"#303B44\" stroke-width=\"1.8\"/><path d=\"M22 36 Q50 43 78 36 M22 70 Q50 77 78 70\" fill=\"none\" stroke=\"#303B44\" stroke-width=\"3\"/><path d=\"M50 44 C47 49 41 54 41 59 C41 71 59 71 59 59 C59 54 53 49 50 44 Z\" fill=\"none\" stroke=\"#303B44\" stroke-width=\"2.3\"/><line x1=\"23\" y1=\"82\" x2=\"77\" y2=\"82\" stroke=\"#303B44\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "stock_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 52
+    }
+  ],
+  "palette": ["#C67A36", "#303B44", "#F4F0E8"],
+  "annotations": [
+    "Fill height uses a shared 0–80 million barrels scale.",
+    "The bottom horizontal line marks zero.",
+    "Barrel outlines are scale frames; regional capacities are not encoded."
+  ]
+}

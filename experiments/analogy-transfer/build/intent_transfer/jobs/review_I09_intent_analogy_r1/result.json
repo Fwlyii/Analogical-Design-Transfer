@@ -1,0 +1,19 @@
+{
+  "reference_inheritance": "clear",
+  "new_carrier_visible": "yes",
+  "data_expression": "consistent",
+  "readability": "problems",
+  "observed_problems": [
+    "The repeated, full-length unit labels overlap heavily beneath neighboring years, making exact values difficult to read and associate with their thermometers.",
+    "Thermometers are recognizable and unobstructed, but their equal fill heights and scale ticks can suggest equal readings. The scene’s explicit explanation that color alone encodes anomaly is missing from the render.",
+    "Small purple interiors make nearby values difficult to distinguish; the overlapping numeric labels prevent reliable confirmation of these differences."
+  ],
+  "source_expression_similarity": "needs_human_comparison",
+  "verdict": "revise",
+  "repair_instructions": [
+    "Use short, centered value labels such as '+0.89 °C' beneath each year. State 'relative to the 1951–1980 mean' once in a shared caption.",
+    "Replace the implementation-style binding text with 'Color alone encodes anomaly; thermometer size and fill height are fixed.' Retain the existing baseline, domain, and zero explanations.",
+    "Check the revised labels at the final display size, ensuring all ten values remain separated and legible."
+  ],
+  "limits": "Chronological order, constant geometry, and broad color increases and decreases visibly survive. Units, the 1951–1980 baseline, zero anomaly, and the +0.80 to +1.30 °C domain are explicitly disclosed; no data contradiction is apparent. Assessment uses only the attached render and supplied records, scene, and reference card. No original reference image is attached, so exact visual similarity and originality remain unverified. This same-model review is not independent expert evidence."
+}

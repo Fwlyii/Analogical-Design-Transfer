@@ -1,0 +1,159 @@
+{
+  "id": "P03_B_feedback_r1_d12",
+  "option": {
+    "source_id": "S03",
+    "mechanism_id": "M2",
+    "decision": "transfer",
+    "carrier": "Railway dispatch board",
+    "family": "Cartesian profile with paired annotations and cycle return",
+    "composition": "One wide demand profile occupies the board. Two equally sized annotation cards above it identify the trough and peak. A return rail beneath the month axis connects the final month back to the first.",
+    "mapping": [
+      "The shared evidence field becomes a single monthly demand plot.",
+      "The two selected features become the M01 trough and M07 peak.",
+      "Paired spotlights become identical outlined markers and connected annotation cards.",
+      "Interpretive captions describe observed extrema without assigning causes."
+    ],
+    "encoding_plan": [
+      "Place each month at x = its order, with equally spaced ticks from 1 through 12.",
+      "Map demand to a shared linear vertical axis from 0 to 100 GWh, with ticks every 20 GWh.",
+      "Draw identical point markers and straight segments between consecutive months; print all twelve original demand values beside their markers.",
+      "Use equal visual emphasis for captions 'Trough: M01, 38 GWh' and 'Peak: M07, 88 GWh', each connected directly to its marker.",
+      "Draw a fixed-height return arrow outside the quantitative plot from the M12 tick to the M01 tick, labeled 'Annual cycle: M12 → M01'. It encodes calendar continuity only.",
+      "Show each observation once and label the dataset as synthetic development data."
+    ],
+    "rationale": "The common scale supports direct magnitude comparison, while paired annotations anchor the annual pattern. The return rail expresses cyclic order without inventing next-year measurements.",
+    "conflicts": []
+  },
+  "scene": {
+    "title": "Annual demand, on the line",
+    "subtitle": "Monthly electricity demand · Synthetic development data",
+    "carrier": "Railway dispatch board",
+    "family": "Cartesian profile with paired annotations and cycle return",
+    "description": "A shared demand board pairs equally emphasized trough and peak annotations with monthly markers, zero-based stems, and a return rail expressing annual continuity.",
+    "background": "#F3F0E7",
+    "art_svg": "<g><rect x=\"70\" y=\"150\" width=\"1430\" height=\"800\" rx=\"26\" fill=\"#193D40\"/><rect x=\"82\" y=\"162\" width=\"1406\" height=\"776\" rx=\"19\" fill=\"none\" stroke=\"#53716E\" stroke-width=\"1\"/><circle cx=\"95\" cy=\"175\" r=\"4\" fill=\"#8FA09A\"/><circle cx=\"1475\" cy=\"175\" r=\"4\" fill=\"#8FA09A\"/><circle cx=\"95\" cy=\"925\" r=\"4\" fill=\"#8FA09A\"/><circle cx=\"1475\" cy=\"925\" r=\"4\" fill=\"#8FA09A\"/><rect x=\"100\" y=\"325\" width=\"1370\" height=\"510\" rx=\"15\" fill=\"#F8F5EC\"/><rect x=\"130\" y=\"175\" width=\"360\" height=\"128\" rx=\"12\" fill=\"#F8F5EC\" stroke=\"#A7B9AF\" stroke-width=\"1.5\"/><rect x=\"750\" y=\"175\" width=\"360\" height=\"128\" rx=\"12\" fill=\"#F8F5EC\" stroke=\"#A7B9AF\" stroke-width=\"1.5\"/><text x=\"188\" y=\"214\" font-family=\"sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193D40\">ANNUAL TROUGH</text><text x=\"151\" y=\"247\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#45615E\">Lowest observation of the year</text><text x=\"151\" y=\"275\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#667873\">Observed pattern; no cause assigned.</text><text x=\"808\" y=\"214\" font-family=\"sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193D40\">ANNUAL PEAK</text><text x=\"771\" y=\"247\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#45615E\">Highest observation of the year</text><text x=\"771\" y=\"275\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#667873\">Observed pattern; no cause assigned.</text><path d=\"M180 303V745 M840 303V745\" fill=\"none\" stroke=\"#54827B\" stroke-width=\"2\" stroke-dasharray=\"5 6\"/><text x=\"1160\" y=\"198\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#E8DDBF\">DEMAND DISPATCH</text><text x=\"1160\" y=\"222\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#BCCBC2\">Annual service · shared scale</text><path d=\"M1160 263H1440 M1160 273H1440 M1260 263C1305 263 1310 240 1350 240H1440 M1260 273C1305 273 1315 250 1350 250H1440\" fill=\"none\" stroke=\"#829C92\" stroke-width=\"2\"/><circle cx=\"1385\" cy=\"245\" r=\"6\" fill=\"#E4BB6B\" stroke=\"#193D40\" stroke-width=\"3\"/><text x=\"116\" y=\"350\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#45615E\">GWh</text><text x=\"1430\" y=\"350\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"11\" letter-spacing=\"1.5\" fill=\"#667873\">MONTHLY OBSERVATIONS</text><path d=\"M1390 807V880Q1390 902 1368 902H202Q180 902 180 880V812\" fill=\"none\" stroke=\"#E4BB6B\" stroke-width=\"3\"/><circle cx=\"1390\" cy=\"807\" r=\"5\" fill=\"#E4BB6B\"/><path d=\"M173 823L180 810L187 823\" fill=\"none\" stroke=\"#E4BB6B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"785\" y=\"881\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#F4E6C7\">ANNUAL CYCLE</text><text x=\"785\" y=\"926\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#C4D0C6\">Year end returns to year start · calendar continuity only</text></g>",
+    "layers": [
+      {
+        "id": "shared_scale",
+        "selector": "all",
+        "x": "0",
+        "y": "0",
+        "template_svg": "<g><path d=\"M155 365H1430 M155 441H1430 M155 517H1430 M155 593H1430 M155 669H1430\" fill=\"none\" stroke=\"#D9DDD2\" stroke-width=\"1\"/><path d=\"M155 365V745H1430\" fill=\"none\" stroke=\"#71847C\" stroke-width=\"1.5\"/><g font-family=\"sans-serif\" font-size=\"12\" fill=\"#566D65\" text-anchor=\"end\"><text x=\"139\" y=\"370\">100</text><text x=\"139\" y=\"446\">80</text><text x=\"139\" y=\"522\">60</text><text x=\"139\" y=\"598\">40</text><text x=\"139\" y=\"674\">20</text><text x=\"139\" y=\"750\">0</text></g></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "monthly_demand_stems",
+        "selector": "all",
+        "x": "180+(order-min_order)*1210/max(1,max_order-min_order)",
+        "y": "365",
+        "template_svg": "<g><rect id=\"demand_stem\" x=\"-2.5\" y=\"0\" width=\"5\" height=\"380\" rx=\"2.5\" fill=\"#BD563E\"/><line x1=\"0\" y1=\"380\" x2=\"0\" y2=\"391\" stroke=\"#71847C\" stroke-width=\"1.5\"/><text x=\"0\" y=\"418\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193D40\">{{id}}</text></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "demand_stem",
+            "channel": "fill_height",
+            "domain_mode": "fixed",
+            "domain_min": 0,
+            "domain_max": 100,
+            "extent": 380,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "observation_markers",
+        "selector": "all",
+        "x": "180+(order-min_order)*1210/max(1,max_order-min_order)",
+        "y": "745-demand*3.8",
+        "template_svg": "<g><rect x=\"-39\" y=\"-40\" width=\"78\" height=\"23\" rx=\"4\" fill=\"#F8F5EC\"/><text x=\"0\" y=\"-23\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#193D40\">{{demand}}<tspan font-size=\"10\" font-weight=\"400\"> GWh</tspan></text><circle cx=\"0\" cy=\"0\" r=\"6\" fill=\"#F8F5EC\" stroke=\"#BD563E\" stroke-width=\"2.5\"/></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "trough_spotlight",
+        "selector": "all",
+        "x": "160+(180+(order-min_order)*1210/max(1,max_order-min_order)-160)*(1//(1+abs(demand-min_demand)))",
+        "y": "207+(745-demand*3.8-207)*(1//(1+abs(demand-min_demand)))",
+        "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#38776F\" stroke-width=\"2.5\"/></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "peak_spotlight",
+        "selector": "all",
+        "x": "780+(180+(order-min_order)*1210/max(1,max_order-min_order)-780)*(1//(1+abs(demand-max_demand)))",
+        "y": "207+(745-demand*3.8-207)*(1//(1+abs(demand-max_demand)))",
+        "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#38776F\" stroke-width=\"2.5\"/></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Demand uses a common zero-based 0–100 GWh scale; this is an axis range, not capacity.",
+      "Aligned stems and markers replace connecting segments because adjacent-row values are unavailable to templates.",
+      "Caption leaders target the supplied trough and peak stations. Extrema receive matching outline rings; remaining ring instances coincide at the caption keys.",
+      "The return rail indicates calendar continuity without inventing next-year demand."
+    ]
+  },
+  "checks": {
+    "rendered": false,
+    "execution_pass": false,
+    "errors": [
+      "ValueError: Unsupported SVG attribute letter-spacing"
+    ],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+  },
+  "review": {
+    "observed_mechanism": "No image was rendered; no visual mechanism is observable.",
+    "matched_mechanism_ids": [],
+    "readability": "poor",
+    "aesthetics": "weak",
+    "task_fit": "poor",
+    "mechanism_visible": "absent",
+    "problems": [
+      "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+      "Absent output prevents assessment of labels, quantitative marks, hierarchy, intervals, and thematic integration."
+    ],
+    "repair_route": "render",
+    "instructions": [
+      "Remove or replace unsupported letter-spacing attributes in the SVG text styling, then rerender.",
+      "Check the rendered image for readable month labels, accurate demand marks in GWh, comparable scales, and a visible month 12–1 cyclic connection."
+    ],
+    "verdict": "reject"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    }
+  ],
+  "folder": "jobs/P03_B_feedback_r1_d12"
+}

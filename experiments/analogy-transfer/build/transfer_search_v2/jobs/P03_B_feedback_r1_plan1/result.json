@@ -1,0 +1,58 @@
+{
+  "options": [
+    {
+      "source_id": "S06",
+      "mechanism_id": "M1",
+      "decision": "transfer",
+      "carrier": "Annual signal lantern",
+      "family": "Closed cyclic color field",
+      "composition": "A lantern viewed from above has twelve equal illuminated windows forming one continuous annulus. Month and demand labels surround the windows. The center holds the title; a horizontal color key and synthetic-data note sit below.",
+      "mapping": [
+        "Repeated strips become equal annular windows representing months.",
+        "Sequence adjacency becomes clockwise month order, including direct M12–M01 adjacency.",
+        "Common strip height becomes constant radial thickness.",
+        "Flat window color carries demand; labels provide exact readings."
+      ],
+      "encoding_plan": [
+        "Use inner radius 90 and outer radius 150 layout units. Center M01 at 12 o'clock; place subsequent months clockwise at 30-degree intervals.",
+        "Give every window the same area, thickness, border and opacity. Add a clockwise direction arrow outside the annulus.",
+        "For demand d, set t=(d−30)/60. Interpolate each sRGB channel from #F7FBFF at t=0 to #08306B at t=1, rounding to the nearest integer. Higher demand is darker.",
+        "Label the color key from 30 to 90 GWh in 10-GWh steps; identify these as color-scale limits.",
+        "Print each month and its supplied demand beside its window: 38, 42, 55, 63, 72, 81, 88, 85, 69, 54, 45, 40 GWh in M01–M12 order.",
+        "Label the shared M12–M01 boundary 'Annual cycle continues'. Include 'Synthetic development data'."
+      ],
+      "rationale": "Closing the uniform color sequence preserves adjacency and exposes the broad high-demand and low-demand runs. Exact labels support comparisons between nearby values without introducing variable geometry.",
+      "conflicts": [
+        "Nearby demands can produce similar colors; exact comparison depends on the printed values."
+      ]
+    },
+    {
+      "source_id": "S03",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Annual demand dispatch console",
+      "family": "Cartesian profile with paired evidence annotations",
+      "composition": "A wide console contains one shared monthly demand plot. Two equally sized caption cards above it identify the high-demand interval and the low-demand interval across the annual boundary. Leaders connect both cards to their evidence. A separate return arrow below the plot expresses cyclic order.",
+      "mapping": [
+        "Shared evidence field becomes one monthly demand profile.",
+        "Contrasting selected regions become M06–M08 and M12–M02.",
+        "Paired narrative anchors become equally emphasized console caption cards.",
+        "Interpretive captions describe observed demand patterns without asserting seasonal causes."
+      ],
+      "encoding_plan": [
+        "Place M01–M12 at equally spaced horizontal positions x=(order−1)/11 across the plotting width.",
+        "Use a shared vertical axis from 0 to 100 GWh with 20-GWh ticks; point height above the baseline is demand/100 times plotting height.",
+        "Draw equal-size points and straight segments between consecutive supplied months. Label every point with its exact demand.",
+        "Card A reads 'High-demand interval: M06–M08, 81–88 GWh; maximum M07 = 88 GWh' and connects to the highlighted interval.",
+        "Card B reads 'Low-demand interval across the cycle boundary: M12–M02, 38–42 GWh; minimum M01 = 38 GWh'. Matching highlights and leaders connect it to M12 and M01–M02.",
+        "Draw a nonquantitative return arrow in the lower gutter from M12 to M01, labeled 'Month order continues into the next annual cycle'. Keep it separate from the demand line; do not add next-year measurements.",
+        "Include the title 'Monthly demand' and note 'Synthetic development data'."
+      ],
+      "rationale": "The paired framing mechanism makes two contrasting features traceable to one quantitative context. Aligned positions support accurate monthly comparison, while the return arrow explicitly preserves the annual relationship.",
+      "conflicts": [
+        "The cyclic boundary is expressed by a semantic connector rather than spatial adjacency; the low-demand annotation must visibly connect both plot edges."
+      ]
+    }
+  ],
+  "selection_explanation": "With no previous trials, these two applicable source/mechanism pairs provide different organizations: a closed color field and an aligned profile with paired annotations. S03/M1 was not selected because the supplied single annual series offers neither multiple-year folding nor dense detail that clearly benefits from magnification."
+}

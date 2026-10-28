@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "properties": {
+    "ranking": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "mechanism_id": {
+            "type": "string"
+          },
+          "fit": {
+            "type": "string",
+            "enum": [
+              "compatible",
+              "partial",
+              "incompatible"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "mechanism_id",
+          "fit",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "ranking",
+    "uncertainties"
+  ],
+  "additionalProperties": false
+}

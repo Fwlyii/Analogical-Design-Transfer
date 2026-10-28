@@ -1,0 +1,82 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "reference_inheritance": {
+      "type": "string",
+      "enum": [
+        "clear",
+        "partial",
+        "absent",
+        "not_applicable",
+        "uncertain"
+      ]
+    },
+    "new_carrier_visible": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no",
+        "uncertain"
+      ]
+    },
+    "data_expression": {
+      "type": "string",
+      "enum": [
+        "consistent",
+        "errors",
+        "uncertain"
+      ]
+    },
+    "readability": {
+      "type": "string",
+      "enum": [
+        "usable",
+        "problems",
+        "uncertain"
+      ]
+    },
+    "observed_problems": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_expression_similarity": {
+      "type": "string",
+      "enum": [
+        "needs_human_comparison",
+        "concerning",
+        "not_applicable"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "accept_pilot",
+        "revise",
+        "reject"
+      ]
+    },
+    "repair_instructions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limits": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "reference_inheritance",
+    "new_carrier_visible",
+    "data_expression",
+    "readability",
+    "observed_problems",
+    "source_expression_similarity",
+    "verdict",
+    "repair_instructions",
+    "limits"
+  ]
+}

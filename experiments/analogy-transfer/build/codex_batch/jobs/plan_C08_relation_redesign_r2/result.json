@@ -1,0 +1,101 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "stock",
+  "vehicle": "Six independent circular capacity gauges",
+  "visual_parts": [
+    "Title: 区域战略石油储备",
+    "Six equal-sized open-ring gauges, arranged A–C above D–F",
+    "A fixed capacity track and an amber stock arc in each gauge",
+    "Direct region labels and exact numerical annotations",
+    "Shared unit, capacity, synthetic-data notice, and source attribution"
+  ],
+  "retained_relationships": [
+    "Essential to the transfer: preserve the source's direct association between each outlined circular callout and its label.",
+    "Optional and retained: repeat a consistent circular component across entities.",
+    "Optional and retained: use selective color emphasis to distinguish the information-bearing element from its context."
+  ],
+  "released_elements": [
+    "Ancestor–descendant connectivity, shared ancestry, fork-defined divergence, and recursive nesting are essential to the original hierarchy but optional for this transfer; remove them because the target supplies independent stocks.",
+    "Release the exact tree silhouette, branch curvature, variable branch thickness, and leaf-shaped endpoints.",
+    "Release organism photographs, biological labels, geological ages, and species annotations.",
+    "Replace the original palette and spatial arrangement with a fresh composition."
+  ],
+  "conflicts": [
+    "Connected branches would invent relationships between regions; the target contains no edges or nested groups.",
+    "The source provides no confirmed quantitative branch scale, so its branch dimensions cannot encode reserve quantities.",
+    "Circular marks require an explicit stock scale; an open arc with distinct endpoints prevents wraparound from implying a cycle."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Gauge labels and placement",
+      "channel": "Direct text and ordered grid position",
+      "scale": "S_region_order: categorical A, B, C, D, E, F in input order; quantitative baseline not applicable",
+      "reason": "Identify independent regions without implying rank, ancestry, or geographic location."
+    },
+    {
+      "field": "values",
+      "component": "Amber stock arcs",
+      "channel": "Clockwise angular extent at fixed radius and stroke width",
+      "scale": "S_stock: linear 0–100 million barrels mapped to 0–270 degrees; baseline 0 at 7:30, maximum at 4:30",
+      "reason": "Compare every stock against the same zero and capacity."
+    },
+    {
+      "field": "capacity",
+      "component": "Neutral background tracks",
+      "channel": "Full angular extent",
+      "scale": "S_stock: linear 0–100 million barrels mapped to 0–270 degrees; baseline 0 at 7:30; capacity 100 occupies the complete track",
+      "reason": "Apply the supplied capacity as a common per-region reference."
+    },
+    {
+      "field": "values",
+      "component": "Numerical annotations inside gauges",
+      "channel": "Numeric text",
+      "scale": "S_stock_text: identity scale in million barrels; baseline 0; fixed font size",
+      "reason": "Preserve exact quantities independently of visual estimation."
+    },
+    {
+      "field": "capacity",
+      "component": "Shared capacity annotation",
+      "channel": "Numeric text",
+      "scale": "S_capacity_text: identity scale in million barrels; baseline 0; fixed font size",
+      "reason": "State the common capacity explicitly without treating it as another region."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "A",
+      "value": 22
+    },
+    {
+      "label": "B",
+      "value": 36
+    },
+    {
+      "label": "C",
+      "value": 41
+    },
+    {
+      "label": "D",
+      "value": 58
+    },
+    {
+      "label": "E",
+      "value": 64
+    },
+    {
+      "label": "F",
+      "value": 79
+    },
+    {
+      "label": "capacity",
+      "value": 100
+    }
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Typed target constraints: six independent nonnegative stocks measured in million barrels, with common capacity 100; preserve A–F order and all exact values. No hierarchy, flow, intervals, or cyclic progression is supplied. Align each region with the source's circular callout role and preserve direct label association. Continuity comes from repeated outlined circles and selective emphasis; divergence comes from removing ancestry connections and adding calibrated stock arcs. Mark the data as synthetic experimental fixtures.",
+  "necessary_reconstruction": "Detach the circular callouts from the tree and arrange them as six independent gauges. Replace each unscaled circular annotation frame with a calibrated 270-degree capacity track. Keep radius, stroke width, and typography constant; only the stock arc extent varies. This retains the useful callout grammar while removing unsupported topology.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh infographic titled exactly '区域战略石油储备'. Show six independent equal-sized open-ring capacity gauges in a spacious three-column, two-row grid: A, B, C above D, E, F. Exact displayed stocks: A 22, B 36, C 41, D 58, E 64, F 79. State 'Unit: million barrels' and 'Capacity per region: 100 million barrels'. Each neutral track spans 270 degrees clockwise from 7:30 to 4:30, leaving a bottom gap. Use the named linear S_stock scale: 0 million barrels at the starting endpoint and 100 at the ending endpoint. Amber stock arcs occupy exactly value/100 of the full track. Use identical radii and stroke widths throughout. Place each region label and exact stock value inside its gauge, with fixed typography. Add small endpoint labels 0 and 100. Use a white background, dark navy text, pale neutral tracks, and amber stock arcs. Include 'Synthetic experimental fixtures'. Preserve the reference's circular-callout and direct-label relationships while creating a new layout; omit connecting branches, arrows, nesting, photographs, and leaf forms. Include a legible footer: 'Visual reference: OneZoom Tree of Life — OneZoom; Yan Wong; James Rosindell and contributors — https://www.onezoom.org/'."
+}

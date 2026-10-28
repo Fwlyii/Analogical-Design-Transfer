@@ -1,0 +1,79 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "hierarchy",
+  "vehicle": "A three-tier energy supply board with branching connections and comparable quantity gauges.",
+  "visual_parts": [
+    "Title: 能源供应的组织层级",
+    "Seven equal-size node cards arranged in three tiers",
+    "Six directed parent-to-child connectors",
+    "One horizontal quantity gauge inside each card",
+    "Shared GWh scale and synthetic-data attribution"
+  ],
+  "retained_relationships": [
+    "Levels remain [0, 1, 1, 2, 2, 2, 2] in input order.",
+    "Total contains North and South; North contains N1 and N2; South contains S1 and S2.",
+    "Every parent quantity equals the sum of its immediate children.",
+    "Sibling order follows the input order."
+  ],
+  "released_elements": [],
+  "conflicts": [],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Node-card headings",
+      "channel": "text",
+      "scale": "Nominal identity mapping; no quantitative baseline applies.",
+      "reason": "Preserve every label exactly."
+    },
+    {
+      "field": "values",
+      "component": "Filled horizontal gauges",
+      "channel": "length",
+      "scale": "Shared linear energy scale, domain 0–120 GWh; baseline 0 GWh at each gauge's left endpoint.",
+      "reason": "Identical gauge widths make all seven quantities directly comparable."
+    },
+    {
+      "field": "values",
+      "component": "Quantity annotations",
+      "channel": "text",
+      "scale": "Identity numeric scale in GWh, integer precision; reference baseline 0 GWh.",
+      "reason": "Display exact values alongside the graphical encoding."
+    },
+    {
+      "field": "levels",
+      "component": "Node-card tiers",
+      "channel": "vertical position",
+      "scale": "Ordinal depth scale with equally spaced levels 0, 1, and 2; baseline level 0 at the top.",
+      "reason": "Show organizational depth without implying quantitative distance."
+    },
+    {
+      "field": "edges",
+      "component": "Directed connectors",
+      "channel": "connection and arrow direction",
+      "scale": "Exact directed adjacency mapping; no quantitative baseline applies.",
+      "reason": "Uniform-width arrows encode parent-to-child membership, without implying measured flow."
+    }
+  ],
+  "data_bindings": [
+    {"label": "Total", "value": 120},
+    {"label": "North", "value": 70},
+    {"label": "South", "value": 50},
+    {"label": "N1", "value": 30},
+    {"label": "N2", "value": 40},
+    {"label": "S1", "value": 20},
+    {"label": "S2", "value": 30}
+  ],
+  "topology": [
+    {"from_index": 0, "to_index": 1},
+    {"from_index": 0, "to_index": 2},
+    {"from_index": 1, "to_index": 3},
+    {"from_index": 1, "to_index": 4},
+    {"from_index": 2, "to_index": 5},
+    {"from_index": 2, "to_index": 6}
+  ],
+  "intervals": [],
+  "design_summary": "Center Total above North and South, with each region's children directly beneath it. Equal-size cards contain teal gauges using one shared zero-based scale. Branching establishes membership; gauge lengths establish quantity. A note explains that parent totals include their children.",
+  "necessary_reconstruction": "Construct the layout directly from the supplied hierarchy; no reference design was supplied.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh, readable landscape visualization titled exactly “能源供应的组织层级”. Use an energy supply board motif on a warm white background, with seven equal-size rectangular cards and restrained teal accents. Arrange three tiers: Total centered at level 0; North on the left and South on the right at level 1; N1, N2 beneath North and S1, S2 beneath South at level 2. Draw exactly six thin, uniform-width directed connectors: Total→North, Total→South, North→N1, North→N2, South→S1, South→S2. Keep connectors clear of cards and avoid crossings. Each card displays its exact label and quantity: Total 120 GWh; North 70 GWh; South 50 GWh; N1 30 GWh; N2 40 GWh; S1 20 GWh; S2 30 GWh. Include an identical-width horizontal gauge track in every card, with a shared linear domain of 0–120 GWh and baseline 0 GWh at the left endpoint. Fill lengths must be proportional to their values on that shared scale. Label track endpoints 0 and 120 GWh. Card size, connector width, and color carry no quantitative meaning. Add the note “Parent totals include their children; do not sum across levels.” Add a legible attribution footer: “Source: supplied synthetic experimental fixture · supply_hierarchy · C05 · repetition 2”. Use crisp typography with full Chinese character support and generous spacing."
+}

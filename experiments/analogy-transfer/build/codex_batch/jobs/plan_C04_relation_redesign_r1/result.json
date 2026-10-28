@@ -1,0 +1,74 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "cyclic",
+  "vehicle": "Single-series circular calendar with quantitatively calibrated radial marks",
+  "visual_parts": [
+    "Title: 年度用能的季节节律",
+    "Clockwise month ring labelled 1 through 12",
+    "Twelve equal-sized tangential marks",
+    "Concentric dashed guides labelled 25, 50, 75 and 100 GWh, with zero labelled at the center",
+    "Exact value labels beside every mark",
+    "合成实验数据 caption and source attribution"
+  ],
+  "retained_relationships": [
+    "Essential: angular position preserves calendar order and annual wraparound between labels 12 and 1.",
+    "Essential: radial position represents quantity on one shared scale, enabling comparison across phases.",
+    "Optional, retained: concentric guides support radial comparison.",
+    "Optional, retained: short observation marks distinguish discrete monthly measurements."
+  ],
+  "released_elements": [
+    "Optional: multiple years sharing a calendar frame and color encoding year; the target contains one series without year identifiers.",
+    "Optional: the source-specific midyear and late-year peak pattern; target positions follow only the supplied values.",
+    "Optional: apricot, holiday and harvest interpretations.",
+    "Optional: magnifying overlays, shadows, exact palette, bright green annotations and original page composition."
+  ],
+  "conflicts": [
+    "A year-color legend would imply an absent target variable; replace it with one constant mark color.",
+    "The reference has no visible numerical radial calibration; add explicit ticks and a zero baseline.",
+    "Source observations have an unspecified sampling interval; the target requires exactly twelve monthly marks.",
+    "One synthetic cycle cannot establish repeated cross-year peaks or causal explanations."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Month ring and observation angles",
+      "channel": "angular_position",
+      "scale": "annual_phase_12: discrete cyclic scale; baseline label 1 at 12 o'clock; clockwise angle = 30° × (numeric label − 1); period 12",
+      "reason": "Preserves every month label, input order and annual phase adjacency without inventing intermediate observations."
+    },
+    {
+      "field": "values",
+      "component": "Centers of the twelve tangential marks",
+      "channel": "radial_position",
+      "scale": "demand_radius_GWh: linear domain [0, 100] GWh mapped to [0, R]; baseline 0 GWh at the center; guides at 25, 50, 75 and 100 GWh",
+      "reason": "Makes radial distances directly comparable and preserves the supplied magnitudes."
+    },
+    {
+      "field": "values",
+      "component": "Observation labels",
+      "channel": "text",
+      "scale": "exact_GWh_labels: identity formatting of values with GWh units; baseline inherited from demand_radius_GWh at 0 GWh",
+      "reason": "Provides exact readings alongside spatial comparison."
+    }
+  ],
+  "data_bindings": [
+    {"label": "1", "value": 82},
+    {"label": "2", "value": 76},
+    {"label": "3", "value": 60},
+    {"label": "4", "value": 48},
+    {"label": "5", "value": 52},
+    {"label": "6", "value": 67},
+    {"label": "7", "value": 95},
+    {"label": "8", "value": 91},
+    {"label": "9", "value": 68},
+    {"label": "10", "value": 55},
+    {"label": "11", "value": 62},
+    {"label": "12", "value": 79}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Typed target constraints: twelve nonnegative monthly scalar quantities in GWh, labels 1–12 in input order, cyclic period 12, synthetic status, and no supplied edges or intervals. Preserve the source's essential calendar-phase and radial-magnitude relationships. Reconstruct only the optional multiyear presentation and uncalibrated guides for a single explicitly scaled series. Attribute the visual inspiration to The Rhythm of Food — Moritz Stefaner; Google News Lab — https://rhythm-of-food.net/.",
+  "necessary_reconstruction": "Collapse year-colored observations to one constant-color monthly series, remove unsupported contextual overlays, and introduce a labelled linear radial scale with zero at the center. Keep the circular calendar and short radial-position marks.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh circular data visualization titled “年度用能的季节节律”. Use a white background, charcoal typography, restrained deep-teal marks and pale gray dashed guides. Set month labels exactly 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 clockwise around the perimeter, with 1 at twelve o'clock and equal 30-degree spacing; identify them as 月份. Place exactly twelve equal-sized short tangential marks, with their centers positioned using a linear radial scale from 0 GWh at the center to 100 GWh at radius R. Draw labelled guides at 25, 50, 75 and 100 GWh and label the central zero. Plot these exact month:value pairs: 1:82, 2:76, 3:60, 4:48, 5:52, 6:67, 7:95, 8:91, 9:68, 10:55, 11:62, 12:79. Add each exact value with GWh beside its mark, placing text without collisions. Keep mark dimensions and color constant. Do not connect observations, fill an area, add years, or interpolate extra observations. Include “合成实验数据”. Use a spacious original composition without magnifiers, shadows, food imagery, holiday explanations or harvest claims. Include a readable footer: “Visual inspiration: The Rhythm of Food — Moritz Stefaner; Google News Lab — https://rhythm-of-food.net/”."
+}

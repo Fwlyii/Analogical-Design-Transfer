@@ -1,0 +1,96 @@
+{
+  "source_title": "Film Flowers",
+  "rules": [
+    {
+      "id": "R1",
+      "relation": "Encode a discrete classification through the shape of the repeated components forming a composite glyph.",
+      "importance": "essential",
+      "evidence": "The G, PG, PG-13 and R legend pairs four classifications with distinct petal outlines; the quantitative examples comprise repeated petal forms.",
+      "evidence_type": "visible",
+      "transfer_conditions": [
+        "The target has a discrete classification and glyphs constructed from repeated components.",
+        "Component shapes distinguish category identity; their geometry does not establish numerical distance between categories."
+      ],
+      "exceptions": [
+        "The literal petal contours and flower silhouette are not required.",
+        "If no suitable classification exists, this channel is inapplicable; do not invent one."
+      ]
+    },
+    {
+      "id": "R2",
+      "relation": "Encode a separate descriptive category through hue, keeping that category distinguishable from the classification encoded by component shape.",
+      "importance": "essential",
+      "evidence": "A separate legend associates Drama, Comedy, Adventure, Action and Other with five colored swatches, independently of the classification-shape legend.",
+      "evidence_type": "visible",
+      "transfer_conditions": [
+        "The target has a second categorical attribute distinct from the shape-coded attribute.",
+        "Category-to-hue assignments remain consistent and distinguishable."
+      ],
+      "exceptions": [
+        "The particular hues, pastel treatment and blurred edges are not required.",
+        "The reference does not establish how multiple simultaneous categories should be combined."
+      ]
+    },
+    {
+      "id": "R3",
+      "relation": "Encode an accumulated count through denser repetition of overlapping components, independently of overall glyph size.",
+      "importance": "essential",
+      "evidence": "The five examples labeled from '1k imdb votes' to '1,653k' show increasingly crowded component outlines within approximately similar outer dimensions.",
+      "evidence_type": "visible",
+      "transfer_conditions": [
+        "The target variable is a nonnegative count.",
+        "Increasing counts increase component repetition or its resulting density while overall size remains available for a separate variable.",
+        "Density must arise from repeated components, rather than an unrelated texture or darker fill."
+      ],
+      "exceptions": [
+        "The exact conversion from counts to component numbers is not established.",
+        "Do not assume one component represents a fixed number of observations.",
+        "An arbitrary continuous measurement does not automatically satisfy the count condition."
+      ]
+    },
+    {
+      "id": "R4",
+      "relation": "Encode a separate ordered score through overall glyph size: larger scores produce larger glyphs while retaining a similar component pattern.",
+      "importance": "essential",
+      "evidence": "The examples labeled 3.7/10, 5.0/10, 6.3/10, 7.7/10 and 9.0/10 increase in size while showing similar basic forms.",
+      "evidence_type": "visible",
+      "transfer_conditions": [
+        "The target has an ordered numerical score distinct from the accumulated count.",
+        "The score direction is established before encoding, and glyph size increases monotonically with it."
+      ],
+      "exceptions": [
+        "The image does not establish whether diameter, area or another size measure is proportional to the score.",
+        "The displayed score range and ten-point denominator are not transfer requirements.",
+        "Without a suitable score, do not repurpose this rule for an unrelated variable."
+      ]
+    },
+    {
+      "id": "R5",
+      "relation": "Explain separable visual channels with labeled exemplars that isolate each mapping.",
+      "importance": "optional",
+      "evidence": "Distinct legend groups demonstrate classification shapes, genre colors, vote-related repetition and score-related size.",
+      "evidence_type": "visible",
+      "transfer_conditions": [
+        "Readers need an explicit decoding aid for a composite encoding.",
+        "Quantitative examples vary the demonstrated channel while other visual properties remain approximately stable."
+      ],
+      "exceptions": [
+        "The exact arrangement, number of examples and wording are not required.",
+        "An equivalent decoding aid may replace the displayed legend structure."
+      ]
+    }
+  ],
+  "surface_to_release": [
+    "Literal flowers, petals and the source silhouette.",
+    "Centered composition, vertical legend sequence, spacing and page proportions.",
+    "Title, subtitle, attribution styling, typography and source-specific labels.",
+    "Distinctive pastel palette, blurred color swatches and exact outline styling."
+  ],
+  "uncertainties": [
+    "The main data display is almost entirely outside the supplied view; record-level combinations, ordering and spatial layout cannot be established.",
+    "Exact repetition and size transformations, thresholds and normalization are unknown.",
+    "Missing-value handling, multilabel categories and interactive behavior are not shown.",
+    "No supplied author description establishes design intent; the rules above rely on visible evidence.",
+    "Applicability is fixed by the stated conditions; future target information cannot broaden count, score or categorical roles."
+  ]
+}

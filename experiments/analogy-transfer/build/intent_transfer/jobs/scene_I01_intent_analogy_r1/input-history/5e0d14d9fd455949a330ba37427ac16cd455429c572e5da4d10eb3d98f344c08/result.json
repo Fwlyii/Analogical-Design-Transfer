@@ -1,0 +1,67 @@
+{
+  "target_id": "oil_stock",
+  "title": "Regional Oil Stock",
+  "decision": "transfer",
+  "task_summary": "Compare four independent regions’ nonnegative oil stocks using recognizable oil barrels and one shared zero-based scale. Bind stock in million barrels without introducing relationships.",
+  "vehicle_name": "oil barrel",
+  "analogy_summary": "One barrel represents each region, and its body height encodes accumulated stock. Both frozen rules are preserved. The tree silhouette is released; barrel geometry and linear height scaling are new implementation choices because the source specifies neither.",
+  "preserved_rule_ids": ["R1", "R2"],
+  "released_rule_ids": [],
+  "alignment": [
+    {
+      "source_rule_id": "R1",
+      "target_role": "One size-encoded representative mark per regional stock",
+      "realization": "barrel_body height equals 70 × stock / 80. barrel_lower_hoop height equals 60 × stock / 80, keeping the lower hoop proportional within the same barrel. Both bindings use a shared zero-based domain in million barrels."
+    },
+    {
+      "source_rule_id": "R2",
+      "target_role": "Independent regional comparison",
+      "realization": "A row places one barrel per CSV record without connectors, nesting, or aggregation. All regions use identical glyph geometry and binding domains."
+    }
+  ],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><line x1=\"18\" y1=\"18\" x2=\"82\" y2=\"18\" stroke=\"#82908F\" stroke-width=\"1\"/><rect id=\"barrel_body\" x=\"25\" y=\"18\" width=\"50\" height=\"70\" rx=\"6\" ry=\"5\" fill=\"#C8AB77\" stroke=\"#304348\" stroke-width=\"2\"/><rect id=\"barrel_lower_hoop\" x=\"25\" y=\"18\" width=\"50\" height=\"60\" rx=\"6\" ry=\"5\" fill=\"none\" stroke=\"#304348\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"18\" rx=\"25\" ry=\"6\" fill=\"none\" stroke=\"#304348\" stroke-width=\"2\"/><ellipse cx=\"38\" cy=\"16\" rx=\"3\" ry=\"1.5\" fill=\"none\" stroke=\"#304348\" stroke-width=\"1.5\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"25\" stroke=\"#304348\" stroke-width=\"2\"/><path d=\"M50 27 C48 29 45 31 45 33 C45 37 55 37 55 33 C55 31 52 29 50 27 Z\" fill=\"none\" stroke=\"#304348\" stroke-width=\"1.5\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "barrel_body",
+      "channel": "height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 70
+    },
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "barrel_lower_hoop",
+      "channel": "height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 60
+    }
+  ],
+  "palette": ["#C8AB77", "#304348", "#82908F"],
+  "annotations": [
+    "Shared body-height scale: 0–80 million barrels.",
+    "Zero is the body top at y=18; height increases downward. The lower hoop follows body height.",
+    "Cap, width, and oil symbol are decorative.",
+    "Source evidence is descriptive only; the linear height mapping is newly specified."
+  ]
+}

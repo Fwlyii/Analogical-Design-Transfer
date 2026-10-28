@@ -1,0 +1,81 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "stock",
+  "vehicle": "Six petroleum storage tanks with calibrated vertical sight windows",
+  "visual_parts": [
+    "Title: 区域战略石油储备",
+    "Six identical tank outlines arranged left to right as A, B, C, D, E, F",
+    "Rectangular sight windows with aligned bottoms and equal usable heights",
+    "Amber oil fills with horizontal surfaces",
+    "Shared zero baseline and capacity guide labelled 100 million barrels",
+    "Exact stock labels above the tanks",
+    "Footer identifying user-provided synthetic experimental fixtures"
+  ],
+  "retained_relationships": [
+    "Preserve the input order A, B, C, D, E, F.",
+    "Encode each stock against the same capacity of 100 million barrels.",
+    "Preserve proportional stock magnitudes through a common linear fill-height scale.",
+    "Keep regions independent; adjacency conveys no flow or directed connection."
+  ],
+  "released_elements": [],
+  "conflicts": [],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "Oil fill inside each rectangular sight window",
+      "channel": "Vertical fill height",
+      "scale": "StockHeight: linear domain [0, 100] million barrels; baseline 0 at every window bottom; 100 at every window top",
+      "reason": "Equal window dimensions make fill heights directly comparable and proportional to stock."
+    },
+    {
+      "field": "capacity",
+      "component": "Shared upper capacity guide",
+      "channel": "Vertical position",
+      "scale": "StockHeight: linear domain [0, 100] million barrels; baseline 0 at the shared bottom; capacity positioned at 100",
+      "reason": "Establishes one consistent limit for all six stock displays."
+    },
+    {
+      "field": "labels",
+      "component": "Region labels beneath tanks",
+      "channel": "Horizontal categorical position and text",
+      "scale": "RegionOrder: nominal, equally spaced A, B, C, D, E, F",
+      "reason": "Preserves category identities and input order without implying numerical spacing."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "A",
+      "value": 22
+    },
+    {
+      "label": "B",
+      "value": 36
+    },
+    {
+      "label": "C",
+      "value": 41
+    },
+    {
+      "label": "D",
+      "value": 58
+    },
+    {
+      "label": "E",
+      "value": 64
+    },
+    {
+      "label": "F",
+      "value": 79
+    },
+    {
+      "label": "capacity",
+      "value": 100
+    }
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Create a fresh tank-based stock comparison. Identical calibrated sight windows show A–F on a shared zero-to-capacity scale, while exact labels support precise reading. Use restrained navy outlines, amber fills, and ample white space.",
+  "necessary_reconstruction": "Construct the design directly from the target data. Keep decorative tank roofs outside the calibrated windows so curved geometry does not distort the quantitative scale.",
+  "rejection_reason": "",
+  "image_prompt": "Create a clean, fresh editorial visualization titled “区域战略石油储备”. Use six identical petroleum storage tank outlines arranged horizontally, labelled A, B, C, D, E, F in that exact order. Inside each tank place an equal-width rectangular calibrated sight window. All window bottoms align at zero and all tops align at the common capacity of 100 million barrels. Use the named StockHeight linear scale with domain [0, 100] million barrels and baseline 0. Fill the windows with flat amber oil surfaces at exactly 22, 36, 41, 58, 64, and 79 respectively. Print those exact stock numbers above their corresponding tanks and show “million barrels” as the shared unit. Show a subtle shared zero baseline and an upper guide labelled “capacity: 100 million barrels”. Keep tank roofs and other decorative geometry outside the calibrated windows. Use navy outlines, amber fills, a white background, clear typography, and generous spacing. Avoid perspective, variable tank dimensions, connecting arrows, or stacked totals. Include the footer “Source: user-provided synthetic experimental fixtures”."
+}

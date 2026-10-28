@@ -1,0 +1,142 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "interval",
+  "vehicle": "Project interval rows with separate area-scaled capacity disks",
+  "visual_parts": [
+    "Title: 风电项目建设区间",
+    "Synthetic-data subtitle: 合成实验数据",
+    "Shared calendar-year axis from 2020 to 2026",
+    "Six project rows in input order",
+    "Horizontal construction intervals with precise endpoint caps",
+    "Aligned capacity disks in a separate MW column",
+    "Labeled capacity-size legend",
+    "Source-attribution footer"
+  ],
+  "retained_relationships": [
+    "Essential source relation: an entity owns several visual attributes within one composite representation. Each project row binds its label, construction interval, and capacity.",
+    "Essential source relation: distinct quantitative dimensions remain distinguishable. Calendar time and capacity use independent channels; start and end remain coupled on the same time scale.",
+    "Optional source encoding retained: overall glyph size communicates a quantitative attribute. Rebind size to project capacity using an explicitly defined area scale.",
+    "Optional source reading aid retained: labeled examples explain the unfamiliar size encoding."
+  ],
+  "released_elements": [
+    "Optional source relation released: content classification determines petal outline. The target contains no classification field.",
+    "Optional source relation released: genre determines color. The target contains no genre or equivalent category field.",
+    "Optional source relation released: vote volume determines petal multiplicity and overlap. No target quantity is encoded through decorative repetition.",
+    "Optional source semantics released: film scores and vote counts. Capacity retains its original MW unit.",
+    "Optional surface features released: literal flowers, specific petal contours, pastel glow, serif typography, and the exact legend arrangement."
+  ],
+  "conflicts": [
+    "An isolated flower glyph cannot expose construction start, end, duration, or overlap across projects. A calibrated interval segment is required.",
+    "Start and end are related temporal bounds, not independent quantities analogous to votes and scores; they must share one calendar-year scale.",
+    "Placing a large capacity disk directly on an interval endpoint could obscure its year. A separate aligned capacity column preserves endpoint precision.",
+    "The source's size function is unspecified. The new area scale is an explicit design choice, not a recovered source mapping.",
+    "The cropped reference does not establish the original film arrangement. Project-row placement is newly specified."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Project rows and left-side labels",
+      "channel": "Vertical categorical position and text",
+      "scale": "ProjectOrder: nominal ordered bands P1, P2, P3, P4, P5, P6; no quantitative baseline",
+      "reason": "Preserves entity identity and input order without implying rank."
+    },
+    {
+      "field": "start",
+      "component": "Left endpoint cap of each construction interval",
+      "channel": "Horizontal position",
+      "scale": "CalendarYear: linear domain [2020, 2026], positional baseline 2020; equal spacing per year",
+      "reason": "Locates every construction start on the shared calendar axis."
+    },
+    {
+      "field": "end",
+      "component": "Right endpoint cap of each construction interval",
+      "channel": "Horizontal position",
+      "scale": "CalendarYear: linear domain [2020, 2026], positional baseline 2020; identical mapping to start",
+      "reason": "Locates every construction end and permits direct comparison of overlapping intervals."
+    },
+    {
+      "field": "end - start",
+      "component": "Construction interval segment",
+      "channel": "Horizontal length",
+      "scale": "ElapsedYears: linear duration scale derived from CalendarYear; baseline 0 years = zero length",
+      "reason": "Duration follows from the supplied endpoints without an additional independent encoding."
+    },
+    {
+      "field": "values",
+      "component": "Capacity disks in the right-side column",
+      "channel": "Filled disk area",
+      "scale": "CapacityArea: linear domain [0, 150] MW; baseline 0 MW = zero area; A(v) = Amax × v/150 and radius r(v) = rmax × sqrt(v/150)",
+      "reason": "Preserves the source's quantitative size role while keeping capacity independent of construction timing."
+    },
+    {
+      "field": "values",
+      "component": "Capacity labels beside disks",
+      "channel": "Numeric text",
+      "scale": "CapacityText: identity mapping in MW; numeric baseline 0 MW; no rounding",
+      "reason": "Makes all exact capacities readable without estimating disk areas."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "P1",
+      "value": 45
+    },
+    {
+      "label": "P2",
+      "value": 120
+    },
+    {
+      "label": "P3",
+      "value": 80
+    },
+    {
+      "label": "P4",
+      "value": 150
+    },
+    {
+      "label": "P5",
+      "value": 65
+    },
+    {
+      "label": "P6",
+      "value": 100
+    }
+  ],
+  "topology": [],
+  "intervals": [
+    {
+      "label": "P1",
+      "start": 2020,
+      "end": 2022
+    },
+    {
+      "label": "P2",
+      "start": 2021,
+      "end": 2024
+    },
+    {
+      "label": "P3",
+      "start": 2022,
+      "end": 2023
+    },
+    {
+      "label": "P4",
+      "start": 2020,
+      "end": 2025
+    },
+    {
+      "label": "P5",
+      "start": 2023,
+      "end": 2025
+    },
+    {
+      "label": "P6",
+      "start": 2022,
+      "end": 2026
+    }
+  ],
+  "design_summary": "Typed target constraints: six nominal project identities in input order; one nonnegative capacity per project measured in MW; paired integer calendar-year endpoints satisfying start ≤ end; interval overlap is meaningful; no directed edges or additional categories are supplied. All records are synthetic fixtures. Source alignment follows these constraints: preserve entity-level composite representation, independent quantitative channels, size encoding, and explanatory legends. Divergence is limited to introducing a shared timeline and replacing unsupported floral category and repetition encodings with simple interval marks.",
+  "necessary_reconstruction": "Retain one composite representation per entity and a quantitative size marker. Add a start-to-end segment on a common calendar axis, arrange projects in aligned rows, and place capacity disks in a dedicated column. This supplies the missing temporal relation while preserving the useful multivariate structure. Keep segment thickness, disk color, and decorative detail constant.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh, precise editorial visualization titled “风电项目建设区间”, with subtitle “合成实验数据”. Use a white background, charcoal sans-serif text, muted teal marks, and restrained gridlines. Arrange six rows top to bottom: P1, P2, P3, P4, P5, P6. The left chart has a shared linear calendar axis labeled 年, with equally spaced ticks 2020 through 2026 and positional baseline 2020. Draw constant-thickness horizontal construction segments with narrow perpendicular endpoint caps, no arrowheads, and readable endpoint-year labels. Exact records: P1 starts 2020, ends 2022, capacity 45 MW; P2 starts 2021, ends 2024, capacity 120 MW; P3 starts 2022, ends 2023, capacity 80 MW; P4 starts 2020, ends 2025, capacity 150 MW; P5 starts 2023, ends 2025, capacity 65 MW; P6 starts 2022, ends 2026, capacity 100 MW. Segment length equals end minus start on the shared year scale, with zero years corresponding to zero length. Do not infer within-year dates or endpoint inclusion conventions. To the right, outside the temporal plotting area, place one filled teal capacity disk per row in a column headed 容量（MW）. Disk area must be proportional to capacity: A(v)=Amax×v/150, zero MW gives zero area, and radius scales with sqrt(v/150). Keep disk centers aligned and provide exact MW text beside each disk. Include size examples labeled 45 MW, 100 MW, and 150 MW, with a note that area represents capacity and the baseline is 0 MW. Use sufficient row spacing for the largest disk. Preserve composite entity grouping and independent time/capacity encodings. Avoid genre colors, rating categories, petal-count encodings, and decorative size changes. Add a legible footer: “Visual encoding reference: Film Flowers — Shirley Wu · https://sxywu.com/filmflowers/”."
+}

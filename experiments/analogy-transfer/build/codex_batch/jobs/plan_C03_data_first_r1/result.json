@@ -1,0 +1,73 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "multivariate",
+  "vehicle": "电池检测台账：六行设备记录，配对显示能量条与温度点",
+  "visual_parts": [
+    "标题：储能设备的多变量画像",
+    "设备标签与化学类别列",
+    "能量水平条形图，单位 kWh",
+    "温度水平点图，单位 °C",
+    "固定大小的电池图标与合成数据来源说明"
+  ],
+  "retained_relationships": [
+    "设备始终按 B1、B2、B3、B4、B5、B6 排列。",
+    "类别依次为 LFP、NMC、LFP、NMC、LFP、NMC。",
+    "每行保持同一设备的能量、温度和类别对应关系。",
+    "各设备的同类指标共享刻度，两个指标使用独立量尺。"
+  ],
+  "released_elements": [],
+  "conflicts": [
+    "kWh 与 °C 的量纲不同，不能合并为一个总分或共用数值轴。",
+    "未提供额定容量或温度阈值；图形不编码荷电百分比、设备优劣或安全等级。"
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "设备行",
+      "channel": "纵向位置与原始标签文本",
+      "scale": "Device_order：离散顺序 B1–B6，等距排列；无数量基线",
+      "reason": "将每台设备的全部属性对齐，保留输入顺序。"
+    },
+    {
+      "field": "category",
+      "component": "类别徽标",
+      "channel": "文字与色相",
+      "scale": "Chemistry_nominal：LFP=青绿色，NMC=紫色；名义尺度，无数量基线",
+      "reason": "类别文字直接可读，色相提供冗余识别。"
+    },
+    {
+      "field": "values",
+      "component": "能量条与末端数值",
+      "channel": "水平长度与精确数值文本",
+      "scale": "Energy_kWh：线性尺度，定义域 [0,100] kWh，基线 0 kWh；数值文本按原值显示",
+      "reason": "共同零基线支持能量大小比较；100 kWh 仅是绘图上界。"
+    },
+    {
+      "field": "secondary",
+      "component": "温度点与旁侧数值",
+      "channel": "水平位置与精确数值文本",
+      "scale": "Temperature_C：线性尺度，定义域 [0,50] °C，基线 0 °C；数值文本按原值显示",
+      "reason": "位置编码支持温差比较；0 °C 是坐标参考，不表示绝对温度零点。"
+    }
+  ],
+  "data_bindings": [
+    {"label": "B1 · 能量 (kWh)", "value": 42},
+    {"label": "B2 · 能量 (kWh)", "value": 68},
+    {"label": "B3 · 能量 (kWh)", "value": 53},
+    {"label": "B4 · 能量 (kWh)", "value": 85},
+    {"label": "B5 · 能量 (kWh)", "value": 36},
+    {"label": "B6 · 能量 (kWh)", "value": 73},
+    {"label": "B1 · 温度 (°C)", "value": 26},
+    {"label": "B2 · 温度 (°C)", "value": 32},
+    {"label": "B3 · 温度 (°C)", "value": 29},
+    {"label": "B4 · 温度 (°C)", "value": 40},
+    {"label": "B5 · 温度 (°C)", "value": 24},
+    {"label": "B6 · 温度 (°C)", "value": 35}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "直接依据目标数据创建电池检测台账。六行对齐记录让读者同时比较能量、温度和化学类别；电池图标大小固定，数量由独立刻度上的条长与点位置表达。",
+  "necessary_reconstruction": "本条件没有参考设计，需从目标字段建立行布局、双量尺和类别图例，形成新的视觉表达。",
+  "rejection_reason": "",
+  "image_prompt": "创建一张清晰的中文实验信息图，标题为“储能设备的多变量画像”。采用电池检测台账作为视觉载体：白色背景、细灰分隔线、六行等距设备记录。左侧是大小完全相同的电池轮廓图标、原始设备标签和类别徽标；中间为能量水平条形图；右侧为温度水平点图。按输入顺序逐行准确绘制：B1，LFP，42 kWh，26 °C；B2，NMC，68 kWh，32 °C；B3，LFP，53 kWh，29 °C；B4，NMC，85 kWh，40 °C；B5，LFP，36 kWh，24 °C；B6，NMC，73 kWh，35 °C。LFP 徽标使用青绿色，NMC 使用紫色，并保留类别文字。能量条统一使用深蓝色，其 Energy_kWh 线性尺度范围为 0–100 kWh，零基线为 0 kWh，标注 0、20、40、60、80、100；条长严格对应原值，末端显示精确数值。温度点统一使用深灰色，其 Temperature_C 线性尺度范围为 0–50 °C，参考基线为 0 °C，标注 0、10、20、30、40、50；点位置严格对应温度，旁侧显示精确数值。各列标题明确注明单位。电池图标仅识别设备，不用填充比例表达荷电状态。底部注明“来源：用户提供的合成实验夹具 · battery_profiles · C03 · generation_repetition=1”，并注明“坐标上界仅用于绘图，不表示设备额定容量或安全阈值”。保持文字清晰、列间留白充足，不添加趋势线、连接边或推断指标。"
+}

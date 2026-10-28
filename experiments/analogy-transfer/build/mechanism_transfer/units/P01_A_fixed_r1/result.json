@@ -1,0 +1,782 @@
+{
+  "id": "P01_A_fixed_r1",
+  "case": "P01",
+  "condition": "A_fixed",
+  "repeat": 1,
+  "dataset": "oil_stock",
+  "source": "S01",
+  "retrieval_pool": [
+    {
+      "source_id": "S01",
+      "mechanism": {
+        "id": "M1",
+        "name": "Repeated branching turns subdivision into an expanding scene",
+        "abstraction": "specific_operation",
+        "roles": [
+          "Base: encompassing entry point.",
+          "Branch junctions: visible subdivisions.",
+          "Fine terminal clusters: local differentiation.",
+          "Central opening: space separating the sweeping arms."
+        ],
+        "relations": [
+          "Smaller branching structures attach to larger connected structures.",
+          "Broad interior paths connect separated peripheral clusters."
+        ],
+        "operation": "Expand a connected branching structure into thick curved arms, repeat smaller branching motifs toward its ends, and distribute these clusters around an open center.",
+        "purpose": "Support a visual progression from one encompassing base toward many differentiated groups while retaining their connection within one scene.",
+        "invariants": [
+          "Preserve nested branch connectivity.",
+          "Keep the major structure readable alongside repeated local detail."
+        ],
+        "freedoms": [
+          "Orientation, curvature, spacing, color, and terminal glyphs may change.",
+          "Botanical styling and biological labels can be replaced with other forms and subject matter."
+        ],
+        "conditions": [
+          "The represented relationships must support nested subdivision.",
+          "Local detail must remain visually subordinate enough for the overall structure to be followed."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": true,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "Repeated motifs suggest continuity of subdivision but do not establish exact self-similarity.",
+          "Branch thickness has no clearly readable quantitative encoding."
+        ]
+      },
+      "conflicts": [
+        "Required hierarchy absent"
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "options": [
+        {
+          "source_id": "S01",
+          "mechanism_id": "M1",
+          "decision": "reject",
+          "carrier": "Orbital communications hub",
+          "family": "Radial branching scene",
+          "composition": "Rejected M1 proposal: an encompassing hub expands into thick curved arms surrounding an open center; progressively smaller connected relays form peripheral clusters. DATA-FIRST FALLBACK (does not retain M1): four horizontal bars arranged in labeled rows.",
+          "mapping": [
+            "Base → dataset container; this supplies framing, not nested subdivision.",
+            "Major arms → North, East, South and West as peers.",
+            "Branch junctions → unavailable subdivisions within regions.",
+            "Fine terminal clusters → unavailable regional members.",
+            "Central opening → space for the shared scale and unit."
+          ],
+          "encoding_plan": [
+            "Do not render the proposed branching scene: repeated subdivisions have no supplied referents.",
+            "Fallback: use one linear horizontal axis from 0 to 80 million barrels, with ticks every 20.",
+            "At 4 pixels per million barrels, bar lengths are North 96 px, East 232 px, South 316 px and West 172 px.",
+            "Align every bar at zero; use equal bar thickness and row spacing in supplied record order.",
+            "Label endpoints 24.0, 58.0, 79.0 and 43.0; use one neutral color.",
+            "Caption: Synthetic development data."
+          ],
+          "rationale": "The radial organization retains M1's connected arms, repeated subdivision and open center, but the flat records cannot populate its required hierarchy.",
+          "conflicts": [
+            "Required hierarchy absent.",
+            "Treating stock amounts as branch counts or inventing relay members would fabricate subdivisions.",
+            "The explicitly labeled fallback satisfies the comparison task only by waiving M1."
+          ]
+        },
+        {
+          "source_id": "S01",
+          "mechanism_id": "M1",
+          "decision": "reject",
+          "carrier": "Suspended exhibition lighting rig",
+          "family": "Bilateral branching arcade",
+          "composition": "Rejected M1 proposal: an overhead base splits into two sweeping connected arms framing a central opening; smaller nested supports terminate in light clusters along both sides. DATA-FIRST FALLBACK (does not retain M1): four vertical lollipops on one shared bottom baseline.",
+          "mapping": [
+            "Base → dataset container, without implying a measured total.",
+            "Two primary arms → no supported grouping of the four regions.",
+            "Branch junctions → unavailable subdivisions beneath those groups.",
+            "Fine terminal clusters → unavailable regional members; individual lights cannot represent invented stock units.",
+            "Central opening → clear comparison space."
+          ],
+          "encoding_plan": [
+            "Do not render the proposed arcade: both intermediate groups and terminal subdivisions lack data support.",
+            "Fallback: use one linear vertical axis from 0 to 80 million barrels, with ticks every 20.",
+            "Place North, East, South and West at equally spaced horizontal positions.",
+            "At 4 pixels per million barrels, endpoint heights above zero are 96, 232, 316 and 172 px respectively.",
+            "Draw equal-width stems from zero and equal-size endpoint circles; label values 24.0, 58.0, 79.0 and 43.0.",
+            "Use one neutral color and caption the chart Synthetic development data."
+          ],
+          "rationale": "The bilateral arcade differs structurally from the radial hub while retaining M1's nested connectivity and open center. Its grouping requirements conflict with the supplied flat relation.",
+          "conflicts": [
+            "Required hierarchy absent.",
+            "Splitting regions between two connected parent arms would introduce unsupported group membership.",
+            "The explicitly labeled fallback satisfies the comparison task only by waiving M1."
+          ]
+        }
+      ],
+      "selection_explanation": "Both M1 transfers are rejected because layout improvements cannot supply missing hierarchy. The horizontal-bar fallback is preferred for direct regional comparison; both fallbacks use the same declared zero-based 0–80 million-barrel scale. Neither is claimed as a successful mechanism transfer."
+    },
+    {
+      "options": [
+        {
+          "source_id": "S01",
+          "mechanism_id": "M1",
+          "decision": "reject",
+          "carrier": "Pneumatic workshop manifold",
+          "family": "Single-root horseshoe branching frame",
+          "composition": "Rejected M1 proposal: a left-side inlet divides into thick curved upper and lower arms surrounding an open center. Repeated smaller connected tubes end in peripheral nozzle clusters. DATA-FIRST FALLBACK, outside M1: four horizontal bars with region labels on the left, one shared scale below, and a units heading above.",
+          "mapping": [
+            "Base → dataset container; no measured total is implied.",
+            "Major arms → no supplied intermediate regional groups.",
+            "Branch junctions → missing nested subdivisions.",
+            "Fine terminal clusters → regions only if their parent subdivisions were supplied.",
+            "Central opening → comparison space; empty space supplies no hierarchy."
+          ],
+          "encoding_plan": [
+            "Do not instantiate the rejected branching scene. Tube thickness, branching count and curved path length have no supported stock encoding.",
+            "DATA-FIRST FALLBACK: use a linear horizontal domain of 0–80 million barrels, with ticks at 0, 20, 40, 60 and 80.",
+            "Set x(value) = 140 + 4 × value pixels. All bars begin at x=140; endpoints are North 236, East 372, South 456 and West 312.",
+            "Place rows at y=80, 132, 184 and 236 in supplied order. Use equal 18-pixel bar heights, one neutral color, and endpoint labels 24.0, 58.0, 79.0 and 43.0.",
+            "Caption: Synthetic development data. Use explicit text coordinates and omit the unsupported letter-spacing attribute before any future render.",
+            "After rendering repair, rerun the value and cardinality probes. Bind lengths directly to stock and allocate one row per supplied record; flag values outside the declared domain."
+          ],
+          "rationale": "The proposed horseshoe retains M1's nested connectivity, repeated terminal branching and open center, but the flat regional records cannot populate its hierarchy. The fallback preserves the previously specified shared zero-based scale and exact values without claiming a successful mechanism transfer.",
+          "conflicts": [
+            "M1 requires nested subdivision; the target explicitly declares a flat relation.",
+            "Inventing intermediate groups, regional members or stock-unit branches would manufacture hierarchy.",
+            "The fallback satisfies comparison only by waiving M1 retention.",
+            "The prior render and both internal probes failed on letter-spacing; no visual or probe success was established."
+          ]
+        },
+        {
+          "source_id": "S01",
+          "mechanism_id": "M1",
+          "decision": "reject",
+          "carrier": "Subterranean service tunnels",
+          "family": "Serial trunk with staggered branching terraces",
+          "composition": "Rejected M1 proposal: an entrance feeds a curved trunk descending the left boundary. Four staggered major arms extend around a central opening, with repeated smaller connected tunnels ending in chamber clusters along the outer terraces. DATA-FIRST FALLBACK, outside M1: four vertical lollipops on one bottom baseline, with a shared left axis and region labels below.",
+          "mapping": [
+            "Base → dataset container.",
+            "Four major arms → North, East, South and West as peers.",
+            "Branch junctions → unavailable subdivisions within each region.",
+            "Fine terminal clusters → unavailable members of those subdivisions.",
+            "Central opening → clear comparison space; terracing represents neither rank nor time."
+          ],
+          "encoding_plan": [
+            "Do not instantiate the rejected tunnel scene. Tunnel width, depth, branch count and chamber area encode no stock quantity.",
+            "DATA-FIRST FALLBACK: use a linear vertical domain of 0–80 million barrels, with ticks at 0, 20, 40, 60 and 80.",
+            "Set y(value) = 400 − 4 × value pixels. Place North, East, South and West at x=100, 220, 340 and 460.",
+            "Draw equal-width stems from y=400 to endpoint centers at y=304, 168, 84 and 228 respectively. Use equal 5-pixel-radius circles and one neutral color.",
+            "Label endpoints 24.0, 58.0, 79.0 and 43.0; label the axis Stock (million barrels). Caption: Synthetic development data.",
+            "Omit letter-spacing and position text explicitly before any future render. Then rerun value and cardinality probes, preserving the shared scale and allocating one stem per actual record without generating descendants."
+          ],
+          "rationale": "A serial trunk with staggered arms differs structurally from the horseshoe's enclosing bifurcation while retaining M1's abstract operation. Assigning regions to major arms still leaves the required repeated subdivisions unsupported. The fallback retains the previously specified vertical comparison encoding.",
+          "conflicts": [
+            "A dataset container and four peers do not supply M1's repeated nested subdivision.",
+            "Adding terminal chambers would invent regional membership; decorative branches would not resolve the semantic conflict.",
+            "The fallback explicitly waives M1 and is not a successful transfer.",
+            "Independent visual review observed no rendered mechanism, and both internal probes stopped at the same rendering error."
+          ]
+        }
+      ],
+      "selection_explanation": "Both branches retain S01/M1 as the evaluated mechanism and reject transfer because its hierarchy requirement conflicts with the flat target. Their organizations differ: enclosing bifurcation versus a serial trunk with staggered arms. Actual checks route implementation repair to removing letter-spacing; the visual observations and failed probes justify no perceptual or data-change robustness claims. Preserve the declared scale, record order and exact bindings in the labeled fallbacks. Rendering repair cannot supply the missing hierarchy."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "P01_A_fixed_r1_d11",
+      "option": {
+        "source_id": "S01",
+        "mechanism_id": "M1",
+        "decision": "reject",
+        "carrier": "Orbital communications hub",
+        "family": "Radial branching scene",
+        "composition": "Rejected M1 proposal: an encompassing hub expands into thick curved arms surrounding an open center; progressively smaller connected relays form peripheral clusters. DATA-FIRST FALLBACK (does not retain M1): four horizontal bars arranged in labeled rows.",
+        "mapping": [
+          "Base → dataset container; this supplies framing, not nested subdivision.",
+          "Major arms → North, East, South and West as peers.",
+          "Branch junctions → unavailable subdivisions within regions.",
+          "Fine terminal clusters → unavailable regional members.",
+          "Central opening → space for the shared scale and unit."
+        ],
+        "encoding_plan": [
+          "Do not render the proposed branching scene: repeated subdivisions have no supplied referents.",
+          "Fallback: use one linear horizontal axis from 0 to 80 million barrels, with ticks every 20.",
+          "At 4 pixels per million barrels, bar lengths are North 96 px, East 232 px, South 316 px and West 172 px.",
+          "Align every bar at zero; use equal bar thickness and row spacing in supplied record order.",
+          "Label endpoints 24.0, 58.0, 79.0 and 43.0; use one neutral color.",
+          "Caption: Synthetic development data."
+        ],
+        "rationale": "The radial organization retains M1's connected arms, repeated subdivision and open center, but the flat records cannot populate its required hierarchy.",
+        "conflicts": [
+          "Required hierarchy absent.",
+          "Treating stock amounts as branch counts or inventing relay members would fabricate subdivisions.",
+          "The explicitly labeled fallback satisfies the comparison task only by waiving M1."
+        ]
+      },
+      "scene": {
+        "title": "Oil in storage",
+        "subtitle": "Regional stocks on a shared zero-based scale · million barrels",
+        "carrier": "Harbor inventory folio",
+        "family": "Aligned horizontal comparison",
+        "description": "A quayside illustration frames an inventory folio. Equal-thickness horizontal bars compare regional stocks, with exact values at their endpoints.",
+        "background": "#F3F0E8",
+        "art_svg": "<g font-family=\"sans-serif\"><path d=\"M65 940H1480\" fill=\"none\" stroke=\"#CFCFC4\" stroke-width=\"2\"/><rect x=\"573\" y=\"236\" width=\"887\" height=\"690\" rx=\"18\" fill=\"#DDDCD2\"/><rect x=\"560\" y=\"224\" width=\"887\" height=\"690\" rx=\"18\" fill=\"#FFFCF5\" stroke=\"#D6D8CC\" stroke-width=\"2\"/><path d=\"M600 244H1407\" stroke=\"#B76545\" stroke-width=\"4\"/><text x=\"615\" y=\"282\" fill=\"#66736F\" font-size=\"13\" letter-spacing=\"2\">REGION</text><text x=\"870\" y=\"282\" fill=\"#66736F\" font-size=\"13\" letter-spacing=\"2\">STOCK / MILLION BARRELS</text><path d=\"M615 309H1390\" stroke=\"#DDE0D5\"/><text x=\"90\" y=\"265\" fill=\"#B76545\" font-size=\"13\" letter-spacing=\"3\">THE HARBOR LEDGER</text><text x=\"87\" y=\"317\" fill=\"#30454A\" font-size=\"40\" font-weight=\"700\">At the</text><text x=\"87\" y=\"365\" fill=\"#30454A\" font-size=\"40\" font-weight=\"700\">quayside.</text><text x=\"90\" y=\"402\" fill=\"#66736F\" font-size=\"17\">A regional inventory snapshot</text><path d=\"M75 726C175 700 246 731 326 715C398 702 441 712 502 735L502 795H75Z\" fill=\"#D9E6E2\"/><path d=\"M85 758C145 744 190 766 251 753M285 769C349 754 403 775 485 757M110 785C162 777 207 789 252 783\" fill=\"none\" stroke=\"#A5BDB8\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M82 692H476V713H82Z\" fill=\"#526765\"/><path d=\"M115 713V751M209 713V745M400 713V749\" stroke=\"#526765\" stroke-width=\"9\"/><path d=\"M151 687L181 477H202L231 687\" fill=\"#E3E4D8\" stroke=\"#526765\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M166 585H215M160 624H220M174 528H208M165 584L220 624M160 624L228 681\" fill=\"none\" stroke=\"#82918A\" stroke-width=\"3\"/><path d=\"M189 481L421 438L426 453L198 502Z\" fill=\"#526765\"/><path d=\"M199 481L273 434L415 440\" fill=\"none\" stroke=\"#82918A\" stroke-width=\"3\"/><rect x=\"168\" y=\"467\" width=\"46\" height=\"39\" rx=\"3\" fill=\"#B76545\"/><rect x=\"174\" y=\"474\" width=\"27\" height=\"17\" rx=\"2\" fill=\"#F3F0E8\"/><path d=\"M411 455V572\" stroke=\"#526765\" stroke-width=\"3\"/><path d=\"M411 572V585C411 600 430 601 431 585\" fill=\"none\" stroke=\"#526765\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M278 687V632L330 601L379 632V687Z\" fill=\"#D8DDCF\" stroke=\"#82918A\" stroke-width=\"3\"/><path d=\"M273 634L330 600L384 634\" fill=\"none\" stroke=\"#526765\" stroke-width=\"5\" stroke-linejoin=\"round\"/><rect x=\"310\" y=\"649\" width=\"38\" height=\"38\" fill=\"#A9B7AA\"/><path d=\"M291 643V678M369 643V678\" stroke=\"#B8C2B4\" stroke-width=\"3\"/><text x=\"90\" y=\"845\" fill=\"#30454A\" font-size=\"17\" font-weight=\"600\">Every measure begins at zero.</text><text x=\"90\" y=\"872\" fill=\"#66736F\" font-size=\"15\">Longer bars indicate more stored oil.</text><text x=\"615\" y=\"937\" fill=\"#66736F\" font-size=\"13\">Synthetic development data</text></g>",
+        "layers": [
+          {
+            "id": "regional_stock",
+            "selector": "all",
+            "x": "870",
+            "y": "350+i*450/max(1,n-1)",
+            "template_svg": "<g font-family=\"sans-serif\"><text x=\"-255\" y=\"24\" fill=\"#30454A\" font-size=\"25\" font-weight=\"600\">{{id}}</text><path d=\"M80 -8V37M160 -8V37M240 -8V37M320 -8V37\" fill=\"none\" stroke=\"#E4E7DE\" stroke-width=\"1\"/><rect id=\"stock_bar\" x=\"0\" y=\"0\" width=\"320\" height=\"32\" fill=\"#405653\"/><path d=\"M0 -10V58\" fill=\"none\" stroke=\"#405653\" stroke-width=\"2\"/><path d=\"M0 53H320M0 53V59M80 53V59M160 53V59M240 53V59M320 53V59\" fill=\"none\" stroke=\"#A5ADA2\" stroke-width=\"1\"/><g fill=\"#727D72\" font-size=\"12\" text-anchor=\"middle\"><text x=\"0\" y=\"78\">0</text><text x=\"80\" y=\"78\">20</text><text x=\"160\" y=\"78\">40</text><text x=\"240\" y=\"78\">60</text><text x=\"320\" y=\"78\">80</text></g></g>",
+            "bindings": [
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_bar",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 80,
+                "extent": 320,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "stock_endpoint_labels",
+            "selector": "all",
+            "x": "880+stock*4",
+            "y": "350+i*450/max(1,n-1)",
+            "template_svg": "<g font-family=\"sans-serif\"><text x=\"0\" y=\"24\" fill=\"#30454A\" font-size=\"23\" font-weight=\"600\">{{stock}}<tspan font-size=\"12\" font-weight=\"400\" fill=\"#66736F\"> million barrels</tspan></text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "M1 is rejected because these flat records contain no nested subdivisions.",
+          "Every row repeats the same fixed 0–80 million-barrel scale at 4 pixels per million barrels.",
+          "Harbor artwork is decorative; bar length alone encodes stock."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "No image rendered; no visual mechanism is observable.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "Labels, quantitative marks, scale, hierarchy, and thematic integration cannot be inspected."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace the unsupported letter-spacing attribute in the SVG and rerender.",
+          "Verify North 24, East 58, South 79, and West 43 million barrels against the same explicitly labeled zero-based scale."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P01_A_fixed_r1_d11"
+    },
+    {
+      "id": "P01_A_fixed_r1_d12",
+      "option": {
+        "source_id": "S01",
+        "mechanism_id": "M1",
+        "decision": "reject",
+        "carrier": "Suspended exhibition lighting rig",
+        "family": "Bilateral branching arcade",
+        "composition": "Rejected M1 proposal: an overhead base splits into two sweeping connected arms framing a central opening; smaller nested supports terminate in light clusters along both sides. DATA-FIRST FALLBACK (does not retain M1): four vertical lollipops on one shared bottom baseline.",
+        "mapping": [
+          "Base → dataset container, without implying a measured total.",
+          "Two primary arms → no supported grouping of the four regions.",
+          "Branch junctions → unavailable subdivisions beneath those groups.",
+          "Fine terminal clusters → unavailable regional members; individual lights cannot represent invented stock units.",
+          "Central opening → clear comparison space."
+        ],
+        "encoding_plan": [
+          "Do not render the proposed arcade: both intermediate groups and terminal subdivisions lack data support.",
+          "Fallback: use one linear vertical axis from 0 to 80 million barrels, with ticks every 20.",
+          "Place North, East, South and West at equally spaced horizontal positions.",
+          "At 4 pixels per million barrels, endpoint heights above zero are 96, 232, 316 and 172 px respectively.",
+          "Draw equal-width stems from zero and equal-size endpoint circles; label values 24.0, 58.0, 79.0 and 43.0.",
+          "Use one neutral color and caption the chart Synthetic development data."
+        ],
+        "rationale": "The bilateral arcade differs structurally from the radial hub while retaining M1's nested connectivity and open center. Its grouping requirements conflict with the supplied flat relation.",
+        "conflicts": [
+          "Required hierarchy absent.",
+          "Splitting regions between two connected parent arms would introduce unsupported group membership.",
+          "The explicitly labeled fallback satisfies the comparison task only by waiving M1."
+        ]
+      },
+      "scene": {
+        "title": "The reserve quay",
+        "subtitle": "Regional oil stock compared on one shared zero-based scale",
+        "carrier": "Coastal survey quay",
+        "family": "Aligned vertical lollipops",
+        "description": "Regional readings rise from a continuous datum along an illustrated harbor quay. Stem length encodes stock; identical endpoint markers identify each reading.",
+        "background": "#F5F1E7",
+        "art_svg": "<g><path d=\"M70 362 C250 344 372 383 567 365 S899 344 1105 365 S1370 343 1500 365 L1500 808 L70 808 Z\" fill=\"#E6EEEA\"/><path d=\"M70 366 C282 350 381 385 565 368 S896 347 1107 368 S1373 349 1500 369\" fill=\"none\" stroke=\"#A7BAB4\" stroke-width=\"2\"/><path d=\"M80 811 L1490 811 L1490 890 L80 890 Z\" fill=\"#E5DDCB\"/><path d=\"M80 890 L1490 890 L1464 914 L105 914 Z\" fill=\"#CFC4AD\"/><path d=\"M105 914 L1464 914\" fill=\"none\" stroke=\"#9C947F\" stroke-width=\"2\"/><path d=\"M120 869 L1450 869\" fill=\"none\" stroke=\"#C3B79F\" stroke-width=\"1\"/><path d=\"M227 890 L205 913 M545 890 L523 913 M863 890 L841 913 M1181 890 L1159 913\" fill=\"none\" stroke=\"#B4A88F\" stroke-width=\"1\"/><text x=\"80\" y=\"202\" fill=\"#47635D\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" letter-spacing=\"3\">COASTAL STOCK REGISTER</text><text x=\"80\" y=\"248\" fill=\"#223E39\" font-family=\"sans-serif\" font-size=\"27\">Every region meets</text><text x=\"80\" y=\"284\" fill=\"#223E39\" font-family=\"sans-serif\" font-size=\"27\">the same zero line.</text><path d=\"M80 309 L348 309\" stroke=\"#B48C54\" stroke-width=\"3\"/><text x=\"80\" y=\"424\" fill=\"#47635D\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"2\">STOCK / MILLION BARRELS</text><path d=\"M1190 350 Q1280 321 1370 342 Q1430 324 1500 345 L1500 363 L1190 363 Z\" fill=\"#B5C4B9\"/><path d=\"M1332 337 L1348 225 L1374 225 L1390 337 Z\" fill=\"#FFFDF6\" stroke=\"#657F75\" stroke-width=\"2\"/><path d=\"M1342 267 L1380 267 L1385 300 L1337 300 Z\" fill=\"#B68B58\"/><rect x=\"1346\" y=\"204\" width=\"30\" height=\"22\" rx=\"2\" fill=\"#E8CF93\" stroke=\"#47635D\" stroke-width=\"2\"/><path d=\"M1341 203 L1361 188 L1381 203 Z\" fill=\"#47635D\"/><line x1=\"1361\" y1=\"188\" x2=\"1361\" y2=\"177\" stroke=\"#47635D\" stroke-width=\"2\"/><path d=\"M1355 337 L1355 316 Q1361 306 1367 316 L1367 337 Z\" fill=\"#47635D\"/><path d=\"M1325 338 L1397 338\" stroke=\"#657F75\" stroke-width=\"3\"/><path d=\"M1013 251 Q1026 238 1039 251 Q1052 238 1065 251 M1129 220 Q1139 210 1149 220 Q1159 210 1169 220\" fill=\"none\" stroke=\"#7C9187\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M667 322 Q704 316 741 322 M841 342 Q875 336 909 342 M1100 388 Q1135 382 1170 388\" fill=\"none\" stroke=\"#B5C7BE\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"80\" y=\"947\" fill=\"#657169\" font-family=\"sans-serif\" font-size=\"14\">Synthetic development data</text><text x=\"1490\" y=\"947\" text-anchor=\"end\" fill=\"#657169\" font-family=\"sans-serif\" font-size=\"14\">Equal-size markers · length carries the quantity</text></g>",
+        "layers": [
+          {
+            "id": "shared_datum_and_rulers",
+            "selector": "all",
+            "x": "155+i*320",
+            "y": "475",
+            "template_svg": "<g><path d=\"M44 0 L44 320\" fill=\"none\" stroke=\"#9DB2A8\" stroke-width=\"1\"/><path d=\"M44 0 L294 0 M44 80 L294 80 M44 160 L294 160 M44 240 L294 240\" fill=\"none\" stroke=\"#C7D5CE\" stroke-width=\"1\" stroke-dasharray=\"3 6\"/><path d=\"M38 0 L51 0 M38 80 L51 80 M38 160 L51 160 M38 240 L51 240\" fill=\"none\" stroke=\"#81998D\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"320\" x2=\"320\" y2=\"320\" stroke=\"#47635D\" stroke-width=\"2\"/><line x1=\"170\" y1=\"320\" x2=\"170\" y2=\"329\" stroke=\"#47635D\" stroke-width=\"2\"/><text x=\"28\" y=\"5\" text-anchor=\"end\" fill=\"#657B70\" font-family=\"sans-serif\" font-size=\"12\">80</text><text x=\"28\" y=\"85\" text-anchor=\"end\" fill=\"#657B70\" font-family=\"sans-serif\" font-size=\"12\">60</text><text x=\"28\" y=\"165\" text-anchor=\"end\" fill=\"#657B70\" font-family=\"sans-serif\" font-size=\"12\">40</text><text x=\"28\" y=\"245\" text-anchor=\"end\" fill=\"#657B70\" font-family=\"sans-serif\" font-size=\"12\">20</text><text x=\"28\" y=\"325\" text-anchor=\"end\" fill=\"#223E39\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\">0</text><text x=\"170\" y=\"374\" text-anchor=\"middle\" fill=\"#223E39\" font-family=\"sans-serif\" font-size=\"23\" font-weight=\"700\">{{id}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "stock_readings",
+            "selector": "all",
+            "x": "155+i*320",
+            "y": "795-stock*4",
+            "template_svg": "<g><rect id=\"stock_stem\" x=\"166\" y=\"0\" width=\"8\" height=\"1\" fill=\"#285C50\"/><circle cx=\"170\" cy=\"0\" r=\"10\" fill=\"#285C50\" stroke=\"#F5F1E7\" stroke-width=\"3\"/><text x=\"170\" y=\"-25\" text-anchor=\"middle\" fill=\"#223E39\" font-family=\"sans-serif\" font-size=\"29\" font-weight=\"700\">{{stock}}</text></g>",
+            "bindings": [
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_stem",
+                "channel": "height",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 80,
+                "extent": 320,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Shared linear domain: 0–80 million barrels, with ticks every 20 and 4 pixels per million barrels.",
+          "All stems terminate at the same visible zero baseline. Endpoint size is constant.",
+          "M1 is rejected because the flat records do not support nested subdivisions; the coastal scene introduces no grouping."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "None observable; no candidate image rendered.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "Without an image, labels, quantitative marks, scale, hierarchy, and thematic integration cannot be assessed."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace letter-spacing in the SVG text styling and rerun rendering.",
+          "Verify North 24, East 58, South 79, and West 43 million barrels against one shared, explicitly zero-based scale."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P01_A_fixed_r1_d12"
+    },
+    {
+      "id": "P01_A_fixed_r1_d21",
+      "option": {
+        "source_id": "S01",
+        "mechanism_id": "M1",
+        "decision": "reject",
+        "carrier": "Pneumatic workshop manifold",
+        "family": "Single-root horseshoe branching frame",
+        "composition": "Rejected M1 proposal: a left-side inlet divides into thick curved upper and lower arms surrounding an open center. Repeated smaller connected tubes end in peripheral nozzle clusters. DATA-FIRST FALLBACK, outside M1: four horizontal bars with region labels on the left, one shared scale below, and a units heading above.",
+        "mapping": [
+          "Base → dataset container; no measured total is implied.",
+          "Major arms → no supplied intermediate regional groups.",
+          "Branch junctions → missing nested subdivisions.",
+          "Fine terminal clusters → regions only if their parent subdivisions were supplied.",
+          "Central opening → comparison space; empty space supplies no hierarchy."
+        ],
+        "encoding_plan": [
+          "Do not instantiate the rejected branching scene. Tube thickness, branching count and curved path length have no supported stock encoding.",
+          "DATA-FIRST FALLBACK: use a linear horizontal domain of 0–80 million barrels, with ticks at 0, 20, 40, 60 and 80.",
+          "Set x(value) = 140 + 4 × value pixels. All bars begin at x=140; endpoints are North 236, East 372, South 456 and West 312.",
+          "Place rows at y=80, 132, 184 and 236 in supplied order. Use equal 18-pixel bar heights, one neutral color, and endpoint labels 24.0, 58.0, 79.0 and 43.0.",
+          "Caption: Synthetic development data. Use explicit text coordinates and omit the unsupported letter-spacing attribute before any future render.",
+          "After rendering repair, rerun the value and cardinality probes. Bind lengths directly to stock and allocate one row per supplied record; flag values outside the declared domain."
+        ],
+        "rationale": "The proposed horseshoe retains M1's nested connectivity, repeated terminal branching and open center, but the flat regional records cannot populate its hierarchy. The fallback preserves the previously specified shared zero-based scale and exact values without claiming a successful mechanism transfer.",
+        "conflicts": [
+          "M1 requires nested subdivision; the target explicitly declares a flat relation.",
+          "Inventing intermediate groups, regional members or stock-unit branches would manufacture hierarchy.",
+          "The fallback satisfies comparison only by waiving M1 retention.",
+          "The prior render and both internal probes failed on letter-spacing; no visual or probe success was established."
+        ]
+      },
+      "scene": {
+        "title": "Oil stocks, in common measure",
+        "subtitle": "Regional inventory · million barrels · one shared zero-based scale",
+        "carrier": "Harbor master’s inventory folio",
+        "family": "Flat maritime ledger",
+        "description": "A coastal illustration anchors an editorial ledger. Aligned horizontal ink bars compare every region on the same linear scale, with exact stock values in a separate reading column.",
+        "background": "#EAE7DE",
+        "art_svg": "<g font-family=\"sans-serif\"><path d=\"M70 188 H1500\" fill=\"none\" stroke=\"#B7BDB6\" stroke-width=\"1\"/><text x=\"70\" y=\"169\" font-size=\"13\" font-weight=\"700\" fill=\"#36535A\">ENERGY / REGIONAL INVENTORY</text><text x=\"1500\" y=\"169\" text-anchor=\"end\" font-size=\"13\" fill=\"#64716D\">THE RESERVE REGISTER</text><rect x=\"78\" y=\"248\" width=\"1422\" height=\"654\" rx=\"8\" fill=\"#D8D6CC\"/><rect x=\"70\" y=\"240\" width=\"1430\" height=\"654\" rx=\"8\" fill=\"#FFFCF5\"/><path d=\"M78 240 H315 V894 H78 Q70 894 70 886 V248 Q70 240 78 240Z\" fill=\"#193F4B\"/><rect x=\"70\" y=\"240\" width=\"245\" height=\"8\" fill=\"#CD704C\"/><text x=\"100\" y=\"302\" font-size=\"12\" font-weight=\"700\" fill=\"#ACC3C3\">COASTAL FIELDNOTES</text><text x=\"100\" y=\"351\" font-size=\"30\" font-weight=\"700\" fill=\"#FFF9EC\">The reserve</text><text x=\"100\" y=\"388\" font-size=\"30\" font-weight=\"700\" fill=\"#FFF9EC\">register</text><path d=\"M100 416 H158\" fill=\"none\" stroke=\"#CD704C\" stroke-width=\"3\"/><text x=\"100\" y=\"454\" font-size=\"17\" fill=\"#C6D6D3\">Regional stocks,</text><text x=\"100\" y=\"480\" font-size=\"17\" fill=\"#C6D6D3\">read side by side.</text><circle cx=\"251\" cy=\"560\" r=\"22\" fill=\"#D18A60\"/><path d=\"M91 599 C124 581 140 601 166 585 C197 568 220 591 248 578 C265 571 284 576 296 570\" fill=\"none\" stroke=\"#597C81\" stroke-width=\"1.5\"/><path d=\"M101 670 H289 L266 700 H133 Q116 697 101 670Z\" fill=\"#F4EBD7\"/><path d=\"M120 661 H272 V670 H120Z\" fill=\"#B2C9C7\"/><path d=\"M135 636 H173 V661 H135Z M142 622 H166 V636 H142Z\" fill=\"#F4EBD7\"/><path d=\"M147 644 H160 M176 652 H258\" fill=\"none\" stroke=\"#193F4B\" stroke-width=\"4\"/><path d=\"M190 636 V661 M229 636 V661 M183 636 H236\" fill=\"none\" stroke=\"#B2C9C7\" stroke-width=\"3\"/><path d=\"M154 607 V622\" fill=\"none\" stroke=\"#F4EBD7\" stroke-width=\"2\"/><path d=\"M95 716 C120 705 138 727 162 716 S205 705 229 716 S273 727 296 716 M95 739 C120 728 138 750 162 739 S205 728 229 739 S273 750 296 739 M112 762 C135 751 154 773 179 762 S221 751 245 762 S277 772 291 766\" fill=\"none\" stroke=\"#6A9295\" stroke-width=\"1.5\"/><text x=\"100\" y=\"842\" font-size=\"13\" fill=\"#ACC3C3\">Illustrative harbor</text><text x=\"390\" y=\"285\" font-size=\"12\" font-weight=\"700\" fill=\"#65736E\">REGION</text><text x=\"570\" y=\"285\" font-size=\"12\" font-weight=\"700\" fill=\"#65736E\">STOCK / COMMON LINEAR SCALE</text><text x=\"1330\" y=\"285\" font-size=\"12\" font-weight=\"700\" fill=\"#65736E\">RECORDED</text><path d=\"M390 302 H1455\" fill=\"none\" stroke=\"#D5D9CE\" stroke-width=\"1\"/><text x=\"390\" y=\"928\" font-size=\"14\" fill=\"#566960\">Synthetic development data</text><text x=\"1500\" y=\"928\" text-anchor=\"end\" font-size=\"14\" fill=\"#566960\">Scale extends from zero to the largest observed stock.</text></g>",
+        "layers": [
+          {
+            "id": "regional_stock_rows",
+            "selector": "all",
+            "x": "570",
+            "y": "345+i*460/max(1,n-1)",
+            "template_svg": "<g font-family=\"sans-serif\"><text x=\"-180\" y=\"24\" font-size=\"25\" font-weight=\"700\" fill=\"#193F4B\">{{id}}</text><line x1=\"0\" y1=\"32\" x2=\"720\" y2=\"32\" stroke=\"#C9D1C9\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-8\" x2=\"0\" y2=\"43\" stroke=\"#193F4B\" stroke-width=\"2\"/><text x=\"-9\" y=\"52\" text-anchor=\"end\" font-size=\"12\" fill=\"#65736E\">0</text><rect id=\"stock_ink\" x=\"0\" y=\"0\" width=\"720\" height=\"30\" fill=\"#193F4B\"/><text x=\"760\" y=\"25\" font-size=\"32\" font-weight=\"700\" fill=\"#193F4B\">{{stock}}</text><text x=\"760\" y=\"48\" font-size=\"13\" fill=\"#65736E\">million barrels</text></g>",
+            "bindings": [
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_ink",
+                "channel": "width",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 720,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "M1 remains rejected: flat regional records do not support nested branching.",
+          "The fallback uses an adaptive shared zero-based domain instead of the proposed fixed upper limit, preserving comparison when values change.",
+          "Bar length alone encodes stock. The harbor illustration carries no quantities, hierarchy, or capacity meaning."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Four horizontal bars encode stock through proportional lengths from aligned zero baselines on a declared 0–79 million-barrel scale. Regional labels and exact values support comparison. The harbor illustration is separate decoration.",
+        "matched_mechanism_ids": [],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "absent",
+        "problems": [],
+        "repair_route": "none",
+        "instructions": [],
+        "verdict": "keep"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P01_A_fixed_r1_d21"
+    },
+    {
+      "id": "P01_A_fixed_r1_d22",
+      "option": {
+        "source_id": "S01",
+        "mechanism_id": "M1",
+        "decision": "reject",
+        "carrier": "Subterranean service tunnels",
+        "family": "Serial trunk with staggered branching terraces",
+        "composition": "Rejected M1 proposal: an entrance feeds a curved trunk descending the left boundary. Four staggered major arms extend around a central opening, with repeated smaller connected tunnels ending in chamber clusters along the outer terraces. DATA-FIRST FALLBACK, outside M1: four vertical lollipops on one bottom baseline, with a shared left axis and region labels below.",
+        "mapping": [
+          "Base → dataset container.",
+          "Four major arms → North, East, South and West as peers.",
+          "Branch junctions → unavailable subdivisions within each region.",
+          "Fine terminal clusters → unavailable members of those subdivisions.",
+          "Central opening → clear comparison space; terracing represents neither rank nor time."
+        ],
+        "encoding_plan": [
+          "Do not instantiate the rejected tunnel scene. Tunnel width, depth, branch count and chamber area encode no stock quantity.",
+          "DATA-FIRST FALLBACK: use a linear vertical domain of 0–80 million barrels, with ticks at 0, 20, 40, 60 and 80.",
+          "Set y(value) = 400 − 4 × value pixels. Place North, East, South and West at x=100, 220, 340 and 460.",
+          "Draw equal-width stems from y=400 to endpoint centers at y=304, 168, 84 and 228 respectively. Use equal 5-pixel-radius circles and one neutral color.",
+          "Label endpoints 24.0, 58.0, 79.0 and 43.0; label the axis Stock (million barrels). Caption: Synthetic development data.",
+          "Omit letter-spacing and position text explicitly before any future render. Then rerun value and cardinality probes, preserving the shared scale and allocating one stem per actual record without generating descendants."
+        ],
+        "rationale": "A serial trunk with staggered arms differs structurally from the horseshoe's enclosing bifurcation while retaining M1's abstract operation. Assigning regions to major arms still leaves the required repeated subdivisions unsupported. The fallback retains the previously specified vertical comparison encoding.",
+        "conflicts": [
+          "A dataset container and four peers do not supply M1's repeated nested subdivision.",
+          "Adding terminal chambers would invent regional membership; decorative branches would not resolve the semantic conflict.",
+          "The fallback explicitly waives M1 and is not a successful transfer.",
+          "Independent visual review observed no rendered mechanism, and both internal probes stopped at the same rendering error."
+        ]
+      },
+      "scene": {
+        "title": "Oil stock, in view",
+        "subtitle": "Regional reserves in million barrels · one shared linear scale from zero",
+        "carrier": "Coastal survey quay",
+        "family": "Harbor panorama with aligned survey masts",
+        "description": "Regional stocks appear as slender survey masts rising from a common quay datum. Height encodes stock; identical beacon heads mark endpoints and carry exact values.",
+        "background": "#F6F2E9",
+        "art_svg": "<g><rect x=\"60\" y=\"155\" width=\"1440\" height=\"790\" rx=\"28\" fill=\"#E8EEEA\"/><path d=\"M60 720 Q390 675 720 711 T1500 690 L1500 917 Q1500 945 1472 945 L88 945 Q60 945 60 917 Z\" fill=\"#DDE7DF\"/><circle cx=\"1365\" cy=\"226\" r=\"43\" fill=\"#E8C994\"/><path d=\"M1180 232 Q1210 216 1240 232 M1255 205 Q1275 194 1295 205\" fill=\"none\" stroke=\"#B3C3B9\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60 850 Q340 836 600 854 T1120 850 T1500 855 L1500 917 Q1500 945 1472 945 L88 945 Q60 945 60 917 Z\" fill=\"#C7DCD5\"/><path d=\"M220 770 H1460 V845 H220 Z\" fill=\"#F5F3EB\"/><path d=\"M220 845 H1460 V857 H220 Z\" fill=\"#A7BAB0\"/><path d=\"M250 857 V891 M1430 857 V887\" fill=\"none\" stroke=\"#8FA89C\" stroke-width=\"14\"/><path d=\"M300 893 Q365 887 430 893 M520 912 Q630 905 740 912 M850 881 Q945 875 1040 881 M1135 908 Q1250 901 1365 908\" fill=\"none\" stroke=\"#96BAB0\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M88 883 Q140 849 205 877 L231 898 H88 Z\" fill=\"#A2B8AA\"/><path d=\"M110 866 L123 674 H154 L168 866 Z\" fill=\"#F8F5EA\" stroke=\"#8FA69A\" stroke-width=\"2\"/><path d=\"M118 744 H159 L163 797 H114 Z\" fill=\"#CFB082\"/><rect x=\"118\" y=\"649\" width=\"42\" height=\"26\" rx=\"2\" fill=\"#EACB92\" stroke=\"#6F8980\" stroke-width=\"2\"/><path d=\"M112 649 L139 628 L166 649 Z\" fill=\"#6F8980\"/><path d=\"M139 628 V617 M110 678 H168\" fill=\"none\" stroke=\"#6F8980\" stroke-width=\"3\"/><rect x=\"132\" y=\"829\" width=\"15\" height=\"37\" rx=\"7\" fill=\"#6F8980\"/><text x=\"95\" y=\"202\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#49665D\">HARBOR OBSERVATORY</text><text x=\"260\" y=\"258\" font-family=\"sans-serif\" font-size=\"19\" font-weight=\"600\" fill=\"#294A44\">Stock / million barrels</text><text x=\"260\" y=\"284\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#60776C\">Equal-width masts share one zero datum</text><text x=\"1450\" y=\"929\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#49665D\">Synthetic development data</text></g>",
+        "layers": [
+          {
+            "id": "shared_reference",
+            "selector": "all",
+            "x": "260",
+            "y": "770",
+            "template_svg": "<g><line x1=\"0\" y1=\"-450\" x2=\"0\" y2=\"0\" stroke=\"#A7BBB0\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-450\" x2=\"1160\" y2=\"-450\" stroke=\"#D0DCD3\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-337.5\" x2=\"1160\" y2=\"-337.5\" stroke=\"#D0DCD3\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-225\" x2=\"1160\" y2=\"-225\" stroke=\"#D0DCD3\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-112.5\" x2=\"1160\" y2=\"-112.5\" stroke=\"#D0DCD3\" stroke-width=\"1\"/><line x1=\"-8\" y1=\"0\" x2=\"1160\" y2=\"0\" stroke=\"#49665D\" stroke-width=\"2\"/><text x=\"-18\" y=\"6\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"19\" font-weight=\"600\" fill=\"#294A44\">0</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "stock_masts",
+            "selector": "all",
+            "x": "260+(i+0.5)*1160/n",
+            "y": "320",
+            "template_svg": "<g><rect id=\"stock_stem\" x=\"-3\" y=\"0\" width=\"6\" height=\"450\" fill=\"#294A4C\"/><line x1=\"-12\" y1=\"450\" x2=\"12\" y2=\"450\" stroke=\"#294A4C\" stroke-width=\"3\"/><text x=\"0\" y=\"495\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"600\" fill=\"#294A44\">{{id}}</text></g>",
+            "bindings": [
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_stem",
+                "channel": "fill_height",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 450,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "stock_beacons",
+            "selector": "all",
+            "x": "260+(i+0.5)*1160/n",
+            "y": "770-450*stock/max(0.000001,max_stock)",
+            "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#F6F2E9\" stroke=\"#294A4C\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"0\" r=\"3\" fill=\"#294A4C\"/><text x=\"0\" y=\"-23\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"29\" font-weight=\"700\" fill=\"#294A44\">{{stock}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Stock height uses one shared zero-to-maximum domain. Beacon positions follow the same linear mapping.",
+          "Beacon size is constant. The harbor artwork encodes no quantity, capacity, geography, or hierarchy.",
+          "M1 is omitted because the flat regional records do not support nested subdivision."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Four vertical lollipop marks encode stock through proportional heights above a shared zero baseline. Labels correctly show 24, 58, 79 and 43 million barrels. Harbor scenery surrounds the chart but does not participate in its encoding.",
+        "matched_mechanism_ids": [],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Intermediate horizontal gridlines lack numeric scale labels.",
+          "The bottom-left footer says 'fill_height', although the marks encode line length and endpoint height."
+        ],
+        "repair_route": "layout",
+        "instructions": [
+          "Add numeric labels beside the shared vertical axis while preserving the zero baseline and proportional heights.",
+          "Remove the bottom-left implementation footer and retain one synthetic-data note."
+        ],
+        "verdict": "revise"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P01_A_fixed_r1_d22"
+    }
+  ],
+  "archive_ids": [
+    "P01_A_fixed_r1_d21",
+    "P01_A_fixed_r1_d22"
+  ],
+  "selected_id": "P01_A_fixed_r1_d21",
+  "selected_folder": "jobs/P01_A_fixed_r1_d21",
+  "final_source": "S01",
+  "source_audit": {
+    "inheritance": "absent",
+    "expression_reuse": "low_visible_overlap",
+    "source_specific_details": [
+      "The source uses a thick, recursively branching tree with nested twig clusters and circular photographic leaves.",
+      "The candidate does not retain that branching mechanism, tree silhouette, inset arrangement or branch-following labels.",
+      "Shared circles and curved lines are generic and serve different roles."
+    ],
+    "new_expression": [
+      "Four aligned horizontal bars compare regional stocks on a shared zero-based scale; visible lengths match 24, 58, 79 and 43.",
+      "A rectangular cream panel separates region names, bars and numerical labels.",
+      "A navy sidebar introduces a harbor illustration, orange sun and editorial typography."
+    ],
+    "problems": [],
+    "judgment_limits": "Assessment covers visible mechanism and expression only. Execution metadata supports declared data bindings and domains, not complete perceptual correctness. No conclusion about provenance, copyright legality or originality is made."
+  },
+  "heldout_probes": [
+    {
+      "kind": "heldout_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "heldout_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 7,
+        "edge_count": 0
+      }
+    }
+  ],
+  "completed_at": "2026-10-27T15:38:39+08:00",
+  "status": "completed",
+  "scope": "same-model-screened development evidence"
+}

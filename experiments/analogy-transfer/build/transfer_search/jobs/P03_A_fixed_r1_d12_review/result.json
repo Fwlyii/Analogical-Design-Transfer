@@ -1,0 +1,21 @@
+{
+  "observed_mechanism": "A clockwise annual wheel encodes demand through radial distance and marker size. Two outlined regions connect to enlarged midyear and year-turn views. An arrow indicates the M12-to-M01 calendar wrap.",
+  "matched_mechanism_ids": ["S03.M1"],
+  "readability": "partial",
+  "aesthetics": "mixed",
+  "task_fit": "partial",
+  "mechanism_visible": "clear",
+  "data_adaptation": "problems",
+  "problems": [
+    "Base: enlarged rings, marks and labels spill outside both inset cards and the canvas, disrupting headers and footer. This is an execution/layout defect.",
+    "Values probe: labels, radial scaling, ticks and extrema correctly update, including maximum M06 at 109.35 GWh and minimum M01 at 26.6 GWh. Inset overflow persists.",
+    "Cardinality probe: removed M02 disappears from the overview but remains as a 42.0 GWh mark and label in the year-turn inset. Remaining calendar positions, ticks and extrema stay consistent."
+  ],
+  "repair_route": "layout",
+  "instructions": [
+    "Fit and clip each enlarged view to its selected region, keeping selected labels inside the card and clear of headers.",
+    "Generate all overview and inset marks and labels from current records; remove absent M02 while preserving its calendar gap.",
+    "Improve radial tick legibility and verify both probes after repair."
+  ],
+  "verdict": "revise"
+}

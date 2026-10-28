@@ -1,0 +1,48 @@
+{
+  "title": "The annual score",
+  "subtitle": "Monthly electricity demand · two listening windows on one shared profile",
+  "carrier": "A conductor’s listening desk with paired inspection cards and an annual score.",
+  "family": "Cartesian profile with paired interpretive framing",
+  "description": "Equal listening cards frame the year boundary and midyear within one demand profile. Slender stems and identical note heads share a zero baseline; a separate return arrow expresses annual continuity.",
+  "background": "#F6F2E8",
+  "art_svg": "<g font-family=\"sans-serif\"><rect x=\"115\" y=\"430\" width=\"1370\" height=\"438\" rx=\"18\" fill=\"#FFFCF5\" stroke=\"#D6CFC0\"/><rect x=\"158\" y=\"450\" width=\"156\" height=\"372\" rx=\"12\" fill=\"#EEE3D2\"/><rect x=\"1390\" y=\"450\" width=\"44\" height=\"372\" rx=\"12\" fill=\"#EEE3D2\"/><rect x=\"718\" y=\"450\" width=\"268\" height=\"372\" rx=\"12\" fill=\"#E3ECE6\"/><g fill=\"none\" stroke-width=\"1.6\"><path d=\"M232 340 V450 M700 260 H755 V163 H1485 V450 H1412\" stroke=\"#A77D50\"/><path d=\"M1110 340 V390 H852 V450\" stroke=\"#64877F\"/><path d=\"M167 450 H305 M1396 450 H1428\" stroke=\"#A77D50\"/><path d=\"M730 450 H974\" stroke=\"#64877F\"/></g><rect x=\"180\" y=\"190\" width=\"520\" height=\"150\" rx=\"14\" fill=\"#FFFCF5\" stroke=\"#BDB5A5\"/><rect x=\"850\" y=\"190\" width=\"520\" height=\"150\" rx=\"14\" fill=\"#FFFCF5\" stroke=\"#BDB5A5\"/><g fill=\"none\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M205 239 V228 C205 204 237 204 237 228 V239 M205 229 H211 V244 H205 Z M231 229 H237 V244 H231 Z\" stroke=\"#A77D50\"/><path d=\"M875 239 V228 C875 204 907 204 907 228 V239 M875 229 H881 V244 H875 Z M901 229 H907 V244 H901 Z\" stroke=\"#64877F\"/></g><g font-size=\"11\" letter-spacing=\"2\" fill=\"#776E60\"><text x=\"256\" y=\"222\">YEAR-BOUNDARY WINDOW</text><text x=\"926\" y=\"222\">MIDYEAR WINDOW</text></g><g font-size=\"27\" font-weight=\"600\" fill=\"#263F43\"><text x=\"206\" y=\"274\">Quiet at the turn?</text><text x=\"876\" y=\"274\">A midyear crescendo?</text></g><g font-size=\"16\" fill=\"#686C65\"><text x=\"206\" y=\"309\">Listen across the closing and opening months.</text><text x=\"876\" y=\"309\">Read the middle months against the whole year.</text></g><text x=\"135\" y=\"413\" font-size=\"12\" letter-spacing=\"2\" fill=\"#68736D\">THE SHARED SCORE</text><text x=\"1458\" y=\"413\" text-anchor=\"end\" font-size=\"15\" fill=\"#435B5C\">Demand · GWh</text><path d=\"M150 820 H1440\" stroke=\"#7E8982\" stroke-width=\"1.5\"/><path d=\"M1412 882 V895 Q1412 919 1388 919 H204 Q180 919 180 895 V882\" fill=\"none\" stroke=\"#A77D50\" stroke-width=\"2\"/><path d=\"M173 892 L180 882 L187 892\" fill=\"none\" stroke=\"#A77D50\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"570\" y=\"903\" width=\"450\" height=\"30\" rx=\"15\" fill=\"#F6F2E8\"/><text x=\"795\" y=\"924\" text-anchor=\"middle\" font-size=\"16\" fill=\"#80613F\">December → next January · the score continues</text><text x=\"135\" y=\"947\" font-size=\"12\" fill=\"#7C8076\">Synthetic development data</text></g>",
+  "layers": [
+    {
+      "id": "demand_stems",
+      "selector": "all",
+      "x": "180+(order-1)*112",
+      "y": "820",
+      "template_svg": "<g font-family=\"sans-serif\"><rect id=\"demand_stem\" x=\"-1.5\" y=\"-340\" width=\"3\" height=\"340\" rx=\"1.5\" fill=\"#405F61\"/><line x1=\"-7\" y1=\"0\" x2=\"7\" y2=\"0\" stroke=\"#405F61\" stroke-width=\"2\"/><text x=\"0\" y=\"15\" text-anchor=\"middle\" font-size=\"9\" fill=\"#89918A\">0</text><text x=\"0\" y=\"35\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"600\" fill=\"#405052\">{{id}}</text></g>",
+      "bindings": [
+        {
+          "field": "demand",
+          "second_field": "",
+          "unit": "GWh",
+          "element_id": "demand_stem",
+          "channel": "fill_height",
+          "domain_mode": "auto",
+          "domain_min": 0,
+          "domain_max": 1,
+          "extent": 340,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "demand_notes",
+      "selector": "all",
+      "x": "180+(order-1)*112",
+      "y": "820-340*demand/max(0.000000001,max_demand)",
+      "template_svg": "<g font-family=\"sans-serif\"><circle cx=\"0\" cy=\"0\" r=\"7\" fill=\"#263F43\" stroke=\"#FFFCF5\" stroke-width=\"2\"/><text x=\"0\" y=\"-17\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"600\" fill=\"#263F43\">{{demand}}</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "Month positions follow the supplied order field on a twelve-month calendar; missing months leave gaps.",
+    "Every demand value has a zero-based executable stem binding and an exact label. The shared maximum adapts to the data.",
+    "Card captions remain questions, allowing changed observations to support or contradict each reading.",
+    "The profile uses points and stems without interpolating adjacent observations. The return arrow represents calendar continuity, not a next-year forecast."
+  ]
+}

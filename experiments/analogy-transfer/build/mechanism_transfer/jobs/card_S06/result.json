@@ -1,0 +1,114 @@
+{
+  "observations": [
+    "Full-height vertical bands fill the rectangular canvas without gaps or margins.",
+    "Each band has a flat color; visible widths vary, and neighboring similar colors sometimes merge perceptually.",
+    "Dark and medium blues dominate the left; lighter blues and pale tones occupy much of the middle.",
+    "Pale warm bands appear intermittently before reds become dominant toward the right edge.",
+    "Local color reversals interrupt the overall cool-to-warm progression.",
+    "No text, legend, axes, numerical values, or recognizable objects are visible."
+  ],
+  "mechanisms": [
+    {
+      "id": "M1",
+      "name": "Serial variation carried entirely by color",
+      "abstraction": "specific_operation",
+      "evidence": [
+        "Bands share the same height and vertical alignment.",
+        "Color changes sharply across adjacent band boundaries.",
+        "The repeated geometry makes local color differences the principal visible variation."
+      ],
+      "roles": [
+        "Bands: repeated visual units.",
+        "Horizontal position: sequence placement.",
+        "Hue and lightness: distinguish each unit's visible state.",
+        "Common height: stable backdrop for detecting variation."
+      ],
+      "relations": [
+        "Adjacency exposes abrupt changes and runs of similar states.",
+        "Uniform vertical extent makes the sequence readable across its horizontal direction."
+      ],
+      "operation": "Partition a continuous field into adjacent strips, hold their vertical extent constant, and vary their flat colors to expose local changes within an ordered sequence.",
+      "purpose": "Hypothesis: compress many successive differences into a single field that supports both close inspection and an immediate overall impression.",
+      "invariants": [
+        "Repeated units preserve sequence adjacency.",
+        "A shared geometric extent reduces competing variation.",
+        "Color differences remain perceptible between relevant units."
+      ],
+      "freedoms": [
+        "The exact palette, band count, widths, orientation, and canvas proportions may change.",
+        "The blue-to-red direction is not required."
+      ],
+      "conditions": [
+        "Useful when sequence adjacency matters.",
+        "Without a key, color communicates visual difference but cannot establish precise numerical meaning."
+      ],
+      "requirements": {
+        "capacity": false,
+        "time": false,
+        "hierarchy": false,
+        "nonnegative": false,
+        "additive": false
+      },
+      "uncertainties": [
+        "The image does not establish whether bands represent measurements, dates, categories, or purely visual choices.",
+        "Apparent wider bands may include adjacent units with identical colors."
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "A global transition assembled from local reversals",
+      "abstraction": "generalized_operation",
+      "evidence": [
+        "A broad cool region precedes a narrower warm region along a left-to-right scan.",
+        "The intervening region contains pale colors and intermittent warm appearances.",
+        "Strong reds cluster near the right boundary despite earlier fluctuations."
+      ],
+      "roles": [
+        "Broad initial region: establishes a prevailing visual condition.",
+        "Mixed intermediate region: makes the change gradual and irregular.",
+        "Contrasting terminal region: supplies a visually concentrated destination.",
+        "Local reversals: interrupt a simple smooth progression."
+      ],
+      "relations": [
+        "Regional dominance changes across the whole scene.",
+        "Neighboring exceptions coexist with a coherent larger transition.",
+        "Unequal regional spans make the composition asymmetric."
+      ],
+      "operation": "Arrange repeated elements so one visual family dominates initially, passes through a mixed interval, and gives way to a contrasting family near an edge, while preserving local departures from that trajectory.",
+      "purpose": "Hypothesis: invite a narrative of changing conditions and culmination through whole-scene organization, without requiring explicit narration.",
+      "invariants": [
+        "A readable shift in dominant visual character spans the composition.",
+        "Local irregularities remain subordinate to the larger directional pattern.",
+        "The terminal region differs clearly from the initial region."
+      ],
+      "freedoms": [
+        "Color may be replaced by texture, shape, or another perceptible attribute.",
+        "Exact stripes, hues, proportions, transition location, and reading direction may change."
+      ],
+      "conditions": [
+        "The viewer must be able to group local elements into larger visual regions.",
+        "A directional reading supports the narrative interpretation; temporal meaning is optional."
+      ],
+      "requirements": {
+        "capacity": false,
+        "time": false,
+        "hierarchy": false,
+        "nonnegative": false,
+        "additive": false
+      },
+      "uncertainties": [
+        "Progression and culmination are interpretations of spatial composition.",
+        "The scene could also be read as an abstract color arrangement without a narrative."
+      ]
+    }
+  ],
+  "distinctive_expression": [
+    "An uninterrupted, edge-to-edge field of narrow vertical color bands.",
+    "A predominantly blue expanse shifts irregularly through pale tones into concentrated reds at the right edge.",
+    "Identical band height combines visual uniformity with frequent color discontinuities."
+  ],
+  "uncertainties": [
+    "No visible evidence establishes a dataset, chronological direction, reference baseline, or quantitative color scale.",
+    "Subject matter, causal meaning, and author intention cannot be determined from the image alone."
+  ]
+}

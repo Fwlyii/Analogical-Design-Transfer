@@ -1,0 +1,88 @@
+{
+  "decision": "transfer",
+  "target_relation": "hierarchy",
+  "vehicle": "A branching energy-supply conduit tree with regional junctions and circular station illustrations.",
+  "visual_parts": [
+    "Broad basal conduit carrying the Total node",
+    "Two curved regional branches for North and South",
+    "Four terminal branches for N1, N2, S1 and S2",
+    "Fixed-size circular station illustrations and adjacent labels",
+    "Width legend, synthetic-data note and source attribution"
+  ],
+  "retained_relationships": [
+    "Root-to-crown organization expresses parent-to-child hierarchy.",
+    "Continuous curved branches connect each parent to its children.",
+    "Nested branching preserves all three supplied levels.",
+    "Parent quantities equal their immediate child totals: 120 = 70 + 50; 70 = 30 + 40; 50 = 20 + 30."
+  ],
+  "released_elements": [
+    "Biological photographs, leaf silhouettes and taxonomic wording",
+    "Evolutionary ages and species-count annotations",
+    "Unspecified recursive twigs and additional biological nodes",
+    "Original gray-and-green palette, distinctive branch contours and exact composition"
+  ],
+  "conflicts": [
+    "The source contains more branching depth than the target's seven nodes and three levels; retaining those extra branches would invent organizational entities.",
+    "The source does not establish a transferable GWh width calibration; the target requires an explicit new scale.",
+    "Conduit imagery could suggest physical energy flows. Labels must identify organizational aggregation, without implying routes, transfer rates or geographic positions."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "Total basal stem and each non-root node's incoming branch",
+      "channel": "Conduit width",
+      "scale": "SupplyWidth: linear, 0–120 GWh maps to 0–36 drawing units; baseline 0 GWh = zero width.",
+      "reason": "Retains the broad-trunk-to-smaller-branches organization while displaying the supplied quantities consistently."
+    },
+    {
+      "field": "values",
+      "component": "Seven node captions",
+      "channel": "Numeric text with GWh suffix",
+      "scale": "SupplyLabel: identity scale in GWh; reference baseline 0 GWh; no rounding.",
+      "reason": "Makes every supplied quantity directly readable."
+    },
+    {
+      "field": "labels",
+      "component": "Node captions",
+      "channel": "Text identity",
+      "scale": "Nominal, preserving Total, North, South, N1, N2, S1, S2.",
+      "reason": "Preserves node identity independently of illustrative imagery."
+    },
+    {
+      "field": "levels",
+      "component": "Root, regional junctions and terminal stations",
+      "channel": "Branching depth",
+      "scale": "HierarchyDepth: ordinal levels 0, 1, 2; baseline level 0 at Total. Input-order assignments: [0, 1, 1, 2, 2, 2, 2].",
+      "reason": "Preserves organizational rank without implying elapsed time or distance."
+    },
+    {
+      "field": "edges",
+      "component": "Six parent-to-child branches",
+      "channel": "Connectivity and outward direction",
+      "scale": "Directed adjacency; categorical, with direction read from root toward terminals.",
+      "reason": "Preserves the exact supplied hierarchy without cross-links."
+    }
+  ],
+  "data_bindings": [
+    {"label": "Total", "value": 120},
+    {"label": "North", "value": 70},
+    {"label": "South", "value": 50},
+    {"label": "N1", "value": 30},
+    {"label": "N2", "value": 40},
+    {"label": "S1", "value": 20},
+    {"label": "S2", "value": 30}
+  ],
+  "topology": [
+    {"from_index": 0, "to_index": 1},
+    {"from_index": 0, "to_index": 2},
+    {"from_index": 1, "to_index": 3},
+    {"from_index": 1, "to_index": 4},
+    {"from_index": 2, "to_index": 5},
+    {"from_index": 2, "to_index": 6}
+  ],
+  "intervals": [],
+  "design_summary": "Retain the source's rooted, curved branching organization and circular pictorial callouts, replacing biological imagery with energy-supply stations. Use fresh indigo, copper and ivory styling and a newly arranged canopy. Title: 能源供应的组织层级. Mark all quantities as synthetic experimental fixtures. Attribution: OneZoom Tree of Life — OneZoom; Yan Wong; James Rosindell and contributors — https://www.onezoom.org/.",
+  "necessary_reconstruction": "No relational reconstruction is required. Fit the branching scaffold to the supplied seven nodes and six edges, introduce the explicit GWh width scale, and replace the imagery and visual styling.",
+  "rejection_reason": "",
+  "image_prompt": "Create a visualization titled 能源供应的组织层级. Preserve the reference's general organization: a broad basal trunk, sweeping curved branches, nested forks and circular pictorial callouts. Express this as an energy-supply conduit tree with fresh station illustrations, indigo conduits, copper accents and an ivory background. Develop new branch contours, spacing and canopy angles; do not reproduce the reference's exact composition, distinctive marks, biological imagery or text. Place Total at the base, North and South at the next branching depth, and N1, N2, S1, S2 at the terminal depth. Show exactly these directed organizational relationships, read outward from the root: Total→North, Total→South, North→N1, North→N2, South→S1, South→S2. Add no other nodes or connections. Use exact captions: Total 120 GWh; North 70 GWh; South 50 GWh; N1 30 GWh; N2 40 GWh; S1 20 GWh; S2 30 GWh. Apply SupplyWidth uniformly: linear width with zero baseline, 0 GWh = 0 drawing units and 120 GWh = 36 drawing units. The Total basal stem is 36 units wide; incoming branches for North, South, N1, N2, S1 and S2 are respectively 21, 15, 9, 12, 6 and 9 units wide. Keep measured branch sections constant in width between junctions. Circular illustrations have equal diameters and encode no quantity. Include a labeled width key and explain that branches denote organizational parent-to-child aggregation. Do not imply chronology, physical routes, flow rates or geographic distance. Add 'Synthetic experimental fixtures'. Include a readable credit: 'Structural reference: OneZoom Tree of Life — OneZoom; Yan Wong; James Rosindell and contributors — https://www.onezoom.org/'."
+}

@@ -1,0 +1,147 @@
+{
+  "id": "P01_B_feedback_r1_d21",
+  "option": {
+    "source_id": "S04",
+    "mechanism_id": "M2",
+    "decision": "transfer",
+    "carrier": "Harbor signal masts representing regional stock.",
+    "family": "Collective landscape",
+    "composition": "One waterfront panorama contains four equally spaced masts on a shared horizontal zero baseline, ordered North, East, South, West. South is the tallest landmark; the three smaller masts remain fully visible. Region labels sit below the baseline, exact values beside endpoints, and a decoding band spans the bottom.",
+    "mapping": [
+      "Repeated motif → one recognizable mast per regional record.",
+      "Continuous field → one shared waterfront without geographic or hierarchical divisions.",
+      "Landmark → the mast with the greatest stock, currently South.",
+      "Explanatory band → thematic premise, length encoding, units and synthetic-data note."
+    ],
+    "encoding_plan": [
+      "Use a shared linear vertical axis from 0 to 100 million barrels, with ticks and horizontal guides every 20. Explain that 100 is a plotting limit, not capacity.",
+      "At 3 pixels per million barrels, measured mast lengths are North 72, East 174, South 237 and West 129 pixels. All start at the same zero baseline and have identical widths.",
+      "Use flat endpoint ticks without ornaments extending the measured lengths. Keep waterfront decoration outside the quantitative area; add no decorative masts.",
+      "Horizontal position identifies regions only. Use uniform color; height alone encodes stock.",
+      "Print North 24.0, East 58.0, South 79.0 and West 43.0 million barrels. Add a separate 'largest stock' callout to South and 'Synthetic development data' in the decoding band.",
+      "Generate basic SVG rectangles, lines and text with no letter-spacing attribute or style declaration. The proposed repair requires a fresh render check.",
+      "Bind lengths, labels and the largest-stock callout to records. Subsequent value probes must update all three; cardinality probes must add or remove whole masts and redistribute spacing while preserving the common baseline."
+    ],
+    "rationale": "The repeated masts provide a collective scene with quantitatively justified prominence. Retain this proposed organization: prior checks identified a rendering failure, and no image supplied evidence against the carrier or mechanism. Transfer remains visually unverified.",
+    "conflicts": []
+  },
+  "scene": {
+    "title": "Signals of stock",
+    "subtitle": "Regional oil stock · million barrels · a shared zero-based scale",
+    "carrier": "Harbor signal masts representing regional stock",
+    "family": "Collective landscape",
+    "description": "A continuous waterfront holds equally spaced regional masts. Their measured heights share one zero baseline; a moving horizontal guide identifies the largest stock.",
+    "background": "#F6F2E9",
+    "art_svg": "<g><defs><linearGradient id=\"harbor_water\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#C6DBD5\"/><stop offset=\"1\" stop-color=\"#E7EDE2\"/></linearGradient></defs><text x=\"170\" y=\"185\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#36746F\">A SHARED WATERFRONT</text><text x=\"170\" y=\"220\" font-family=\"sans-serif\" font-size=\"25\" fill=\"#173F4F\">Every region belongs to the same scene.</text><circle cx=\"1400\" cy=\"218\" r=\"31\" fill=\"#E9CD93\"/><path d=\"M1170 214 Q1182 203 1194 214 Q1206 203 1218 214 M1254 243 Q1263 235 1272 243 Q1281 235 1290 243\" fill=\"none\" stroke=\"#6B8987\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M50 744 Q220 727 390 741 T730 742 T1070 739 T1500 744 L1500 833 L50 833 Z\" fill=\"url(#harbor_water)\"/><path d=\"M121 674 L1449 674 L1482 721 L88 721 Z\" fill=\"#DED5C1\"/><path d=\"M121 674 L1449 674 L1456 684 L114 684 Z\" fill=\"#EFE7D5\"/><path d=\"M88 721 L1482 721 L1482 730 L88 730 Z\" fill=\"#B6B4A2\"/><path d=\"M110 760 Q198 754 275 761 M333 792 Q427 784 521 791 M630 765 Q713 758 796 766 M853 812 Q942 805 1031 811 M1120 754 Q1182 749 1234 754 M126 817 Q194 810 263 817\" fill=\"none\" stroke=\"#9BBDB5\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M1260 778 L1380 778 L1356 798 L1281 798 Z\" fill=\"#426A6D\"/><path d=\"M1290 768 L1355 768 L1366 778 L1283 778 Z\" fill=\"#F6F2E9\"/><rect x=\"1310\" y=\"752\" width=\"29\" height=\"17\" rx=\"2\" fill=\"#E6DBC4\"/><rect x=\"1315\" y=\"756\" width=\"17\" height=\"8\" rx=\"1\" fill=\"#759B9A\"/><path d=\"M1268 807 Q1316 813 1370 806\" fill=\"none\" stroke=\"#85AAA3\" stroke-width=\"2\"/><rect x=\"70\" y=\"855\" width=\"1430\" height=\"95\" rx=\"12\" fill=\"#173F4F\"/><text x=\"100\" y=\"884\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#E8C78C\">THE SCENE</text><text x=\"100\" y=\"915\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#F6F2E9\">One signal mast per region.</text><line x1=\"492\" y1=\"875\" x2=\"492\" y2=\"930\" stroke=\"#4D7079\"/><text x=\"525\" y=\"884\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#E8C78C\">THE MEASURE</text><text x=\"525\" y=\"915\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#F6F2E9\">Height from zero shows stock.</text><line x1=\"1020\" y1=\"875\" x2=\"1020\" y2=\"930\" stroke=\"#4D7079\"/><text x=\"1053\" y=\"884\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#E8C78C\">THE DATA</text><text x=\"1053\" y=\"915\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#F6F2E9\">Synthetic development data</text></g>",
+    "layers": [
+      {
+        "id": "shared_scale",
+        "selector": "all",
+        "x": "170",
+        "y": "660",
+        "template_svg": "<g><text x=\"0\" y=\"-357\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#173F4F\">million barrels</text><text x=\"1280\" y=\"-357\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#627675\">0–100 plotting range · not capacity</text><path d=\"M0 -300 H1280 M0 -240 H1280 M0 -180 H1280 M0 -120 H1280 M0 -60 H1280\" fill=\"none\" stroke=\"#DDDCD1\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-300\" x2=\"0\" y2=\"0\" stroke=\"#A1ACA4\" stroke-width=\"1\"/><path d=\"M-6 -300 H0 M-6 -240 H0 M-6 -180 H0 M-6 -120 H0 M-6 -60 H0 M-6 0 H0\" fill=\"none\" stroke=\"#617D7D\" stroke-width=\"1.5\"/><text x=\"-16\" y=\"-295\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#627675\">100</text><text x=\"-16\" y=\"-235\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#627675\">80</text><text x=\"-16\" y=\"-175\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#627675\">60</text><text x=\"-16\" y=\"-115\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#627675\">40</text><text x=\"-16\" y=\"-55\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#627675\">20</text><text x=\"-16\" y=\"5\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#173F4F\">0</text><line x1=\"0\" y1=\"0\" x2=\"1280\" y2=\"0\" stroke=\"#173F4F\" stroke-width=\"2\"/><text x=\"-16\" y=\"29\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#627675\">ZERO</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "largest_stock_guide",
+        "selector": "all",
+        "x": "1450",
+        "y": "660-3*max_stock",
+        "template_svg": "<g><line x1=\"-1280\" y1=\"0\" x2=\"0\" y2=\"0\" stroke=\"#B4823C\" stroke-width=\"1.5\" stroke-dasharray=\"5 7\"/><text x=\"0\" y=\"-13\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#90612C\">Largest stock</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "regional_masts",
+        "selector": "all",
+        "x": "240+(i+0.5)*1100/n",
+        "y": "660",
+        "template_svg": "<g><rect id=\"stock_shaft\" x=\"-7\" y=\"-300\" width=\"14\" height=\"300\" fill=\"#246B69\"/><rect x=\"-18\" y=\"4\" width=\"36\" height=\"8\" rx=\"2\" fill=\"#173F4F\"/><circle cx=\"-11\" cy=\"8\" r=\"1.5\" fill=\"#DED5C1\"/><circle cx=\"11\" cy=\"8\" r=\"1.5\" fill=\"#DED5C1\"/><text x=\"0\" y=\"47\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"21\" font-weight=\"700\" fill=\"#173F4F\">{{id}}</text></g>",
+        "bindings": [
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_shaft",
+            "channel": "fill_height",
+            "domain_mode": "fixed",
+            "domain_min": 0,
+            "domain_max": 100,
+            "extent": 300,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "measured_endpoints",
+        "selector": "all",
+        "x": "240+(i+0.5)*1100/n",
+        "y": "660-3*stock",
+        "template_svg": "<g><line x1=\"-15\" y1=\"0\" x2=\"15\" y2=\"0\" stroke=\"#173F4F\" stroke-width=\"2\"/><text x=\"0\" y=\"-27\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"27\" font-weight=\"700\" fill=\"#173F4F\">{{stock}}</text><text x=\"0\" y=\"-10\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#627675\">million barrels</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "All shafts use the same linear scale: 3 pixels per million barrels, measured upward from zero. Shaft width is constant.",
+      "Record count controls spacing. Values control shaft heights, endpoint labels, and the maximum guide; tied maxima share the guide.",
+      "The fixed 0–100 plotting range is not capacity. Values outside this range require updating the domain, guides, and endpoint-position scale.",
+      "Waterfront artwork is decorative. Horizontal position identifies regions without implying geography or hierarchy."
+    ]
+  },
+  "checks": {
+    "rendered": true,
+    "execution_pass": true,
+    "errors": [],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "encoded_cells": 4,
+    "edge_count": 0
+  },
+  "review": {
+    "observed_mechanism": "Four signal masts repeat across a shared waterfront. Their heights accurately encode regional stock on a common zero-based 0–100 scale. Direct value labels, a largest-stock reference line, and a decoding panel support comparison.",
+    "matched_mechanism_ids": [
+      "S04.M2"
+    ],
+    "readability": "clear",
+    "aesthetics": "coherent",
+    "task_fit": "appropriate",
+    "mechanism_visible": "clear",
+    "problems": [],
+    "repair_route": "none",
+    "instructions": [],
+    "verdict": "keep"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 5,
+        "edge_count": 0
+      }
+    }
+  ],
+  "folder": "jobs/P01_B_feedback_r1_d21"
+}

@@ -1,0 +1,73 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "cyclic",
+  "vehicle": "A circular calendar with twelve area-scaled demand disks",
+  "visual_parts": [
+    "Twelve equally spaced month positions on a circular guide",
+    "One demand disk centered at each month position",
+    "Direct month and GWh labels",
+    "Calibrated disk-area legend",
+    "Chinese title, synthetic-data note, and source attribution"
+  ],
+  "retained_relationships": [
+    "ESSENTIAL transferable source relation: each entity associates a temporal position with a magnitude. Map conflicts to months, calendar years to monthly phase, and death magnitude to energy demand.",
+    "ESSENTIAL transferable source relation: larger magnitudes receive larger glyphs. Retain this relationship using explicitly calibrated disk area.",
+    "OPTIONAL source relation retained: direct labels identify individual entities and their values."
+  ],
+  "released_elements": [
+    "OPTIONAL for this transfer: paired start/end positions and duration. These define the original interval diagram but have no corresponding target fields.",
+    "OPTIONAL source relation: interval overlap. Monthly observations supply no intervals or overlap relationships.",
+    "OPTIONAL source relation: geographic categories and composite global membership. The target supplies no category field.",
+    "Linear calendar layout and logarithmic duration height.",
+    "Poppy shapes, botanical stems, remembrance symbolism, original colors, gradient, typography, border, and composition."
+  ],
+  "conflicts": [
+    "The target contains twelve nonnegative scalar observations in GWh, with period 12, and supplies neither intervals nor directed edges.",
+    "A linear timeline would omit the required adjacency of month 12 and month 1; circular phase positioning supplies that closure.",
+    "Stem endpoints or variable glyph height would imply unsupported start/end or duration data; all disk centers therefore share one fixed radius.",
+    "The source does not calibrate flower size. The reconstruction explicitly maps demand to disk area rather than assuming the source used area."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Month positions on the circular guide",
+      "channel": "Clockwise angular position",
+      "scale": "MonthPhase: discrete cyclic scale, period 12; angle = 30 × (month − 1) degrees clockwise from the top. Baseline: month '1' at 0 degrees. Month '12' is adjacent to month '1'.",
+      "reason": "Preserves input order and expresses annual recurrence without inventing intervals or graph edges."
+    },
+    {
+      "field": "values",
+      "component": "Demand disks",
+      "channel": "Area",
+      "scale": "DemandArea: linear area scale over [0, 100] GWh; A(v) = 16πv square design pixels, equivalently radius = 4√v design pixels. Baseline: 0 GWh maps to zero area.",
+      "reason": "Retains the source's magnitude-to-size relationship with a declared quantitative calibration."
+    },
+    {
+      "field": "values",
+      "component": "Direct value labels",
+      "channel": "Numeric text",
+      "scale": "DemandText: identity scale in GWh, with zero baseline; display every supplied integer exactly.",
+      "reason": "Makes exact values available without requiring area estimation."
+    }
+  ],
+  "data_bindings": [
+    {"label": "1", "value": 82},
+    {"label": "2", "value": 76},
+    {"label": "3", "value": 60},
+    {"label": "4", "value": 48},
+    {"label": "5", "value": 52},
+    {"label": "6", "value": 67},
+    {"label": "7", "value": 95},
+    {"label": "8", "value": 91},
+    {"label": "9", "value": 68},
+    {"label": "10", "value": 55},
+    {"label": "11", "value": 62},
+    {"label": "12", "value": 79}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Typed target constraints: twelve ordered monthly observations, nonnegative demand measured in GWh, exact labels '1' through '12', and a repeating period of 12; no intervals, categories, or graph edges. Align the source's entity–time–magnitude structure with month–phase–demand. Preserve temporal positioning, magnitude comparison, and direct identification; reconstruct the calendar as a closed circle and remove unsupported interval roles. Attribute the visual reference to Poppy Field by Valentina D'Efilippo; Nicolas Pigelet, https://apostrophe.one/case-studies/poppy-field. Identify the target values as synthetic experimental fixtures.",
+  "necessary_reconstruction": "Replace linear calendar position with clockwise monthly phase, replace poppies with calibrated disks, and remove duration height and start/end stems. Keep disk centers at a constant radius. The circular guide is a calendar scaffold, not a set of data edges. This preserves the useful temporal-position and magnitude relationships while expressing the target's cyclic structure.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh, clean infographic titled '年度用能的季节节律'. Use an ivory background, dark teal demand disks, charcoal labels, and a thin gray circular calendar guide. Place twelve disk centers at a constant radius of 250 design pixels, equally spaced clockwise. Month '1' sits at the top; each following month advances 30 degrees, with '12' beside '1' across the annual boundary. Preserve labels exactly as '1' through '12' and identify them collectively as months. Encode demand only through disk area: A(v)=16πv square design pixels, radius=4√v design pixels, with a named linear DemandArea scale spanning 0–100 GWh and baseline 0 GWh = zero area. Use the exact clockwise month/value pairs: 1:82 GWh, 2:76 GWh, 3:60 GWh, 4:48 GWh, 5:52 GWh, 6:67 GWh, 7:95 GWh, 8:91 GWh, 9:68 GWh, 10:55 GWh, 11:62 GWh, 12:79 GWh. Place each month label and exact value outside its disk with generous spacing. Include an area legend using clearly identified 50 and 100 GWh reference disks and state the zero baseline. Keep the circular guide visually subordinate; it represents the repeating calendar, not graph edges. Do not add interval stems, duration axes, geographic categories, interpolated values, or botanical imagery. Add '周期：12个月' and '合成实验数据'. Include a readable attribution footer: 'Visual reference: Poppy Field — Valentina D’Efilippo; Nicolas Pigelet' and 'https://apostrophe.one/case-studies/poppy-field'. Use an original composition and neutral typography."
+}

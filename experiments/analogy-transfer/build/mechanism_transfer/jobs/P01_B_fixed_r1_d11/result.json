@@ -1,0 +1,48 @@
+{
+  "title": "The reserve skyline",
+  "subtitle": "Regional oil stocks rise as inventory beacons on one shared zero-based scale.",
+  "carrier": "Regional inventory beacons",
+  "family": "Shared-baseline skyline",
+  "description": "Equal-width amber beacons form a continuous depot landscape. Height encodes stock on a shared linear scale from 0 to 100 million barrels. Exact values appear above each beacon and in the decoding band.",
+  "background": "#F5F2EA",
+  "art_svg": "<g><rect x=\"70\" y=\"160\" width=\"1430\" height=\"635\" rx=\"24\" fill=\"#E8EDE5\"/><path d=\"M70 710 H1500 V771 Q1500 795 1476 795 H94 Q70 795 70 771 Z\" fill=\"#DCE3D6\"/><circle cx=\"121\" cy=\"230\" r=\"32\" fill=\"#D4DECE\"/><path d=\"M121 207 C116 218 106 227 106 236 C106 255 136 255 136 236 C136 227 126 218 121 207 Z\" fill=\"#536B59\"/><path d=\"M113 235 Q111 243 120 246\" fill=\"none\" stroke=\"#E8EDE5\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"172\" y=\"213\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#617460\">PETROLEUM / REGIONAL INVENTORY</text><text x=\"172\" y=\"253\" font-family=\"sans-serif\" font-size=\"29\" font-weight=\"600\" fill=\"#293D32\">A common field of reserves</text><text x=\"172\" y=\"284\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#586C5B\">Each illuminated beacon represents one region.</text><path d=\"M104 326 H1466\" fill=\"none\" stroke=\"#CDD7C8\" stroke-width=\"1\"/><text x=\"1100\" y=\"219\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#617460\">READ THE HEIGHT</text><text x=\"1100\" y=\"252\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"600\" fill=\"#293D32\">Stock in million barrels</text><text x=\"1100\" y=\"280\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#586C5B\">Tallest beacon = largest reserve</text><path d=\"M103 769 H1467\" fill=\"none\" stroke=\"#B4C2AC\" stroke-width=\"3\"/><path d=\"M103 769 V750 M1467 769 V750\" fill=\"none\" stroke=\"#B4C2AC\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"70\" y=\"822\" width=\"1430\" height=\"128\" rx=\"18\" fill=\"#FFFDF7\" stroke=\"#DDDCCF\"/><text x=\"100\" y=\"850\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"1.7\" fill=\"#526850\">THE INVENTORY KEY</text><text x=\"344\" y=\"850\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#657360\">Height carries stock. Equal widths connect the regions; horizontal position follows input order.</text><text x=\"100\" y=\"982\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#727B6D\"></text><text x=\"112\" y=\"369\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#657360\">COMMON LINEAR SCALE</text><text x=\"1465\" y=\"369\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#657360\">Synthetic development data</text></g>",
+  "layers": [
+    {
+      "id": "inventory_beacons",
+      "selector": "all",
+      "x": "170+i*330",
+      "y": "710",
+      "template_svg": "<g><defs><linearGradient id=\"beacon_glass\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#B47C32\"/><stop offset=\"8%\" stop-color=\"#DFAC4F\"/><stop offset=\"42%\" stop-color=\"#EFBD5C\"/><stop offset=\"49%\" stop-color=\"#FFE8A4\"/><stop offset=\"56%\" stop-color=\"#F7D27B\"/><stop offset=\"92%\" stop-color=\"#DFA348\"/><stop offset=\"100%\" stop-color=\"#B47C32\"/></linearGradient></defs><path d=\"M0 -300 H330 M0 -240 H330 M0 -180 H330 M0 -120 H330 M0 -60 H330\" fill=\"none\" stroke=\"#C4CFC0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/><g font-family=\"sans-serif\" font-size=\"11\" fill=\"#74816D\"><text x=\"8\" y=\"-307\">100</text><text x=\"8\" y=\"-247\">80</text><text x=\"8\" y=\"-187\">60</text><text x=\"8\" y=\"-127\">40</text><text x=\"8\" y=\"-67\">20</text><text x=\"8\" y=\"20\">0</text></g><rect id=\"stock_beacon\" x=\"126\" y=\"-300\" width=\"94\" height=\"300\" rx=\"7\" fill=\"url(#beacon_glass)\" stroke=\"#936C33\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"0\" x2=\"330\" y2=\"0\" stroke=\"#52664D\" stroke-width=\"2\"/><line x1=\"173\" y1=\"5\" x2=\"173\" y2=\"16\" stroke=\"#899980\" stroke-width=\"1.5\"/><text x=\"173\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"600\" fill=\"#32452F\">{{id}}</text><text x=\"173\" y=\"172\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#697660\">{{id}}</text><text x=\"173\" y=\"199\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"700\" fill=\"#33462F\">{{stock}}</text><text x=\"173\" y=\"220\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#697660\">million barrels</text></g>",
+      "bindings": [
+        {
+          "field": "stock",
+          "second_field": "",
+          "unit": "million barrels",
+          "element_id": "stock_beacon",
+          "channel": "fill_height",
+          "domain_mode": "fixed",
+          "domain_min": 0,
+          "domain_max": 100,
+          "extent": 300,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "beacon_endpoint_values",
+      "selector": "all",
+      "x": "343+i*330",
+      "y": "695-stock*3",
+      "template_svg": "<g><text x=\"0\" y=\"0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"23\" font-weight=\"700\" fill=\"#3D5037\">{{stock}}</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "Shared scale: 0–100 million barrels, with ticks every 20 and 3 pixels per million barrels.",
+    "Beacon height measures stock, not capacity or percentage. Width carries no quantity.",
+    "Every region has an executable stock binding and exact labels. The tallest beacon visibly identifies the largest reserve.",
+    "Synthetic development data."
+  ]
+}

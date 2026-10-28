@@ -1,0 +1,22 @@
+{
+  "observed_mechanism": "A clockwise annual wheel encodes demand through radial length and dot area, with a M12-to-M01 wrap arrow. Highlighted sectors connect to enlarged A/B panels, but these display overlapping complete wheels. The overview-to-detail mechanism is only partially realized.",
+  "matched_mechanism_ids": ["S03.M1"],
+  "readability": "partial",
+  "aesthetics": "mixed",
+  "task_fit": "partial",
+  "mechanism_visible": "partial",
+  "data_adaptation": "consistent",
+  "problems": [
+    "Base: enlarged wheels overflow their panels, overlap headings and obscure labels with marks and gridlines.",
+    "Base: both details repeat every month, preventing the captions from identifying distinct localized evidence.",
+    "Values probe: labels, radial scale and extrema update correctly, including peak M06 at 109.35 GWh and minimum M01 at 26.6 GWh. Overlap persists, and ring labels become excessively precise.",
+    "Cardinality probe: M02 disappears while its calendar gap and remaining cyclic order are preserved; extrema remain correct. The same inset collisions persist."
+  ],
+  "repair_route": "layout",
+  "instructions": [
+    "Clip the enlarged geometry to the highlighted sectors: M12–M02 for A and M06–M08 for B, preserving twofold magnification.",
+    "Keep each inset's grid, marks and labels within its panel, reserving clear margins around headings.",
+    "Format ring labels compactly while preserving accurate scaling and the probes' correct data updates."
+  ],
+  "verdict": "revise"
+}

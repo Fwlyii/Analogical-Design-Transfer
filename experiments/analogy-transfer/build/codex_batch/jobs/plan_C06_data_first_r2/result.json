@@ -1,0 +1,113 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "flow",
+  "vehicle": "A power distribution bus with proportionally sized flow ribbons.",
+  "visual_parts": [
+    "Three columns: sources, Grid junction, and destinations.",
+    "Six directed ribbons with constant measurable thickness.",
+    "Node labels and exact edge labels with GWh annotations.",
+    "A flow-width legend and synthetic-data attribution."
+  ],
+  "retained_relationships": [
+    "Every directed edge connects its specified source and destination.",
+    "Ribbon thickness preserves all flow ratios.",
+    "Grid receives and distributes equal total flow.",
+    "Destination flows remain aggregated because source-to-destination allocations are unspecified."
+  ],
+  "released_elements": [],
+  "conflicts": [],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "Six flow ribbons",
+      "channel": "Thickness perpendicular to flow direction",
+      "scale": "Flow-width scale: linear, 3 px per GWh; baseline 0 GWh = 0 px.",
+      "reason": "Supports direct magnitude comparison across incoming and outgoing flows."
+    },
+    {
+      "field": "values and unit",
+      "component": "Ribbon annotations",
+      "channel": "Numeric text",
+      "scale": "Exact GWh annotation scale: identity mapping; baseline 0 GWh; no rounding.",
+      "reason": "Makes every supplied quantity readable without estimating ribbon thickness."
+    },
+    {
+      "field": "labels",
+      "component": "Ribbon annotations",
+      "channel": "Verbatim text",
+      "scale": "Nominal identity mapping; no quantitative baseline.",
+      "reason": "Preserves the supplied edge labels exactly."
+    },
+    {
+      "field": "nodes and edges",
+      "component": "Node placement and ribbon connections",
+      "channel": "Categorical position and directed connectivity",
+      "scale": "Role layout: sources left, Grid center, destinations right; vertical order follows input node order. Positions have no quantitative scale or baseline.",
+      "reason": "Makes direction and branching readable without implying time or distance."
+    },
+    {
+      "field": "Incoming source identity",
+      "component": "Incoming ribbon colors",
+      "channel": "Hue",
+      "scale": "Nominal palette: Solar amber, Wind teal; outgoing ribbons uniformly slate blue. No quantitative baseline.",
+      "reason": "Distinguishes inputs while avoiding invented source composition in downstream flows."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "Solar→Grid",
+      "value": 60
+    },
+    {
+      "label": "Wind→Grid",
+      "value": 40
+    },
+    {
+      "label": "Grid→Homes",
+      "value": 35
+    },
+    {
+      "label": "Grid→Industry",
+      "value": 25
+    },
+    {
+      "label": "Grid→Transit",
+      "value": 20
+    },
+    {
+      "label": "Grid→Storage",
+      "value": 20
+    }
+  ],
+  "topology": [
+    {
+      "from_index": 0,
+      "to_index": 2
+    },
+    {
+      "from_index": 1,
+      "to_index": 2
+    },
+    {
+      "from_index": 2,
+      "to_index": 3
+    },
+    {
+      "from_index": 2,
+      "to_index": 4
+    },
+    {
+      "from_index": 2,
+      "to_index": 5
+    },
+    {
+      "from_index": 2,
+      "to_index": 6
+    }
+  ],
+  "intervals": [],
+  "design_summary": "Use a clean distribution-board composition titled “能源从来源到终端的流动”. Two colored supply ribbons meet a neutral Grid bus, then four slate-blue ribbons branch toward destinations. Exact labels, proportional widths, and small directional chevrons make the network readable. Attribute the data to user-supplied synthetic experimental fixtures.",
+  "necessary_reconstruction": "Construct the layout directly from the supplied graph. Place labels independently of ribbon geometry, maintain one width scale throughout, and join all six edges at the single Grid node.",
+  "rejection_reason": "",
+  "image_prompt": "Create a crisp landscape infographic on a warm white background titled “能源从来源到终端的流动”. Use a power distribution bus as the visual carrier. Place Solar above Wind on the left, one neutral Grid bus in the middle, and Homes, Industry, Transit, Storage from top to bottom on the right. Draw exactly six directed ribbons: Solar→Grid: 60 GWh; Wind→Grid: 40 GWh; Grid→Homes: 35 GWh; Grid→Industry: 25 GWh; Grid→Transit: 20 GWh; Grid→Storage: 20 GWh. Preserve these edge labels verbatim. Apply the named Flow-width scale: linear thickness 3 px/GWh, baseline 0 GWh = 0 px; respective ribbon thicknesses are 180, 120, 105, 75, 60, 60 px. Maintain thickness perpendicular to each ribbon through bends. Use amber for Solar input, teal for Wind input, and uniform slate blue for all outputs. Join both inputs and all four outputs to the same Grid bus, without showing source-specific downstream allocations. Add small centered directional chevrons without tapering the ribbons. Place node names and annotations in clear adjacent whitespace. Include a width legend labeled “Flow-width scale · 3 px/GWh · baseline 0 GWh”. Node-label typography and markers have uniform size; position and spacing are categorical. Add “Synthetic experimental fixtures · Source: user-provided data”. Keep the composition spacious, with no extra edges or decorative quantities."
+}

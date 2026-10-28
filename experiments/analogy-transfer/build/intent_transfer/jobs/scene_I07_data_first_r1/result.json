@@ -1,0 +1,49 @@
+{
+  "target_id": "signed_changes",
+  "title": "Signed net oil changes",
+  "decision": "reconstruct",
+  "task_summary": "Compare signed net changes around an explicit zero.",
+  "vehicle_name": "oil barrel gauge",
+  "analogy_summary": "An oil barrel identifies the subject. Its adjacent zero-centered gauge represents signed change through indicator length and direction, without implying negative liquid volume.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M8 18 C8 7 64 7 64 18 L64 82 C64 93 8 93 8 82 Z\" fill=\"#E8D7B5\"/><path d=\"M8 31 Q36 39 64 31 L64 37 Q36 45 8 37 Z\" fill=\"#C2AA83\"/><path d=\"M8 65 Q36 73 64 65 L64 71 Q36 79 8 71 Z\" fill=\"#C2AA83\"/><path d=\"M36 44 C33 49 27 53 27 57 C27 68 45 68 45 57 C45 53 39 49 36 44 Z\" fill=\"#253238\"/><path d=\"M8 18 C8 7 64 7 64 18 L64 82 C64 93 8 93 8 82 Z\" fill=\"none\" stroke=\"#253238\" stroke-width=\"2\"/><ellipse cx=\"36\" cy=\"18\" rx=\"28\" ry=\"8\" fill=\"none\" stroke=\"#253238\" stroke-width=\"2\"/><path d=\"M8 31 Q36 39 64 31 M8 37 Q36 45 64 37 M8 65 Q36 73 64 65 M8 71 Q36 79 64 71\" fill=\"none\" stroke=\"#253238\" stroke-width=\"1.5\"/><line x1=\"64\" y1=\"50\" x2=\"76\" y2=\"50\" stroke=\"#253238\" stroke-width=\"2\"/><rect x=\"76\" y=\"10\" width=\"14\" height=\"80\" rx=\"2\" fill=\"#FAF7EF\"/><rect id=\"net_change\" x=\"79\" y=\"50\" width=\"8\" height=\"0\" fill=\"#0F766E\"/><rect x=\"76\" y=\"10\" width=\"14\" height=\"80\" rx=\"2\" fill=\"none\" stroke=\"#253238\" stroke-width=\"1.5\"/><line x1=\"71\" y1=\"50\" x2=\"96\" y2=\"50\" stroke=\"#253238\" stroke-width=\"2\"/><line x1=\"92\" y1=\"13\" x2=\"98\" y2=\"13\" stroke=\"#253238\" stroke-width=\"1.5\"/><line x1=\"95\" y1=\"10\" x2=\"95\" y2=\"16\" stroke=\"#253238\" stroke-width=\"1.5\"/><line x1=\"92\" y1=\"87\" x2=\"98\" y2=\"87\" stroke=\"#253238\" stroke-width=\"1.5\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "change",
+      "unit": "million barrels",
+      "component_id": "net_change",
+      "channel": "signed_height",
+      "scale": "signed",
+      "domain_min": -25,
+      "domain_max": 25,
+      "range_min": 0,
+      "range_max": 38
+    }
+  ],
+  "palette": [
+    "#0F766E",
+    "#E8D7B5",
+    "#C2AA83",
+    "#253238",
+    "#FAF7EF"
+  ],
+  "annotations": [
+    "Horizontal line = zero change; upward = increase, downward = decrease.",
+    "Gauge length encodes net change in million barrels, not liquid volume. Barrel size is decorative."
+  ]
+}

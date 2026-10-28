@@ -1,0 +1,63 @@
+{
+  "options": [
+    {
+      "source_id": "S03",
+      "mechanism_id": "M1",
+      "decision": "partial",
+      "carrier": "Orbital demand observatory",
+      "family": "Radial annual overview with linked magnification",
+      "composition": "Retain the successful annual dial on the left and enlarged M07–M08 detail on the right. Surround the dial with month labels and demand scales. Link the highlighted sector to the inset. Place the title above and profile identity, magnification key, and synthetic-data note below.",
+      "mapping": [
+        "Calendar wheel → twelve fixed monthly directions around one annual coordinate system.",
+        "Observation marks → monthly demand at radial positions.",
+        "Year identity → one supplied annual profile, with calendar year unspecified.",
+        "Lens → uniformly enlarged M07–M08 marks and reference arcs.",
+        "Decoding cues → month identifiers, GWh ticks, numerical labels, and calendar-continuation arrow."
+      ],
+      "encoding_plan": [
+        "For month order i, set angle θ = 30(i − 1) degrees clockwise from twelve o’clock and radius r = demand in plot units. Use a zero origin and reference circles every 20 GWh through the first multiple of 20 at or above the maximum.",
+        "Bind labels directly to records: M01 38, M02 42, M03 55, M04 63, M05 72, M06 81, M07 88, M08 85, M09 69, M10 54, M11 45, M12 40 GWh. Use equal marker sizes and one profile color.",
+        "Connect consecutive observed months with straight segments. Add a separate dashed outer arrow from M12 toward M01 labeled 'Calendar continues to next-year M01'; it encodes adjacency without supplying next-year demand.",
+        "Copy the M07–M08 sector into the inset with a uniform 2.5× geometric enlargement, including its reference arcs. Connect each enlarged mark to its overview counterpart. Label 'M07–M08 detail: 88 and 85 GWh; difference 3 GWh'.",
+        "Recompute radii, scales, values, and differences from records. Keep the inset identified by month rather than permanently calling it the peak. If M06 becomes the maximum, the overview must show that change.",
+        "Keep all twelve calendar slots when records are missing; omit missing marks and incident data segments. Label absent inset observations as missing. Include 'Single annual profile; year unspecified' and 'Synthetic development data'."
+      ],
+      "rationale": "Keep the tested organization and carrier: the base render and both probes passed execution checks, and the supplied independent visual review rated the mechanism clear and recommended keeping it. The value probe correctly moved the maximum to M06; removing M02 preserved its calendar gap. Transfer remains partial because multiple-year folding cannot be exercised.",
+      "conflicts": [
+        "No year field or multiple annual profiles are available; do not invent year comparisons.",
+        "Radial comparison is less precise than a shared baseline, so numerical labels remain essential.",
+        "Calendar closure does not establish measured recurrence or next-year demand."
+      ]
+    },
+    {
+      "source_id": "S03",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Seasonal rail dispatch board",
+      "family": "Shared-baseline annual panorama with paired interpretive captions",
+      "composition": "Arrange twelve month columns across one wide dispatch board. Above the common chart, place two equally sized caption panels: 'Cycle-boundary low' and 'Midyear crest'. Connect their matching outlines to the relevant columns without extracting separate plots. Route the calendar-return arrow beneath the month labels. Include the title, scale key, and synthetic-data note.",
+      "mapping": [
+        "Shared evidence field → one chronological bar chart containing every monthly demand.",
+        "Contrasting selected regions → the minimum vicinity and maximum vicinity.",
+        "Paired spotlights → equally weighted outlines and caption panels, identified by matching symbols.",
+        "Interpretive captions → descriptive readings of the observed annual profile.",
+        "Common context → one demand axis and an explicit M12-to-next-year-M01 calendar link."
+      ],
+      "encoding_plan": [
+        "Set x = month order at equal spacing. Draw bars of width 0.6 month units from y = 0 to y = demand. Use a shared GWh axis from 0 to U, where U = max(100, 20 × ceil(maximum demand / 20)), with ticks every 20 GWh.",
+        "Label every bar with its month identifier and supplied demand: 38, 42, 55, 63, 72, 81, 88, 85, 69, 54, 45, and 40 GWh. Bar height alone encodes magnitude; color and outline symbols identify commentary.",
+        "Select the maximum-demand month and its immediate cyclic successor for the high spotlight: currently M07 and M08. Caption: 'Midyear crest: M07 88 GWh; M08 85 GWh; difference 3 GWh'.",
+        "Select the minimum-demand month and its immediate cyclic predecessor for the low spotlight: currently M01 and M12. Outline both endpoint bars with the same symbol and connect them to one caption: 'Cycle-boundary low: M12 40 GWh; M01 38 GWh'.",
+        "Give both caption panels identical dimensions and outline weights. Keep all unselected bars fully visible. Mark the captions as descriptive pattern readings; assign no weather, holiday, or causal explanation.",
+        "Draw a dashed return arrow outside the quantitative plot from the M12 position to the M01 position, labeled 'M12 → next-year M01: calendar adjacency'. Do not duplicate a demand value as a next-year observation.",
+        "Recompute extreme selections and caption wording after value changes; break ties by lowest month order. Preserve missing calendar slots and never substitute another month for a missing immediate neighbor. Include 'Synthetic development data'."
+      ],
+      "rationale": "This untested mechanism supports two contrasting readings within one shared evidence field. Its common baseline improves direct monthly comparison, while paired captions emphasize the crest and boundary low. The organization differs materially from the radial overview and enlarged inset; no rendering or probe success is claimed for this branch.",
+      "conflicts": [
+        "The linear panorama requires an explicit calendar-return connector to communicate cyclic adjacency.",
+        "One synthetic annual profile supports descriptive patterns, not causal explanations or verified recurrence."
+      ]
+    }
+  ],
+  "selection_explanation": "Retain S03/M1 because actual render checks, independent visual observations, and both data-change probes support it; no mechanism repair is indicated. Add the applicable, untested S03/M2 as a distinct shared-baseline organization. Both mechanisms come from S03, the only supplied source. M1 remains partial because multi-year folding lacks data; M2 can transfer its paired framing without that requirement."
+}

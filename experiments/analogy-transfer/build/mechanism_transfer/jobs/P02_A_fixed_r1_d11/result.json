@@ -1,0 +1,38 @@
+{
+  "title": "The change observatory",
+  "subtitle": "Regional net changes measured from a shared zero · Direction shows sign; length shows magnitude",
+  "carrier": "Observatory calibration window",
+  "family": "Shared-zero diverging bars",
+  "description": "Four regional readings sit within one observatory instrument. Bars extend left for decreases and right for increases, measured against a continuous zero meridian.",
+  "background": "#F3EFE6",
+  "art_svg": "<g><path d=\"M90 240 Q790 80 1490 240 L1490 884 Q1490 910 1464 910 L116 910 Q90 910 90 884 Z\" fill=\"#233D43\"/><path d=\"M130 226 Q790 103 1450 226\" fill=\"none\" stroke=\"#B9A375\" stroke-width=\"2\"/><rect x=\"110\" y=\"240\" width=\"1360\" height=\"650\" rx=\"18\" fill=\"#FBF9F3\"/><path d=\"M128 300 H1452\" fill=\"none\" stroke=\"#D8DDD7\" stroke-width=\"1\"/><text x=\"600\" y=\"222\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" letter-spacing=\"3\" fill=\"#E8DFC9\">DECREASE</text><text x=\"1060\" y=\"222\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" letter-spacing=\"3\" fill=\"#E8DFC9\">INCREASE</text><text x=\"830\" y=\"190\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"3\" fill=\"#D9C595\">OBSERVATION WINDOW</text><text x=\"170\" y=\"278\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"2\" fill=\"#64716E\">REGION</text><text x=\"830\" y=\"278\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"2\" fill=\"#233D43\">ZERO MERIDIAN</text><text x=\"1410\" y=\"278\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"2\" fill=\"#64716E\">MILLION BARRELS</text><path d=\"M1377 161 V181 M1367 171 H1387 M1371 165 L1383 177 M1371 177 L1383 165\" fill=\"none\" stroke=\"#A68F60\" stroke-width=\"1.5\"/><path d=\"M1435 190 V202 M1429 196 H1441\" fill=\"none\" stroke=\"#A68F60\" stroke-width=\"1.5\"/><path d=\"M142 908 V920 H200 M1438 908 V920 H1380\" fill=\"none\" stroke=\"#B9A375\" stroke-width=\"3\"/><text x=\"140\" y=\"946\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#68736D\">Synthetic development data</text><text x=\"1460\" y=\"946\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#68736D\">Signed displacement from zero</text></g>",
+  "layers": [
+    {
+      "id": "regional_readings",
+      "selector": "all",
+      "x": "830",
+      "y": "350+i*145",
+      "template_svg": "<g><line x1=\"-400\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#D8DDD7\" stroke-width=\"1.5\"/><line x1=\"-400\" y1=\"-5\" x2=\"-400\" y2=\"5\" stroke=\"#AAB6AF\" stroke-width=\"1.5\"/><line x1=\"400\" y1=\"-5\" x2=\"400\" y2=\"5\" stroke=\"#AAB6AF\" stroke-width=\"1.5\"/><rect id=\"change_bar\" x=\"0\" y=\"-20\" width=\"1\" height=\"40\" rx=\"3\" fill=\"#28736C\"/><line x1=\"0\" y1=\"-50\" x2=\"0\" y2=\"95\" stroke=\"#233D43\" stroke-width=\"2.5\"/><text x=\"11\" y=\"49\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#64716E\">0</text><text x=\"-660\" y=\"8\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"600\" fill=\"#233D43\">{{id}}</text><text x=\"580\" y=\"9\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"27\" font-weight=\"600\" fill=\"#233D43\">{{change}}</text></g>",
+      "bindings": [
+        {
+          "field": "change",
+          "second_field": "",
+          "unit": "million barrels",
+          "element_id": "change_bar",
+          "channel": "signed_width",
+          "domain_mode": "fixed",
+          "domain_min": -25,
+          "domain_max": 25,
+          "extent": 400,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "Shared signed scale spans −25 to +25 million barrels, with zero at canvas x=830.",
+    "Negative values extend left of zero; no liquid-volume encoding is used.",
+    "Flat regional observations are shown without invented subdivisions or branching."
+  ]
+}

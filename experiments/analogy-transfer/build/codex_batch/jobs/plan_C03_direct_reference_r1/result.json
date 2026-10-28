@@ -1,0 +1,79 @@
+{
+  "decision": "transfer",
+  "target_relation": "multivariate",
+  "vehicle": "双仪表电池舱：每台设备由能量柱、温度标记和化学类别铭牌组成。",
+  "visual_parts": [
+    "六个等尺寸电池舱，按B1至B6排列为三列两行",
+    "舱内能量柱及统一的kWh刻度",
+    "舱侧独立温度轨道及°C刻度",
+    "标有LFP或NMC的类别铭牌",
+    "设备标签、精确数值、通道图例与来源署名"
+  ],
+  "retained_relationships": [
+    "沿用参考图的一对象一复合字形结构。",
+    "类别和两个数值通过独立通道同时呈现。",
+    "所有设备共享定量尺度，支持跨设备比较。",
+    "保留简洁轮廓、柔和分类色与充足留白。"
+  ],
+  "released_elements": [
+    "花朵轮廓、花瓣形状和重叠花瓣",
+    "电影分级、类型、投票数与评分语义",
+    "原图标题及纵向堆叠的图例布局",
+    "以整体花朵大小和花瓣复杂度表达数值的方式"
+  ],
+  "conflicts": [
+    "电池填充容易被理解为电量百分比；外框仅作为统一绘图范围，柱旁明确标注能量值及kWh。",
+    "摄氏温度不适合用面积或花瓣数量暗示倍数关系；采用独立线性位置，0°C仅为显示基线。",
+    "输入未给出额定容量、荷电状态或安全阈值，图中不增加这些含义。"
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "设备标签与网格位置",
+      "channel": "文字标识、固定顺序",
+      "scale": "名义尺度；按B1、B2、B3、B4、B5、B6逐行排列",
+      "reason": "保留设备身份与输入顺序，位置不表达数值大小。"
+    },
+    {
+      "field": "category",
+      "component": "类别铭牌",
+      "channel": "离散颜色与文字",
+      "scale": "名义尺度：LFP为浅鼠尾草绿，NMC为浅紫色；无定量基线",
+      "reason": "B1=LFP、B2=NMC、B3=LFP、B4=NMC、B5=LFP、B6=NMC；颜色不暗示优劣或连续等级。"
+    },
+    {
+      "field": "values；单位kWh；对应data_bindings第1至6项",
+      "component": "舱内等宽能量柱",
+      "channel": "填充高度",
+      "scale": "EnergyLinear：线性域[0,100] kWh，基线0 kWh；高度H×value/100，所有设备共用H",
+      "reason": "从共同零点比较能量值；精确数字直接标注在柱旁。"
+    },
+    {
+      "field": "secondary；单位°C；对应data_bindings第7至12项",
+      "component": "舱侧温度轨道上的圆点",
+      "channel": "垂直位置",
+      "scale": "TemperatureLinear：线性域[0,50] °C，显示基线0°C；位置自轨道底部向上为H×secondary/50",
+      "reason": "相等温差对应相等距离；固定大小圆点避免温度被误读为面积或数量。"
+    }
+  ],
+  "data_bindings": [
+    {"label": "B1", "value": 42},
+    {"label": "B2", "value": 68},
+    {"label": "B3", "value": 53},
+    {"label": "B4", "value": 85},
+    {"label": "B5", "value": 36},
+    {"label": "B6", "value": 73},
+    {"label": "B1", "value": 26},
+    {"label": "B2", "value": 32},
+    {"label": "B3", "value": 29},
+    {"label": "B4", "value": 40},
+    {"label": "B5", "value": 24},
+    {"label": "B6", "value": 35}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "将《Film Flowers》的复合字形编码关系迁移为储能设备仪表画像。等尺寸电池舱内的柱高表示能量，侧边圆点表示温度，铭牌颜色和文字表示化学类别。标题为“储能设备的多变量画像”，注明“合成实验数据”。data_bindings前六项为kWh，后六项为°C，均保持输入顺序。",
+  "necessary_reconstruction": "",
+  "rejection_reason": "",
+  "image_prompt": "设计一张清晰的中文多变量信息图，标题“储能设备的多变量画像”，副标题“合成实验数据”。以六个双仪表电池舱作为新的视觉载体，三列两行，逐行顺序B1、B2、B3、B4、B5、B6。白色背景、深灰细轮廓、柔和类别色、充足留白。所有电池舱外框、内部能量柱宽度和温度轨道长度一致。每舱包含左侧能量柱和右侧温度轨道，两者有明确独立的单位与刻度。能量柱采用EnergyLinear线性尺度0–100 kWh，基线0 kWh，柱高占统一绘图区高度的value/100；统一使用中性灰填充。温度采用TemperatureLinear线性尺度0–50°C，显示基线0°C，以固定大小圆点的垂直位置编码secondary/50，不添加温度警戒区。类别铭牌LFP为浅鼠尾草绿，NMC为浅紫色，同时写出类别文字。准确呈现：B1，LFP，42 kWh，26°C；B2，NMC，68 kWh，32°C；B3，LFP，53 kWh，29°C；B4，NMC，85 kWh，40°C；B5，LFP，36 kWh，24°C；B6，NMC，73 kWh，35°C。每个数值清晰直标。图例解释柱高、圆点位置和类别色；注明外框为统一绘图范围。不要绘制连线、箭头、额定容量、百分比或额外数据变量。采用新设计的电池舱结构与网格构图，保留参考作品的细线和柔和色彩气质。页脚署名：“视觉编码灵感：Film Flowers — Shirley Wu”，并显示“https://sxywu.com/filmflowers/”。"
+}

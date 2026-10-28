@@ -1,0 +1,50 @@
+{
+  "target_id": "wind_projects",
+  "title": "Wind project lifetimes and capacity",
+  "decision": "reconstruct",
+  "task_summary": "Compare project lifetimes using exact start and end years, and capacity in MW.",
+  "vehicle_name": "Wind turbine with tower capacity gauge",
+  "analogy_summary": "Borrow Poppy Field’s combination of temporal spans, thematic symbols, and magnitude cues. Exact interval bars replace curved stems; recognizable turbines replace flowers. Capacity uses tower fill rather than whole-symbol size.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect x='42' y='31' width='16' height='61' fill='#E5EEF3'/><rect id='capacity_fill' x='44' y='40' width='12' height='50' fill='#147D92'/><rect x='42' y='31' width='16' height='61' fill='none' stroke='#24364B' stroke-width='2'/><line x1='40' y1='90' x2='60' y2='90' stroke='#24364B' stroke-width='1.5'/><path d='M47 29 L46 10 L49 2 L52 2 L53 27 Z' fill='#FFFFFF' stroke='#24364B' stroke-width='1.7' stroke-linejoin='round'/><path d='M52 26 L77 38 L85 47 L82 50 L49 33 Z' fill='#FFFFFF' stroke='#24364B' stroke-width='1.7' stroke-linejoin='round'/><path d='M49 33 L27 51 L17 53 L14 49 L46 26 Z' fill='#FFFFFF' stroke='#24364B' stroke-width='1.7' stroke-linejoin='round'/><circle cx='50' cy='29' r='5' fill='#24364B'/><circle cx='50' cy='29' r='2' fill='#E5EEF3'/><path d='M39 92 L61 92 L66 97 L34 97 Z' fill='#E5EEF3' stroke='#24364B' stroke-width='2' stroke-linejoin='round'/><line x1='25' y1='98' x2='75' y2='98' stroke='#24364B' stroke-width='2'/></g>",
+  "layout": {
+    "kind": "interval",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "start",
+    "end_field": "end",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "capacity",
+      "unit": "MW",
+      "component_id": "capacity_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 50
+    }
+  ],
+  "palette": [
+    "#147D92",
+    "#24364B",
+    "#E5EEF3",
+    "#FFFFFF"
+  ],
+  "annotations": [
+    "Bars preserve exact start and end years; bar length shows project lifetime.",
+    "Teal tower fill shows capacity: linear scale from 0 MW at the bottom line to 80 MW at the gauge top.",
+    "Turbine outlines and blade sizes are fixed.",
+    "Synthetic project data."
+  ]
+}

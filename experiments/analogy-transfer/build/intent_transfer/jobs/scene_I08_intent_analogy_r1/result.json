@@ -1,0 +1,78 @@
+{
+  "target_id": "oil_stock",
+  "title": "Regional oil stocks",
+  "decision": "reconstruct",
+  "task_summary": "Compare four independent regions using stock in million barrels on one zero-based scale. Bind stock visibly, use recognizable oil barrels, and introduce no hierarchical relationships.",
+  "vehicle_name": "Oil barrel with stock-level window",
+  "analogy_summary": "Essential hierarchy rules cannot transfer to flat regional data. The minimum reconstruction replaces branching with a row of identical barrel gauges and introduces a shared quantitative fill scale. Recognizable pictorial anchors provide broad inspiration only: this is partial borrowing and a new design, not a full transfer.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "alignment": [
+    {
+      "source_rule_id": "R1",
+      "target_role": "Relationships between regions",
+      "realization": "Released. Independent barrel glyphs have no connectors; the supplied flat data contains no ancestry."
+    },
+    {
+      "source_rule_id": "R2",
+      "target_role": "Comparable stock magnitudes",
+      "realization": "Released. Barrel dimensions remain constant. A newly introduced linear fill-height binding encodes stock without nested branches or structural width differences."
+    },
+    {
+      "source_rule_id": "R3",
+      "target_role": "Regional identification",
+      "realization": "Released. The renderer supplies labels beneath barrels; there are no internal groups or supporting branches for overlapping label badges."
+    },
+    {
+      "source_rule_id": "R4",
+      "target_role": "Recognizable subject imagery",
+      "realization": "Released. Every record receives a vector oil barrel. These repeated carriers do not implement selective circular image insets associated with branch clusters."
+    }
+  ],
+  "conflicts": [
+    "R1 and R2 require hierarchical relationships and nested depth absent from the target; preserving them would invent structure.",
+    "R3 and R4 depend on branch-associated placements absent from the reconstructed row.",
+    "The source establishes no numerical stock encoding. The shared fill scale is a new mechanism, and barrel fullness must not imply percentage of storage capacity."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M20 18 L20 83 C20 95 80 95 80 83 L80 18 Z\" fill=\"#E7F2F5\"/><rect x=\"27\" y=\"29\" width=\"46\" height=\"53\" fill=\"#FFFFFF\"/><rect id=\"stock_fill\" x=\"27\" y=\"29\" width=\"46\" height=\"53\" fill=\"#B96D3C\"/><path d=\"M20 18 L20 83 C20 95 80 95 80 83 L80 18\" fill=\"none\" stroke=\"#173F50\" stroke-width=\"2.5\"/><ellipse cx=\"50\" cy=\"18\" rx=\"30\" ry=\"8\" fill=\"#E7F2F5\" stroke=\"#173F50\" stroke-width=\"2.5\"/><ellipse cx=\"63\" cy=\"17\" rx=\"4\" ry=\"2\" fill=\"none\" stroke=\"#173F50\" stroke-width=\"1.8\"/><path d=\"M20 35 L18 36 L18 40 L27 42 M73 42 L82 40 L82 36 L80 35 M20 65 L18 66 L18 70 L27 72 M73 72 L82 70 L82 66 L80 65\" fill=\"none\" stroke=\"#173F50\" stroke-width=\"2.2\"/><rect x=\"27\" y=\"29\" width=\"46\" height=\"53\" fill=\"none\" stroke=\"#173F50\" stroke-width=\"1.5\"/><path d=\"M50 46 C47 51 42 56 42 60 C42 70 58 70 58 60 C58 56 53 51 50 46 Z\" fill=\"none\" stroke=\"#173F50\" stroke-width=\"1.8\"/><line x1=\"24\" y1=\"82\" x2=\"76\" y2=\"82\" stroke=\"#173F50\" stroke-width=\"2.5\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "stock_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 53
+    }
+  ],
+  "palette": [
+    "#B96D3C",
+    "#E7F2F5",
+    "#173F50"
+  ],
+  "annotations": [
+    "Shared window scale: 0–100 million barrels; bottom line = zero.",
+    "Fill height represents absolute stock, not storage-capacity percentage. Barrel sizes are fixed.",
+    "Synthetic data. Partial pictorial borrowing; essential source rules are released."
+  ]
+}

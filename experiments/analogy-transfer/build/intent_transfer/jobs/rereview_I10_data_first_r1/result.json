@@ -1,0 +1,18 @@
+{
+  "reference_inheritance": "not_applicable",
+  "new_carrier_visible": "uncertain",
+  "data_expression": "uncertain",
+  "readability": "uncertain",
+  "observed_problems": [
+    "Execution rejected the scene without rendering; no image is attached. No compiler error is reported.",
+    "The scene reports RackA→A1 and RackB→B2 connectors crossing rack labels. These collisions cannot be visually confirmed.",
+    "Carrier recognizability, occlusion, label readability, and visible preservation of the hierarchy remain unassessed."
+  ],
+  "source_expression_similarity": "not_applicable",
+  "verdict": "reject",
+  "repair_instructions": [
+    "Add label-offset or local connector-routing support and separate the RackA and RackB labels from the two reported connectors, preserving all six supplied parent-child links.",
+    "Render and attach the repaired image. Retain the specified linear 0–100 requests-per-second meters and explicit zero/full-width annotation; verify seven readable cabinets and traceable links."
+  ],
+  "limits": "The textual binding specifies a coherent scale, but rendered data fidelity and scale clarity are unverified. This is a separate review call to the generator model, not independent expert evidence."
+}

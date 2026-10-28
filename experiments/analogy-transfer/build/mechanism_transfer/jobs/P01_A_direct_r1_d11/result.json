@@ -1,0 +1,57 @@
+{
+  "title": "Regional oil stock",
+  "subtitle": "Regional inventories compared on one shared, zero-based scale",
+  "carrier": "Harbor storage locks",
+  "family": "Aligned horizontal bars",
+  "description": "Four equal harbor lanes compare stock through teal bar length. Circular region badges and sweeping gray embankments provide a unified coastal setting.",
+  "background": "#F2F5F3",
+  "art_svg": "<g><rect x=\"80\" y=\"165\" width=\"1420\" height=\"780\" rx=\"28\" fill=\"#FFFFFF\" stroke=\"#DCE3DF\"/><path d=\"M1240 245 C1300 200 1430 236 1475 285 L1475 840 Q1475 890 1425 890 L1220 890 C1265 800 1205 735 1245 650 C1280 570 1205 490 1240 405 C1260 350 1215 300 1240 245Z\" fill=\"#E9F2F0\"/><path d=\"M226 265 C158 365 207 445 172 535 C140 620 197 695 161 788 C135 857 231 881 310 881 L1170 881\" fill=\"none\" stroke=\"#D5DCD8\" stroke-width=\"22\" stroke-linecap=\"round\"/><path d=\"M226 265 C158 365 207 445 172 535 C140 620 197 695 161 788 C135 857 231 881 310 881 L1170 881\" fill=\"none\" stroke=\"#F0F3F1\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"130\" y=\"216\" fill=\"#304B48\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\" letter-spacing=\"3\">HARBOR STOCK REGISTER</text><text x=\"370\" y=\"254\" text-anchor=\"middle\" fill=\"#6B7C76\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"2\">REGION</text><text x=\"560\" y=\"254\" fill=\"#6B7C76\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"2\">STOCK / MILLION BARRELS</text><text x=\"1348\" y=\"219\" text-anchor=\"middle\" fill=\"#6B8780\" font-family=\"sans-serif\" font-size=\"11\" letter-spacing=\"2\">OPEN WATER</text><g fill=\"none\" stroke=\"#CBDEDA\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M1305 292 Q1322 284 1339 292 T1373 292\"/><path d=\"M1370 361 Q1387 353 1404 361 T1438 361\"/><path d=\"M1310 520 Q1327 512 1344 520 T1378 520\"/><path d=\"M1360 687 Q1377 679 1394 687 T1428 687\"/><path d=\"M1298 824 Q1315 816 1332 824 T1366 824\"/></g><g fill=\"#FFFFFF\" stroke=\"#A8BCB5\" stroke-width=\"2\"><path d=\"M1384 433 Q1401 446 1384 482 Q1367 446 1384 433Z\"/><rect x=\"1378\" y=\"447\" width=\"12\" height=\"17\" rx=\"3\"/><path d=\"M1376 747 Q1393 760 1376 796 Q1359 760 1376 747Z\"/><rect x=\"1370\" y=\"761\" width=\"12\" height=\"17\" rx=\"3\"/></g><text x=\"130\" y=\"920\" fill=\"#708079\" font-family=\"sans-serif\" font-size=\"13\">Synthetic development data</text><text x=\"1450\" y=\"920\" text-anchor=\"end\" fill=\"#708079\" font-family=\"sans-serif\" font-size=\"13\">Equal lanes · shared comparison scale</text></g>",
+  "layers": [
+    {
+      "id": "regional_locks",
+      "selector": "all",
+      "x": "560",
+      "y": "310+i*450/max(1,n-1)",
+      "template_svg": "<g><path d=\"M-20 -39 H550 Q590 -39 614 0 Q590 39 550 39 H-20Z\" fill=\"#F0F5F3\"/><path d=\"M-100 -45 C-58 -45 -40 -39 -20 -39 H550 Q590 -39 614 0\" fill=\"none\" stroke=\"#C2CCC6\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M-100 45 C-58 45 -40 39 -20 39 H550 Q590 39 614 0\" fill=\"none\" stroke=\"#C2CCC6\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M614 0 H675\" fill=\"none\" stroke=\"#D6E6E0\" stroke-width=\"22\"/><line x1=\"-146\" y1=\"0\" x2=\"-82\" y2=\"0\" stroke=\"#B4C1B9\" stroke-width=\"3\"/><circle cx=\"-190\" cy=\"0\" r=\"40\" fill=\"#FFFFFF\" stroke=\"#A7B7AE\" stroke-width=\"3\"/><circle cx=\"-190\" cy=\"0\" r=\"33\" fill=\"#F1F5F2\"/><text x=\"-190\" y=\"5\" text-anchor=\"middle\" fill=\"#304B43\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"700\">{{id}}</text><g stroke=\"#DCE6E1\" stroke-width=\"1\"><line x1=\"60\" y1=\"-29\" x2=\"60\" y2=\"29\"/><line x1=\"120\" y1=\"-29\" x2=\"120\" y2=\"29\"/><line x1=\"180\" y1=\"-29\" x2=\"180\" y2=\"29\"/><line x1=\"240\" y1=\"-29\" x2=\"240\" y2=\"29\"/><line x1=\"300\" y1=\"-29\" x2=\"300\" y2=\"29\"/></g><rect id=\"stock_bar\" x=\"0\" y=\"-22\" width=\"0\" height=\"44\" fill=\"#157D87\"/><line x1=\"0\" y1=\"-29\" x2=\"0\" y2=\"29\" stroke=\"#304B43\" stroke-width=\"2\"/></g>",
+      "bindings": [
+        {
+          "field": "stock",
+          "second_field": "",
+          "unit": "million barrels",
+          "element_id": "stock_bar",
+          "channel": "width",
+          "domain_mode": "fixed",
+          "domain_min": 0,
+          "domain_max": 100,
+          "extent": 300,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "endpoint_values",
+      "selector": "all",
+      "x": "578+stock*300/100",
+      "y": "310+i*450/max(1,n-1)",
+      "template_svg": "<g><text x=\"0\" y=\"1\" fill=\"#153F43\" font-family=\"sans-serif\" font-size=\"26\" font-weight=\"700\">{{stock}}</text><text x=\"0\" y=\"20\" fill=\"#63766F\" font-family=\"sans-serif\" font-size=\"12\">million barrels</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "shared_scale",
+      "selector": "all",
+      "x": "560",
+      "y": "834",
+      "template_svg": "<g><line x1=\"0\" y1=\"-563\" x2=\"0\" y2=\"0\" stroke=\"#8A9C92\" stroke-width=\"1\"/><line x1=\"0\" y1=\"0\" x2=\"300\" y2=\"0\" stroke=\"#72867A\" stroke-width=\"1.5\"/><path d=\"M0 0 V7 M60 0 V7 M120 0 V7 M180 0 V7 M240 0 V7 M300 0 V7\" fill=\"none\" stroke=\"#72867A\" stroke-width=\"1.5\"/><g fill=\"#546B5D\" font-family=\"sans-serif\" font-size=\"12\" text-anchor=\"middle\"><text x=\"0\" y=\"24\">0</text><text x=\"60\" y=\"24\">20</text><text x=\"120\" y=\"24\">40</text><text x=\"180\" y=\"24\">60</text><text x=\"240\" y=\"24\">80</text><text x=\"300\" y=\"24\">100</text></g><text x=\"330\" y=\"5\" fill=\"#63766F\" font-family=\"sans-serif\" font-size=\"12\">million barrels</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "All stock bars use the fixed domain 0–100 million barrels over 300 pixels.",
+    "Badges, embankments, and lane dimensions are constant decoration; they do not encode capacity.",
+    "The shared axis is identically overlaid by all records at one position.",
+    "Synthetic development data."
+  ]
+}

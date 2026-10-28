@@ -1,0 +1,104 @@
+{
+  "type": "object",
+  "properties": {
+    "observed_mechanism": {
+      "type": "string"
+    },
+    "matched_mechanism_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "readability": {
+      "type": "string",
+      "enum": [
+        "clear",
+        "partial",
+        "poor",
+        "unassessed"
+      ]
+    },
+    "aesthetics": {
+      "type": "string",
+      "enum": [
+        "coherent",
+        "mixed",
+        "weak",
+        "unassessed"
+      ]
+    },
+    "task_fit": {
+      "type": "string",
+      "enum": [
+        "appropriate",
+        "partial",
+        "poor",
+        "unassessed"
+      ]
+    },
+    "mechanism_visible": {
+      "type": "string",
+      "enum": [
+        "clear",
+        "partial",
+        "absent",
+        "not_applicable",
+        "unassessed"
+      ]
+    },
+    "data_adaptation": {
+      "type": "string",
+      "enum": [
+        "consistent",
+        "problems",
+        "unassessed"
+      ]
+    },
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "repair_route": {
+      "type": "string",
+      "enum": [
+        "none",
+        "render",
+        "layout",
+        "carrier",
+        "mechanism"
+      ]
+    },
+    "instructions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "keep",
+        "revise",
+        "reject",
+        "unassessed"
+      ]
+    }
+  },
+  "required": [
+    "observed_mechanism",
+    "matched_mechanism_ids",
+    "readability",
+    "aesthetics",
+    "task_fit",
+    "mechanism_visible",
+    "data_adaptation",
+    "problems",
+    "repair_route",
+    "instructions",
+    "verdict"
+  ],
+  "additionalProperties": false
+}

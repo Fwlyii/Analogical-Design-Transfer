@@ -1,0 +1,102 @@
+{
+  "decision": "transfer",
+  "target_relation": "multivariate",
+  "vehicle": "Battery telemetry modules with categorical terminal badges and repeated perimeter ticks",
+  "visual_parts": [
+    "Title: 储能设备的多变量画像",
+    "Synthetic experimental fixture caption",
+    "Four stacked legend strips: badge shape, color, tick count, module size",
+    "Six battery glyphs arranged in a three-column, two-row gallery",
+    "Device labels and exact kWh and °C annotations",
+    "Source attribution footer"
+  ],
+  "retained_relationships": [
+    "One composite glyph represents one item.",
+    "Categorical identity controls local shape and color.",
+    "A quantitative variable controls repeated detail count.",
+    "Another quantitative variable controls overall glyph size.",
+    "Encoding legends precede the item gallery."
+  ],
+  "released_elements": [
+    "Flower silhouettes, petals, and botanical imagery",
+    "Original pastel palette, typography, title, and exact composition",
+    "Film-specific meanings and numerical legend examples",
+    "Independent meanings for the two categorical channels"
+  ],
+  "conflicts": [
+    "The target supplies one categorical field; shape and color therefore encode chemistry redundantly.",
+    "Celsius has an arbitrary zero. Tick count represents the stated display scale and must not imply thermal energy or physically meaningful temperature ratios.",
+    "Module size affects perceived detail density; temperature must be read from tick count and its exact annotation, not density."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Gallery cells and device captions",
+      "channel": "Position and text",
+      "scale": "Nominal input order, left-to-right then top-to-bottom",
+      "reason": "Preserve B1, B2, B3, B4, B5, B6 without sorting."
+    },
+    {
+      "field": "category",
+      "component": "Terminal badge",
+      "channel": "Shape",
+      "scale": "Nominal: LFP = circular badge; NMC = hexagonal badge",
+      "reason": "Preserve B1=LFP, B2=NMC, B3=LFP, B4=NMC, B5=LFP, B6=NMC. Badge geometry is an illustrative code, not a claim about physical construction."
+    },
+    {
+      "field": "category",
+      "component": "Module accent",
+      "channel": "Hue",
+      "scale": "Nominal: LFP = deep indigo; NMC = burnt orange",
+      "reason": "Retain the source's categorical color channel using a fresh palette and redundant chemistry identification."
+    },
+    {
+      "field": "values",
+      "component": "Rectangular battery body, excluding terminals",
+      "channel": "Area",
+      "scale": "CapacityArea: A = k × capacity, with one shared positive k; baseline 0 kWh = zero area",
+      "reason": "Keep a constant body aspect ratio and scale both dimensions by the square root of capacity. data_bindings entries 0–5 contain capacities in kWh."
+    },
+    {
+      "field": "secondary",
+      "component": "Discrete ticks inside the module perimeter",
+      "channel": "Count",
+      "scale": "TemperatureTickCount: N = temperature / 1 °C; baseline 0 °C = zero ticks",
+      "reason": "Draw exactly 26, 32, 29, 40, 24, and 35 ticks respectively. data_bindings entries 6–11 contain temperatures in °C. Zero is a display reference."
+    },
+    {
+      "field": "values",
+      "component": "Capacity captions",
+      "channel": "Numeric text",
+      "scale": "CapacityText: identity in kWh; zero reference 0 kWh",
+      "reason": "Print every supplied capacity exactly, independently of area estimation."
+    },
+    {
+      "field": "secondary",
+      "component": "Temperature captions",
+      "channel": "Numeric text",
+      "scale": "TemperatureText: identity in °C; zero reference 0 °C",
+      "reason": "Print every supplied temperature exactly, independently of tick counting."
+    }
+  ],
+  "data_bindings": [
+    {"label": "B1", "value": 42},
+    {"label": "B2", "value": 68},
+    {"label": "B3", "value": 53},
+    {"label": "B4", "value": 85},
+    {"label": "B5", "value": 36},
+    {"label": "B6", "value": 73},
+    {"label": "B1", "value": 26},
+    {"label": "B2", "value": 32},
+    {"label": "B3", "value": 29},
+    {"label": "B4", "value": 40},
+    {"label": "B5", "value": 24},
+    {"label": "B6", "value": 35}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Transfer the source's legend-first composite-glyph organization to battery profiles. Capacity controls module-body area, temperature controls perimeter-tick count, and chemistry controls badge shape and hue. Use fresh technical imagery, typography, spacing, and colors. Attribute the encoding inspiration to Film Flowers by Shirley Wu, https://sxywu.com/filmflowers/.",
+  "necessary_reconstruction": "",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh editorial data visualization titled “储能设备的多变量画像”, with the subtitle “合成实验数据 / Synthetic experimental fixtures”. Preserve the reference's organizational grammar: title, four stacked encoding legend strips, then a repeated composite-glyph gallery. Use a left-aligned header, generous new spacing, modern sans-serif typography, a pale neutral background, deep indigo and burnt orange accents. Replace flowers entirely with rectangular battery telemetry modules bearing terminal badges and discrete perimeter ticks. Arrange B1–B3 across the first gallery row and B4–B6 across the second. Exact data: B1, LFP, 42 kWh, 26 °C; B2, NMC, 68 kWh, 32 °C; B3, LFP, 53 kWh, 29 °C; B4, NMC, 85 kWh, 40 °C; B5, LFP, 36 kWh, 24 °C; B6, NMC, 73 kWh, 35 °C. Print all labels and quantities exactly. Chemistry uses circular indigo badges for LFP and hexagonal burnt-orange badges for NMC; these are symbolic codes. Keep module bodies at a constant aspect ratio, with rectangular body area proportional to capacity under CapacityArea, baseline 0 kWh = zero area. Exclude terminals and badges from this area measurement. Under TemperatureTickCount, draw exactly one separated perimeter tick per 1 °C, with baseline 0 °C = zero ticks; do not substitute tick density or shading for count. Label that zero as a Celsius display reference, not absence of heat. Legends explain badge shape, chemistry hue, tick count, and body area in that order. Use supplied quantities for any quantitative legend examples. Include a readable footer: “Encoding inspiration: Film Flowers — Shirley Wu · https://sxywu.com/filmflowers/”. Avoid the source's distinctive flower marks, film text, pastel palette, typography, and exact composition."
+}

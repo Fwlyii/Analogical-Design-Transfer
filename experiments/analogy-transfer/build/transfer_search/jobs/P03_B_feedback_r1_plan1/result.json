@@ -1,0 +1,52 @@
+{
+  "options": [
+    {
+      "source_id": "S06",
+      "mechanism_id": "M1",
+      "decision": "transfer",
+      "carrier": "A closed exhibition walkway with twelve illuminated floor panels.",
+      "family": "Closed-loop serial heatmap",
+      "composition": "Twelve equal square panels form the perimeter of a 4-by-4 grid. Months proceed clockwise around the empty center, which contains the title and color key. A directional arrow marks the M12-to-M01 annual boundary. The footer identifies the data as synthetic.",
+      "mapping": [
+        "Repeated bands become identical walkway panels, one per month.",
+        "Sequence adjacency becomes shared panel edges, including M12 beside M01.",
+        "Panel color represents demand; constant panel dimensions prevent size from suggesting quantity.",
+        "Month and numeric labels provide identification and exact comparison."
+      ],
+      "encoding_plan": [
+        "Using coordinates (column,row) from the upper-left, place M01–M12 at (0,0), (1,0), (2,0), (3,0), (3,1), (3,2), (3,3), (2,3), (1,3), (0,3), (0,2), (0,1).",
+        "Fill each panel with the sequential cividis colormap evaluated at demand/100. Fix the legend domain at 0–100 GWh, with ticks every 20 GWh.",
+        "Print each month ID and its supplied integer demand followed by GWh inside its panel, using identical typography.",
+        "Keep panel area, border width, spacing, and illumination constant; only fill color encodes demand visually.",
+        "Label the closure arrow 'M12 → M01, next annual cycle'; it encodes calendar succession without introducing next-year measurements."
+      ],
+      "rationale": "The mechanism preserves equal visual units and ordered adjacency while closing the sequence into an annual circuit. Color reveals the broad seasonal rise and fall; printed values support exact monthly comparisons.",
+      "conflicts": []
+    },
+    {
+      "source_id": "S03",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "A seasonal observatory console with two inspection cards above one shared signal display.",
+      "family": "Cartesian profile with paired interpretive framing",
+      "composition": "A wide monthly demand plot occupies the lower center. Two equally sized cards above it identify the year-boundary low and midyear crest, with leaders to their evidence. A separate return arrow beneath the month axis connects M12 to M01 semantically. A footer identifies the synthetic data.",
+      "mapping": [
+        "The shared evidence field becomes one monthly demand profile.",
+        "Contrasting selected features become the M12–M02 low and M06–M08 crest.",
+        "Paired spotlights become equal inspection cards with explicit leaders.",
+        "Interpretive captions describe observed seasonal shape without proposing causes."
+      ],
+      "encoding_plan": [
+        "Place each observation at x=order and y=demand. Use equally spaced month ticks M01–M12 and a linear 0–100 GWh vertical axis with ticks every 20 GWh.",
+        "Draw identical point markers and straight segments between consecutive supplied months. Label every point with its integer demand.",
+        "Use the first card caption 'Year-boundary low: M12 40, M01 38, M02 42 GWh'. Connect it to both the M12 endpoint and the M01–M02 region.",
+        "Use the second card caption 'Midyear crest: M06 81, M07 88, M08 85 GWh'. Connect it to the M06–M08 region.",
+        "Give both cards identical size, border, and emphasis. Retain every month in the common plot.",
+        "Draw the return arrow between month-axis anchors, separate from the quantitative trace, and label it 'Calendar continues: M12 → next-year M01'. Do not plot an unobserved next-year value."
+      ],
+      "rationale": "Two clearly supported features enable paired framing while the common vertical scale supports accurate comparisons across all months. The explicit calendar connector preserves annual continuity without fabricating future demand.",
+      "conflicts": []
+    }
+  ],
+  "selection_explanation": "Round one uses two distinct applicable pairs: S06/M1 emphasizes cyclic adjacency through a continuous color field; S03/M2 emphasizes contrasting seasonal features within a shared quantitative profile. Their spatial organizations and primary encodings differ. S03/M1 was not selected because one sparse annual series offers little justification for multiyear folding or selective magnification. No previous trials were supplied."
+}

@@ -1,0 +1,101 @@
+{
+  "decision": "transfer",
+  "target_relation": "interval",
+  "vehicle": "Symbolic wind-project rotor badges",
+  "visual_parts": [
+    "Four grouped legends for blade-tip shape, color, blade count, and badge size",
+    "Six independent rotor badges in input order",
+    "Project, capacity, and construction-interval labels",
+    "Source attribution and synthetic-data notice"
+  ],
+  "retained_relationships": [
+    "One independent radial glyph represents one record.",
+    "Repeated radial elements encode numerical magnitude.",
+    "Overall glyph size encodes a second numerical magnitude.",
+    "Shape and color distinguish field values through explicit legends.",
+    "Every project retains its capacity and paired construction endpoints."
+  ],
+  "released_elements": [
+    "Flower and petal imagery",
+    "Film-specific category meanings and wording",
+    "Original pastel palette, serif typography, and exact composition"
+  ],
+  "conflicts": [
+    "The retained glyph organization lacks a shared timeline, making project overlap and temporal alignment harder to compare.",
+    "Start-year shapes and end-year hues require lookup; their visual differences do not express temporal distance.",
+    "Blade count represents endpoint difference in years, not physical turbine blade count or inclusive calendar-year count.",
+    "Rotor imagery can suggest cyclic motion, although these data describe construction intervals."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels",
+      "component": "Project captions",
+      "channel": "text and reading order",
+      "scale": "ProjectIdentity: nominal P1–P6; baseline not applicable",
+      "reason": "Preserves every project label and input order."
+    },
+    {
+      "field": "values",
+      "component": "Circular badge footprint",
+      "channel": "area",
+      "scale": "CapacityArea: linear area over 0–150 MW; baseline 0 MW; diameter proportional to square root of capacity",
+      "reason": "Transfers overall-size encoding while preserving capacity ratios."
+    },
+    {
+      "field": "start",
+      "component": "Repeated blade tips",
+      "channel": "shape",
+      "scale": "StartYearShapeLookup: 2020 square, 2021 chamfered, 2022 rounded rectangular, 2023 stepped; categorical reference 2020; no quantitative distance",
+      "reason": "Retains the source shape channel with an explicit year codebook."
+    },
+    {
+      "field": "end",
+      "component": "Rotor blades",
+      "channel": "hue",
+      "scale": "EndYearHueLookup: 2022 navy, 2023 rust, 2024 plum, 2025 teal, 2026 slate; categorical reference 2022; no quantitative distance",
+      "reason": "Retains categorical color encoding without copying the source palette."
+    },
+    {
+      "field": "end - start",
+      "component": "Radial blades",
+      "channel": "count",
+      "scale": "EndpointSpanCount: one blade per year of endpoint difference; domain 0–5 years; baseline 0 years",
+      "reason": "Transfers repetition encoding; P1–P6 have 2, 3, 1, 5, 2, and 4 blades respectively."
+    },
+    {
+      "field": "start and end",
+      "component": "Interval captions",
+      "channel": "numeric text",
+      "scale": "CalendarYearIdentity: exact years over 2020–2026; reference baseline 2020; no spatial interpolation",
+      "reason": "Displays both endpoints directly without inferring months or boundary inclusivity."
+    },
+    {
+      "field": "values",
+      "component": "Capacity captions",
+      "channel": "numeric text",
+      "scale": "CapacityIdentity: exact MW values; baseline 0 MW",
+      "reason": "Provides precise quantities alongside area encoding."
+    }
+  ],
+  "data_bindings": [
+    {"label": "P1", "value": 45},
+    {"label": "P2", "value": 120},
+    {"label": "P3", "value": 80},
+    {"label": "P4", "value": 150},
+    {"label": "P5", "value": 65},
+    {"label": "P6", "value": 100}
+  ],
+  "topology": [],
+  "intervals": [
+    {"label": "P1", "start": 2020, "end": 2022},
+    {"label": "P2", "start": 2021, "end": 2024},
+    {"label": "P3", "start": 2022, "end": 2023},
+    {"label": "P4", "start": 2020, "end": 2025},
+    {"label": "P5", "start": 2023, "end": 2025},
+    {"label": "P6", "start": 2022, "end": 2026}
+  ],
+  "design_summary": "Retain the source’s legend-led collection of radial multivariate glyphs, replacing flowers with mechanical rotor badges. Exact endpoint captions preserve the intervals, while the source organization limits temporal comparison.",
+  "necessary_reconstruction": "No structural reconstruction under this baseline. Direct comparison of interval positions and overlaps would require a shared year axis beyond the retained organization.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh infographic titled “风电项目建设区间”, marked “合成实验数据”. Retain the reference’s grouped encoding legends above independent radial glyphs, using a new left-aligned composition, sans-serif typography, ivory background, and dark mechanical linework. Arrange six symbolic wind-project rotor badges in a spacious three-column, two-row grid, reading P1 through P6. Use straight mechanical blades, never flower petals. Circular footprint area must be proportional to capacity, with zero-area baseline 0 MW and maximum 150 MW; blade count must not change footprint size. Encode start year by blade-tip shape: 2020 square, 2021 chamfered, 2022 rounded rectangular, 2023 stepped. Encode end year by blade hue: 2022 navy, 2023 rust, 2024 plum, 2025 teal, 2026 slate. Use one blade per year of end-minus-start: P1 two, P2 three, P3 one, P4 five, P5 two, P6 four. Include clear legends for all four channels. Print these exact captions: P1 · 45 MW · 2020–2022; P2 · 120 MW · 2021–2024; P3 · 80 MW · 2022–2023; P4 · 150 MW · 2020–2025; P5 · 65 MW · 2023–2025; P6 · 100 MW · 2022–2026. State that blade counts are symbolic endpoint spans and badge positions do not encode time. Use no connecting edges or rotation arrows. Preserve attribution in a small footer: “Encoding reference: Film Flowers — Shirley Wu — https://sxywu.com/filmflowers/”. Avoid the reference’s distinctive marks, palette, wording outside attribution, and exact composition."
+}

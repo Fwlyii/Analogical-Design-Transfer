@@ -1,0 +1,809 @@
+{
+  "id": "P02_B_fixed_r1",
+  "case": "P02",
+  "condition": "B_fixed",
+  "repeat": 1,
+  "dataset": "signed_changes",
+  "source": "S01",
+  "retrieval_pool": [
+    {
+      "source_id": "S03",
+      "mechanism": {
+        "id": "M2",
+        "name": "Paired interpretive framing within shared evidence",
+        "abstraction": "generalized_operation",
+        "roles": [
+          "Shared plot: common evidentiary context.",
+          "Selected regions: contrasting examples of prominence.",
+          "Captions: proposed interpretations.",
+          "Paired spotlights: parallel narrative anchors."
+        ],
+        "relations": [
+          "The common backdrop links the two examples without separating them into independent stories.",
+          "Different captions assign different meanings to visually prominent regions.",
+          "Similar spotlight treatment gives both interpretations visible emphasis."
+        ],
+        "operation": "Hypothesis: select two contrasting features from one evidence field and pair each with an interpretive caption, creating a two-part narrative while leaving the shared context visible.",
+        "purpose": "Suggest that one subject can exhibit multiple recognizable patterns, inviting readers to connect each interpretation with localized evidence.",
+        "invariants": [
+          "Keep both examples traceable to a common context.",
+          "Make each caption's visual referent clear.",
+          "Distinguish observed patterns from their proposed explanations."
+        ],
+        "freedoms": [
+          "Release the fruit subject and the holiday-versus-season categories.",
+          "Allow noncircular layouts and alternatives to magnifying lenses.",
+          "Change colors, positions, wording, and decorative treatments."
+        ],
+        "conditions": [
+          "At least two distinguishable features support a meaningful paired reading.",
+          "Interpretive labels remain qualified when evidence does not establish their explanation."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": false,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "The captions suggest cultural and seasonal readings but do not establish causes.",
+          "The image does not establish whether the two labeled patterns are independent or exhaustive."
+        ]
+      },
+      "conflicts": []
+    }
+  ],
+  "plans": [
+    {
+      "options": [
+        {
+          "source_id": "S03",
+          "mechanism_id": "M2",
+          "decision": "transfer",
+          "carrier": "Railway dispatch indicator board",
+          "family": "Linear diverging bars",
+          "composition": "Four labeled horizontal tracks share one signed axis and a prominent vertical zero rail. Two equally sized caption boxes beside the plot connect to North and West. All four records remain visible within the same evidence field.",
+          "mapping": [
+            "Shared plot → all four tracks on one common signed scale.",
+            "Contrasting selected regions → North, the largest increase, and West, the largest decrease.",
+            "Captions → paired gains-focused and declines-focused interpretations.",
+            "Paired spotlights → identical fixed-size endpoint outlines and leader lines linking each selected record to its caption."
+          ],
+          "encoding_plan": [
+            "Title: Signed net change (million barrels). Preserve row order: North, East, South, West.",
+            "Use x = 250 + 8 × change pixels. Show an axis from -25 to +25 with ticks every 5 and label the central rail 0.",
+            "Draw equal-thickness bars from zero to each endpoint: North x=394, East x=154, South x=306, West x=66. Length encodes absolute magnitude; direction encodes sign.",
+            "Directly label endpoints North +18, East -12, South +7, West -23. Use teal for positive and orange for negative, reinforced by position and signed labels.",
+            "North caption: Observed: +18, largest increase. Proposed reading: A gains-focused account might foreground North.",
+            "West caption: Observed: -23, largest decrease. Proposed reading: A declines-focused account might foreground West.",
+            "Give both spotlights identical styling without changing bar lengths. Footer: Synthetic development data. Interpretations describe selective emphasis; causes are unspecified."
+          ],
+          "rationale": "The common zero makes signed comparison immediate. Equal spotlights pair two interpretations while preserving the surrounding evidence. Negative changes appear as leftward displacement.",
+          "conflicts": []
+        },
+        {
+          "source_id": "S03",
+          "mechanism_id": "M2",
+          "decision": "transfer",
+          "carrier": "Observatory calibration dial",
+          "family": "Radial signed deviations",
+          "composition": "One circular instrument places four category spokes around a shared zero ring. Changes extend outward or inward from that ring. Matching caption boxes flank the dial and connect directly to the highlighted North and West endpoints; the complete dial remains visible.",
+          "mapping": [
+            "Shared plot → a single dial with common signed reference rings.",
+            "Contrasting selected regions → North's outward extension and West's inward extension.",
+            "Captions → parallel gains-focused and declines-focused readings of the shared measurements.",
+            "Paired spotlights → identical endpoint halos and equally weighted caption connections."
+          ],
+          "encoding_plan": [
+            "Title: Signed net change (million barrels). Assign North, East, South, West clockwise from the top; angle encodes category only.",
+            "Set zero-ring radius to 120 pixels and endpoint radius r = 120 + 3 × change. Label the zero ring 0 million barrels; explicitly label outward as positive and inward as negative.",
+            "Draw reference rings every 5 units from -25 at radius 45 to +25 at radius 195. Repeat signed tick labels along each spoke.",
+            "Draw equal-width stems from radius 120 to each endpoint: North 174, East 84, South 141, West 51 pixels. Stem lengths are respectively 54, 36, 21, 69 pixels.",
+            "Label endpoints +18, -12, +7, -23 beside their category names. Use teal for positive and orange for negative. Encode no quantity through filled circular area.",
+            "North caption: Observed: +18, largest increase. Proposed reading: A gains-focused account might foreground North.",
+            "West caption: Observed: -23, largest decrease. Proposed reading: A declines-focused account might foreground West.",
+            "Use identical fixed-size halos for both selected endpoints. Footer: Synthetic development data. Interpretations describe selective emphasis; causes are unspecified."
+          ],
+          "rationale": "The radial organization retains both interpretations within one evidence field. Negative values become inward deviations from an explicit zero ring, with positive physical radii and no liquid-volume encoding.",
+          "conflicts": []
+        }
+      ],
+      "selection_explanation": "Both branches retain S03/M2 through paired interpretive captions anchored to contrasting features in shared evidence. Their organization differs substantially: aligned linear tracks versus radial deviations. The linear branch supports easier precise comparison; the dial provides a distinct thematic realization."
+    },
+    {
+      "options": [
+        {
+          "source_id": "S03",
+          "mechanism_id": "M2",
+          "decision": "transfer",
+          "carrier": "Print-registration alignment bench",
+          "family": "Linear diverging tracks",
+          "composition": "Four horizontal tracks occupy one shared plotting field with a prominent vertical zero guide. Two equally sized caption cards below the field spotlight North and West through clearly routed leaders. A restrained bench frame supplies the theme without obscuring measurements.",
+          "mapping": [
+            "Shared plot → all four records on one signed horizontal scale.",
+            "Contrasting regions → North's largest increase and West's largest decrease.",
+            "Captions → qualified gains-focused and declines-focused readings.",
+            "Paired spotlights → identical endpoint outlines, leader styling and caption-card dimensions."
+          ],
+          "encoding_plan": [
+            "Title: Signed net change (million barrels). Row order: North, East, South, West; row centers y=120, 200, 280, 360.",
+            "Use x=500+8×change pixels, with domain -25 to +25, ticks every 5 and a bold zero guide at x=500.",
+            "Draw equal-thickness segments from zero to endpoints: North 644, East 404, South 556, West 316 pixels. Segment length encodes absolute magnitude; left/right position encodes negative/positive sign.",
+            "Directly label North +18, East -12, South +7 and West -23. Teal and orange reinforce sign; signed labels and zero-relative positions remain sufficient without color.",
+            "North caption: Observed: +18, largest increase. Proposed reading: A gains-focused account might foreground North.",
+            "West caption: Observed: -23, largest decrease. Proposed reading: A declines-focused account might foreground West.",
+            "Use fixed-size spotlights that do not alter segment lengths. Footer: Synthetic development data. Selective emphasis does not establish causes.",
+            "Render repair: omit letter-spacing from SVG attributes and styles; use basic shapes and text. Rerender before assessing visual quality.",
+            "For value probes, recompute a symmetric domain D=max(5,5×ceil(maximum absolute change/5)) and x=500+200×change/D. Rebind extrema, captions and leaders. For cardinality probes, generate every row and expand the canvas."
+          ],
+          "rationale": "A common zero supports direct signed comparison, while equal paired annotations expose two readings of the same evidence. Negative changes use leftward displacement. This is an unverified repair proposal.",
+          "conflicts": []
+        },
+        {
+          "source_id": "S03",
+          "mechanism_id": "M2",
+          "decision": "transfer",
+          "carrier": "Spoked mechanical trim wheel",
+          "family": "Radial deviations around a shared zero ring",
+          "composition": "A single open wheel contains four category spokes and concentric signed references. The zero ring remains visually dominant. Matching caption cards flank the wheel, with labeled leaders connecting North and West to their respective interpretations; all spokes remain visible together.",
+          "mapping": [
+            "Shared plot → one wheel with a common zero ring and identical radial scales.",
+            "Contrasting regions → North's outward deviation and West's inward deviation.",
+            "Captions → qualified gains-focused and declines-focused readings.",
+            "Paired spotlights → equal endpoint halos and equally weighted caption connections."
+          ],
+          "encoding_plan": [
+            "Title: Signed net change (million barrels). Place North, East, South and West clockwise from the top. Angle identifies category only.",
+            "Set the zero radius to 120 pixels and endpoint radius r=120+3×change. The domain -25 to +25 occupies radii 45 to 195 pixels.",
+            "Draw constant-width radial segments from the zero ring to endpoints: North 174, East 84, South 141 and West 51 pixels. Segment lengths are 54, 36, 21 and 69 pixels.",
+            "Label the zero ring 0 million barrels. State outward = positive and inward = negative. Use thin reference rings every 5 units, with signed labels on a diagonal ruler away from category spokes.",
+            "Directly label North +18, East -12, South +7 and West -23. Use teal for positive and orange for negative; encode no values through disk area, wedge size or liquid volume.",
+            "North caption: Observed: +18, largest increase. Proposed reading: A gains-focused account might foreground North.",
+            "West caption: Observed: -23, largest decrease. Proposed reading: A declines-focused account might foreground West. Use identical fixed-size halos. Footer: Synthetic development data. Causes are unspecified.",
+            "Render repair: omit letter-spacing from SVG attributes and styles; use basic shapes and text. Check ruler labels and leaders for overlap after rerendering.",
+            "For value probes, use D=max(5,5×ceil(maximum absolute change/5)) and r=120+75×change/D, keeping all radii positive. Rebind extrema and captions. For cardinality probes, redistribute category spokes evenly and reflow labels without dropping records."
+          ],
+          "rationale": "Radial organization provides a distinct shared evidence field while retaining the same paired framing mechanism. Sign is displacement relative to an explicit zero ring. Cross-spoke readability remains unverified.",
+          "conflicts": []
+        }
+      ],
+      "selection_explanation": "Both branches retain S03/M2 and differ in spatial organization. Previous render checks and both internal probes failed on unsupported letter-spacing; independent visual reviews observed no rendered image. The supported repair route is rendering, with no evidence warranting a mechanism change. Preserve the planned shared zero, full record coverage and equal spotlights; remove the offending attribute, then rerun rendering and probes. Transfer denotes proposed mechanism fit, not verified execution. No essential requirement conflict is established."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "P02_B_fixed_r1_d11",
+      "option": {
+        "source_id": "S03",
+        "mechanism_id": "M2",
+        "decision": "transfer",
+        "carrier": "Railway dispatch indicator board",
+        "family": "Linear diverging bars",
+        "composition": "Four labeled horizontal tracks share one signed axis and a prominent vertical zero rail. Two equally sized caption boxes beside the plot connect to North and West. All four records remain visible within the same evidence field.",
+        "mapping": [
+          "Shared plot → all four tracks on one common signed scale.",
+          "Contrasting selected regions → North, the largest increase, and West, the largest decrease.",
+          "Captions → paired gains-focused and declines-focused interpretations.",
+          "Paired spotlights → identical fixed-size endpoint outlines and leader lines linking each selected record to its caption."
+        ],
+        "encoding_plan": [
+          "Title: Signed net change (million barrels). Preserve row order: North, East, South, West.",
+          "Use x = 250 + 8 × change pixels. Show an axis from -25 to +25 with ticks every 5 and label the central rail 0.",
+          "Draw equal-thickness bars from zero to each endpoint: North x=394, East x=154, South x=306, West x=66. Length encodes absolute magnitude; direction encodes sign.",
+          "Directly label endpoints North +18, East -12, South +7, West -23. Use teal for positive and orange for negative, reinforced by position and signed labels.",
+          "North caption: Observed: +18, largest increase. Proposed reading: A gains-focused account might foreground North.",
+          "West caption: Observed: -23, largest decrease. Proposed reading: A declines-focused account might foreground West.",
+          "Give both spotlights identical styling without changing bar lengths. Footer: Synthetic development data. Interpretations describe selective emphasis; causes are unspecified."
+        ],
+        "rationale": "The common zero makes signed comparison immediate. Equal spotlights pair two interpretations while preserving the surrounding evidence. Negative changes appear as leftward displacement.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "Signed net change (million barrels)",
+        "subtitle": "One shared dispatch board. Two selective readings.",
+        "carrier": "Railway dispatch indicator board",
+        "family": "Linear diverging bars",
+        "description": "Four regional tracks share a prominent zero rail. Equal caption panels highlight North's increase and West's decrease while keeping every record visible.",
+        "background": "#F3EFE5",
+        "art_svg": "<g font-family=\"sans-serif\"><path d=\"M72 164H460L492 188H910M72 172H456L488 196H910\" fill=\"none\" stroke=\"#A7B2A7\" stroke-width=\"2\"/><rect x=\"86\" y=\"151\" width=\"272\" height=\"42\" rx=\"5\" fill=\"#F3EFE5\"/><text x=\"102\" y=\"178\" font-size=\"16\" font-weight=\"700\" letter-spacing=\"3\" fill=\"#213C40\">BALANCE SIGNALS</text><circle cx=\"951\" cy=\"184\" r=\"8\" fill=\"#72D5C2\" stroke=\"#213C40\" stroke-width=\"2\"/><circle cx=\"979\" cy=\"184\" r=\"8\" fill=\"#F2A16F\" stroke=\"#213C40\" stroke-width=\"2\"/><text x=\"1020\" y=\"189\" font-size=\"13\" letter-spacing=\"1.3\" fill=\"#506362\">SELECTIVE EMPHASIS / SHARED EVIDENCE</text><rect x=\"70\" y=\"213\" width=\"1460\" height=\"658\" rx=\"20\" fill=\"#E5E1D5\" stroke=\"#C8CDBF\" stroke-width=\"2\"/><rect x=\"90\" y=\"225\" width=\"940\" height=\"634\" rx=\"12\" fill=\"#173238\"/><rect x=\"104\" y=\"320\" width=\"906\" height=\"85\" rx=\"8\" fill=\"#234249\" stroke=\"#7B9693\" stroke-width=\"1.5\"/><rect x=\"104\" y=\"740\" width=\"906\" height=\"85\" rx=\"8\" fill=\"#234249\" stroke=\"#7B9693\" stroke-width=\"1.5\"/><text x=\"120\" y=\"259\" fill=\"#AFC2BA\" font-size=\"12\" letter-spacing=\"1.8\">REGIONAL TRACKS</text><text x=\"320\" y=\"259\" fill=\"#F2A16F\" font-size=\"12\" letter-spacing=\"1.5\">DECREASE</text><text x=\"920\" y=\"259\" text-anchor=\"end\" fill=\"#72D5C2\" font-size=\"12\" letter-spacing=\"1.5\">INCREASE</text><path d=\"M960 365H1050V395H1080M960 785H1050V710H1080\" fill=\"none\" stroke=\"#7B9693\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"960\" cy=\"365\" r=\"5\" fill=\"#173238\" stroke=\"#DDE6D8\" stroke-width=\"2\"/><circle cx=\"960\" cy=\"785\" r=\"5\" fill=\"#173238\" stroke=\"#DDE6D8\" stroke-width=\"2\"/><rect x=\"1080\" y=\"305\" width=\"420\" height=\"185\" rx=\"9\" fill=\"#FBF9F2\" stroke=\"#7B9693\" stroke-width=\"1.5\"/><rect x=\"1080\" y=\"620\" width=\"420\" height=\"185\" rx=\"9\" fill=\"#FBF9F2\" stroke=\"#7B9693\" stroke-width=\"1.5\"/><text x=\"1104\" y=\"335\" fill=\"#29494B\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"1.2\">GAINS-FOCUSED ACCOUNT</text><text x=\"1104\" y=\"371\" fill=\"#687875\" font-size=\"12\" letter-spacing=\"1\">OBSERVED</text><text x=\"1104\" y=\"395\" fill=\"#213C40\" font-size=\"18\" font-weight=\"600\">North has the largest increase.</text><text x=\"1104\" y=\"430\" fill=\"#506362\" font-size=\"16\"><tspan x=\"1104\" dy=\"0\">A gains-focused account might</tspan><tspan x=\"1104\" dy=\"23\">foreground North.</tspan></text><text x=\"1104\" y=\"650\" fill=\"#29494B\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"1.2\">DECLINES-FOCUSED ACCOUNT</text><text x=\"1104\" y=\"686\" fill=\"#687875\" font-size=\"12\" letter-spacing=\"1\">OBSERVED</text><text x=\"1104\" y=\"710\" fill=\"#213C40\" font-size=\"18\" font-weight=\"600\">West has the largest decrease.</text><text x=\"1104\" y=\"745\" fill=\"#506362\" font-size=\"16\"><tspan x=\"1104\" dy=\"0\">A declines-focused account might</tspan><tspan x=\"1104\" dy=\"23\">foreground West.</tspan></text><rect x=\"94\" y=\"894\" width=\"14\" height=\"14\" rx=\"2\" fill=\"#F2A16F\"/><text x=\"118\" y=\"906\" font-size=\"14\" fill=\"#506362\">Left of zero: decline</text><rect x=\"336\" y=\"894\" width=\"14\" height=\"14\" rx=\"2\" fill=\"#72D5C2\"/><text x=\"360\" y=\"906\" font-size=\"14\" fill=\"#506362\">Right of zero: gain</text><text x=\"1498\" y=\"906\" text-anchor=\"end\" font-size=\"14\" fill=\"#506362\">Equal outlines mark endpoints; bar length carries magnitude.</text><text x=\"94\" y=\"941\" font-size=\"14\" fill=\"#687875\">Synthetic development data. Interpretations describe selective emphasis; causes are unspecified.</text></g>",
+        "layers": [
+          {
+            "id": "regional-tracks",
+            "selector": "all",
+            "x": "620",
+            "y": "365+420*i/max(n-1,1)",
+            "template_svg": "<g font-family=\"sans-serif\"><defs><linearGradient id=\"direction-paint\" gradientUnits=\"userSpaceOnUse\" x1=\"-300\" y1=\"0\" x2=\"300\" y2=\"0\"><stop offset=\"0\" stop-color=\"#F2A16F\"/><stop offset=\"0.5\" stop-color=\"#F2A16F\"/><stop offset=\"0.5\" stop-color=\"#72D5C2\"/><stop offset=\"1\" stop-color=\"#72D5C2\"/></linearGradient></defs><text x=\"-500\" y=\"7\" font-size=\"21\" font-weight=\"600\" fill=\"#F6F3E8\">{{id}}</text><line x1=\"-320\" y1=\"-5\" x2=\"340\" y2=\"-5\" stroke=\"#577178\" stroke-width=\"1\"/><line x1=\"-320\" y1=\"5\" x2=\"340\" y2=\"5\" stroke=\"#577178\" stroke-width=\"1\"/><path d=\"M-300-9V9M-240-9V9M-180-9V9M-120-9V9M-60-9V9M60-9V9M120-9V9M180-9V9M240-9V9M300-9V9\" fill=\"none\" stroke=\"#577178\" stroke-width=\"2\"/><rect id=\"net-change\" x=\"0\" y=\"-12\" width=\"0\" height=\"24\" rx=\"3\" fill=\"url(#direction-paint)\"/><line x1=\"0\" y1=\"-18\" x2=\"0\" y2=\"18\" stroke=\"#F3E9CC\" stroke-width=\"3\"/></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "net-change",
+                "channel": "signed_width",
+                "domain_mode": "fixed",
+                "domain_min": -25,
+                "domain_max": 25,
+                "extent": 300,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "outlined-endpoints",
+            "selector": "all",
+            "x": "620+12*change",
+            "y": "365+420*i/max(n-1,1)",
+            "template_svg": "<g font-family=\"sans-serif\"><circle cx=\"0\" cy=\"0\" r=\"15\" fill=\"#173238\" stroke=\"#F6F3E8\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"#F6F3E8\"/><text x=\"0\" y=\"-30\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"600\" fill=\"#F6F3E8\">{{id}} · {{change}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "shared-signed-axis",
+            "selector": "all",
+            "x": "620",
+            "y": "307",
+            "template_svg": "<g font-family=\"sans-serif\"><line x1=\"-300\" y1=\"0\" x2=\"300\" y2=\"0\" stroke=\"#AFC2BA\" stroke-width=\"1.5\"/><path d=\"M-300-5V5M-240-5V5M-180-5V5M-120-5V5M-60-5V5M60-5V5M120-5V5M180-5V5M240-5V5M300-5V5\" fill=\"none\" stroke=\"#AFC2BA\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"528\" stroke=\"#F3E9CC\" stroke-width=\"3\"/><g fill=\"#C8D5CB\" font-size=\"13\" text-anchor=\"middle\"><text x=\"-300\" y=\"-16\">−25</text><text x=\"-240\" y=\"-16\">−20</text><text x=\"-180\" y=\"-16\">−15</text><text x=\"-120\" y=\"-16\">−10</text><text x=\"-60\" y=\"-16\">−5</text><text x=\"60\" y=\"-16\">+5</text><text x=\"120\" y=\"-16\">+10</text><text x=\"180\" y=\"-16\">+15</text><text x=\"240\" y=\"-16\">+20</text><text x=\"300\" y=\"-16\">+25</text></g><rect x=\"-19\" y=\"-38\" width=\"38\" height=\"29\" rx=\"5\" fill=\"#F3E9CC\"/><text x=\"0\" y=\"-17\" text-anchor=\"middle\" fill=\"#173238\" font-size=\"20\" font-weight=\"700\">0</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "The fixed shared scale spans −25 to +25 million barrels, with ticks every 5. Signed bars grow from zero; endpoint positions use the same scale.",
+          "Equal row spotlights and caption boxes connect North and West to qualified interpretations. All four records retain identical bar thickness and endpoint outlines."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "No image was rendered; no visual mechanism is observable.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "Labels, quantitative marks, zero reference, hierarchy, and thematic integration cannot be inspected."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace the unsupported letter-spacing attribute in the SVG input, then rerender.",
+          "Verify an explicit zero and signed changes: North +18, East -12, South +7, West -23 million barrels. Encode negatives by direction or position, never as negative liquid volumes."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P02_B_fixed_r1_d11"
+    },
+    {
+      "id": "P02_B_fixed_r1_d12",
+      "option": {
+        "source_id": "S03",
+        "mechanism_id": "M2",
+        "decision": "transfer",
+        "carrier": "Observatory calibration dial",
+        "family": "Radial signed deviations",
+        "composition": "One circular instrument places four category spokes around a shared zero ring. Changes extend outward or inward from that ring. Matching caption boxes flank the dial and connect directly to the highlighted North and West endpoints; the complete dial remains visible.",
+        "mapping": [
+          "Shared plot → a single dial with common signed reference rings.",
+          "Contrasting selected regions → North's outward extension and West's inward extension.",
+          "Captions → parallel gains-focused and declines-focused readings of the shared measurements.",
+          "Paired spotlights → identical endpoint halos and equally weighted caption connections."
+        ],
+        "encoding_plan": [
+          "Title: Signed net change (million barrels). Assign North, East, South, West clockwise from the top; angle encodes category only.",
+          "Set zero-ring radius to 120 pixels and endpoint radius r = 120 + 3 × change. Label the zero ring 0 million barrels; explicitly label outward as positive and inward as negative.",
+          "Draw reference rings every 5 units from -25 at radius 45 to +25 at radius 195. Repeat signed tick labels along each spoke.",
+          "Draw equal-width stems from radius 120 to each endpoint: North 174, East 84, South 141, West 51 pixels. Stem lengths are respectively 54, 36, 21, 69 pixels.",
+          "Label endpoints +18, -12, +7, -23 beside their category names. Use teal for positive and orange for negative. Encode no quantity through filled circular area.",
+          "North caption: Observed: +18, largest increase. Proposed reading: A gains-focused account might foreground North.",
+          "West caption: Observed: -23, largest decrease. Proposed reading: A declines-focused account might foreground West.",
+          "Use identical fixed-size halos for both selected endpoints. Footer: Synthetic development data. Interpretations describe selective emphasis; causes are unspecified."
+        ],
+        "rationale": "The radial organization retains both interpretations within one evidence field. Negative values become inward deviations from an explicit zero ring, with positive physical radii and no liquid-volume encoding.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "Signed net change (million barrels)",
+        "subtitle": "One shared evidence field, two possible emphases.",
+        "carrier": "Observatory calibration console",
+        "family": "Shared-zero signed deviations",
+        "description": "A circular observatory instrument holds four aligned signed tracks. Matching interpretation cards connect to North and West while the complete comparison remains visible.",
+        "background": "#F3F0E8",
+        "art_svg": "<g><defs><linearGradient id=\"instrument_paint\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#213E4B\"/><stop offset=\"100%\" stop-color=\"#102934\"/></linearGradient></defs><ellipse cx=\"800\" cy=\"919\" rx=\"290\" ry=\"15\" fill=\"#DCD7CB\"/><rect x=\"745\" y=\"153\" width=\"110\" height=\"43\" rx=\"10\" fill=\"#29434D\"/><rect x=\"766\" y=\"162\" width=\"68\" height=\"12\" rx=\"5\" fill=\"#B7C9C7\"/><circle cx=\"800\" cy=\"540\" r=\"369\" fill=\"#D9CDB6\" stroke=\"#B4A88E\" stroke-width=\"2\"/><circle cx=\"800\" cy=\"540\" r=\"356\" fill=\"url(#instrument_paint)\" stroke=\"#F7F2E7\" stroke-width=\"3\"/><path d=\"M496 365 A350 350 0 0 1 622 239 M978 841 A350 350 0 0 0 1104 715\" fill=\"none\" stroke=\"#71868A\" stroke-width=\"3\"/><circle cx=\"800\" cy=\"190\" r=\"4\" fill=\"#D4B578\"/><circle cx=\"450\" cy=\"540\" r=\"4\" fill=\"#D4B578\"/><circle cx=\"1150\" cy=\"540\" r=\"4\" fill=\"#D4B578\"/><circle cx=\"800\" cy=\"890\" r=\"4\" fill=\"#D4B578\"/><text x=\"800\" y=\"232\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"3\" fill=\"#D7BF8D\">OBSERVATORY CALIBRATION</text><text x=\"800\" y=\"260\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"21\" font-weight=\"600\" fill=\"#F3F0E8\">A common reference</text><text x=\"675\" y=\"290\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#BFD1D2\">← Negative</text><text x=\"925\" y=\"290\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#BFD1D2\">Positive →</text><text x=\"525\" y=\"316\" font-family=\"sans-serif\" font-size=\"11\" letter-spacing=\"2\" fill=\"#AABEC2\">REGION</text><text x=\"1080\" y=\"316\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"11\" letter-spacing=\"2\" fill=\"#AABEC2\">CHANGE</text><text x=\"800\" y=\"821\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#E8E3D7\">Every track crosses the same zero.</text><text x=\"800\" y=\"849\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#AABEC2\">Equal endpoint rings identify the readings.</text><g fill=\"none\" stroke=\"#A3977D\" stroke-width=\"2\"><path d=\"M355 455 H394 Q405 455 405 444 V366 Q405 355 416 355 H502\"/><path d=\"M1200 455 H1190 Q1183 455 1183 466 V704 Q1183 715 1172 715 H1101\"/></g><circle cx=\"502\" cy=\"355\" r=\"6\" fill=\"#D4B578\" stroke=\"#F3F0E8\" stroke-width=\"2\"/><circle cx=\"1101\" cy=\"715\" r=\"6\" fill=\"#D4B578\" stroke=\"#F3F0E8\" stroke-width=\"2\"/><rect x=\"55\" y=\"405\" width=\"300\" height=\"285\" rx=\"17\" fill=\"#FCFAF5\" stroke=\"#D6CBB7\" stroke-width=\"2\"/><rect x=\"1200\" y=\"405\" width=\"300\" height=\"285\" rx=\"17\" fill=\"#FCFAF5\" stroke=\"#D6CBB7\" stroke-width=\"2\"/><path d=\"M79 432 H119 M1224 432 H1264\" stroke=\"#A58143\" stroke-width=\"3\"/><text x=\"79\" y=\"465\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#24414B\">North</text><text x=\"1224\" y=\"465\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#24414B\">West</text><text x=\"79\" y=\"505\" font-family=\"sans-serif\" font-size=\"11\" letter-spacing=\"2\" fill=\"#82683B\">OBSERVED PATTERN</text><text x=\"79\" y=\"532\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#24414B\">An increase.</text><text x=\"1224\" y=\"505\" font-family=\"sans-serif\" font-size=\"11\" letter-spacing=\"2\" fill=\"#82683B\">OBSERVED PATTERN</text><text x=\"1224\" y=\"532\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#24414B\">A decrease.</text><path d=\"M79 553 H331 M1224 553 H1476\" stroke=\"#E1D9CA\"/><text x=\"79\" y=\"583\" font-family=\"sans-serif\" font-size=\"11\" letter-spacing=\"2\" fill=\"#82683B\">PROPOSED READING</text><text x=\"79\" y=\"612\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#43565B\"><tspan x=\"79\" dy=\"0\">A gains-focused account</tspan><tspan x=\"79\" dy=\"24\">might foreground North.</tspan></text><text x=\"1224\" y=\"583\" font-family=\"sans-serif\" font-size=\"11\" letter-spacing=\"2\" fill=\"#82683B\">PROPOSED READING</text><text x=\"1224\" y=\"612\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#43565B\"><tspan x=\"1224\" dy=\"0\">A declines-focused account</tspan><tspan x=\"1224\" dy=\"24\">might foreground West.</tspan></text><g fill=\"none\" stroke=\"#A6AFAB\" stroke-width=\"2\"><path d=\"M120 338 H292 M139 338 V300 H273 V338 M139 300 A67 67 0 0 1 273 300 Z M199 235 V300 M213 235 V300\"/><path d=\"M1237 268 L1310 231 L1372 293 L1453 253\" stroke=\"#CED2C8\"/><path d=\"M1310 219 V243 M1298 231 H1322 M1447 253 H1459 M1453 247 V259\"/></g><circle cx=\"1237\" cy=\"268\" r=\"4\" fill=\"#A58143\"/><circle cx=\"1372\" cy=\"293\" r=\"4\" fill=\"#A58143\"/><text x=\"205\" y=\"368\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" letter-spacing=\"2\" fill=\"#7D8885\">SHARED OBSERVATION</text><text x=\"1345\" y=\"340\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" letter-spacing=\"2\" fill=\"#7D8885\">PAIRED INTERPRETATIONS</text><text x=\"800\" y=\"949\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#65716F\">Synthetic development data · Interpretations describe selective emphasis; causes are unspecified.</text></g>",
+        "layers": [
+          {
+            "id": "shared_signed_tracks",
+            "selector": "all",
+            "x": "800",
+            "y": "355+i*360/max(1,n-1)",
+            "template_svg": "<g><line x1=\"-200\" y1=\"0\" x2=\"200\" y2=\"0\" stroke=\"#56717B\" stroke-width=\"2\"/><line x1=\"0\" y1=\"-60\" x2=\"0\" y2=\"60\" stroke=\"#D4B578\" stroke-width=\"1.5\"/><rect x=\"-13\" y=\"23\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#18333F\"/><text x=\"0\" y=\"38\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#E3C68E\">0</text><rect id=\"signed_change_bar\" x=\"0\" y=\"-7\" width=\"0\" height=\"14\" rx=\"3\" fill=\"#8ED4CB\"/><line x1=\"0\" y1=\"-13\" x2=\"0\" y2=\"13\" stroke=\"#F4D99E\" stroke-width=\"3\"/><text x=\"-275\" y=\"6\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"600\" fill=\"#F3F0E8\">{{id}}</text><text x=\"280\" y=\"6\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"21\" font-weight=\"600\" fill=\"#F3F0E8\">{{change}}</text></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "signed_change_bar",
+                "channel": "signed_width",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 200,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "equal_endpoint_spotlights",
+            "selector": "all",
+            "x": "800+200*change/max(0.000001,max(abs(min_change),abs(max_change)))",
+            "y": "355+i*360/max(1,n-1)",
+            "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"none\" stroke=\"#D4B578\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"#F3F0E8\"/></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "The circular instrument uses parallel tracks to preserve executable signed-width encoding and a common explicit zero.",
+          "Bar length encodes magnitude; left and right encode negative and positive change. Endpoint rings have fixed size.",
+          "Both captions refer to the supplied North and West records and propose emphasis without asserting causes."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "No image was rendered; no visual mechanism is observable.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "Missing image prevents assessment of labels, quantitative marks, hierarchy, and thematic integration."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove the unsupported letter-spacing attribute from the SVG and rerender.",
+          "Verify an explicit zero, proportional signed marks, and labels North +18, East -12, South +7, West -23 million barrels. Do not encode negatives as negative liquid volumes."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P02_B_fixed_r1_d12"
+    },
+    {
+      "id": "P02_B_fixed_r1_d21",
+      "option": {
+        "source_id": "S03",
+        "mechanism_id": "M2",
+        "decision": "transfer",
+        "carrier": "Print-registration alignment bench",
+        "family": "Linear diverging tracks",
+        "composition": "Four horizontal tracks occupy one shared plotting field with a prominent vertical zero guide. Two equally sized caption cards below the field spotlight North and West through clearly routed leaders. A restrained bench frame supplies the theme without obscuring measurements.",
+        "mapping": [
+          "Shared plot → all four records on one signed horizontal scale.",
+          "Contrasting regions → North's largest increase and West's largest decrease.",
+          "Captions → qualified gains-focused and declines-focused readings.",
+          "Paired spotlights → identical endpoint outlines, leader styling and caption-card dimensions."
+        ],
+        "encoding_plan": [
+          "Title: Signed net change (million barrels). Row order: North, East, South, West; row centers y=120, 200, 280, 360.",
+          "Use x=500+8×change pixels, with domain -25 to +25, ticks every 5 and a bold zero guide at x=500.",
+          "Draw equal-thickness segments from zero to endpoints: North 644, East 404, South 556, West 316 pixels. Segment length encodes absolute magnitude; left/right position encodes negative/positive sign.",
+          "Directly label North +18, East -12, South +7 and West -23. Teal and orange reinforce sign; signed labels and zero-relative positions remain sufficient without color.",
+          "North caption: Observed: +18, largest increase. Proposed reading: A gains-focused account might foreground North.",
+          "West caption: Observed: -23, largest decrease. Proposed reading: A declines-focused account might foreground West.",
+          "Use fixed-size spotlights that do not alter segment lengths. Footer: Synthetic development data. Selective emphasis does not establish causes.",
+          "Render repair: omit letter-spacing from SVG attributes and styles; use basic shapes and text. Rerender before assessing visual quality.",
+          "For value probes, recompute a symmetric domain D=max(5,5×ceil(maximum absolute change/5)) and x=500+200×change/D. Rebind extrema, captions and leaders. For cardinality probes, generate every row and expand the canvas."
+        ],
+        "rationale": "A common zero supports direct signed comparison, while equal paired annotations expose two readings of the same evidence. Negative changes use leftward displacement. This is an unverified repair proposal.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "Signed net change (million barrels)",
+        "subtitle": "One shared zero. Two editorial readings of the same evidence.",
+        "carrier": "Print-registration alignment bench",
+        "family": "Linear diverging tracks",
+        "description": "A registration bench holds a shared diverging plot. Matching caption cards connect to its decrease and increase regions, pairing qualified interpretations with visible evidence.",
+        "background": "#F4F0E8",
+        "art_svg": "<g><rect x=\"110\" y=\"194\" width=\"1380\" height=\"520\" rx=\"18\" fill=\"#DDD8CD\"/><rect x=\"100\" y=\"182\" width=\"1380\" height=\"520\" rx=\"18\" fill=\"#D5DCD7\" stroke=\"#7D8D83\" stroke-width=\"2\"/><rect x=\"126\" y=\"205\" width=\"1328\" height=\"471\" rx=\"5\" fill=\"#FFFEF9\" stroke=\"#BBC4BC\"/><rect x=\"330\" y=\"163\" width=\"920\" height=\"29\" rx=\"14\" fill=\"#465A50\"/><rect x=\"349\" y=\"168\" width=\"882\" height=\"7\" rx=\"3\" fill=\"#829289\"/><rect x=\"285\" y=\"154\" width=\"53\" height=\"53\" rx=\"7\" fill=\"#B5BFB6\" stroke=\"#687C70\" stroke-width=\"2\"/><rect x=\"1242\" y=\"154\" width=\"53\" height=\"53\" rx=\"7\" fill=\"#B5BFB6\" stroke=\"#687C70\" stroke-width=\"2\"/><circle cx=\"311\" cy=\"180\" r=\"8\" fill=\"#F4F0E8\" stroke=\"#687C70\" stroke-width=\"2\"/><circle cx=\"1268\" cy=\"180\" r=\"8\" fill=\"#F4F0E8\" stroke=\"#687C70\" stroke-width=\"2\"/><path d=\"M145 245 V224 H166 M1414 224 H1435 V245 M145 636 V657 H166 M1414 657 H1435 V636\" fill=\"none\" stroke=\"#809187\" stroke-width=\"2\"/><text x=\"185\" y=\"238\" fill=\"#354C40\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\">REGISTRATION PROOF / SHARED EVIDENCE</text><text x=\"1405\" y=\"238\" text-anchor=\"end\" fill=\"#66786B\" font-family=\"sans-serif\" font-size=\"13\">DIRECTION SHOWS SIGN · LENGTH SHOWS MAGNITUDE</text><rect x=\"410\" y=\"310\" width=\"390\" height=\"343\" fill=\"#F8EEE5\"/><rect x=\"800\" y=\"310\" width=\"390\" height=\"343\" fill=\"#EAF3EE\"/><rect x=\"430\" y=\"254\" width=\"300\" height=\"40\" rx=\"20\" fill=\"#FFFEF9\" stroke=\"#8F7865\" stroke-width=\"1.5\"/><rect x=\"870\" y=\"254\" width=\"300\" height=\"40\" rx=\"20\" fill=\"#FFFEF9\" stroke=\"#648575\" stroke-width=\"1.5\"/><text x=\"586\" y=\"280\" text-anchor=\"middle\" fill=\"#77563D\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"700\">DECREASE / LEFT (−)</text><text x=\"1014\" y=\"280\" text-anchor=\"middle\" fill=\"#315E4D\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"700\">INCREASE / RIGHT (+)</text><text x=\"800\" y=\"277\" text-anchor=\"middle\" fill=\"#233F32\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\">ZERO</text><line x1=\"800\" y1=\"306\" x2=\"800\" y2=\"660\" stroke=\"#233F32\" stroke-width=\"3\"/><text x=\"230\" y=\"304\" fill=\"#758074\" font-family=\"sans-serif\" font-size=\"12\">REGION</text><text x=\"1275\" y=\"304\" fill=\"#758074\" font-family=\"sans-serif\" font-size=\"12\">EXACT CHANGE</text><path d=\"M455 286 V299 H155 V731 Q155 748 172 748 H450 V765\" fill=\"none\" stroke=\"#8A8C7B\" stroke-width=\"1.5\"/><path d=\"M1145 286 V299 H1425 V731 Q1425 748 1408 748 H1150 V765\" fill=\"none\" stroke=\"#8A8C7B\" stroke-width=\"1.5\"/><circle cx=\"455\" cy=\"274\" r=\"8\" fill=\"#FFFEF9\" stroke=\"#394F42\" stroke-width=\"1.5\"/><path d=\"M443 274 H467 M455 262 V286\" fill=\"none\" stroke=\"#394F42\" stroke-width=\"1\"/><circle cx=\"1145\" cy=\"274\" r=\"8\" fill=\"#FFFEF9\" stroke=\"#394F42\" stroke-width=\"1.5\"/><path d=\"M1133 274 H1157 M1145 262 V286\" fill=\"none\" stroke=\"#394F42\" stroke-width=\"1\"/><rect x=\"130\" y=\"765\" width=\"640\" height=\"151\" rx=\"8\" fill=\"#FFFEF9\" stroke=\"#A3AB9D\" stroke-width=\"1.5\"/><rect x=\"830\" y=\"765\" width=\"640\" height=\"151\" rx=\"8\" fill=\"#FFFEF9\" stroke=\"#A3AB9D\" stroke-width=\"1.5\"/><rect x=\"150\" y=\"785\" width=\"4\" height=\"107\" fill=\"#B27C52\"/><rect x=\"850\" y=\"785\" width=\"4\" height=\"107\" fill=\"#50846D\"/><text x=\"175\" y=\"802\" fill=\"#77563D\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\">DECLINES-FOCUSED READING</text><text x=\"875\" y=\"802\" fill=\"#315E4D\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\">GAINS-FOCUSED READING</text><text x=\"175\" y=\"834\" fill=\"#354C40\" font-family=\"sans-serif\" font-size=\"16\">Observed: leftward marks show net decreases.</text><text x=\"875\" y=\"834\" fill=\"#354C40\" font-family=\"sans-serif\" font-size=\"16\">Observed: rightward marks show net increases.</text><text x=\"175\" y=\"865\" fill=\"#566458\" font-family=\"sans-serif\" font-size=\"16\">Proposed reading: an account might foreground</text><text x=\"175\" y=\"889\" fill=\"#566458\" font-family=\"sans-serif\" font-size=\"16\">the largest decline within this shared evidence.</text><text x=\"875\" y=\"865\" fill=\"#566458\" font-family=\"sans-serif\" font-size=\"16\">Proposed reading: an account might foreground</text><text x=\"875\" y=\"889\" fill=\"#566458\" font-family=\"sans-serif\" font-size=\"16\">the largest gain within this shared evidence.</text><text x=\"130\" y=\"946\" fill=\"#6E786C\" font-family=\"sans-serif\" font-size=\"14\">Synthetic development data.</text><text x=\"1470\" y=\"946\" text-anchor=\"end\" fill=\"#6E786C\" font-family=\"sans-serif\" font-size=\"14\">Selective emphasis does not establish causes.</text></g>",
+        "layers": [
+          {
+            "id": "signed_tracks",
+            "selector": "all",
+            "x": "800",
+            "y": "335+i*290/max(1,n-1)",
+            "template_svg": "<g><line x1=\"-390\" y1=\"0\" x2=\"390\" y2=\"0\" stroke=\"#C8D0C5\" stroke-width=\"1\"/><text x=\"-570\" y=\"7\" fill=\"#263E31\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"700\">{{id}}</text><rect id=\"net_change_bar\" x=\"0\" y=\"-13\" width=\"0\" height=\"26\" fill=\"#365F50\"/><line x1=\"0\" y1=\"-22\" x2=\"0\" y2=\"22\" stroke=\"#233F32\" stroke-width=\"3\"/><text x=\"0\" y=\"38\" text-anchor=\"middle\" fill=\"#647366\" font-family=\"sans-serif\" font-size=\"12\">0</text><text x=\"475\" y=\"7\" fill=\"#263E31\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"700\">{{change}}</text></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "net_change_bar",
+                "channel": "signed_width",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 370,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "registration_endpoints",
+            "selector": "all",
+            "x": "800+370*change/max(0.000001,max(abs(min_change),abs(max_change)))",
+            "y": "335+i*290/max(1,n-1)",
+            "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"none\" stroke=\"#233F32\" stroke-width=\"1.5\"/><line x1=\"-16\" y1=\"0\" x2=\"16\" y2=\"0\" stroke=\"#233F32\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-18\" x2=\"0\" y2=\"18\" stroke=\"#233F32\" stroke-width=\"1\"/></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "All records share an automatically scaled, symmetric signed axis; negative changes extend left of the visible zero.",
+          "Equal caption cards and matching leaders frame opposite sign regions. References to the largest gain and decline remain independent of record names.",
+          "Endpoint crosshairs have constant size and encode no additional metric."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Proportional horizontal bars extend left or right from a shared zero to encode signed changes. Two caption cards offer contrasting decline and gain readings of the same chart.",
+        "matched_mechanism_ids": [
+          "S03.M2"
+        ],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "partial",
+        "problems": [
+          "The contrasting captions propose interpretations without identifying or highlighting their supporting regions.",
+          "Caption connectors reach direction labels rather than specific evidence.",
+          "Repeated tiny zero labels and implementation footers add unnecessary clutter."
+        ],
+        "repair_route": "mechanism",
+        "instructions": [
+          "Name West (−23.0 million barrels) as the largest decline and North (+18.0 million barrels) as the largest gain in their respective cards.",
+          "Connect each card directly to its supporting bar endpoint and coordinate restrained highlight colors.",
+          "Retain the shared zero and proportional scale; remove redundant zero labels and implementation footers."
+        ],
+        "verdict": "revise"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P02_B_fixed_r1_d21"
+    },
+    {
+      "id": "P02_B_fixed_r1_d22",
+      "option": {
+        "source_id": "S03",
+        "mechanism_id": "M2",
+        "decision": "transfer",
+        "carrier": "Spoked mechanical trim wheel",
+        "family": "Radial deviations around a shared zero ring",
+        "composition": "A single open wheel contains four category spokes and concentric signed references. The zero ring remains visually dominant. Matching caption cards flank the wheel, with labeled leaders connecting North and West to their respective interpretations; all spokes remain visible together.",
+        "mapping": [
+          "Shared plot → one wheel with a common zero ring and identical radial scales.",
+          "Contrasting regions → North's outward deviation and West's inward deviation.",
+          "Captions → qualified gains-focused and declines-focused readings.",
+          "Paired spotlights → equal endpoint halos and equally weighted caption connections."
+        ],
+        "encoding_plan": [
+          "Title: Signed net change (million barrels). Place North, East, South and West clockwise from the top. Angle identifies category only.",
+          "Set the zero radius to 120 pixels and endpoint radius r=120+3×change. The domain -25 to +25 occupies radii 45 to 195 pixels.",
+          "Draw constant-width radial segments from the zero ring to endpoints: North 174, East 84, South 141 and West 51 pixels. Segment lengths are 54, 36, 21 and 69 pixels.",
+          "Label the zero ring 0 million barrels. State outward = positive and inward = negative. Use thin reference rings every 5 units, with signed labels on a diagonal ruler away from category spokes.",
+          "Directly label North +18, East -12, South +7 and West -23. Use teal for positive and orange for negative; encode no values through disk area, wedge size or liquid volume.",
+          "North caption: Observed: +18, largest increase. Proposed reading: A gains-focused account might foreground North.",
+          "West caption: Observed: -23, largest decrease. Proposed reading: A declines-focused account might foreground West. Use identical fixed-size halos. Footer: Synthetic development data. Causes are unspecified.",
+          "Render repair: omit letter-spacing from SVG attributes and styles; use basic shapes and text. Check ruler labels and leaders for overlap after rerendering.",
+          "For value probes, use D=max(5,5×ceil(maximum absolute change/5)) and r=120+75×change/D, keeping all radii positive. Rebind extrema and captions. For cardinality probes, redistribute category spokes evenly and reflow labels without dropping records."
+        ],
+        "rationale": "Radial organization provides a distinct shared evidence field while retaining the same paired framing mechanism. Sign is displacement relative to an explicit zero ring. Cross-spoke readability remains unverified.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "Signed net change (million barrels)",
+        "subtitle": "One shared zero ring. Outward means gain; inward means decline.",
+        "carrier": "Open mechanical trim wheel",
+        "family": "Radial signed positions with companion diverging bars",
+        "description": "A mechanical wheel holds every category in one evidence field. Matching caption plates offer qualified gains-focused and declines-focused readings of its outer and inner regions.",
+        "background": "#F2EFE6",
+        "art_svg": "<g><rect x='355' y='175' width='885' height='760' rx='36' fill='#FAF8F2' stroke='#D9DDD4'/><text x='70' y='169' font-family='sans-serif' font-size='13' font-weight='700' fill='#576863'>MECHANICAL TRIM STUDY</text><text x='800' y='165' text-anchor='middle' font-family='sans-serif' font-size='13' fill='#576863'>Angle identifies category only</text><circle cx='800' cy='540' r='265' fill='none' stroke='#D4D8CF' stroke-width='8'/><path d='M 625 365 L 775 515 M 825 515 L 975 365 M 625 715 L 775 565 M 825 565 L 975 715' fill='none' stroke='#E1E4DC' stroke-width='12'/><path d='M 625 365 L 775 515 M 825 515 L 975 365 M 625 715 L 775 565 M 825 565 L 975 715' fill='none' stroke='#CFD5CA' stroke-width='1'/><circle cx='612' cy='353' r='8' fill='#FAF8F2' stroke='#AAB7AD' stroke-width='2'/><circle cx='988' cy='353' r='8' fill='#FAF8F2' stroke='#AAB7AD' stroke-width='2'/><circle cx='612' cy='727' r='8' fill='#FAF8F2' stroke='#AAB7AD' stroke-width='2'/><circle cx='988' cy='727' r='8' fill='#FAF8F2' stroke='#AAB7AD' stroke-width='2'/><path d='M 608 353 H 616 M 984 353 H 992 M 608 727 H 616 M 984 727 H 992' stroke='#AAB7AD' stroke-width='2'/><circle cx='800' cy='540' r='23' fill='#EEEFE7' stroke='#B7C2B6' stroke-width='2'/><circle cx='800' cy='540' r='5' fill='#6E8076'/><path d='M 1255 330 H 1110 L 1010 350 H 950' fill='none' stroke='#3B8279' stroke-width='2'/><circle cx='950' cy='350' r='10' fill='none' stroke='#3B8279' stroke-width='2'/><path d='M 315 700 H 440 L 620 600 L 685 580' fill='none' stroke='#B77245' stroke-width='2'/><circle cx='685' cy='580' r='10' fill='none' stroke='#B77245' stroke-width='2'/><rect x='1255' y='245' width='245' height='190' rx='16' fill='#EAF2EA' stroke='#B9CEC2'/><path d='M 1277 268 H 1322' stroke='#3B8279' stroke-width='4'/><text x='1277' y='298' font-family='sans-serif' font-size='15' font-weight='700' fill='#285F59'>GAINS-FOCUSED READING</text><text x='1277' y='326' font-family='sans-serif' font-size='14' fill='#334E45'><tspan x='1277' dy='0'>Observed: outward positions</tspan><tspan x='1277' dy='20'>represent net increases.</tspan><tspan x='1277' dy='29'>An account might foreground</tspan><tspan x='1277' dy='20'>this outer region.</tspan></text><rect x='70' y='645' width='245' height='190' rx='16' fill='#F5EBDD' stroke='#D9C5AD'/><path d='M 92 668 H 137' stroke='#B77245' stroke-width='4'/><text x='92' y='698' font-family='sans-serif' font-size='15' font-weight='700' fill='#8B542F'>DECLINES-FOCUSED READING</text><text x='92' y='726' font-family='sans-serif' font-size='14' fill='#66503B'><tspan x='92' dy='0'>Observed: inward positions</tspan><tspan x='92' dy='20'>represent net decreases.</tspan><tspan x='92' dy='29'>An account might foreground</tspan><tspan x='92' dy='20'>this inner region.</tspan></text><text x='800' y='793' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#7A887E'>OPEN MECHANICAL HOUSING</text><text x='70' y='949' font-family='sans-serif' font-size='14' fill='#66746C'>Synthetic development data. Interpretations describe selective emphasis; causes are unspecified.</text></g>",
+        "layers": [
+          {
+            "id": "shared_zero_ring",
+            "selector": "all",
+            "x": "800",
+            "y": "540",
+            "template_svg": "<g><circle cx='0' cy='0' r='150' fill='none' stroke='#344F47' stroke-width='3.5'/><path d='M 106 -106 L 126 -126 H 176' fill='none' stroke='#344F47' stroke-width='1.5'/><text x='181' y='-122' font-family='sans-serif' font-size='17' font-weight='700' fill='#344F47'>0</text><text x='181' y='-103' font-family='sans-serif' font-size='12' fill='#576B60'>million barrels</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "category_zero_anchors",
+            "selector": "all",
+            "x": "800+150*sin(2*pi*i/n)",
+            "y": "540-150*cos(2*pi*i/n)",
+            "template_svg": "<g><circle cx='0' cy='0' r='5' fill='#FAF8F2' stroke='#344F47' stroke-width='2'/></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "radial_midpoints",
+            "selector": "all",
+            "x": "800+(150+37.5*change/max(1,max(abs(min_change),abs(max_change))))*sin(2*pi*i/n)",
+            "y": "540-(150+37.5*change/max(1,max(abs(min_change),abs(max_change))))*cos(2*pi*i/n)",
+            "template_svg": "<g><circle cx='0' cy='0' r='3' fill='#344F47'/></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "radial_endpoints",
+            "selector": "all",
+            "x": "800+(150+75*change/max(1,max(abs(min_change),abs(max_change))))*sin(2*pi*i/n)",
+            "y": "540-(150+75*change/max(1,max(abs(min_change),abs(max_change))))*cos(2*pi*i/n)",
+            "template_svg": "<g><circle cx='0' cy='0' r='13' fill='#FAF8F2' stroke='#263F39' stroke-width='2.5'/><circle cx='0' cy='0' r='4' fill='#263F39'/></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "record_labels_and_signed_bars",
+            "selector": "all",
+            "x": "800+310*sin(2*pi*i/n)",
+            "y": "540-310*cos(2*pi*i/n)",
+            "template_svg": "<g><rect x='-105' y='-36' width='210' height='104' rx='13' fill='#FAF8F2' stroke='#C9D1C5'/><text x='0' y='-12' text-anchor='middle' font-family='sans-serif' font-size='20' font-weight='700' fill='#263F39'>{{id}}</text><text x='0' y='13' text-anchor='middle' font-family='sans-serif' font-size='14' fill='#465E51'>{{change}} million barrels</text><line x1='-72' y1='40' x2='72' y2='40' stroke='#D1D9CC' stroke-width='1.5'/><rect id='change_bar' x='0' y='35' width='0' height='10' rx='2' fill='#344F47'/><line x1='0' y1='27' x2='0' y2='53' stroke='#263F39' stroke-width='2'/><text x='-86' y='45' text-anchor='middle' font-family='sans-serif' font-size='18' fill='#B77245'>−</text><text x='86' y='45' text-anchor='middle' font-family='sans-serif' font-size='18' fill='#3B8279'>+</text><text x='0' y='64' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#576B60'>0</text></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "change_bar",
+                "channel": "signed_width",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 70,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Radial displacement uses a shared scale: radius = 150 + 75 × change / max(1, maximum absolute change). Endpoint sizes are constant.",
+          "Zero anchors, midpoint dots and endpoint outlines indicate radial displacement. Bound diverging bars provide continuous signed-length comparisons for every record.",
+          "Caption leaders identify the outer gain region and inner decline region. These qualified readings do not assert causes or fixed regional extrema.",
+          "The pale mechanical rim is decorative. Category positions redistribute evenly when record count changes."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Four category markers sit outside or inside a shared zero ring, encoding positive and negative changes. Numeric labels and diverging mini-bars repeat the values. Two opposing callouts frame gains and declines as contrasting readings of the shared field.",
+        "matched_mechanism_ids": [
+          "S03.M2"
+        ],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "clear",
+        "problems": [
+          "The declines callout heading extends beyond its panel.",
+          "Mechanical rings, spokes and bolt-like details compete with quantitative markers.",
+          "Callout leaders indicate empty regions rather than specific observations."
+        ],
+        "repair_route": "layout",
+        "instructions": [
+          "Wrap the declines heading or widen its panel.",
+          "Reduce mechanical ornament and visually distinguish data markers from decorative details.",
+          "Anchor the contrasting callouts to North (+18) and West (−23), preserving the shared zero ring."
+        ],
+        "verdict": "revise"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P02_B_fixed_r1_d22"
+    }
+  ],
+  "archive_ids": [
+    "P02_B_fixed_r1_d21",
+    "P02_B_fixed_r1_d22"
+  ],
+  "selected_id": "P02_B_fixed_r1_d21",
+  "selected_folder": "jobs/P02_B_fixed_r1_d21",
+  "final_source": "S03",
+  "source_audit": {
+    "inheritance": "partial",
+    "expression_reuse": "low_visible_overlap",
+    "source_specific_details": [
+      "Both pair one main chart with two interpretive emphases.",
+      "The source magnifies holiday and summer regions using overlapping circular lenses; the candidate uses linked explanatory boxes without magnification.",
+      "The source's radial calendar, tiled year colors, month labels, and bright green annotations are absent."
+    ],
+    "new_expression": [
+      "Horizontal diverging bars encode signed changes around an explicit shared zero.",
+      "A rectangular registration-board frame, crosshair endpoints, muted green palette, and tinted sign regions establish a different visual treatment.",
+      "Separate declines-focused and gains-focused panels distinguish observations from proposed editorial emphasis."
+    ],
+    "problems": [
+      "Mechanism inheritance is limited to paired emphasis on shared evidence; the source's detail-magnification mechanism is not retained."
+    ],
+    "judgment_limits": "Visible comparison only; derivation and legal originality cannot be established. All four signed values appear correctly represented. Execution success does not establish complete perceptual correctness."
+  },
+  "heldout_probes": [
+    {
+      "kind": "heldout_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "heldout_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 7,
+        "edge_count": 0
+      }
+    }
+  ],
+  "completed_at": "2026-10-27T19:26:27+08:00",
+  "status": "completed",
+  "scope": "same-model-screened development evidence"
+}

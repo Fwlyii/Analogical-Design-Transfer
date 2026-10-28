@@ -1,0 +1,52 @@
+{
+  "target_id": "server_hierarchy",
+  "title": "Server hierarchy and load",
+  "decision": "reject",
+  "task_summary": "Show seven nodes, their supplied parent-child hierarchy, and load.",
+  "vehicle_name": "server cabinet",
+  "analogy_summary": "Each cabinet represents one node. Bottom-meter width encodes load; links follow the supplied parent relationships.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [
+    "RackA→A1 and RackB→B2 connectors cross the rack labels.",
+    "The executable schema provides no label offsets or connector-routing controls. Other layout kinds cannot preserve the required hierarchy."
+  ],
+  "rejection_reason": "The requested readability repair cannot be expressed with the available controls. The renderer needs label offsets, label backgrounds, or connector routing around text. The retained glyph, binding, and hierarchy below remain structurally valid but do not resolve the reported overlaps.",
+  "glyph_svg": "<g stroke='#293E49' stroke-width='1.5' stroke-linejoin='round'><rect x='23' y='90' width='12' height='6' rx='1' fill='#293E49'/><rect x='65' y='90' width='12' height='6' rx='1' fill='#293E49'/><rect x='16' y='6' width='68' height='85' rx='3' fill='#EAF0F3' stroke-width='2'/><path d='M22 13H78' fill='none'/><rect x='22' y='20' width='56' height='14' rx='1' fill='#FFFFFF'/><path d='M28 25H48M28 29H48' fill='none'/><circle cx='63' cy='27' r='2' fill='#247D87'/><circle cx='71' cy='27' r='2' fill='#EAF0F3'/><rect x='22' y='38' width='56' height='14' rx='1' fill='#FFFFFF'/><path d='M28 43H48M28 47H48' fill='none'/><circle cx='63' cy='45' r='2' fill='#247D87'/><circle cx='71' cy='45' r='2' fill='#EAF0F3'/><rect x='22' y='56' width='56' height='14' rx='1' fill='#FFFFFF'/><path d='M28 61H48M28 65H48' fill='none'/><circle cx='63' cy='63' r='2' fill='#247D87'/><circle cx='71' cy='63' r='2' fill='#EAF0F3'/><rect x='24' y='77' width='52' height='8' fill='#FFFFFF' stroke='none'/><rect id='load_meter' x='24' y='77' width='52' height='8' fill='#247D87' stroke='none'/><rect x='24' y='77' width='52' height='8' fill='none'/><line x1='24' y1='75' x2='24' y2='87' stroke-width='2'/></g>",
+  "layout": {
+    "kind": "hierarchy",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "parent",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "load",
+      "unit": "requests per second",
+      "component_id": "load_meter",
+      "channel": "width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 52
+    }
+  ],
+  "palette": [
+    "#247D87",
+    "#EAF0F3",
+    "#293E49",
+    "#FFFFFF"
+  ],
+  "annotations": [
+    "Bottom meter: 0 at the left line; full width represents 100 requests per second.",
+    "All six links follow the CSV parent column; Cluster is the root.",
+    "Cabinet details are decorative. Data are synthetic."
+  ]
+}

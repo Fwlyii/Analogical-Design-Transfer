@@ -1,0 +1,140 @@
+{
+  "source": {
+    "id": "filmflowers",
+    "title": "Film Flowers",
+    "creator": "Shirley Wu",
+    "url": "https://sxywu.com/filmflowers/",
+    "kind": "multivariate",
+    "vehicle": "flower",
+    "basis": "Visible legend: petal shape represents content rating, colour represents genre, petal number represents IMDb votes, and flower size represents IMDb rating. Pilot abstracts multiple attributes per record without reconstructing those exact encodings.",
+    "invariant": "one entity has several separately encoded attributes",
+    "release": "flower silhouette, petal geometry, original palette and arrangement",
+    "manual_card": true,
+    "visual_review": "assistant inspected downloaded project image or screenshot; relation abstraction reviewed, no independent expert annotation",
+    "page_downloaded": true,
+    "image_downloaded": true,
+    "page_sha256": "2c14c2cc691a6893ff1d3d06181359a3e3a91f5273764540f53562e100ea70c6",
+    "local_image": "assets/references/filmflowers.png",
+    "retrieved_image_url": "https://sxywu.com/filmflowers/",
+    "capture": "browser screenshot; full source credits retained",
+    "image_sha256": "557bef8f284c91a4428ca334952c308d9b025d19584d4681514d2b355ec315c4",
+    "status": "retrieved_visual_reviewed"
+  },
+  "card": {
+    "observations": [
+      "A centered serif headline reads “film flowers,” followed by “top summer blockbusters reimagined as flowers” and an underlined attribution to Shirley Wu.",
+      "Four outlined petal shapes are labeled G, PG, PG-13, and R.",
+      "Five softly blurred color patches are labeled Drama, Comedy, Adventure, Action, and Other.",
+      "Five outlined flowers show increasing petal density beside vote labels ranging from “1k imdb votes” to “1,653k.”",
+      "Another row shows progressively larger flowers labeled 3.7 / 10, 5.0 / 10, 6.3 / 10, 7.7 / 10, and 9.0 / 10.",
+      "The white page stacks these explanatory rows beneath the title, with generous spacing. Only small fragments of colored flowers appear near the bottom."
+    ],
+    "mechanisms": [
+      {
+        "id": "M1",
+        "name": "Compose a film portrait from attribute-controlled flower parts",
+        "abstraction": "specific_operation",
+        "evidence": [
+          "The subtitle explicitly connects films with flowers.",
+          "Classification labels accompany distinct petal contours; genre labels accompany distinct colors.",
+          "Vote examples vary flower density, while score examples vary overall flower size."
+        ],
+        "roles": [
+          "Film: proposed entity represented by a composite flower.",
+          "Classification and genre: categorical inputs to contour and color.",
+          "Votes and score: quantitative inputs to density and size.",
+          "Legend rows: decoding examples for the visual channels."
+        ],
+        "relations": [
+          "Petal contour corresponds to film classification.",
+          "Color corresponds to genre.",
+          "Greater vote labels accompany denser flowers; greater score labels accompany larger flowers.",
+          "The shared botanical vocabulary connects the headline, component examples, and assembled symbols."
+        ],
+        "operation": "Hypothesis: construct one flower per film by combining a classification-specific petal contour, genre color, vote-dependent petal repetition, and score-dependent overall scale.",
+        "purpose": "Make several film attributes readable as one recognizable visual object while giving the collection a coherent botanical identity.",
+        "invariants": [
+          "Multiple attributes control distinguishable properties of one composite symbol.",
+          "Consistent mappings connect the decoding examples to the represented entities."
+        ],
+        "freedoms": [
+          "The film subject and botanical motif can be replaced.",
+          "Exact contours, colors, outlines, and blur effects are optional.",
+          "Specific numeric examples, typeface, and page alignment need not be retained."
+        ],
+        "conditions": [
+          "The visual channels must remain distinguishable when combined.",
+          "A legend or equivalent context must establish the attribute mappings."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": false,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "Complete film examples are outside the visible area, so simultaneous application of all four channels is inferred.",
+          "Exact petal-count rules and size scaling are unspecified; linearity and area proportionality cannot be established."
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "Teach a visual vocabulary through a component-to-whole composition",
+        "abstraction": "generalized_operation",
+        "evidence": [
+          "The title and subtitle establish the transformation before any encoding examples.",
+          "Isolated petal contours and color patches appear above complete flower examples.",
+          "Separate rows demonstrate density and size variation.",
+          "Partial colored flowers appear below the explanatory sequence."
+        ],
+        "roles": [
+          "Headline and subtitle: conceptual entry point.",
+          "Isolated shapes and colors: visual vocabulary.",
+          "Repeated complete symbols: demonstrations of how the vocabulary varies.",
+          "Vertical spacing and alignment: organizers of the reading sequence."
+        ],
+        "relations": [
+          "The scene moves spatially from a named metaphor to components and then to assembled examples.",
+          "Each explanatory row concentrates on a distinct property.",
+          "Repeated floral forms connect the separate demonstrations into one visual language."
+        ],
+        "operation": "Hypothesis: organize an unfamiliar representation as a spatial lesson, introducing its premise, isolating its component choices, and then demonstrating variation in complete symbols.",
+        "purpose": "Help viewers learn how to read the representation while making the explanation itself participate in the visual theme.",
+        "invariants": [
+          "Component demonstrations remain visibly connected to assembled examples.",
+          "Spatial grouping separates decoding steps without implying a hierarchy among the represented entities."
+        ],
+        "freedoms": [
+          "The sequence can use another orientation or grouping arrangement.",
+          "The title wording, serif typography, white background, and generous margins are optional.",
+          "Other motifs and component systems can replace flowers, petals, and color glows."
+        ],
+        "conditions": [
+          "The representation must have components or properties that can be demonstrated separately.",
+          "The viewing arrangement must make the explanatory sequence legible."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": false,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "The proposed teaching function is an interpretation of the layout, not a verified statement of author intent.",
+          "The bottom fragments do not establish the organization of the full collection or whether their partial visibility is deliberate."
+        ]
+      }
+    ],
+    "distinctive_expression": [
+      "The “film flowers” metaphor pairs movie metadata with botanical forms.",
+      "Thin dark floral outlines contrast with softly glowing pastel genre colors.",
+      "A spacious, centered typographic introduction leads into successive rows of visual decoding examples."
+    ],
+    "uncertainties": [
+      "The image does not show complete individual-film records or the full collection.",
+      "No temporal sequence, causal relationship, additive decomposition, or entity hierarchy is established."
+    ]
+  }
+}

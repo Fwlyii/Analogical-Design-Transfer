@@ -1,0 +1,49 @@
+{
+  "target_id": "wind_projects",
+  "title": "Wind project lifetimes and capacity",
+  "decision": "reconstruct",
+  "task_summary": "Compare five synthetic projects using exact start–end intervals and capacity in MW.",
+  "vehicle_name": "Wind turbine",
+  "analogy_summary": "Borrow the reference's one-object-per-record metaphor and start-to-end temporal reading. Exact interval bars terminate in wind turbines; a tower gauge replaces flower-size encoding for capacity.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect x=\"43\" y=\"35\" width=\"14\" height=\"55\" fill=\"#E9EFF2\"/><rect id=\"capacity_gauge\" x=\"45\" y=\"38\" width=\"10\" height=\"50\" fill=\"#087F8C\"/><rect x=\"43\" y=\"35\" width=\"14\" height=\"55\" fill=\"none\" stroke=\"#263B4B\" stroke-width=\"1.8\"/><line x1=\"44\" y1=\"38\" x2=\"56\" y2=\"38\" stroke=\"#263B4B\" stroke-width=\"1\"/><line x1=\"42\" y1=\"88\" x2=\"58\" y2=\"88\" stroke=\"#263B4B\" stroke-width=\"1.5\"/><path d=\"M48 29 L47 8 Q47 3 50 3 L54 5 L52 28 Z\" fill=\"#E9EFF2\" stroke=\"#263B4B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M48 29 L26 38 Q22 40 25 44 L28 47 L50 33 Z\" fill=\"#E9EFF2\" stroke=\"#263B4B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M52 29 L74 40 Q78 42 76 46 L73 49 L49 33 Z\" fill=\"#E9EFF2\" stroke=\"#263B4B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"30\" r=\"4\" fill=\"#263B4B\"/><rect x=\"34\" y=\"90\" width=\"32\" height=\"5\" rx=\"2\" fill=\"#263B4B\"/></g>",
+  "layout": {
+    "kind": "interval",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "start",
+    "end_field": "end",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "capacity",
+      "unit": "MW",
+      "component_id": "capacity_gauge",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 50
+    }
+  ],
+  "palette": [
+    "#087F8C",
+    "#263B4B",
+    "#E9EFF2"
+  ],
+  "annotations": [
+    "Interval endpoints show exact start and end years; bar length shows project lifetime.",
+    "Tower gauge height shows capacity: 0 MW at the bottom baseline, 80 MW at the top tick.",
+    "Turbine outlines and blades have fixed decorative dimensions.",
+    "Synthetic project data."
+  ]
+}

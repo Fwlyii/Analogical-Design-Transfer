@@ -1,0 +1,94 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "stock",
+  "vehicle": "Six independent petroleum storage tanks with calibrated cutaway interiors.",
+  "visual_parts": [
+    "Equal-sized gray tank shells inspired by the reference’s substantial gray forms.",
+    "Straight-sided interiors with teal stock fills and a shared zero baseline.",
+    "Circular identification badges for A–F, recalling the reference’s circular focal points.",
+    "White background, generous spacing, and softly curved exterior tank caps.",
+    "Title, exact stock labels, shared capacity annotation, and source attribution."
+  ],
+  "retained_relationships": [
+    "Each stock is contained within an equal capacity envelope.",
+    "Stocks remain directly comparable through one shared quantitative scale.",
+    "Circular labels remain visually associated with their enclosing forms.",
+    "Regions appear left to right in input order: A, B, C, D, E, F."
+  ],
+  "released_elements": [
+    "Rooted tree structure, recursive branching, and ancestry.",
+    "Biological photographs, species labels, and evolutionary dates.",
+    "Branch widths and circular image sizes as potential quantity cues."
+  ],
+  "conflicts": [
+    "The reference expresses hierarchy; the target supplies independent stocks without parent–child relationships.",
+    "Connected branches or pipes could imply unsupported transfers between regions.",
+    "Rounded tank ends could distort fill measurement; all quantitative fill is confined to straight-sided calibrated interiors."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "Teal fill inside each tank",
+      "channel": "Vertical filled height",
+      "scale": "StockLinear: linear domain 0–100 million barrels mapped to 0–H; baseline 0 million barrels at the shared tank floor.",
+      "reason": "Equal interior widths and a common baseline make stock amounts directly comparable."
+    },
+    {
+      "field": "capacity",
+      "component": "Full interior height and shared capacity annotation",
+      "channel": "Vertical extent and exact numeric text",
+      "scale": "StockLinear: capacity 100 million barrels maps to H; baseline 0 million barrels. CapacityText: identity mapping in million barrels, referenced to zero.",
+      "reason": "The supplied capacity defines the same upper limit for every region."
+    },
+    {
+      "field": "labels",
+      "component": "Circular tank badges",
+      "channel": "Text and horizontal position",
+      "scale": "RegionOrder: categorical positions A, B, C, D, E, F with equal spacing; no quantitative baseline.",
+      "reason": "Preserves region identity and input order without inventing geographic relationships."
+    },
+    {
+      "field": "values",
+      "component": "Stock annotations beneath the tanks",
+      "channel": "Exact numeric text",
+      "scale": "StockText: identity mapping in million barrels; reference baseline 0 million barrels.",
+      "reason": "Retains exact quantities alongside the proportional encoding."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "A",
+      "value": 22
+    },
+    {
+      "label": "B",
+      "value": 36
+    },
+    {
+      "label": "C",
+      "value": 41
+    },
+    {
+      "label": "D",
+      "value": 58
+    },
+    {
+      "label": "E",
+      "value": 64
+    },
+    {
+      "label": "F",
+      "value": 79
+    },
+    {
+      "label": "capacity",
+      "value": 100
+    }
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Reconstruct the tree composition as a strategic reserve tank yard. Six equal tanks show regional stocks through proportional fill heights, while gray shells, circular badges, and open white space carry forward selected visual qualities. Identify the data as synthetic experimental fixtures.",
+  "necessary_reconstruction": "Replace the entire branching topology with six independent containers. Establish equal calibrated interiors, a shared zero baseline, and a common capacity of 100 million barrels. Keep rounded exterior caps outside the measured interior.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh editorial infographic titled “区域战略石油储备”. Show six independent petroleum storage tanks in one horizontal row, labeled A, B, C, D, E, F. Use equal gray shells, circular identification badges, softly curved exterior caps, teal fills, and generous white space. Each tank contains an identical straight-sided calibrated chamber. Apply the named StockLinear scale uniformly: zero million barrels at the shared bottom baseline and 100 million barrels at the common chamber top. Fill heights must be exactly proportional to A 22, B 36, C 41, D 58, E 64, F 79. Print these exact values beneath their respective tanks and display the unit “million barrels”. Add a shared annotation “Capacity per region: 100 million barrels” and identify the dataset as “Synthetic experimental fixtures”. Keep curved caps outside the calibrated chambers. Use no connecting branches, pipes, arrows, or geographic map. Preserve the reference’s gray structural forms, circular focal points, and white negative space while developing a new tank-yard composition. Include a readable footer: “Visual inspiration: OneZoom Tree of Life — OneZoom; Yan Wong; James Rosindell and contributors — https://www.onezoom.org/”."
+}

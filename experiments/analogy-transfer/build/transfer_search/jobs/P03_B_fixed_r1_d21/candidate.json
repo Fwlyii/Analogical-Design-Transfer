@@ -1,0 +1,1154 @@
+{
+  "id": "P03_B_fixed_r1_d21",
+  "option": {
+    "source_id": "S03",
+    "mechanism_id": "M1",
+    "decision": "partial",
+    "carrier": "Seasonal observatory with an annual observation deck surrounding two magnifier trays.",
+    "family": "Enclosing annual wheel with nested detail windows.",
+    "composition": "Use an 1800×1800 canvas. Center the annual wheel at (900,900), with its plotting annulus spanning radii 480–680. Place two interior windows at (530,600,740,290) and (530,910,740,290), expressed as x,y,width,height. Reserve a 46-pixel header, 12-pixel gap and separate plotting body in each. Put the title and profile legend above the wheel, month/value labels at radius 730, and one source note below.",
+    "mapping": [
+      "Calendar wheel → the observatory's shared annual coordinate system.",
+      "Observation marks → monthly demand positions on radial stems.",
+      "Lenses → linked interior magnifications of M07–M08 and M12–M01.",
+      "Decoding cues → month/value labels, demand guides, region identifiers and profile legend."
+    ],
+    "encoding_plan": [
+      "For month index m, use θ=2π(m−1)/12 and p=(900+r·sinθ,900−r·cosθ). M01 is at the top; months advance clockwise.",
+      "Set D=max(20,20·ceil(max(demand)/20)) and r=480+200·demand/D. The baseline is explicitly 0 GWh. Base D=100; the supplied probe maximum 109.35 requires D=120.",
+      "Draw labeled demand circles at 0,20,…,D GWh. Use thin radial stems and constant-radius 4-pixel dots. Marker size, ring thickness and area carry no additional quantity.",
+      "Bind exterior labels to M01–M12 values [38,42,55,63,72,81,88,85,69,54,45,40] GWh. Draw consecutive-month connectors and a distinct M12→M01 arrow labeled 'annual-cycle continuation'; this does not assert an observed next-year value.",
+      "Window A contains only M07 and M08; window B contains only M12 and M01. For each pair, let a be its overview midpoint and c its plotting-body center. Transform marks, connector and underlying polar guides by q=c+2(p−a), preserving orientation. Label both windows '2×'.",
+      "Outline each source region and connect it to its window with a matching A/B identifier and leader. Show exact pair values in the reserved headers; compute differences from the records, initially −3 GWh and −2 GWh in month order.",
+      "Keep transformed glyph bounds inside the plotting bodies, clear of headers. Recompute bounds after data changes; enlarge the windows, central aperture and canvas together if necessary, preserving the shared 2× scale.",
+      "Retain twelve calendar slots when records disappear. Removing M02 leaves its labeled gap, removes its mark and incident data connectors, and preserves M12→M01. Recompute values, guides and maximum summary from available records.",
+      "Use one profile color and the legend 'Supplied annual profile — year unspecified'. Include 'Synthetic development data' exactly once."
+    ],
+    "rationale": "Preserves the previously legible enclosure, linked regions and calendar closure. Fixed-size marks and separate headers address the observed collision; a wider radial range and labeled guides improve comparisons. Month-ID lens titles remain valid when the maximum changes.",
+    "conflicts": [
+      "Only one annual profile is supplied. Cross-year folding and distinguishable year identities remain uninstantiated; no additional years or interannual conclusions are invented."
+    ]
+  },
+  "scene": {
+    "title": "Demand, around the year",
+    "subtitle": "Monthly energy demand · clockwise calendar · two linked 2× details",
+    "carrier": "Hydrographic energy atlas with an annual tide basin and linked survey plates.",
+    "family": "Calendar wheel with selective geometric magnification.",
+    "description": "Monthly observations occupy fixed calendar bearings. Demand moves each mark outward from a visible zero ring. Two linked plates enlarge selected calendar sectors, preserving their geometry and separating labels from plotting areas.",
+    "background": "#F3F0E7",
+    "art_svg": "<g font-family=\"sans-serif\"><circle cx=\"510\" cy=\"550\" r=\"350\" fill=\"#FBF9F1\" stroke=\"#CFCDBF\" stroke-width=\"2\"/><circle cx=\"510\" cy=\"550\" r=\"195\" fill=\"#F3F0E7\" stroke=\"#E2DED0\"/><path d=\"M510 200V193 M685 247L689 241 M813 375L819 372 M860 550H867 M813 725L819 729 M685 853L689 859 M510 900V907 M335 853L331 859 M207 725L201 729 M160 550H153 M207 375L201 372 M335 247L331 241\" stroke=\"#8B958D\" stroke-width=\"2\"/><g fill=\"#69776F\" font-size=\"11\" text-anchor=\"middle\"><text x=\"510\" y=\"347\">JAN</text><text x=\"613.5\" y=\"375\">FEB</text><text x=\"689\" y=\"450.5\">MAR</text><text x=\"717\" y=\"554\">APR</text><text x=\"689\" y=\"657.5\">MAY</text><text x=\"613.5\" y=\"733\">JUN</text><text x=\"510\" y=\"761\">JUL</text><text x=\"406.5\" y=\"733\">AUG</text><text x=\"331\" y=\"657.5\">SEP</text><text x=\"303\" y=\"554\">OCT</text><text x=\"331\" y=\"450.5\">NOV</text><text x=\"406.5\" y=\"375\">DEC</text></g><g fill=\"none\" stroke=\"#B48250\" stroke-width=\"1.4\"><path d=\"M298 278 A345 345 0 0 1 558 208 L540 334 A218 218 0 0 0 376 378Z\" stroke-dasharray=\"4 5\"/><path d=\"M558 892 A345 345 0 0 1 298 822 L376 722 A218 218 0 0 0 540 766Z\" stroke-dasharray=\"4 5\"/><path d=\"M410 205V155H960L1000 270\" stroke-linejoin=\"round\"/><path d=\"M410 895V945H960L1000 830\" stroke-linejoin=\"round\"/></g><g fill=\"#B48250\"><circle cx=\"410\" cy=\"205\" r=\"12\"/><circle cx=\"410\" cy=\"895\" r=\"12\"/></g><g fill=\"#FFFFFF\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\"><text x=\"410\" y=\"210\">B</text><text x=\"410\" y=\"900\">A</text></g><path d=\"M422.5 398.4 A175 175 0 0 1 510 375\" fill=\"none\" stroke=\"#B48250\" stroke-width=\"2\"/><path d=\"M505 370L516 375L505 380Z\" fill=\"#B48250\"/><text x=\"510\" y=\"418\" text-anchor=\"middle\" font-size=\"11\" letter-spacing=\"1\" fill=\"#8D633D\">YEAR-END CONTINUATION</text><g text-anchor=\"middle\" fill=\"#263F3D\"><path d=\"M510 445L505 460L510 456L515 460Z\" fill=\"#B48250\"/><text x=\"510\" y=\"493\" font-size=\"20\" letter-spacing=\"3\">SEASONAL</text><text x=\"510\" y=\"524\" font-size=\"30\" font-weight=\"700\" letter-spacing=\"2\">CURRENT</text><path d=\"M450 552Q465 540 480 552T510 552T540 552T570 552 M460 568Q475 556 490 568T520 568T550 568\" fill=\"none\" stroke=\"#4D8780\" stroke-width=\"1.5\"/><text x=\"510\" y=\"608\" font-size=\"14\">Read clockwise</text><line x1=\"478\" y1=\"633\" x2=\"542\" y2=\"633\" stroke=\"#147D79\" stroke-width=\"2\"/><circle cx=\"510\" cy=\"633\" r=\"4\" fill=\"#147D79\"/><text x=\"510\" y=\"657\" font-size=\"12\">Supplied annual profile</text><text x=\"510\" y=\"676\" font-size=\"12\" fill=\"#69776F\">Year unspecified</text></g><text x=\"813\" y=\"434\" fill=\"#69776F\" font-size=\"12\">GWh</text><g fill=\"#FBF9F1\" stroke=\"#CFCDBF\" stroke-width=\"1.5\"><rect x=\"1000\" y=\"175\" width=\"490\" height=\"355\" rx=\"14\"/><rect x=\"1000\" y=\"575\" width=\"490\" height=\"355\" rx=\"14\"/></g><g stroke=\"#DAD6C9\"><line x1=\"1020\" y1=\"238\" x2=\"1470\" y2=\"238\"/><line x1=\"1020\" y1=\"638\" x2=\"1470\" y2=\"638\"/></g><g fill=\"#263F3D\" font-size=\"17\" font-weight=\"700\"><text x=\"1020\" y=\"202\">B / YEAR-END JOIN</text><text x=\"1020\" y=\"602\">A / MIDYEAR TURN</text></g><g fill=\"#8D633D\" font-size=\"16\" text-anchor=\"end\"><text x=\"1470\" y=\"202\">2×</text><text x=\"1470\" y=\"602\">2×</text></g><g fill=\"#69776F\" font-size=\"11\"><text x=\"1433\" y=\"287\">GWh</text><text x=\"1433\" y=\"685\">GWh</text></g><text x=\"1245\" y=\"556\" text-anchor=\"middle\" fill=\"#69776F\" font-size=\"12\">Same bearings · twice the geometric scale</text><text x=\"70\" y=\"945\" fill=\"#69776F\" font-size=\"12\">Synthetic development data</text></g>",
+    "layers": [
+      {
+        "id": "shared_demand_guides",
+        "selector": "all",
+        "x": "0",
+        "y": "0",
+        "template_svg": "<g font-family=\"sans-serif\" opacity=\"{{=max(0,1-abs(order-min_order))}}\"><g fill=\"none\"><circle cx=\"510\" cy=\"550\" r=\"230\" stroke=\"#82968A\" stroke-width=\"1.5\"/><circle cx=\"510\" cy=\"550\" r=\"280\" stroke=\"#D2DAD0\" stroke-width=\"1\"/><circle cx=\"510\" cy=\"550\" r=\"330\" stroke=\"#B8C7BA\" stroke-width=\"1\"/><path d=\"M1180 515.814 A460 460 0 0 1 1410 454.186\" stroke=\"#82968A\" stroke-width=\"1.5\"/><path d=\"M1130 429.212 A560 560 0 0 1 1410 354.186 M1080 342.609 A660 660 0 0 1 1410 254.186\" stroke=\"#C5D1C4\" stroke-width=\"1\"/><path d=\"M1410 715.814 A460 460 0 0 1 1180 654.186\" stroke=\"#82968A\" stroke-width=\"1.5\"/><path d=\"M1410 815.814 A560 560 0 0 1 1130 740.788 M1410 915.814 A660 660 0 0 1 1080 827.391\" stroke=\"#C5D1C4\" stroke-width=\"1\"/></g><g fill=\"#61776A\" font-size=\"12\"><text x=\"735\" y=\"483\">0</text><text x=\"784\" y=\"470\">{{=max_demand/2}}</text><text x=\"832\" y=\"457\">{{max_demand}}</text><text x=\"1433\" y=\"458\">0</text><text x=\"1433\" y=\"358\">{{=max_demand/2}}</text><text x=\"1433\" y=\"258\">{{max_demand}}</text><text x=\"1433\" y=\"720\">0</text><text x=\"1433\" y=\"820\">{{=max_demand/2}}</text><text x=\"1433\" y=\"920\">{{max_demand}}</text></g></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "annual_observations",
+        "selector": "all",
+        "x": "510",
+        "y": "550",
+        "template_svg": "<g font-family=\"sans-serif\"><line x1=\"{{=230*sin(2*pi*(order-1)/12)}}\" y1=\"{{=-230*cos(2*pi*(order-1)/12)}}\" x2=\"{{=(230+100*demand/max(0.000001,max_demand))*sin(2*pi*(order-1)/12)}}\" y2=\"{{=-(230+100*demand/max(0.000001,max_demand))*cos(2*pi*(order-1)/12)}}\" stroke=\"#147D79\" stroke-width=\"2\"/><circle cx=\"{{=(230+100*demand/max(0.000001,max_demand))*sin(2*pi*(order-1)/12)}}\" cy=\"{{=-(230+100*demand/max(0.000001,max_demand))*cos(2*pi*(order-1)/12)}}\" r=\"4\" fill=\"#147D79\"/><text x=\"{{=390*sin(2*pi*(order-1)/12)}}\" y=\"{{=-365*cos(2*pi*(order-1)/12)-8}}\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#263F3D\">{{id}}</text><text x=\"{{=390*sin(2*pi*(order-1)/12)}}\" y=\"{{=-365*cos(2*pi*(order-1)/12)+11}}\" text-anchor=\"middle\" font-size=\"15\" fill=\"#263F3D\">{{demand}} GWh</text><line x1=\"{{=390*sin(2*pi*(order-1)/12)-40}}\" y1=\"{{=-365*cos(2*pi*(order-1)/12)+20}}\" x2=\"{{=390*sin(2*pi*(order-1)/12)-40}}\" y2=\"{{=-365*cos(2*pi*(order-1)/12)+28}}\" stroke=\"#82968A\" stroke-width=\"1\"/><rect id=\"monthly_demand_strip\" x=\"{{=390*sin(2*pi*(order-1)/12)-40}}\" y=\"{{=-365*cos(2*pi*(order-1)/12)+22}}\" width=\"1\" height=\"3\" fill=\"#147D79\"/></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "monthly_demand_strip",
+            "channel": "width",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 80,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "midyear_magnification",
+        "selector": "all",
+        "x": "1245",
+        "y": "785",
+        "template_svg": "<g font-family=\"sans-serif\" opacity=\"{{=max(0,1-min(abs(order-7),abs(order-8)))}}\"><text x=\"{{=-175+220*max(0,1-abs(order-7))}}\" y=\"-159\" font-size=\"15\" font-weight=\"600\" fill=\"#263F3D\">{{id}} · {{demand}} GWh</text><line x1=\"{{=max(0,1-min(abs(order-7),abs(order-8)))*(165+460*sin(2*pi*(order-1)/12))}}\" y1=\"{{=max(0,1-min(abs(order-7),abs(order-8)))*(-330-230*sqrt(3)/2-460*cos(2*pi*(order-1)/12))}}\" x2=\"{{=max(0,1-min(abs(order-7),abs(order-8)))*(165+2*(230+100*demand/max(0.000001,max_demand))*sin(2*pi*(order-1)/12))}}\" y2=\"{{=max(0,1-min(abs(order-7),abs(order-8)))*(-330-230*sqrt(3)/2-2*(230+100*demand/max(0.000001,max_demand))*cos(2*pi*(order-1)/12))}}\" stroke=\"#147D79\" stroke-width=\"4\"/><circle cx=\"{{=max(0,1-min(abs(order-7),abs(order-8)))*(165+2*(230+100*demand/max(0.000001,max_demand))*sin(2*pi*(order-1)/12))}}\" cy=\"{{=max(0,1-min(abs(order-7),abs(order-8)))*(-330-230*sqrt(3)/2-2*(230+100*demand/max(0.000001,max_demand))*cos(2*pi*(order-1)/12))}}\" r=\"8\" fill=\"#147D79\"/></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "year_end_magnification",
+        "selector": "all",
+        "x": "1245",
+        "y": "385",
+        "template_svg": "<g font-family=\"sans-serif\" opacity=\"{{=max(0,1-min(abs(order-12),abs(order-1)))}}\"><text x=\"{{=-175+220*max(0,1-abs(order-1))}}\" y=\"-159\" font-size=\"15\" font-weight=\"600\" fill=\"#263F3D\">{{id}} · {{demand}} GWh</text><line x1=\"{{=max(0,1-min(abs(order-12),abs(order-1)))*(165+460*sin(2*pi*(order-1)/12))}}\" y1=\"{{=max(0,1-min(abs(order-12),abs(order-1)))*(330+230*sqrt(3)/2-460*cos(2*pi*(order-1)/12))}}\" x2=\"{{=max(0,1-min(abs(order-12),abs(order-1)))*(165+2*(230+100*demand/max(0.000001,max_demand))*sin(2*pi*(order-1)/12))}}\" y2=\"{{=max(0,1-min(abs(order-12),abs(order-1)))*(330+230*sqrt(3)/2-2*(230+100*demand/max(0.000001,max_demand))*cos(2*pi*(order-1)/12))}}\" stroke=\"#147D79\" stroke-width=\"4\"/><circle cx=\"{{=max(0,1-min(abs(order-12),abs(order-1)))*(165+2*(230+100*demand/max(0.000001,max_demand))*sin(2*pi*(order-1)/12))}}\" cy=\"{{=max(0,1-min(abs(order-12),abs(order-1)))*(330+230*sqrt(3)/2-2*(230+100*demand/max(0.000001,max_demand))*cos(2*pi*(order-1)/12))}}\" r=\"8\" fill=\"#147D79\"/></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Calendar bearings use order, never record index. Named calendar slots persist when observations disappear.",
+      "Radial displacement and bound comparison strips share a zero-to-current-maximum scale. Guides update at zero, half maximum, and maximum.",
+      "Both detail plates apply a genuine 2× affine enlargement to observation geometry. Fixed sector centers keep all nonnegative values within the plotting bodies and clear of headers.",
+      "Overview marks have constant radius; enlarged marks have twice that radius. Marker area carries no quantity.",
+      "The year-end arrow denotes calendar continuation, not an observed next-year value. One supplied profile supports no interannual comparison.",
+      "The fixed canvas places the two detail plates beside the wheel. Monthly marks remain independent; no interpolated data connectors or pair differences are invented."
+    ]
+  },
+  "checks": {
+    "rendered": true,
+    "execution_pass": true,
+    "errors": [],
+    "warnings": [],
+    "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "layer_bounds": [
+      {
+        "id": "data_layer_0_record_0",
+        "x": 179.5,
+        "y": 219.5,
+        "width": 1279.421875,
+        "height": 700.669921875
+      },
+      {
+        "id": "data_layer_0_record_1",
+        "x": 179.5,
+        "y": 219.5,
+        "width": 1279.421875,
+        "height": 700.669921875
+      },
+      {
+        "id": "data_layer_0_record_2",
+        "x": 179.5,
+        "y": 219.5,
+        "width": 1279.421875,
+        "height": 700.669921875
+      },
+      {
+        "id": "data_layer_0_record_3",
+        "x": 179.5,
+        "y": 219.5,
+        "width": 1279.421875,
+        "height": 700.669921875
+      },
+      {
+        "id": "data_layer_0_record_4",
+        "x": 179.5,
+        "y": 219.5,
+        "width": 1279.421875,
+        "height": 700.669921875
+      },
+      {
+        "id": "data_layer_0_record_5",
+        "x": 179.5,
+        "y": 219.5,
+        "width": 1279.421875,
+        "height": 700.669921875
+      },
+      {
+        "id": "data_layer_0_record_6",
+        "x": 179.5,
+        "y": 219.5,
+        "width": 1279.421875,
+        "height": 700.669921875
+      },
+      {
+        "id": "data_layer_0_record_7",
+        "x": 179.5,
+        "y": 219.5,
+        "width": 1279.421875,
+        "height": 700.669921875
+      },
+      {
+        "id": "data_layer_0_record_8",
+        "x": 179.5,
+        "y": 219.5,
+        "width": 1279.421875,
+        "height": 700.669921875
+      },
+      {
+        "id": "data_layer_0_record_9",
+        "x": 179.5,
+        "y": 219.5,
+        "width": 1279.421875,
+        "height": 700.669921875
+      },
+      {
+        "id": "data_layer_0_record_10",
+        "x": 179.5,
+        "y": 219.5,
+        "width": 1279.421875,
+        "height": 700.669921875
+      },
+      {
+        "id": "data_layer_0_record_11",
+        "x": 179.5,
+        "y": 219.5,
+        "width": 1279.421875,
+        "height": 700.669921875
+      },
+      {
+        "id": "data_layer_1_record_0",
+        "x": 469.5,
+        "y": 166.609375,
+        "width": 76.2880859375,
+        "height": 383.390625
+      },
+      {
+        "id": "data_layer_1_record_1",
+        "x": 510.0,
+        "y": 215.51010131835938,
+        "width": 230.7880859375,
+        "height": 334.4898986816406
+      },
+      {
+        "id": "data_layer_1_record_2",
+        "x": 510.0,
+        "y": 349.109375,
+        "width": 373.5379943847656,
+        "height": 200.890625
+      },
+      {
+        "id": "data_layer_1_record_3",
+        "x": 510.0,
+        "y": 531.609375,
+        "width": 425.7880859375,
+        "height": 46.390625
+      },
+      {
+        "id": "data_layer_1_record_4",
+        "x": 510.0,
+        "y": 550.0,
+        "width": 373.5379943847656,
+        "height": 210.5
+      },
+      {
+        "id": "data_layer_1_record_5",
+        "x": 510.0,
+        "y": 550.0,
+        "width": 230.7880859375,
+        "height": 344.09765625
+      },
+      {
+        "id": "data_layer_1_record_6",
+        "x": 469.5,
+        "y": 550.0,
+        "width": 80.5,
+        "height": 393.0
+      },
+      {
+        "id": "data_layer_1_record_7",
+        "x": 274.5,
+        "y": 550.0,
+        "width": 235.5,
+        "height": 344.09765625
+      },
+      {
+        "id": "data_layer_1_record_8",
+        "x": 131.75,
+        "y": 550.0,
+        "width": 378.25,
+        "height": 210.5
+      },
+      {
+        "id": "data_layer_1_record_9",
+        "x": 79.5,
+        "y": 531.609375,
+        "width": 430.5,
+        "height": 46.390625
+      },
+      {
+        "id": "data_layer_1_record_10",
+        "x": 131.75,
+        "y": 349.2939453125,
+        "width": 378.25,
+        "height": 200.7060546875
+      },
+      {
+        "id": "data_layer_1_record_11",
+        "x": 274.5,
+        "y": 215.51010131835938,
+        "width": 235.5,
+        "height": 334.4898986816406
+      },
+      {
+        "id": "data_layer_2_record_0",
+        "x": 1071.376953125,
+        "y": 614.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_2_record_1",
+        "x": 1071.376953125,
+        "y": 614.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_2_record_2",
+        "x": 1071.376953125,
+        "y": 614.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_2_record_3",
+        "x": 1071.376953125,
+        "y": 614.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_2_record_4",
+        "x": 1071.376953125,
+        "y": 614.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_2_record_5",
+        "x": 1071.376953125,
+        "y": 614.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_2_record_6",
+        "x": 1245.0,
+        "y": 614.603515625,
+        "width": 177.5341796875,
+        "height": 309.208984375
+      },
+      {
+        "id": "data_layer_2_record_7",
+        "x": 1071.376953125,
+        "y": 614.603515625,
+        "width": 173.623046875,
+        "height": 214.880859375
+      },
+      {
+        "id": "data_layer_2_record_8",
+        "x": 1071.376953125,
+        "y": 614.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_2_record_9",
+        "x": 1071.376953125,
+        "y": 614.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_2_record_10",
+        "x": 1071.376953125,
+        "y": 614.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_2_record_11",
+        "x": 1071.376953125,
+        "y": 614.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_3_record_0",
+        "x": 1245.0,
+        "y": 214.603515625,
+        "width": 177.5341796875,
+        "height": 239.583984375
+      },
+      {
+        "id": "data_layer_3_record_1",
+        "x": 1071.376953125,
+        "y": 214.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_3_record_2",
+        "x": 1071.376953125,
+        "y": 214.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_3_record_3",
+        "x": 1071.376953125,
+        "y": 214.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_3_record_4",
+        "x": 1071.376953125,
+        "y": 214.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_3_record_5",
+        "x": 1071.376953125,
+        "y": 214.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_3_record_6",
+        "x": 1071.376953125,
+        "y": 214.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_3_record_7",
+        "x": 1071.376953125,
+        "y": 214.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_3_record_8",
+        "x": 1071.376953125,
+        "y": 214.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_3_record_9",
+        "x": 1071.376953125,
+        "y": 214.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_3_record_10",
+        "x": 1071.376953125,
+        "y": 214.603515625,
+        "width": 181.623046875,
+        "height": 178.396484375
+      },
+      {
+        "id": "data_layer_3_record_11",
+        "x": 1071.376953125,
+        "y": 214.603515625,
+        "width": 173.623046875,
+        "height": 302.208984375
+      }
+    ],
+    "encoded_cells": 12,
+    "edge_count": 0,
+    "error_categories": [],
+    "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+  },
+  "review": {
+    "observed_mechanism": "A clockwise annual wheel encodes demand with radial stems and endpoints. Dashed sectors link year-end and midyear pairs to 2× enlargements preserving their bearings. The value probe correctly updates marks, labels and ticks, with M06 becoming the maximum. The cardinality probe removes M02 while preserving its calendar slot and cyclic order.",
+    "matched_mechanism_ids": [
+      "S03.M1",
+      "S03.M2"
+    ],
+    "readability": "clear",
+    "aesthetics": "coherent",
+    "task_fit": "appropriate",
+    "mechanism_visible": "clear",
+    "data_adaptation": "consistent",
+    "problems": [
+      "The outer guide circle crosses portions of several peripheral value labels.",
+      "A duplicated data note and detached bottom unit label create unnecessary footer clutter."
+    ],
+    "repair_route": "layout",
+    "instructions": [
+      "Move peripheral labels beyond the outer guide with consistent clearance.",
+      "Consolidate the data note and remove the detached footer unit label."
+    ],
+    "verdict": "revise"
+  },
+  "review_origin": "same_model_visual",
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "layer_bounds": [
+          {
+            "id": "data_layer_0_record_0",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1294.439453125,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_1",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1294.439453125,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_2",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1294.439453125,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_3",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1294.439453125,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_4",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1294.439453125,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_5",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1294.439453125,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_6",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1294.439453125,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_7",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1294.439453125,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_8",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1294.439453125,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_9",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1294.439453125,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_10",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1294.439453125,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_11",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1294.439453125,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_1_record_0",
+            "x": 469.5,
+            "y": 166.609375,
+            "width": 76.2880859375,
+            "height": 383.390625
+          },
+          {
+            "id": "data_layer_1_record_1",
+            "x": 510.0,
+            "y": 215.51010131835938,
+            "width": 230.7880859375,
+            "height": 334.4898986816406
+          },
+          {
+            "id": "data_layer_1_record_2",
+            "x": 510.0,
+            "y": 349.109375,
+            "width": 373.5379943847656,
+            "height": 200.890625
+          },
+          {
+            "id": "data_layer_1_record_3",
+            "x": 510.0,
+            "y": 531.609375,
+            "width": 430.5595703125,
+            "height": 46.390625
+          },
+          {
+            "id": "data_layer_1_record_4",
+            "x": 510.0,
+            "y": 550.0,
+            "width": 373.5379943847656,
+            "height": 210.5
+          },
+          {
+            "id": "data_layer_1_record_5",
+            "x": 510.0,
+            "y": 550.0,
+            "width": 240.3310546875,
+            "height": 344.09765625
+          },
+          {
+            "id": "data_layer_1_record_6",
+            "x": 469.5,
+            "y": 550.0,
+            "width": 76.2880859375,
+            "height": 393.0
+          },
+          {
+            "id": "data_layer_1_record_7",
+            "x": 274.111328125,
+            "y": 550.0,
+            "width": 235.888671875,
+            "height": 344.09765625
+          },
+          {
+            "id": "data_layer_1_record_8",
+            "x": 131.75,
+            "y": 550.0,
+            "width": 378.25,
+            "height": 210.5
+          },
+          {
+            "id": "data_layer_1_record_9",
+            "x": 79.5,
+            "y": 531.609375,
+            "width": 430.5,
+            "height": 46.390625
+          },
+          {
+            "id": "data_layer_1_record_10",
+            "x": 131.75,
+            "y": 349.2939453125,
+            "width": 378.25,
+            "height": 200.7060546875
+          },
+          {
+            "id": "data_layer_1_record_11",
+            "x": 274.5,
+            "y": 215.51010131835938,
+            "width": 235.5,
+            "height": 334.4898986816406
+          },
+          {
+            "id": "data_layer_2_record_0",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_1",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_2",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_3",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_4",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_5",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_6",
+            "x": 1245.0,
+            "y": 614.603515625,
+            "width": 177.5341796875,
+            "height": 254.068359375
+          },
+          {
+            "id": "data_layer_2_record_7",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 173.623046875,
+            "height": 202.412109375
+          },
+          {
+            "id": "data_layer_2_record_8",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_9",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_10",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_11",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_0",
+            "x": 1245.0,
+            "y": 214.603515625,
+            "width": 177.5341796875,
+            "height": 239.583984375
+          },
+          {
+            "id": "data_layer_3_record_1",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_2",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_3",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_4",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_5",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_6",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_7",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_8",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_9",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_10",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_11",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 173.623046875,
+            "height": 302.208984375
+          }
+        ],
+        "encoded_cells": 12,
+        "edge_count": 0,
+        "error_categories": [],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "layer_bounds": [
+          {
+            "id": "data_layer_0_record_0",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1279.421875,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_1",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1279.421875,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_2",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1279.421875,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_3",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1279.421875,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_4",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1279.421875,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_5",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1279.421875,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_6",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1279.421875,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_7",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1279.421875,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_8",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1279.421875,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_9",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1279.421875,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_0_record_10",
+            "x": 179.5,
+            "y": 219.5,
+            "width": 1279.421875,
+            "height": 700.669921875
+          },
+          {
+            "id": "data_layer_1_record_0",
+            "x": 469.5,
+            "y": 166.609375,
+            "width": 76.2880859375,
+            "height": 383.390625
+          },
+          {
+            "id": "data_layer_1_record_1",
+            "x": 510.0,
+            "y": 349.109375,
+            "width": 373.5379943847656,
+            "height": 200.890625
+          },
+          {
+            "id": "data_layer_1_record_2",
+            "x": 510.0,
+            "y": 531.609375,
+            "width": 425.7880859375,
+            "height": 46.390625
+          },
+          {
+            "id": "data_layer_1_record_3",
+            "x": 510.0,
+            "y": 550.0,
+            "width": 373.5379943847656,
+            "height": 210.5
+          },
+          {
+            "id": "data_layer_1_record_4",
+            "x": 510.0,
+            "y": 550.0,
+            "width": 230.7880859375,
+            "height": 344.09765625
+          },
+          {
+            "id": "data_layer_1_record_5",
+            "x": 469.5,
+            "y": 550.0,
+            "width": 80.5,
+            "height": 393.0
+          },
+          {
+            "id": "data_layer_1_record_6",
+            "x": 274.5,
+            "y": 550.0,
+            "width": 235.5,
+            "height": 344.09765625
+          },
+          {
+            "id": "data_layer_1_record_7",
+            "x": 131.75,
+            "y": 550.0,
+            "width": 378.25,
+            "height": 210.5
+          },
+          {
+            "id": "data_layer_1_record_8",
+            "x": 79.5,
+            "y": 531.609375,
+            "width": 430.5,
+            "height": 46.390625
+          },
+          {
+            "id": "data_layer_1_record_9",
+            "x": 131.75,
+            "y": 349.2939453125,
+            "width": 378.25,
+            "height": 200.7060546875
+          },
+          {
+            "id": "data_layer_1_record_10",
+            "x": 274.5,
+            "y": 215.51010131835938,
+            "width": 235.5,
+            "height": 334.4898986816406
+          },
+          {
+            "id": "data_layer_2_record_0",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_1",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_2",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_3",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_4",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_5",
+            "x": 1245.0,
+            "y": 614.603515625,
+            "width": 177.5341796875,
+            "height": 309.208984375
+          },
+          {
+            "id": "data_layer_2_record_6",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 173.623046875,
+            "height": 214.880859375
+          },
+          {
+            "id": "data_layer_2_record_7",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_8",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_9",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_2_record_10",
+            "x": 1071.376953125,
+            "y": 614.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_0",
+            "x": 1245.0,
+            "y": 214.603515625,
+            "width": 177.5341796875,
+            "height": 239.583984375
+          },
+          {
+            "id": "data_layer_3_record_1",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_2",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_3",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_4",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_5",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_6",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_7",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_8",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_9",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 181.623046875,
+            "height": 178.396484375
+          },
+          {
+            "id": "data_layer_3_record_10",
+            "x": 1071.376953125,
+            "y": 214.603515625,
+            "width": 173.623046875,
+            "height": 302.208984375
+          }
+        ],
+        "encoded_cells": 11,
+        "edge_count": 0,
+        "error_categories": [],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    }
+  ],
+  "folder": "jobs/P03_B_fixed_r1_d21"
+}

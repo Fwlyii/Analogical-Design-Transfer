@@ -1,0 +1,49 @@
+{
+  "target_id": "monthly_demand",
+  "title": "Monthly demand through the annual cycle",
+  "decision": "reconstruct",
+  "task_summary": "Compare monthly demand and read the seasonal cycle, including continuity from month 12 to month 1.",
+  "vehicle_name": "Mechanical gauge with a linear indicator",
+  "analogy_summary": "Each month has a mechanical gauge whose indicator height represents demand. The circular arrangement expresses the repeating annual cycle.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect x=\"44\" y=\"73\" width=\"12\" height=\"17\" fill=\"#E4D8C5\" stroke=\"#283D45\" stroke-width=\"2\"/><line x1=\"44\" y1=\"81\" x2=\"56\" y2=\"81\" stroke=\"#283D45\" stroke-width=\"1\"/><line x1=\"44\" y1=\"85\" x2=\"56\" y2=\"85\" stroke=\"#283D45\" stroke-width=\"1\"/><polygon points=\"42,88 58,88 62,92 58,96 42,96 38,92\" fill=\"#E4D8C5\" stroke=\"#283D45\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"42\" r=\"34\" fill=\"#E4D8C5\" stroke=\"#283D45\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"42\" r=\"28\" fill=\"#FFFFFF\" stroke=\"#283D45\" stroke-width=\"1.5\"/><circle cx=\"50\" cy=\"11\" r=\"1.5\" fill=\"#283D45\"/><circle cx=\"19\" cy=\"42\" r=\"1.5\" fill=\"#283D45\"/><circle cx=\"81\" cy=\"42\" r=\"1.5\" fill=\"#283D45\"/><circle cx=\"50\" cy=\"73\" r=\"1.5\" fill=\"#283D45\"/><path d=\"M35 24 L35 29 L31 32 L39 36 L31 40 L39 44 L31 48 L39 52 L35 55 L35 60\" fill=\"none\" stroke=\"#283D45\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"44\" y=\"18\" width=\"12\" height=\"48\" fill=\"#E4D8C5\"/><rect id=\"demand_indicator\" x=\"44\" y=\"18\" width=\"12\" height=\"48\" fill=\"#247D8B\"/><rect x=\"44\" y=\"18\" width=\"12\" height=\"48\" fill=\"none\" stroke=\"#283D45\" stroke-width=\"1.5\"/><path d=\"M59 18 H62 M59 30 H64 M59 42 H65 M59 54 H64\" fill=\"none\" stroke=\"#283D45\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"66\" x2=\"62\" y2=\"66\" stroke=\"#283D45\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "radial",
+    "columns": 1,
+    "radius": 255,
+    "order_field": "order",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "demand",
+      "unit": "GWh",
+      "component_id": "demand_indicator",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 48
+    }
+  ],
+  "palette": [
+    "#283D45",
+    "#E4D8C5",
+    "#FFFFFF",
+    "#247D8B"
+  ],
+  "annotations": [
+    "Indicator height: 0–100 GWh; bottom line = 0.",
+    "Months follow order 1–12 around the ring; M12 continues to M01.",
+    "The spring and casing are decorative."
+  ]
+}

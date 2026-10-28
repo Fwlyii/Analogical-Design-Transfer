@@ -1,0 +1,64 @@
+{
+  "options": [
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Field survey instrument cabinet",
+      "family": "Aligned horizontal measurement lanes",
+      "composition": "An 840 × 560 white cabinet contains four horizontal lanes ordered North, East, South, West. Equal circular identification windows sit at the left. Broad gray curved brackets echo the reference’s sweeping limbs and frame each independent lane. Stock bars share a left baseline and a bottom axis.",
+      "mapping": [
+        "Reference circular organism windows → equal region identification windows.",
+        "Reference curved gray limbs → fixed-width cabinet brackets.",
+        "Four regions → four equally spaced, independent lanes.",
+        "Stock → horizontal bar length; recursive ancestry has no counterpart."
+      ],
+      "encoding_plan": [
+        "Declare one linear domain: 0–100 million barrels, with labeled ticks every 20.",
+        "Place zero at x=260 and 100 at x=660. Bar length = 4 × stock pixels: North 96, East 232, South 316, West 172.",
+        "Use lane centers y=140, 230, 320, 410, identical 20 px bar heights, and one dark teal fill. Print each exact value just beyond its endpoint.",
+        "Keep identification windows, brackets, spacing, and stroke widths constant; none encodes stock.",
+        "Include title Regional oil stock and footer Synthetic development data.",
+        "Repair rendering with supported SVG primitives and explicitly positioned text; omit letter-spacing attributes and styles.",
+        "After renderer repair, rerun original, value-change, and cardinality probes. Bind lengths and labels to record IDs and generate lanes from the record list. Keep the declared domain fixed for in-range values; redeclare one shared zero-based domain if necessary."
+      ],
+      "rationale": "Retains the prior aligned baseline and explicit scale while introducing a new instrument-cabinet carrier. The reference contributes curved framing and circular focal points. Alignment directly supports regional comparison.",
+      "conflicts": [
+        "Tree hierarchy would contradict flat regional records; brackets must remain independent and have no parent nodes.",
+        "Curved frame dimensions must not suggest quantity.",
+        "Previous rendering failed before visual inspection; this layout has no demonstrated perceptual success."
+      ]
+    },
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Floating survey buoy array",
+      "family": "Radial peer arrangement with repeated linear gauges",
+      "composition": "A 1000 × 1000 scene places four equal circular buoy panels around an open central ring. Panel centers are North (500,190), East (810,500), South (500,810), and West (190,500). Each contains an upright gauge. Equal sweeping gray mooring curves connect panel rims to the ring without crossing gauges. The center holds the title and shared scale declaration.",
+      "mapping": [
+        "Reference circular image windows → equal buoy instrument panels.",
+        "Reference sweeping boughs → constant-width decorative mooring curves.",
+        "Regions → four peers at equal distance from the center.",
+        "Stock → upward gauge fill; the central ring encodes neither a total nor a parent."
+      ],
+      "encoding_plan": [
+        "Declare the same linear domain of 0–100 million barrels on every gauge, with labeled ticks every 20.",
+        "Use 200 px full-height gauges: fill heights are North 48, East 116, South 158, and West 86 px.",
+        "For each panel centered at (cx,cy), place gauge zero at y=cy+100 and 100 at y=cy−100. Fill upward with identical 22 px widths and dark teal color.",
+        "Use equal 140 px panel radii. Place region names above gauges and exact stock values below them. Position, angle, panel area, and mooring width encode no quantity.",
+        "Include title Regional oil stock, central units million barrels, and footer Synthetic development data.",
+        "Apply the same renderer repair: supported SVG primitives, explicit text positions, and no letter-spacing.",
+        "After repair, rerun original, value-change, and cardinality probes. Update fills and labels from records; redistribute added or removed panels evenly and enlarge the canvas when needed. Preserve upright gauges and a single declared zero-based domain."
+      ],
+      "rationale": "Preserves the prior radial peer organization with a new buoy carrier. Circular focal panels and curved connections visibly reference the source while repeated linear gauges retain quantitative comparability.",
+      "conflicts": [
+        "Separated baselines require more visual effort than aligned lanes; repeat complete scales and exact values.",
+        "Mooring curves could imply flow or hierarchy; use no arrows, junctions, or intermediate nodes.",
+        "Cardinal placement is a schematic arrangement, not geographic distance.",
+        "No previous image was rendered, so gauge readability and panel spacing remain unverified."
+      ]
+    }
+  ],
+  "selection_explanation": "Prefer the cabinet branch for direct comparison; the buoy branch offers a distinct radial organization. Both previous renders and all supplied value/cardinality probes stopped at the same unsupported letter-spacing error. Independent visual reviews observed no candidate image. Repair therefore targets rendering first, preserving sound but unverified scale choices without claiming visual or robustness success."
+}

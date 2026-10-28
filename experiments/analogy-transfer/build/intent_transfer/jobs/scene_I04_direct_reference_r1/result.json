@@ -1,0 +1,71 @@
+{
+  "target_id": "battery_profiles",
+  "title": "Battery energy, temperature and chemistry",
+  "decision": "reconstruct",
+  "task_summary": "Compare energy and temperature independently across five batteries and identify chemistry.",
+  "vehicle_name": "Battery with separate energy and temperature gauges",
+  "analogy_summary": "Borrows the reference’s repeated recognizable objects and independent visual attributes. Each new battery combines energy fill height, temperature bar width, and chemistry color. Fixed battery dimensions support comparison without combining the two physical quantities.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><rect x=\"39\" y=\"5\" width=\"22\" height=\"9\" rx=\"2\" fill=\"#334155\"/><rect x=\"18\" y=\"12\" width=\"64\" height=\"80\" rx=\"7\" fill=\"#F8FAFC\"/><rect id=\"chemistry_band\" x=\"22\" y=\"16\" width=\"56\" height=\"11\" rx=\"3\" fill=\"#6D28D9\"/><rect x=\"27\" y=\"34\" width=\"46\" height=\"36\" fill=\"#E2E8F0\"/><rect id=\"energy_fill\" x=\"27\" y=\"34\" width=\"46\" height=\"36\" fill=\"#2563EB\"/><rect x=\"35\" y=\"79\" width=\"38\" height=\"6\" fill=\"#E2E8F0\"/><rect id=\"temperature_bar\" x=\"35\" y=\"79\" width=\"38\" height=\"6\" fill=\"#D95F02\"/><rect x=\"27\" y=\"34\" width=\"46\" height=\"36\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"24\" y1=\"70\" x2=\"76\" y2=\"70\" stroke=\"#334155\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"79\" width=\"38\" height=\"6\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1\"/><line x1=\"35\" y1=\"77\" x2=\"35\" y2=\"87\" stroke=\"#334155\" stroke-width=\"1.5\"/><path d=\"M25 79 V75 C25 73 28 73 28 75 V79 A3 3 0 1 1 25 79 Z\" fill=\"none\" stroke=\"#D95F02\" stroke-width=\"1.3\"/><circle cx=\"26.5\" cy=\"82\" r=\"1.2\" fill=\"#D95F02\"/><rect x=\"18\" y=\"12\" width=\"64\" height=\"80\" rx=\"7\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "energy",
+      "unit": "kWh",
+      "component_id": "energy_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 100,
+      "range_min": 0,
+      "range_max": 36
+    },
+    {
+      "field": "temp",
+      "unit": "degrees C",
+      "component_id": "temperature_bar",
+      "channel": "width",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 40,
+      "range_min": 0,
+      "range_max": 38
+    },
+    {
+      "field": "chemistry",
+      "unit": "category",
+      "component_id": "chemistry_band",
+      "channel": "color",
+      "scale": "categorical",
+      "domain_min": 0,
+      "domain_max": 2,
+      "range_min": 0,
+      "range_max": 2
+    }
+  ],
+  "palette": [
+    "#6D28D9",
+    "#047857",
+    "#BE123C"
+  ],
+  "annotations": [
+    "Energy: blue fill height, 0–100 kWh; zero at the window bottom.",
+    "Temperature: orange bar width, 0–40 degrees C; zero at the left tick.",
+    "Independent units and scales: compare matching gauges across batteries.",
+    "Top-band color identifies chemistry. Battery size is fixed. Data are synthetic."
+  ]
+}

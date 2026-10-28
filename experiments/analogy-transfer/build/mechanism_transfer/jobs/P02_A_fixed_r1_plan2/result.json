@@ -1,0 +1,63 @@
+{
+  "options": [
+    {
+      "source_id": "S01",
+      "mechanism_id": "M1",
+      "decision": "reject",
+      "carrier": "Theater lighting distribution canopy",
+      "family": "Bilateral branching fan",
+      "composition": "Conditional M1 scene: a bottom-center distribution hub feeds two thick curved arms surrounding an open stage. Smaller cable forks repeat toward peripheral fixture clusters. Required subdivisions are unavailable, so this scene cannot be populated faithfully. DATA-FIRST FALLBACK: a flat lighting-control display with four horizontal diverging bars, regional names on the left, signed values on the right, and a shared vertical zero line.",
+      "mapping": [
+        "Base → the complete regional observation set.",
+        "Branch junctions → required intermediate groups; none are supplied.",
+        "Fine terminal clusters → required within-group descendants; none are supplied.",
+        "Central opening → separation between the sweeping arms, without quantitative meaning.",
+        "Fallback row → one region; bar displacement from zero → its signed change."
+      ],
+      "encoding_plan": [
+        "Retain M1 as the assessed mechanism. Do not render invented cable forks, duplicate records, or treat cable thickness as magnitude.",
+        "DATA-FIRST FALLBACK: use plot-local x from 0 to 200 px for −25 to +25 million barrels. Draw the explicit zero line at x=100 and ticks every 5 million barrels.",
+        "Order rows North, East, South, West at y=24, 64, 104, 144 px. Draw equal-height bars between x=100 and x=100+4×change: endpoints 172, 52, 128, 8 px.",
+        "Place regional names in a separate left column and labels +18, −12, +7, −23 in a right column. Direction encodes sign; length encodes absolute change. No liquid-volume marks.",
+        "Put units above the plot and 'Synthetic development data' below it. Omit SVG letter-spacing from every text element; use explicit text positions.",
+        "After rendering repair, rerun value and cardinality probes: recompute endpoints and signed labels from records, maintain one row per record, and expand the symmetric domain if any magnitude exceeds 25. These checks remain pending."
+      ],
+      "rationale": "The bilateral canopy retains M1's connected, repeated branching operation, but flat regional changes cannot supply its required nested subdivisions. The fallback preserves exact signed comparison without claiming mechanism transfer.",
+      "conflicts": [
+        "Required hierarchy absent.",
+        "Fixture subclusters would assert unsupported relationships.",
+        "Fixing the renderer cannot resolve the missing hierarchy."
+      ]
+    },
+    {
+      "source_id": "S01",
+      "mechanism_id": "M1",
+      "decision": "reject",
+      "carrier": "Exhibition circulation pavilion",
+      "family": "Asymmetric courtyard branching tree",
+      "composition": "Conditional M1 scene: a lower-left entrance feeds unequal curved corridor arms sweeping around an offset courtyard. Repeated smaller corridor forks lead to peripheral exhibit clusters, preserving a rooted structure without closed circulation loops. These subdivisions lack data support. DATA-FIRST FALLBACK: a gallery status panel with four vertical stems, regions arranged horizontally, and a shared horizontal zero baseline.",
+      "mapping": [
+        "Base → the complete observation set at the entrance.",
+        "Branch junctions → required nested gallery groupings; none are supplied.",
+        "Fine terminal clusters → required subordinate exhibits or observations; none are supplied.",
+        "Central opening → the courtyard separating major arms, with no numerical encoding.",
+        "Fallback column → one region; endpoint height relative to zero → its signed change."
+      ],
+      "encoding_plan": [
+        "Retain M1's nested connectivity and subordinate local detail in the conditional design only. Do not construct unsupported gallery levels; corridor width and path length carry no values.",
+        "DATA-FIRST FALLBACK: use plot-local y from 0 to 200 px for +25 to −25 million barrels. Draw a horizontal zero baseline at y=100 and axis ticks every 5 million barrels.",
+        "Place North, East, South, West at x=30, 90, 150, 210 px. Set y=100−4×change: endpoint heights 28, 148, 72, 192 px.",
+        "Draw equal-sized endpoint circles with stems connecting them to zero. Above/below encodes sign; vertical distance encodes absolute change. Place +18, −12, +7, −23 beside the endpoints and regional names below the plot.",
+        "Place units above and 'Synthetic development data' below the category labels. Omit SVG letter-spacing throughout and position text explicitly.",
+        "After rendering repair, rerun value and cardinality probes: derive every endpoint and label from change, update category spacing for the record count, and expand the symmetric domain when necessary. No probe success is established."
+      ],
+      "rationale": "The offset courtyard changes scene organization from a bilateral fan while preserving M1's operation. It still requires unavailable hierarchy. The vertical fallback offers a distinct comparison layout with the same explicit zero and common scale.",
+      "conflicts": [
+        "Required hierarchy absent.",
+        "Nested galleries or terminal exhibit clusters would fabricate subdivisions.",
+        "Spatial organization alone cannot establish parent–child relationships."
+      ]
+    }
+  ],
+  "selection_explanation": "Both branches retain S01/M1 and reject transfer because nested subdivision is essential but absent. Both previous renders and all supplied internal probes failed on unsupported SVG letter-spacing; independent visual reviews observed no image. Repair that rendering fault first, then verify zero, labels, bindings and record coverage. Preserve the sound signed-encoding specifications, without treating them as visually validated. The explicitly labeled fallbacks are data-first alternatives, not successful M1 transfers."
+}

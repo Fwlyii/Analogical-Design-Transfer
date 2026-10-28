@@ -1,0 +1,38 @@
+{
+  "decision": "reject",
+  "target_relation": "interval",
+  "vehicle": "",
+  "visual_parts": [],
+  "retained_relationships": [
+    "Each entity combines categorical and quantitative attributes within one composite glyph.",
+    "Two quantitative attributes are encoded as independent dimensions."
+  ],
+  "released_elements": [],
+  "conflicts": [
+    "Construction intervals require ordered start/end pairs on a shared temporal scale, supporting duration and overlap comparisons.",
+    "The source invariant encodes independent attribute magnitudes; it supplies no shared temporal positioning or endpoint-to-span relationship.",
+    "Adding interval spans would introduce a different relational invariant."
+  ],
+  "field_channel_bindings": [],
+  "data_bindings": [
+    {"label": "P1", "value": 45},
+    {"label": "P2", "value": 120},
+    {"label": "P3", "value": 80},
+    {"label": "P4", "value": 150},
+    {"label": "P5", "value": 65},
+    {"label": "P6", "value": 100}
+  ],
+  "topology": [],
+  "intervals": [
+    {"label": "P1", "start": 2020, "end": 2022},
+    {"label": "P2", "start": 2021, "end": 2024},
+    {"label": "P3", "start": 2022, "end": 2023},
+    {"label": "P4", "start": 2020, "end": 2025},
+    {"label": "P5", "start": 2023, "end": 2025},
+    {"label": "P6", "start": 2022, "end": 2026}
+  ],
+  "design_summary": "风电项目建设区间 contains synthetic experimental fixtures: project capacities in MW and construction endpoints in calendar years. No visual encoding is proposed. Source attribution: Film Flowers by Shirley Wu, https://sxywu.com/filmflowers/.",
+  "necessary_reconstruction": "A suitable interval design would require a shared year axis and connected start/end spans, with capacity encoded separately. That reconstruction exceeds the permitted invariant-preserving transfer.",
+  "rejection_reason": "The source's independent multivariate glyph relationship cannot express the target's interval relationship without introducing a new relational structure.",
+  "image_prompt": ""
+}

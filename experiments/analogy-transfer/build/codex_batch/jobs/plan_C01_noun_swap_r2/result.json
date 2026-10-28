@@ -1,0 +1,79 @@
+{
+  "decision": "transfer",
+  "target_relation": "stock",
+  "vehicle": "Flat oil-storage tank glyphs whose silhouette areas encode accumulated reserves.",
+  "visual_parts": [
+    "Title: 区域战略石油储备",
+    "Six independent tank glyphs in A–F input order",
+    "Region labels and exact reserve quantities",
+    "Capacity reference: 100 million barrels",
+    "Synthetic experimental fixture notice",
+    "Source-concept attribution"
+  ],
+  "retained_relationships": [
+    "Nonnegative accumulated stock maps to glyph size.",
+    "Glyph area preserves stock ratios and ordering.",
+    "Each region remains an independent comparison item."
+  ],
+  "released_elements": [
+    "Tree imagery and botanical details",
+    "Branching as a hierarchy interpretation",
+    "Any distinctive source marks, typography, palette or exact composition"
+  ],
+  "conflicts": [
+    "The reference specifies size encoding but provides no spatial layout; an ordered comparison row is an explicit layout assumption.",
+    "Branch connections would imply unsupported hierarchy; no graph edges are supplied."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "tank silhouettes",
+      "channel": "area",
+      "scale": "StockArea: linear area scale over 0–100 million barrels; baseline 0; area(v) = reference_area × v/100.",
+      "reason": "Retains size-based stock encoding. Scale both dimensions by sqrt(v/100) so area, rather than height alone, represents quantity."
+    },
+    {
+      "field": "labels",
+      "component": "glyph positions and region labels",
+      "channel": "categorical position and text",
+      "scale": "RegionOrder: nominal A, B, C, D, E, F at equal spacing; no quantitative baseline.",
+      "reason": "Preserves input order without implying connections."
+    },
+    {
+      "field": "values",
+      "component": "reserve annotations",
+      "channel": "numeric text",
+      "scale": "StockText: identity display in million barrels; baseline 0; no rounding or normalization.",
+      "reason": "Makes every supplied quantity directly readable."
+    },
+    {
+      "field": "capacity",
+      "component": "separate reference tank",
+      "channel": "area",
+      "scale": "StockArea: linear area scale over 0–100 million barrels; baseline 0; capacity 100 maps to reference_area.",
+      "reason": "Provides a common size reference without changing reserve values."
+    },
+    {
+      "field": "capacity",
+      "component": "capacity caption",
+      "channel": "numeric text",
+      "scale": "StockText: identity display in million barrels; baseline 0.",
+      "reason": "Explicitly records the supplied capacity."
+    }
+  ],
+  "data_bindings": [
+    {"label": "A", "value": 22},
+    {"label": "B", "value": 36},
+    {"label": "C", "value": 41},
+    {"label": "D", "value": 58},
+    {"label": "E", "value": 64},
+    {"label": "F", "value": 79},
+    {"label": "capacity", "value": 100}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Transfer the stock-to-size relationship to fresh oil-tank imagery. Use proportional silhouette areas, exact annotations and a shared capacity reference. Attribute the concept to the user conceptual example, not an author artwork.",
+  "necessary_reconstruction": "Replace tree silhouettes with constant-proportion tank silhouettes and calibrate their areas. Use an explicitly assumed comparison row because source placement is unspecified.",
+  "rejection_reason": "",
+  "image_prompt": "Create a clean visualization titled 区域战略石油储备. Mark it as Synthetic experimental fixtures. Arrange six independent flat oil-storage tank silhouettes in input order, equally spaced and bottom-aligned: A = 22, B = 36, C = 41, D = 58, E = 64, F = 79 million barrels. Preserve these labels and quantities exactly. Use identical silhouette proportions. Encode stock through total silhouette area using the named StockArea linear scale, domain 0–100 million barrels, baseline 0: area(v) = reference_area × v/100. Scale width and height by sqrt(v/100); zero stock has zero visible area. Add a separate reference tank labelled capacity: 100 million barrels, using the same area scale. Print exact quantities below their respective region labels. Explain briefly that tank area represents reserves. Use restrained rust-orange silhouettes, charcoal text and an ivory background, with generous spacing. No branches, connecting edges, perspective or additional quantitative encodings. The comparison row is a layout assumption because the reference supplies no placement. Create fresh visual expression without reproducing distinctive original marks, text, palette or exact composition. Include the attribution: Source concept: user conceptual example, not an author artwork."
+}

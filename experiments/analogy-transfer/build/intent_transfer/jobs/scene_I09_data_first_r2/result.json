@@ -1,0 +1,50 @@
+{
+  "target_id": "nasa_2015_2024",
+  "title": "Global temperature anomalies, 2015–2024",
+  "decision": "reconstruct",
+  "task_summary": "Compare annual temperature anomalies chronologically against the 1951–1980 mean.",
+  "vehicle_name": "thermometer",
+  "analogy_summary": "Thermometer liquid rises above a marked zero anomaly as annual temperature anomaly increases. Bulbs have fixed dimensions.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M42 69 V13 A8 8 0 0 1 58 13 V69 A15 15 0 1 1 42 69 Z\" fill=\"#F1F5F6\"/><circle cx=\"50\" cy=\"82\" r=\"10\" fill=\"#287D98\"/><rect x=\"45\" y=\"67\" width=\"10\" height=\"15\" fill=\"#287D98\"/><rect id=\"anomaly_fill\" x=\"45\" y=\"15\" width=\"10\" height=\"52\" fill=\"#287D98\"/><path d=\"M42 69 V13 A8 8 0 0 1 58 13 V69 A15 15 0 1 1 42 69 Z\" fill=\"none\" stroke=\"#243746\" stroke-width=\"2\"/><line x1=\"37\" y1=\"67\" x2=\"63\" y2=\"67\" stroke=\"#243746\" stroke-width=\"1.5\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "year",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "anomaly",
+      "unit": "degrees C relative to 1951-1980",
+      "component_id": "anomaly_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 1.4,
+      "range_min": 0,
+      "range_max": 52
+    }
+  ],
+  "palette": [
+    "#287D98",
+    "#243746",
+    "#F1F5F6"
+  ],
+  "annotations": [
+    "Read left to right: 2015–2024.",
+    "Zero anomaly equals the 1951–1980 mean temperature.",
+    "The horizontal stem mark denotes 0 °C anomaly; liquid height above it uses a shared 0–1.4 °C scale.",
+    "The fixed bulb and reservoir below zero carry no quantitative value.",
+    "Source: NASA GISTEMP v4, annual J-D values; accessed 2026-10-24."
+  ]
+}

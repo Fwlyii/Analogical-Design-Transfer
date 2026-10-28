@@ -1,0 +1,46 @@
+{
+  "target_id": "nasa_2015_2024",
+  "title": "Global temperature anomalies, 2015–2024",
+  "decision": "reconstruct",
+  "task_summary": "Compare annual anomalies chronologically using a shared scale relative to the 1951–1980 mean.",
+  "vehicle_name": "thermometer",
+  "analogy_summary": "Borrow the reference’s chronological repetition and consistent visual units. Replace color-coded stripes with thermometer liquid heights, using a fresh teal palette. This preserves the comparison strategy while rebuilding the carrier and quantitative encoding.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M42 70 V16 A8 8 0 0 1 58 16 V70 A14 14 0 1 1 42 70 Z\" fill=\"#F7FAF8\"/><rect x=\"46\" y=\"16\" width=\"8\" height=\"54\" fill=\"#DDEBE8\"/><circle cx=\"50\" cy=\"82\" r=\"10\" fill=\"#237D76\"/><rect x=\"46\" y=\"70\" width=\"8\" height=\"12\" fill=\"#237D76\"/><rect id=\"anomaly-liquid\" x=\"46\" y=\"16\" width=\"8\" height=\"54\" fill=\"#237D76\"/><path d=\"M42 70 V16 A8 8 0 0 1 58 16 V70 A14 14 0 1 1 42 70 Z\" fill=\"none\" stroke=\"#243C3A\" stroke-width=\"2.5\"/><line x1=\"61\" y1=\"16\" x2=\"67\" y2=\"16\" stroke=\"#243C3A\" stroke-width=\"1.5\"/><line x1=\"61\" y1=\"34\" x2=\"67\" y2=\"34\" stroke=\"#243C3A\" stroke-width=\"1.5\"/><line x1=\"61\" y1=\"52\" x2=\"67\" y2=\"52\" stroke=\"#243C3A\" stroke-width=\"1.5\"/><line x1=\"37\" y1=\"70\" x2=\"67\" y2=\"70\" stroke=\"#243C3A\" stroke-width=\"1.5\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "year",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "anomaly",
+      "unit": "degrees C relative to 1951-1980",
+      "component_id": "anomaly-liquid",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 1.5,
+      "range_min": 0,
+      "range_max": 54
+    }
+  ],
+  "palette": ["#237D76", "#DDEBE8", "#F7FAF8", "#243C3A"],
+  "annotations": [
+    "Years increase left to right.",
+    "Zero anomaly equals the 1951–1980 mean, not an absolute temperature of 0 °C.",
+    "The cross-stem line marks zero; ticks above it mark +0.5, +1.0 and +1.5 °C.",
+    "All supplied anomalies are positive. Liquid height above zero encodes anomaly; fixed bulbs are decorative.",
+    "Data: GISTEMP v4. Inspiration: Warming Stripes, Ed Hawkins / University of Reading."
+  ]
+}

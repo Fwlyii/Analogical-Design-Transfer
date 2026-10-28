@@ -1,0 +1,861 @@
+{
+  "id": "P03_A_direct_r1",
+  "case": "P03",
+  "condition": "A_direct",
+  "repeat": 1,
+  "dataset": "monthly_demand",
+  "source": "S03",
+  "retrieval_pool": [
+    {
+      "source_id": "S03",
+      "mechanism": {
+        "id": "M1",
+        "name": "Folded calendar with selective magnification",
+        "abstraction": "specific_operation",
+        "roles": [
+          "Calendar wheel: shared seasonal coordinate system.",
+          "Colored marks: observations distinguished by year.",
+          "Lenses: local detail and attention.",
+          "Title, legend, and annotations: subject identification and decoding."
+        ],
+        "relations": [
+          "Angular position relates marks to the annual cycle.",
+          "Radial position represents the stated search quantity; color distinguishes years.",
+          "Each lens connects enlarged marks to their location in the overview."
+        ],
+        "operation": "Hypothesis: fold multiple years onto a shared annual wheel, then enlarge selected regions in place. Surround the overview with decoding cues and a subject title.",
+        "purpose": "Make recurring calendar structure and local peak patterns inspectable within one scene.",
+        "invariants": [
+          "Retain a shared within-year coordinate system across years.",
+          "Keep year identity distinguishable.",
+          "Preserve the connection between enlarged details and their overview locations."
+        ],
+        "freedoms": [
+          "Release the apricot subject and the particular highlighted months.",
+          "Allow different palettes, typography, lens shapes, and annotation placement.",
+          "Do not require the pictured year range or decorative shadows."
+        ],
+        "conditions": [
+          "Observations have comparable positions within a recurring annual cycle.",
+          "Selected regions contain detail that benefits from enlargement."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": true,
+          "hierarchy": false,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "The image does not establish sampling frequency, radial scale, or a zero baseline.",
+          "The marks do not establish additive stacking.",
+          "Exact correspondence between enlarged and underlying marks cannot be verified visually."
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "source_id": "S03",
+      "mechanism": {
+        "id": "M2",
+        "name": "Paired interpretive framing within shared evidence",
+        "abstraction": "generalized_operation",
+        "roles": [
+          "Shared plot: common evidentiary context.",
+          "Selected regions: contrasting examples of prominence.",
+          "Captions: proposed interpretations.",
+          "Paired spotlights: parallel narrative anchors."
+        ],
+        "relations": [
+          "The common backdrop links the two examples without separating them into independent stories.",
+          "Different captions assign different meanings to visually prominent regions.",
+          "Similar spotlight treatment gives both interpretations visible emphasis."
+        ],
+        "operation": "Hypothesis: select two contrasting features from one evidence field and pair each with an interpretive caption, creating a two-part narrative while leaving the shared context visible.",
+        "purpose": "Suggest that one subject can exhibit multiple recognizable patterns, inviting readers to connect each interpretation with localized evidence.",
+        "invariants": [
+          "Keep both examples traceable to a common context.",
+          "Make each caption's visual referent clear.",
+          "Distinguish observed patterns from their proposed explanations."
+        ],
+        "freedoms": [
+          "Release the fruit subject and the holiday-versus-season categories.",
+          "Allow noncircular layouts and alternatives to magnifying lenses.",
+          "Change colors, positions, wording, and decorative treatments."
+        ],
+        "conditions": [
+          "At least two distinguishable features support a meaningful paired reading.",
+          "Interpretive labels remain qualified when evidence does not establish their explanation."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": false,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "The captions suggest cultural and seasonal readings but do not establish causes.",
+          "The image does not establish whether the two labeled patterns are independent or exhaustive."
+        ]
+      },
+      "conflicts": []
+    }
+  ],
+  "plans": [
+    {
+      "options": [
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "partial",
+          "carrier": "Annual power-station turbine",
+          "family": "Polar length chart",
+          "composition": "Twelve straight turbine blades surround a central demand label. Months advance clockwise, with December adjacent to January. Concentric guides support comparison; an outer annotation marks July's peak. Footer: Synthetic development data.",
+          "mapping": [
+            "Turbine revolution → annual cycle.",
+            "Blade position → month order.",
+            "Blade length beyond the hub → monthly demand in GWh.",
+            "December–January adjacency → continuity into the next year."
+          ],
+          "encoding_plan": [
+            "Place month i at angle −90° + 30° × (i−1), measured clockwise on screen.",
+            "Use a zero-demand hub radius of 60 px. Each blade is a constant-width 12 px rectangle extending outward by demand × 1 px/GWh.",
+            "Draw labeled reference circles at radii 60, 85, 110, 135 and 160 px for 0, 25, 50, 75 and 100 GWh.",
+            "Place month labels at radius 180 px and numeric demand labels beside blade tips.",
+            "Use one blue fill for all demand marks; color carries no additional variable.",
+            "Add a clockwise direction arrow across December–January and label July: Peak, 88 GWh."
+          ],
+          "rationale": "Transfers the reference's annual circular ordering, radial magnitude and seasonal emphasis into a turbine composition. Equal-width blades make demand proportional to length.",
+          "conflicts": [
+            "The target contains no year field, so the reference's year-color encoding is omitted.",
+            "Holiday causes and natural-season explanations are unsupported by these synthetic values.",
+            "Radial comparisons are less precise than aligned bars; numeric labels provide exact readings."
+          ]
+        },
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "partial",
+          "carrier": "Recirculating reservoir canal",
+          "family": "Aligned column chart with explicit cycle closure",
+          "composition": "Twelve equally sized reservoir gauges stand in a horizontal January–December sequence on one baseline. A canal below connects successive months; a separate return channel loops from December to the next January. A shared vertical scale occupies the left margin. Footer: Synthetic development data.",
+          "mapping": [
+            "Reservoir sequence → ordered months.",
+            "Water height → monthly demand in GWh.",
+            "Forward canal arrows → progression through the year.",
+            "Return channel → December connects to next year's January."
+          ],
+          "encoding_plan": [
+            "Position month i at x = 48 + 56 × (i−1) px; use identical 32 px-wide gauges.",
+            "Set the shared baseline at y = 200 px and gauge tops at y = 50 px, representing 0–100 GWh.",
+            "Fill each gauge from y = 200 − 1.5 × demand to y = 200; height is exactly 1.5 px/GWh.",
+            "Draw shared horizontal guides at 0, 25, 50, 75 and 100 GWh. Print each supplied demand above its fill and its month below the baseline.",
+            "Use one blue fill throughout. Keep connector width constant and independent of demand.",
+            "Draw forward arrows beneath the month labels and a lower return arrow labeled December → next January; draw no additional data marks on the return.",
+            "Annotate July's 88 GWh maximum and January's 38 GWh minimum without enlarging either gauge."
+          ],
+          "rationale": "Retains the reference's seasonal sequence and cycle continuity while reorganizing magnitude into aligned heights for direct monthly comparison.",
+          "conflicts": [
+            "Cycle closure is explicit rather than spatial adjacency, so the return arrow must remain visible.",
+            "Canal connections encode order only; they do not represent energy transfers or cumulative demand.",
+            "No year colors, holiday attribution or magnified values are supported by the target."
+          ]
+        }
+      ],
+      "selection_explanation": "The turbine foregrounds annual recurrence; the reservoir row prioritizes precise monthly comparison while preserving December–January continuity. Both partially adapt the supplied image; no extracted mechanism card is available."
+    },
+    {
+      "options": [
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "partial",
+          "carrier": "Annual power-station turbine",
+          "family": "Polar length chart",
+          "composition": "Twelve equal-width turbine blades surround a hub labeled GWh. Months run clockwise from January at the top. Concentric guides support magnitude reading; outer month labels and a December–January arrow expose annual continuity. A July callout identifies the peak. Footer: Synthetic development data.",
+          "mapping": [
+            "Reference calendar circle → one turbine revolution representing a year.",
+            "Angular position → month order.",
+            "Blade extension beyond the hub → monthly demand.",
+            "Reference seasonal emphasis → a factual July maximum callout."
+          ],
+          "encoding_plan": [
+            "Use a 560 × 560 px canvas centered at (280, 270). Set theta = −90° + 30° × (order−1), with x = cx + r cos(theta), y = cy + r sin(theta).",
+            "Draw each blade as a 12 px-wide rectangle spanning radius 60 to 60 + demand px. Length encodes demand at 1 px/GWh; width remains constant.",
+            "Draw reference circles at radii 60, 85, 110, 135 and 160 px, labeled 0, 25, 50, 75 and 100 GWh.",
+            "Place month labels at radius 184 px and demand labels 12 px beyond blade tips. Use one blue fill; color carries no data.",
+            "At radius 210 px, draw a clockwise arrow from December toward January labeled Dec → next Jan. Label July Peak: 88 GWh without resizing its mark.",
+            "Generate values and extrema from records. Preserve calendar positions when records are missing; show missing observations explicitly.",
+            "Remove letter-spacing from emitted SVG and shared text styling. After rendering succeeds, repeat value/cardinality probes and inspect labels, radial lengths and cycle closure; these checks remain pending."
+          ],
+          "rationale": "Preserves the reference’s circular annual ordering and radial magnitude while introducing an energy carrier. The previous failure supports renderer repair; it provides no evidence requiring a layout or carrier replacement.",
+          "conflicts": [
+            "Rotated lengths are harder to compare than aligned bars; numeric labels supply exact readings.",
+            "The target supplies no year categories or seasonal causes, so year colors, holiday explanations and natural-season attribution are omitted."
+          ]
+        },
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "partial",
+          "carrier": "Recirculating reservoir canal",
+          "family": "Aligned columns with an explicit return connection",
+          "composition": "Twelve identical reservoir gauges form a January–December row on a shared baseline. Horizontal guides span the gauges. A thin canal connects month positions beneath their labels, and a lower return channel leads from December to next January. Peak and minimum labels accompany their gauges. Footer: Synthetic development data.",
+          "mapping": [
+            "Reference annual sequence → ordered reservoir stations.",
+            "Reference radial magnitude → aligned water-column height.",
+            "Closed calendar circle → forward connections plus a December–January return.",
+            "Reference highlighted seasonal regions → factual extrema annotations."
+          ],
+          "encoding_plan": [
+            "Use a 780 × 400 px canvas. Place gauge centers at x = 80 + 56 × (order−1) px; each gauge is 32 px wide.",
+            "Set baseline y = 230 px and the 100 GWh level at y = 80 px. Fill each gauge from y = 230 − 1.5 × demand to y = 230.",
+            "Draw shared guides at 0, 25, 50, 75 and 100 GWh. Place demand labels 8 px above each fill and month labels at y = 255 px.",
+            "Use one blue fill. Gauge outlines and connectors have constant width and encode no quantity.",
+            "Connect consecutive month positions at y = 280 px. Route December downward to y = 325 px, leftward to January, then upward with an arrow labeled Dec → next Jan.",
+            "Derive extrema from records: July 88 GWh and January 38 GWh. Preserve month slots for missing observations and label them as missing.",
+            "Remove letter-spacing from emitted SVG and shared text styling. After rendering succeeds, repeat value/cardinality probes and inspect shared baselines, labels and the return connection; these checks remain pending."
+          ],
+          "rationale": "Transfers annual continuity and seasonal comparison into a horizontal composition with directly comparable heights. Retaining the prior organization isolates the known rendering failure without speculative visual redesign.",
+          "conflicts": [
+            "Annual closure depends on the visible return arrow rather than adjacent December and January marks.",
+            "Water height represents demand; canal connections represent calendar order, not energy flow or accumulated demand."
+          ]
+        }
+      ],
+      "selection_explanation": "Both prior renders and all supplied value/cardinality probes failed on the same unsupported letter-spacing attribute. The independent visual reviews observed no rendered images, so they cannot establish layout defects or successful visual choices. Route repair to SVG emission first and retain the intended encodings provisionally. The turbine emphasizes cyclic continuity; the aligned reservoirs prioritize monthly comparison. Neither branch is yet render-validated."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "P03_A_direct_r1_d11",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "partial",
+        "carrier": "Annual power-station turbine",
+        "family": "Polar length chart",
+        "composition": "Twelve straight turbine blades surround a central demand label. Months advance clockwise, with December adjacent to January. Concentric guides support comparison; an outer annotation marks July's peak. Footer: Synthetic development data.",
+        "mapping": [
+          "Turbine revolution → annual cycle.",
+          "Blade position → month order.",
+          "Blade length beyond the hub → monthly demand in GWh.",
+          "December–January adjacency → continuity into the next year."
+        ],
+        "encoding_plan": [
+          "Place month i at angle −90° + 30° × (i−1), measured clockwise on screen.",
+          "Use a zero-demand hub radius of 60 px. Each blade is a constant-width 12 px rectangle extending outward by demand × 1 px/GWh.",
+          "Draw labeled reference circles at radii 60, 85, 110, 135 and 160 px for 0, 25, 50, 75 and 100 GWh.",
+          "Place month labels at radius 180 px and numeric demand labels beside blade tips.",
+          "Use one blue fill for all demand marks; color carries no additional variable.",
+          "Add a clockwise direction arrow across December–January and label July: Peak, 88 GWh."
+        ],
+        "rationale": "Transfers the reference's annual circular ordering, radial magnitude and seasonal emphasis into a turbine composition. Equal-width blades make demand proportional to length.",
+        "conflicts": [
+          "The target contains no year field, so the reference's year-color encoding is omitted.",
+          "Holiday causes and natural-season explanations are unsupported by these synthetic values.",
+          "Radial comparisons are less precise than aligned bars; numeric labels provide exact readings."
+        ]
+      },
+      "scene": {
+        "title": "A year through the turbine",
+        "subtitle": "Monthly electricity demand · follow the annual circuit clockwise",
+        "carrier": "Annual power-station turbine",
+        "family": "Cyclic length chart",
+        "description": "A turbine anchors a continuous monthly circuit. Blue blade gauges encode demand by length from visible zero baselines. Clockwise positions preserve calendar order and December–January continuity.",
+        "background": "#F5F3EC",
+        "art_svg": "<g><text x=\"75\" y=\"188\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"3\" fill=\"#42645F\">THE ANNUAL CIRCUIT</text><text x=\"75\" y=\"218\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#52665F\">One revolution, one year.</text><text x=\"75\" y=\"243\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#718078\">Read each blue blade upward</text><text x=\"75\" y=\"265\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#718078\">from its zero crossbar.</text><ellipse cx=\"800\" cy=\"565\" rx=\"470\" ry=\"280\" fill=\"none\" stroke=\"#DCE2D9\" stroke-width=\"13\"/><ellipse cx=\"800\" cy=\"565\" rx=\"470\" ry=\"280\" fill=\"none\" stroke=\"#A8BAB0\" stroke-width=\"1.5\"/><path d=\"M574 241 C637 204 716 193 777 204\" fill=\"none\" stroke=\"#206B91\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M766 196 L778 204 L764 209\" fill=\"none\" stroke=\"#206B91\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"601\" y=\"179\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"600\" fill=\"#206B91\">December → January</text><path d=\"M1265 617 L1271 627 L1278 615\" fill=\"none\" stroke=\"#708F80\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M331 512 L329 501 L320 508\" fill=\"none\" stroke=\"#708F80\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M330 565 H239 V590 H180\" fill=\"none\" stroke=\"#BDCAC0\" stroke-width=\"6\"/><path d=\"M330 565 H239 V590 H180\" fill=\"none\" stroke=\"#F5F3EC\" stroke-width=\"2\"/><rect x=\"80\" y=\"551\" width=\"100\" height=\"78\" rx=\"12\" fill=\"#E4E9DF\" stroke=\"#ADBBB0\" stroke-width=\"1.5\"/><path d=\"M109 574 H151 M109 590 H151 M109 606 H151\" fill=\"none\" stroke=\"#91A69A\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"80\" y=\"655\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" letter-spacing=\"2\" fill=\"#6E8276\">POWER STATION</text><path d=\"M1270 565 H1396 V527 H1450 M1396 565 V606 H1450\" fill=\"none\" stroke=\"#BDCAC0\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"1450\" cy=\"527\" r=\"6\" fill=\"#F5F3EC\" stroke=\"#8CA497\" stroke-width=\"2\"/><circle cx=\"1450\" cy=\"606\" r=\"6\" fill=\"#F5F3EC\" stroke=\"#8CA497\" stroke-width=\"2\"/><text x=\"1386\" y=\"650\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"600\" letter-spacing=\"2\" fill=\"#6E8276\">TO THE GRID</text><circle cx=\"800\" cy=\"565\" r=\"150\" fill=\"#E3E9DF\" stroke=\"#B1C1B5\" stroke-width=\"2\"/><circle cx=\"800\" cy=\"565\" r=\"136\" fill=\"#F5F3EC\" stroke=\"#C9D4C9\" stroke-width=\"1\"/><g transform=\"translate(800 565)\" fill=\"#BDCEC2\" stroke=\"#91AA9A\" stroke-width=\"1\"><path d=\"M20 -42 C45 -98 95 -110 113 -56 C83 -64 63 -48 47 -13 Z\"/><path transform=\"rotate(60)\" d=\"M20 -42 C45 -98 95 -110 113 -56 C83 -64 63 -48 47 -13 Z\"/><path transform=\"rotate(120)\" d=\"M20 -42 C45 -98 95 -110 113 -56 C83 -64 63 -48 47 -13 Z\"/><path transform=\"rotate(180)\" d=\"M20 -42 C45 -98 95 -110 113 -56 C83 -64 63 -48 47 -13 Z\"/><path transform=\"rotate(240)\" d=\"M20 -42 C45 -98 95 -110 113 -56 C83 -64 63 -48 47 -13 Z\"/><path transform=\"rotate(300)\" d=\"M20 -42 C45 -98 95 -110 113 -56 C83 -64 63 -48 47 -13 Z\"/></g><circle cx=\"800\" cy=\"565\" r=\"65\" fill=\"#183E4C\"/><circle cx=\"800\" cy=\"565\" r=\"55\" fill=\"none\" stroke=\"#527480\" stroke-width=\"1\"/><text x=\"800\" y=\"564\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\" letter-spacing=\"1\" fill=\"#FFFFFF\">DEMAND</text><text x=\"800\" y=\"586\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" letter-spacing=\"2\" fill=\"#C6D8D9\">ANNUAL ROTOR</text><path d=\"M838 880 L896 921 H971\" fill=\"none\" stroke=\"#849F91\" stroke-width=\"1.5\"/><text x=\"987\" y=\"926\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#42645F\">JULY PEAK</text><text x=\"75\" y=\"945\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#758277\">Synthetic development data</text></g>",
+        "layers": [
+          {
+            "id": "monthly_blade_gauges",
+            "selector": "all",
+            "x": "800+470*sin(2*pi*(order-min_order)/(max_order-min_order+1))",
+            "y": "565-280*cos(2*pi*(order-min_order)/(max_order-min_order+1))",
+            "template_svg": "<g><rect id=\"demand_blade\" x=\"-6\" y=\"-126\" width=\"12\" height=\"126\" fill=\"#206B91\"/><line x1=\"-18\" y1=\"0\" x2=\"18\" y2=\"0\" stroke=\"#244B54\" stroke-width=\"2\"/><text x=\"-25\" y=\"4\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#78867D\">0</text><text x=\"26\" y=\"-10\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\" letter-spacing=\"1\" fill=\"#183E4C\">{{id}}</text><text x=\"26\" y=\"15\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"600\" fill=\"#206B91\">{{demand}}<tspan font-size=\"12\" font-weight=\"400\"> GWh</tspan></text></g>",
+            "bindings": [
+              {
+                "field": "demand",
+                "second_field": "",
+                "unit": "GWh",
+                "element_id": "demand_blade",
+                "channel": "fill_height",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 126,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Bound rectangles cannot rotate, so upright blade gauges replace radial blades while preserving length comparison and cyclic order.",
+          "Every blade uses the same zero-based scale; blue carries no additional variable.",
+          "The turbine and circuit are thematic structure, not quantitative reference guides."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "None observable; no candidate image was rendered.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "Missing image prevents assessment of labels, quantitative marks, monthly ordering, and thematic integration."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace the unsupported letter-spacing attribute in the SVG, then rerender.",
+          "Inspect the rendered image for readable month labels, accurate GWh values, comparable quantitative marks, and clear M12-to-M01 continuity."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P03_A_direct_r1_d11"
+    },
+    {
+      "id": "P03_A_direct_r1_d12",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "partial",
+        "carrier": "Recirculating reservoir canal",
+        "family": "Aligned column chart with explicit cycle closure",
+        "composition": "Twelve equally sized reservoir gauges stand in a horizontal January–December sequence on one baseline. A canal below connects successive months; a separate return channel loops from December to the next January. A shared vertical scale occupies the left margin. Footer: Synthetic development data.",
+        "mapping": [
+          "Reservoir sequence → ordered months.",
+          "Water height → monthly demand in GWh.",
+          "Forward canal arrows → progression through the year.",
+          "Return channel → December connects to next year's January."
+        ],
+        "encoding_plan": [
+          "Position month i at x = 48 + 56 × (i−1) px; use identical 32 px-wide gauges.",
+          "Set the shared baseline at y = 200 px and gauge tops at y = 50 px, representing 0–100 GWh.",
+          "Fill each gauge from y = 200 − 1.5 × demand to y = 200; height is exactly 1.5 px/GWh.",
+          "Draw shared horizontal guides at 0, 25, 50, 75 and 100 GWh. Print each supplied demand above its fill and its month below the baseline.",
+          "Use one blue fill throughout. Keep connector width constant and independent of demand.",
+          "Draw forward arrows beneath the month labels and a lower return arrow labeled December → next January; draw no additional data marks on the return.",
+          "Annotate July's 88 GWh maximum and January's 38 GWh minimum without enlarging either gauge."
+        ],
+        "rationale": "Retains the reference's seasonal sequence and cycle continuity while reorganizing magnitude into aligned heights for direct monthly comparison.",
+        "conflicts": [
+          "Cycle closure is explicit rather than spatial adjacency, so the return arrow must remain visible.",
+          "Canal connections encode order only; they do not represent energy transfers or cumulative demand.",
+          "No year colors, holiday attribution or magnified values are supported by the target."
+        ]
+      },
+      "scene": {
+        "title": "Demand, through the year",
+        "subtitle": "Compare monthly reservoir levels on one scale; follow the canal from December into the next January.",
+        "carrier": "Recirculating reservoir canal",
+        "family": "Aligned column chart with explicit cycle closure",
+        "description": "Twelve reservoir gauges share a zero baseline. Blue water height encodes demand, while a continuous canal carries the monthly sequence forward and closes the annual cycle.",
+        "background": "#F7F5EF",
+        "art_svg": "<g font-family=\"sans-serif\"><rect x=\"65\" y=\"210\" width=\"1430\" height=\"520\" rx=\"26\" fill=\"#FFFEFA\"/><rect x=\"65\" y=\"735\" width=\"1430\" height=\"155\" rx=\"40\" fill=\"#ECEDE4\"/><circle cx=\"90\" cy=\"175\" r=\"16\" fill=\"#DCECE6\"/><path d=\"M80 174 Q85 168 90 174 T100 174 M80 181 Q85 175 90 181 T100 181\" fill=\"none\" stroke=\"#428276\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"118\" y=\"181\" font-size=\"16\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#284B50\">THE ANNUAL DEMAND CIRCUIT</text><text x=\"1470\" y=\"181\" text-anchor=\"end\" font-size=\"15\" fill=\"#617975\">Equal gauges · shared scale</text><rect x=\"169\" y=\"232\" width=\"116\" height=\"32\" rx=\"16\" fill=\"#E4EEE9\"/><text x=\"227\" y=\"253\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#3C7065\">JAN · LOW</text><path d=\"M227 270 V286\" stroke=\"#98B5AA\" stroke-width=\"1.5\"/><rect x=\"791\" y=\"232\" width=\"120\" height=\"32\" rx=\"16\" fill=\"#F4E6CD\"/><text x=\"851\" y=\"253\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#916232\">JUL · PEAK</text><path d=\"M851 270 V286\" stroke=\"#C5A472\" stroke-width=\"1.5\"/><g font-size=\"14\" fill=\"#667A77\" text-anchor=\"middle\"><text x=\"227\" y=\"712\">January</text><text x=\"331\" y=\"712\">February</text><text x=\"435\" y=\"712\">March</text><text x=\"539\" y=\"712\">April</text><text x=\"643\" y=\"712\">May</text><text x=\"747\" y=\"712\">June</text><text x=\"851\" y=\"712\">July</text><text x=\"955\" y=\"712\">August</text><text x=\"1059\" y=\"712\">September</text><text x=\"1163\" y=\"712\">October</text><text x=\"1267\" y=\"712\">November</text><text x=\"1371\" y=\"712\">December</text></g><path d=\"M227 760 H1371 C1471 760 1471 860 1371 860 H227 C127 860 127 760 227 760\" fill=\"none\" stroke=\"#B9CEC3\" stroke-width=\"28\" stroke-linejoin=\"round\"/><path d=\"M227 760 H1371 C1471 760 1471 860 1371 860 H227 C127 860 127 760 227 760\" fill=\"none\" stroke=\"#DFEEE5\" stroke-width=\"18\" stroke-linejoin=\"round\"/><path d=\"M274 755 L280 760 L274 765 M378 755 L384 760 L378 765 M482 755 L488 760 L482 765 M586 755 L592 760 L586 765 M690 755 L696 760 L690 765 M794 755 L800 760 L794 765 M898 755 L904 760 L898 765 M1002 755 L1008 760 L1002 765 M1106 755 L1112 760 L1106 765 M1210 755 L1216 760 L1210 765 M1314 755 L1320 760 L1314 765\" fill=\"none\" stroke=\"#548778\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M1441 805 L1446 811 L1451 805 M1225 855 L1219 860 L1225 865 M1017 855 L1011 860 L1017 865 M809 855 L803 860 L809 865 M601 855 L595 860 L601 865 M393 855 L387 860 L393 865 M147 815 L152 809 L157 815\" fill=\"none\" stroke=\"#548778\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"799\" y=\"810\" text-anchor=\"middle\" font-size=\"13\" letter-spacing=\"2.5\" font-weight=\"700\" fill=\"#59776B\">THE YEAR REPEATS</text><text x=\"799\" y=\"836\" text-anchor=\"middle\" font-size=\"20\" fill=\"#284F48\">December → next January</text><text x=\"80\" y=\"939\" font-size=\"14\" fill=\"#727C74\">Synthetic development data</text><text x=\"1480\" y=\"939\" text-anchor=\"end\" font-size=\"14\" fill=\"#727C74\">Canal arrows indicate calendar order</text></g>",
+        "layers": [
+          {
+            "id": "shared_vertical_scale",
+            "selector": "all",
+            "x": "144",
+            "y": "300",
+            "template_svg": "<g font-family=\"sans-serif\"><path d=\"M28 0 H1292 M28 87.5 H1292 M28 175 H1292 M28 262.5 H1292\" fill=\"none\" stroke=\"#E0E6DE\" stroke-width=\"1\"/><path d=\"M28 350 H1292\" fill=\"none\" stroke=\"#57736F\" stroke-width=\"1.5\"/><path d=\"M0 0 V350 M-6 0 H7 M-6 87.5 H7 M-6 175 H7 M-6 262.5 H7 M-6 350 H7\" fill=\"none\" stroke=\"#8CA29A\" stroke-width=\"1\"/><g text-anchor=\"end\" font-size=\"14\" fill=\"#637B73\"><text x=\"-16\" y=\"5\">100</text><text x=\"-16\" y=\"92.5\">75</text><text x=\"-16\" y=\"180\">50</text><text x=\"-16\" y=\"267.5\">25</text><text x=\"-16\" y=\"355\">0</text><text x=\"-8\" y=\"-22\" font-weight=\"700\">GWh</text></g></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "monthly_reservoirs",
+            "selector": "all",
+            "x": "195+(order-1)*104",
+            "y": "300",
+            "template_svg": "<g font-family=\"sans-serif\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"350\" rx=\"3\" fill=\"#EDF3F0\"/><rect id=\"demand_water\" x=\"5\" y=\"0\" width=\"54\" height=\"350\" fill=\"#187FA8\"/><rect x=\"0\" y=\"0\" width=\"64\" height=\"350\" rx=\"3\" fill=\"none\" stroke=\"#A8C1B9\" stroke-width=\"1.3\"/><path d=\"M-4 0 H68\" fill=\"none\" stroke=\"#789B90\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M0 87.5 H5 M59 87.5 H64 M0 175 H5 M59 175 H64 M0 262.5 H5 M59 262.5 H64\" fill=\"none\" stroke=\"#789B90\" stroke-width=\"1.2\"/><rect x=\"-4\" y=\"350\" width=\"72\" height=\"7\" rx=\"2\" fill=\"#6F8980\"/><rect x=\"22\" y=\"357\" width=\"20\" height=\"9\" rx=\"2\" fill=\"#BACBC2\"/><text x=\"32\" y=\"389\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" letter-spacing=\"1\" fill=\"#294A4B\">{{id}}</text><path d=\"M32 431 V460\" fill=\"none\" stroke=\"#B9CEC3\" stroke-width=\"12\"/><path d=\"M32 431 V460\" fill=\"none\" stroke=\"#DFEEE5\" stroke-width=\"7\"/><circle cx=\"32\" cy=\"460\" r=\"4\" fill=\"#719C8B\"/></g>",
+            "bindings": [
+              {
+                "field": "demand",
+                "second_field": "",
+                "unit": "GWh",
+                "element_id": "demand_water",
+                "channel": "fill_height",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 350,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "exact_demand_labels",
+            "selector": "all",
+            "x": "227+(order-1)*104",
+            "y": "650-3.5*demand-14",
+            "template_svg": "<g font-family=\"sans-serif\"><text x=\"0\" y=\"0\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#185770\">{{demand}}<tspan dx=\"3\" font-size=\"10\" font-weight=\"400\">GWh</tspan></text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Water height uses a shared 0–100 GWh scale, with zero at the bottom of every gauge.",
+          "Gauge frames represent the measuring scale, not physical storage capacity.",
+          "Canal width is constant; arrows encode calendar order and annual closure.",
+          "January and July annotations identify the minimum and maximum in the supplied data."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "None observable; no candidate image was rendered.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "No image available to assess labels, quantitative marks, monthly comparisons, cyclic continuity, or thematic integration."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace the unsupported letter-spacing attribute in the SVG and rerender.",
+          "Inspect the rendered result for readable month labels, accurate demand encoding in GWh, and visible month 12–month 1 continuity."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P03_A_direct_r1_d12"
+    },
+    {
+      "id": "P03_A_direct_r1_d21",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "partial",
+        "carrier": "Annual power-station turbine",
+        "family": "Polar length chart",
+        "composition": "Twelve equal-width turbine blades surround a hub labeled GWh. Months run clockwise from January at the top. Concentric guides support magnitude reading; outer month labels and a December–January arrow expose annual continuity. A July callout identifies the peak. Footer: Synthetic development data.",
+        "mapping": [
+          "Reference calendar circle → one turbine revolution representing a year.",
+          "Angular position → month order.",
+          "Blade extension beyond the hub → monthly demand.",
+          "Reference seasonal emphasis → a factual July maximum callout."
+        ],
+        "encoding_plan": [
+          "Use a 560 × 560 px canvas centered at (280, 270). Set theta = −90° + 30° × (order−1), with x = cx + r cos(theta), y = cy + r sin(theta).",
+          "Draw each blade as a 12 px-wide rectangle spanning radius 60 to 60 + demand px. Length encodes demand at 1 px/GWh; width remains constant.",
+          "Draw reference circles at radii 60, 85, 110, 135 and 160 px, labeled 0, 25, 50, 75 and 100 GWh.",
+          "Place month labels at radius 184 px and demand labels 12 px beyond blade tips. Use one blue fill; color carries no data.",
+          "At radius 210 px, draw a clockwise arrow from December toward January labeled Dec → next Jan. Label July Peak: 88 GWh without resizing its mark.",
+          "Generate values and extrema from records. Preserve calendar positions when records are missing; show missing observations explicitly.",
+          "Remove letter-spacing from emitted SVG and shared text styling. After rendering succeeds, repeat value/cardinality probes and inspect labels, radial lengths and cycle closure; these checks remain pending."
+        ],
+        "rationale": "Preserves the reference’s circular annual ordering and radial magnitude while introducing an energy carrier. The previous failure supports renderer repair; it provides no evidence requiring a layout or carrier replacement.",
+        "conflicts": [
+          "Rotated lengths are harder to compare than aligned bars; numeric labels supply exact readings.",
+          "The target supplies no year categories or seasonal causes, so year colors, holiday explanations and natural-season attribution are omitted."
+        ]
+      },
+      "scene": {
+        "title": "One revolution of demand",
+        "subtitle": "Monthly electricity demand in GWh · January at the top, advancing clockwise through December",
+        "carrier": "Annual power-station turbine",
+        "family": "Polar reach chart with aligned length comparison",
+        "description": "A turbine calendar locates each month's demand by its distance beyond a visible zero ring. Exact values accompany the tips, while aligned bars support direct comparison. An outer return arrow connects December to the following January.",
+        "background": "#F4F6F2",
+        "art_svg": "<g><text x=\"70\" y=\"151\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#526D72\">POWER STATION · ANNUAL ROTOR</text><path d=\"M 353 786 L 310 923 L 352 923 L 395 819 Z\" fill=\"#D4DFDA\" stroke=\"#9EB2AD\" stroke-width=\"2\"/><path d=\"M 847 786 L 890 923 L 848 923 L 805 819 Z\" fill=\"#D4DFDA\" stroke=\"#9EB2AD\" stroke-width=\"2\"/><rect x=\"285\" y=\"922\" width=\"95\" height=\"12\" rx=\"4\" fill=\"#809B95\"/><rect x=\"820\" y=\"922\" width=\"95\" height=\"12\" rx=\"4\" fill=\"#809B95\"/><path d=\"M 89 590 H 300 V 640 H 89 Z\" fill=\"#DCE7E3\" stroke=\"#A5BBB5\" stroke-width=\"2\"/><rect x=\"102\" y=\"579\" width=\"17\" height=\"72\" rx=\"4\" fill=\"#B8CCC5\"/><rect x=\"225\" y=\"579\" width=\"17\" height=\"72\" rx=\"4\" fill=\"#B8CCC5\"/><path d=\"M 912 594 H 1025 Q 1046 594 1046 615 V 679 Q 1046 699 1067 699 H 1080\" fill=\"none\" stroke=\"#B9CDC5\" stroke-width=\"22\"/><path d=\"M 912 594 H 1025 Q 1046 594 1046 615 V 679 Q 1046 699 1067 699 H 1080\" fill=\"none\" stroke=\"#E3ECE7\" stroke-width=\"12\"/><circle cx=\"600\" cy=\"545\" r=\"318\" fill=\"#FCFDF9\" stroke=\"#CBDCD5\" stroke-width=\"20\"/><circle cx=\"600\" cy=\"545\" r=\"305\" fill=\"none\" stroke=\"#91ADA4\" stroke-width=\"2\"/><circle cx=\"600\" cy=\"545\" r=\"330\" fill=\"none\" stroke=\"#E0E8E1\" stroke-width=\"2\"/><g fill=\"#829D93\" stroke=\"#F4F6F2\" stroke-width=\"2\"><circle cx=\"600\" cy=\"227\" r=\"5\"/><circle cx=\"825\" cy=\"320\" r=\"5\"/><circle cx=\"918\" cy=\"545\" r=\"5\"/><circle cx=\"825\" cy=\"770\" r=\"5\"/><circle cx=\"600\" cy=\"863\" r=\"5\"/><circle cx=\"375\" cy=\"770\" r=\"5\"/><circle cx=\"282\" cy=\"545\" r=\"5\"/><circle cx=\"375\" cy=\"320\" r=\"5\"/></g><path d=\"M 419 205 A 385 385 0 0 1 580 160\" fill=\"none\" stroke=\"#BE793E\" stroke-width=\"3\"/><path d=\"M 580 160 L 567 154 L 568 168 Z\" fill=\"#BE793E\"/><text x=\"70\" y=\"192\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#925B2F\">December → next January</text><path d=\"M 307 199 H 387 L 414 207\" fill=\"none\" stroke=\"#BE793E\" stroke-width=\"1.5\"/><text x=\"83\" y=\"563\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#526D72\">GENERATOR</text><rect x=\"83\" y=\"740\" width=\"119\" height=\"92\" rx=\"12\" fill=\"#E3EBE4\" stroke=\"#BCCFC4\" stroke-width=\"2\"/><path d=\"M 148 754 L 124 789 H 143 L 132 818 L 164 779 H 145 Z\" fill=\"#BE793E\"/><path d=\"M 142 832 V 888 H 279\" fill=\"none\" stroke=\"#B7C9BD\" stroke-width=\"3\"/><rect x=\"1060\" y=\"195\" width=\"430\" height=\"714\" rx=\"20\" fill=\"#FFFFFF\" stroke=\"#D5E0D7\" stroke-width=\"2\"/><rect x=\"1089\" y=\"218\" width=\"5\" height=\"24\" rx=\"2\" fill=\"#007F86\"/><text x=\"1107\" y=\"239\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#183E44\">Demand by month</text><text x=\"1090\" y=\"268\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#60756E\">MONTH</text><text x=\"1160\" y=\"268\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#60756E\">SHARED ZERO</text><text x=\"1388\" y=\"268\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#60756E\">GWh</text><path d=\"M 1090 812 H 1460\" fill=\"none\" stroke=\"#DFE7DF\" stroke-width=\"1\"/><text x=\"1090\" y=\"843\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#183E44\">One measure, complementary views</text><text x=\"1090\" y=\"870\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#60756E\">Radial reach, tip area and bar length</text><text x=\"1090\" y=\"892\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#60756E\">encode the same monthly demand.</text><text x=\"70\" y=\"947\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#60756E\">Synthetic development data</text><text x=\"1490\" y=\"947\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#60756E\">A continuous calendar, one revolution per year</text></g>",
+        "layers": [
+          {
+            "id": "shared_rotor_scale",
+            "selector": "all",
+            "x": "600",
+            "y": "545",
+            "template_svg": "<g><g fill=\"none\" stroke=\"#E1E9E1\" stroke-width=\"1\"><circle cx=\"0\" cy=\"0\" r=\"162.5\"/><circle cx=\"0\" cy=\"0\" r=\"205\"/><circle cx=\"0\" cy=\"0\" r=\"247.5\"/><line x1=\"0\" y1=\"-120\" x2=\"0\" y2=\"-290\"/><line x1=\"60\" y1=\"-103.923\" x2=\"145\" y2=\"-251.147\"/><line x1=\"103.923\" y1=\"-60\" x2=\"251.147\" y2=\"-145\"/><line x1=\"120\" y1=\"0\" x2=\"290\" y2=\"0\"/><line x1=\"103.923\" y1=\"60\" x2=\"251.147\" y2=\"145\"/><line x1=\"60\" y1=\"103.923\" x2=\"145\" y2=\"251.147\"/><line x1=\"0\" y1=\"120\" x2=\"0\" y2=\"290\"/><line x1=\"-60\" y1=\"103.923\" x2=\"-145\" y2=\"251.147\"/><line x1=\"-103.923\" y1=\"60\" x2=\"-251.147\" y2=\"145\"/><line x1=\"-120\" y1=\"0\" x2=\"-290\" y2=\"0\"/><line x1=\"-103.923\" y1=\"-60\" x2=\"-251.147\" y2=\"-145\"/><line x1=\"-60\" y1=\"-103.923\" x2=\"-145\" y2=\"-251.147\"/></g><circle cx=\"0\" cy=\"0\" r=\"290\" fill=\"none\" stroke=\"#BDCEC3\" stroke-width=\"1.5\"/><circle cx=\"0\" cy=\"0\" r=\"120\" fill=\"none\" stroke=\"#628D80\" stroke-width=\"2\"/><text x=\"0\" y=\"-128\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#426E61\">0 GWh</text><text x=\"0\" y=\"-294\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#60756E\">shared maximum</text><circle cx=\"0\" cy=\"0\" r=\"99\" fill=\"#183E44\" stroke=\"#A7BFB2\" stroke-width=\"5\"/><circle cx=\"0\" cy=\"0\" r=\"83\" fill=\"none\" stroke=\"#45666A\" stroke-width=\"1.5\"/><circle cx=\"0\" cy=\"-89\" r=\"3\" fill=\"#91ADA4\"/><circle cx=\"89\" cy=\"0\" r=\"3\" fill=\"#91ADA4\"/><circle cx=\"0\" cy=\"89\" r=\"3\" fill=\"#91ADA4\"/><circle cx=\"-89\" cy=\"0\" r=\"3\" fill=\"#91ADA4\"/><text x=\"0\" y=\"-20\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#C9DCD2\">Annual demand</text><text x=\"0\" y=\"29\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"43\" font-weight=\"700\" fill=\"#FFFFFF\">GWh</text><text x=\"0\" y=\"57\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#C9DCD2\">clockwise calendar</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "monthly_rotor_tips",
+            "selector": "all",
+            "x": "600+(120+170*demand/max(max_demand,0.000001))*cos(-pi/2+2*pi*(order-1)/12)",
+            "y": "545+(120+170*demand/max(max_demand,0.000001))*sin(-pi/2+2*pi*(order-1)/12)",
+            "template_svg": "<g><circle id=\"demand_tip\" cx=\"0\" cy=\"0\" r=\"10\" fill=\"#007F86\"/><text x=\"0\" y=\"-17\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#183E44\">{{demand}} GWh</text></g>",
+            "bindings": [
+              {
+                "field": "demand",
+                "second_field": "",
+                "unit": "GWh",
+                "element_id": "demand_tip",
+                "channel": "area",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 10,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "calendar_labels",
+            "selector": "all",
+            "x": "600+350*cos(-pi/2+2*pi*(order-1)/12)",
+            "y": "545+350*sin(-pi/2+2*pi*(order-1)/12)",
+            "template_svg": "<g><text x=\"0\" y=\"7\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"21\" font-weight=\"700\" fill=\"#385950\">{{id}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "monthly_comparison",
+            "selector": "all",
+            "x": "1160",
+            "y": "290+44*(order-1)",
+            "template_svg": "<g><text x=\"-70\" y=\"16\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#385950\">{{id}}</text><line x1=\"0\" y1=\"-5\" x2=\"0\" y2=\"24\" stroke=\"#628D80\" stroke-width=\"1.5\"/><rect id=\"demand_bar\" x=\"0\" y=\"0\" width=\"200\" height=\"18\" fill=\"#007F86\"/><text x=\"228\" y=\"16\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#183E44\">{{demand}}</text></g>",
+            "bindings": [
+              {
+                "field": "demand",
+                "second_field": "",
+                "unit": "GWh",
+                "element_id": "demand_bar",
+                "channel": "width",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 200,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Radial distance beyond the zero ring is proportional to demand. Intermediate guides divide the shared maximum into equal steps.",
+          "Computed tip positions preserve radial reach without rotating bound components; aligned bars provide executable length bindings for every record.",
+          "Angles use month order, preserving calendar positions when records are absent. No letter-spacing or bound transforms are used."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 12,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "A clockwise annual wheel encodes demand through radial distance and dot size. An adjacent monthly bar list supports precise comparisons. A wraparound arrow connects December to January, while generator framing reinforces the electricity theme.",
+        "matched_mechanism_ids": [
+          "S05.M2"
+        ],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "clear",
+        "problems": [
+          "Intermediate radial rings lack numeric labels, and the maximum ring omits its value.",
+          "Technical encoding and execution footers clutter the lower margin."
+        ],
+        "repair_route": "layout",
+        "instructions": [
+          "Label radial ticks and identify the maximum as 88 GWh.",
+          "Remove technical footers and retain one synthetic-data note."
+        ],
+        "verdict": "revise"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 12,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 12,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P03_A_direct_r1_d21"
+    },
+    {
+      "id": "P03_A_direct_r1_d22",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "partial",
+        "carrier": "Recirculating reservoir canal",
+        "family": "Aligned columns with an explicit return connection",
+        "composition": "Twelve identical reservoir gauges form a January–December row on a shared baseline. Horizontal guides span the gauges. A thin canal connects month positions beneath their labels, and a lower return channel leads from December to next January. Peak and minimum labels accompany their gauges. Footer: Synthetic development data.",
+        "mapping": [
+          "Reference annual sequence → ordered reservoir stations.",
+          "Reference radial magnitude → aligned water-column height.",
+          "Closed calendar circle → forward connections plus a December–January return.",
+          "Reference highlighted seasonal regions → factual extrema annotations."
+        ],
+        "encoding_plan": [
+          "Use a 780 × 400 px canvas. Place gauge centers at x = 80 + 56 × (order−1) px; each gauge is 32 px wide.",
+          "Set baseline y = 230 px and the 100 GWh level at y = 80 px. Fill each gauge from y = 230 − 1.5 × demand to y = 230.",
+          "Draw shared guides at 0, 25, 50, 75 and 100 GWh. Place demand labels 8 px above each fill and month labels at y = 255 px.",
+          "Use one blue fill. Gauge outlines and connectors have constant width and encode no quantity.",
+          "Connect consecutive month positions at y = 280 px. Route December downward to y = 325 px, leftward to January, then upward with an arrow labeled Dec → next Jan.",
+          "Derive extrema from records: July 88 GWh and January 38 GWh. Preserve month slots for missing observations and label them as missing.",
+          "Remove letter-spacing from emitted SVG and shared text styling. After rendering succeeds, repeat value/cardinality probes and inspect shared baselines, labels and the return connection; these checks remain pending."
+        ],
+        "rationale": "Transfers annual continuity and seasonal comparison into a horizontal composition with directly comparable heights. Retaining the prior organization isolates the known rendering failure without speculative visual redesign.",
+        "conflicts": [
+          "Annual closure depends on the visible return arrow rather than adjacent December and January marks.",
+          "Water height represents demand; canal connections represent calendar order, not energy flow or accumulated demand."
+        ]
+      },
+      "scene": {
+        "title": "A year along the canal",
+        "subtitle": "Monthly demand in GWh · Aligned water columns reveal the seasonal pattern.",
+        "carrier": "Recirculating reservoir canal",
+        "family": "Aligned columns with an explicit annual return",
+        "description": "Reservoir gauges share one zero baseline and one demand scale. Exact values sit above their waterlines. A connecting canal advances through the months, then visibly returns from December to next January.",
+        "background": "#F7F4EC",
+        "art_svg": "<g font-family=\"sans-serif\"><defs><marker id=\"calendar-arrow\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M1 1 L6 4 L1 7\" fill=\"none\" stroke=\"#527F83\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></marker></defs><text x=\"80\" y=\"188\" font-size=\"21\" font-weight=\"600\" fill=\"#23464D\">The reservoir circuit</text><text x=\"80\" y=\"216\" font-size=\"15\" fill=\"#697F7F\">Read the heights, then follow the calendar downstream.</text><g fill=\"none\" stroke=\"#9AB6B3\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M1230 199 H1347 M1440 199 H1480 M1230 211 H1327 M1450 211 H1480\"/><path d=\"M1352 213 V164 H1428 V213 M1362 213 V176 H1418 V213\"/><path d=\"M1380 176 V202 M1400 176 V202 M1340 218 Q1357 209 1374 218 Q1391 227 1408 218 Q1425 209 1442 218\"/></g><rect x=\"1343\" y=\"158\" width=\"94\" height=\"8\" rx=\"3\" fill=\"#527F83\"/><rect x=\"70\" y=\"246\" width=\"1430\" height=\"526\" rx=\"22\" fill=\"#FFFDF8\" stroke=\"#DDE3D9\" stroke-width=\"1.5\"/><text x=\"96\" y=\"283\" font-size=\"18\" font-weight=\"600\" fill=\"#23464D\">Monthly demand</text><text x=\"96\" y=\"309\" font-size=\"14\" fill=\"#697F7F\">Common scale · Open gauges indicate no storage capacity</text><text x=\"1470\" y=\"283\" text-anchor=\"end\" font-size=\"15\" fill=\"#527F83\">Calendar advances →</text><text x=\"96\" y=\"705\" text-anchor=\"middle\" font-size=\"12\" fill=\"#697F7F\">Zero</text><path d=\"M126 700 H1478\" fill=\"none\" stroke=\"#648182\" stroke-width=\"1.5\"/><path d=\"M182 800 H1422 V866 Q1422 910 1378 910 H226 Q182 910 182 866 V800\" fill=\"none\" stroke=\"#D3E2DC\" stroke-width=\"18\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M182 800 H1422 V866 Q1422 910 1378 910 H226 Q182 910 182 866 V800\" fill=\"none\" stroke=\"#FAFCF8\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M182 800 H1422\" fill=\"none\" stroke=\"#78A2A2\" stroke-width=\"1.5\"/><path d=\"M1422 800 V866 Q1422 910 1378 910 H226 Q182 910 182 866 V807\" fill=\"none\" stroke=\"#78A2A2\" stroke-width=\"1.5\" marker-end=\"url(#calendar-arrow)\"/><path d=\"M410 800 H462 M790 800 H842 M1170 800 H1222 M860 910 H808\" fill=\"none\" stroke=\"#527F83\" stroke-width=\"2\" marker-end=\"url(#calendar-arrow)\"/><text x=\"802\" y=\"838\" text-anchor=\"middle\" font-size=\"14\" fill=\"#697F7F\">Connections trace calendar order</text><text x=\"802\" y=\"885\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"600\" fill=\"#23464D\">December → next January</text><text x=\"80\" y=\"949\" font-size=\"14\" fill=\"#697F7F\">Water height represents demand; the canal represents annual continuity.</text><text x=\"1480\" y=\"949\" text-anchor=\"end\" font-size=\"14\" fill=\"#697F7F\">Synthetic development data</text></g>",
+        "layers": [
+          {
+            "id": "reservoir_gauges",
+            "selector": "all",
+            "x": "150+(order-min_order)*1240/max(1,max_order-min_order)",
+            "y": "340",
+            "template_svg": "<g font-family=\"sans-serif\"><path d=\"M-24 30 H88 M-24 112.5 H88 M-24 195 H88 M-24 277.5 H88\" fill=\"none\" stroke=\"#E1E8E1\" stroke-width=\"1\"/><rect x=\"-4\" y=\"0\" width=\"72\" height=\"360\" fill=\"#EDF3EE\"/><rect id=\"demand_water\" x=\"0\" y=\"0\" width=\"64\" height=\"360\" fill=\"#1684A0\"/><path d=\"M-4 0 V360 H68 V0\" fill=\"none\" stroke=\"#829E9D\" stroke-width=\"2\"/><path d=\"M-8 0 H0 M64 0 H72\" fill=\"none\" stroke=\"#829E9D\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"-24\" y1=\"360\" x2=\"88\" y2=\"360\" stroke=\"#648182\" stroke-width=\"1.5\"/><rect x=\"-8\" y=\"362\" width=\"80\" height=\"8\" rx=\"2\" fill=\"#CCDAD3\"/><text x=\"32\" y=\"402\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"600\" fill=\"#23464D\">{{id}}</text><line x1=\"32\" y1=\"416\" x2=\"32\" y2=\"460\" stroke=\"#A3C2BD\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"460\" r=\"4\" fill=\"#527F83\"/></g>",
+            "bindings": [
+              {
+                "field": "demand",
+                "second_field": "",
+                "unit": "GWh",
+                "element_id": "demand_water",
+                "channel": "fill_height",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 330,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "waterline_values",
+            "selector": "all",
+            "x": "182+(order-min_order)*1240/max(1,max_order-min_order)",
+            "y": "686-330*demand/max(1,max_demand)",
+            "template_svg": "<g font-family=\"sans-serif\"><text x=\"0\" y=\"0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#174954\">{{demand}} GWh</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Demand uses a shared, zero-based height scale; gauge walls do not encode capacity.",
+          "Order controls station placement. The return arrow explicitly closes the annual cycle.",
+          "Exact waterline labels expose extrema without hardcoded month annotations.",
+          "No letter-spacing attributes are used. Rendering and probes were not run."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 12,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Repeated reservoir gauges encode monthly demand through proportional water heights on a shared baseline. Numeric labels support comparison, explanatory text decodes the marks, and a canal loop explicitly connects December to next January.",
+        "matched_mechanism_ids": [
+          "S04.M2"
+        ],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "clear",
+        "problems": [],
+        "repair_route": "none",
+        "instructions": [],
+        "verdict": "keep"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 12,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 12,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P03_A_direct_r1_d22"
+    }
+  ],
+  "archive_ids": [
+    "P03_A_direct_r1_d21",
+    "P03_A_direct_r1_d22"
+  ],
+  "selected_id": "P03_A_direct_r1_d21",
+  "selected_folder": "jobs/P03_A_direct_r1_d21",
+  "final_source": "S03",
+  "source_audit": {
+    "inheritance": "clear",
+    "expression_reuse": "low_visible_overlap",
+    "source_specific_details": [
+      "Both place months clockwise around a circular perimeter and encode magnitude through radial reach.",
+      "Both reveal seasonal peaks through outward extension.",
+      "The source’s multicolored year tiles, magnifying circles, and green seasonal annotations are absent from the candidate."
+    ],
+    "new_expression": [
+      "Power-station rotor with generator, pipes, support legs, and a central GWh hub.",
+      "Teal monthly dots with numeric labels and a separate shared-zero bar chart.",
+      "An explicit December-to-January arrow communicates annual continuity."
+    ],
+    "problems": [
+      "Intermediate radial rings lack numeric tick labels.",
+      "Dot-area differences are subtle and have no size legend; labels and bars provide clearer comparisons."
+    ],
+    "judgment_limits": "Assessment covers visible mechanism and expression only. Execution success does not establish perceptual correctness; the images do not establish provenance, originality, or legal status."
+  },
+  "heldout_probes": [
+    {
+      "kind": "heldout_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 12,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "heldout_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 12,
+        "edge_count": 0
+      }
+    }
+  ],
+  "completed_at": "2026-10-27T23:32:23+08:00",
+  "status": "completed",
+  "scope": "same-model-screened development evidence"
+}

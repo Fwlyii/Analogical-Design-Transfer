@@ -1,0 +1,78 @@
+{
+  "target_id": "oil_stock",
+  "title": "Regional oil stocks",
+  "decision": "transfer",
+  "task_summary": "Compare four independent regional stocks using recognizable oil barrels and one shared zero-based scale.",
+  "vehicle_name": "oil barrel",
+  "analogy_summary": "Each region receives one barrel whose body height encodes its nonnegative stock. Both essential rules are retained. Barrel geometry and the previously unspecified size metric are newly designed.",
+  "preserved_rule_ids": ["R1", "R2"],
+  "released_rule_ids": [],
+  "alignment": [
+    {
+      "source_rule_id": "R1",
+      "target_role": "One stock-sized representative mark per region",
+      "realization": "Bind stock to barrel-body height on a shared linear domain of 0–80 million barrels. Two outline hoops track the same height proportionally, maintaining one coherent barrel."
+    },
+    {
+      "source_rule_id": "R2",
+      "target_role": "Independent regional units",
+      "realization": "Place the four barrels in an unconnected row, with no enclosing groups, hierarchy or aggregation edges."
+    }
+  ],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><line x1=\"20\" y1=\"18\" x2=\"80\" y2=\"18\" stroke=\"#31444C\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/><rect id=\"barrel-body\" x=\"29\" y=\"18\" width=\"42\" height=\"72\" rx=\"4\" fill=\"#C88A52\" stroke=\"#31444C\" stroke-width=\"2\"/><rect id=\"barrel-hoop-lower\" x=\"29\" y=\"18\" width=\"42\" height=\"54\" rx=\"2\" fill=\"none\" stroke=\"#31444C\" stroke-width=\"1.6\"/><rect id=\"barrel-hoop-upper\" x=\"29\" y=\"18\" width=\"42\" height=\"28.8\" rx=\"2\" fill=\"none\" stroke=\"#31444C\" stroke-width=\"1.6\"/><ellipse cx=\"50\" cy=\"18\" rx=\"21\" ry=\"5\" fill=\"#E3B78D\" stroke=\"#31444C\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"18\" rx=\"16\" ry=\"2.5\" fill=\"none\" stroke=\"#31444C\" stroke-width=\"0.8\"/><circle cx=\"60\" cy=\"17\" r=\"1.8\" fill=\"#31444C\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "barrel-body",
+      "channel": "height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 72
+    },
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "barrel-hoop-lower",
+      "channel": "height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 54
+    },
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "barrel-hoop-upper",
+      "channel": "height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 28.8
+    }
+  ],
+  "palette": ["#C88A52", "#E3B78D", "#31444C"],
+  "annotations": [
+    "Shared scale: 0–80 million barrels; barrel body height grows downward from the lid-center zero line.",
+    "Hoops follow body height; fixed lid size, width and colors are decorative.",
+    "Tree imagery and unspecified surface choices are released; both frozen rules remain.",
+    "Source evidence is descriptive only. Linear body height and zero treatment are new specifications, not documented source features."
+  ]
+}

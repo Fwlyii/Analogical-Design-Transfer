@@ -1,0 +1,50 @@
+{
+  "target_id": "oil_hierarchy",
+  "title": "Oil stocks by supply hierarchy",
+  "decision": "reconstruct",
+  "task_summary": "Show actual parent-child supply relationships, compare stocks, and distinguish aggregate parents from leaves.",
+  "vehicle_name": "Oil barrel with stock gauge",
+  "analogy_summary": "Each barrel represents one supply node. Gauge fill height shows stock on a shared scale. Branching nodes are aggregate parents; terminal nodes are leaves.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M14 18 L14 82 C14 94 86 94 86 82 L86 18 Z\" fill=\"#F1EDE5\"/><path d=\"M14 37 C30 44 70 44 86 37 M14 66 C30 73 70 73 86 66 M16 84 C32 93 68 93 84 84\" fill=\"none\" stroke=\"#34454B\" stroke-width=\"2\"/><path d=\"M34 43 C31 49 25 54 25 59 C25 71 43 71 43 59 C43 54 37 48 34 43 Z\" fill=\"#34454B\"/><rect x=\"51\" y=\"28\" width=\"25\" height=\"55\" fill=\"#FFF9ED\"/><rect id=\"stock-fill\" x=\"52\" y=\"29\" width=\"23\" height=\"53\" fill=\"#D89A35\"/><rect x=\"51\" y=\"28\" width=\"25\" height=\"55\" fill=\"none\" stroke=\"#34454B\" stroke-width=\"1.5\"/><line x1=\"49\" y1=\"82\" x2=\"79\" y2=\"82\" stroke=\"#34454B\" stroke-width=\"2\"/><path d=\"M14 18 L14 82 C14 94 86 94 86 82 L86 18\" fill=\"none\" stroke=\"#34454B\" stroke-width=\"2.3\"/><ellipse cx=\"50\" cy=\"18\" rx=\"36\" ry=\"9\" fill=\"#F1EDE5\" stroke=\"#34454B\" stroke-width=\"2.3\"/><ellipse cx=\"65\" cy=\"16\" rx=\"6\" ry=\"2.5\" fill=\"none\" stroke=\"#34454B\" stroke-width=\"1.5\"/></g>",
+  "layout": {
+    "kind": "hierarchy",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "parent",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "stock-fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 150,
+      "range_min": 0,
+      "range_max": 53
+    }
+  ],
+  "palette": [
+    "#D89A35",
+    "#34454B",
+    "#F1EDE5",
+    "#FFF9ED"
+  ],
+  "annotations": [
+    "Gauge scale: 0–150 million barrels; bottom line = zero.",
+    "Aggregates: Total, North, South. Leaves: N1, N2, S1, S2.",
+    "Edges follow the parent column. Parent stocks include their children; do not sum across levels.",
+    "Synthetic data."
+  ]
+}

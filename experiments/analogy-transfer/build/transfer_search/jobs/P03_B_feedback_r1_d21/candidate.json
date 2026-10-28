@@ -1,0 +1,663 @@
+{
+  "id": "P03_B_feedback_r1_d21",
+  "option": {
+    "source_id": "S06",
+    "mechanism_id": "M1",
+    "decision": "transfer",
+    "carrier": "An annual control-panel bezel with twelve colored status plates.",
+    "family": "Closed-loop serial heatmap",
+    "composition": "Twelve equal square plates surround a central numeric color key. Months run clockwise around the bezel. Place the title above, a calendar-direction arrow beside the M12–M01 seam, and one synthetic-data note below.",
+    "mapping": [
+      "Repeated bands become equal, flat-colored month plates.",
+      "Shared edges preserve monthly adjacency, including M12 beside M01.",
+      "Plate color encodes demand; plate dimensions remain constant.",
+      "Month IDs and numeric readouts provide exact identification and comparison."
+    ],
+    "encoding_plan": [
+      "Use grid coordinates (column,row): M01–M12 occupy (0,0), (1,0), (2,0), (3,0), (3,1), (3,2), (3,3), (2,3), (1,3), (0,3), (0,2), (0,1).",
+      "Set L=min(30,10*floor(min(demand)/10)) and U=max(90,10*ceil(max(demand)/10)). Fill each plate with continuous viridis((demand-L)/(U-L)), without quantization. The supplied data use 30–90 GWh.",
+      "Show a continuous numeric legend labeled at L, U, and every intervening multiple of 10 GWh. Recompute the displayed domain after value changes; never clamp out-of-range observations.",
+      "Keep area, borders, spacing, and readout backgrounds identical. Only plate fill varies quantitatively.",
+      "Print the month above a uniform dark readout plaque. Put the complete demand number and GWh on separate lines in white. Preserve supplied precision, removing only trailing decimal zeros; size plaques for the longest formatted value, including 109.35.",
+      "Maintain all twelve calendar positions when records are absent. Use an unfilled dashed plate labeled, for example, 'M02: missing'; retain the continuous bezel outline. Missing plates are calendar placeholders, not measured observations.",
+      "Label the closure arrow 'M12 → M01, next annual cycle'. It encodes succession only. Include exactly one footer note: 'Synthetic development data'."
+    ],
+    "rationale": "The supplied review confirms clear cyclic organization and a visible serial-color mechanism. Narrowing and explicitly displaying the color domain addresses the merged crest colors; separate unit lines and persistent missing-month placeholders address the observed value and cardinality failures.",
+    "conflicts": []
+  },
+  "scene": {
+    "title": "Demand, around the year",
+    "subtitle": "Follow the monthly plates clockwise; each carries an exact demand reading.",
+    "carrier": "An annual control-panel bezel with twelve equal status plates.",
+    "family": "Closed-loop serial heatmap",
+    "description": "Adjacent monthly plates form a continuous calendar circuit. Demand changes their color; separate readout plaques preserve exact values and units.",
+    "background": "#F4F1E8",
+    "art_svg": "<g font-family=\"sans-serif\"><rect x=\"430\" y=\"172\" width=\"752\" height=\"752\" rx=\"28\" fill=\"#D6D8CE\"/><rect x=\"422\" y=\"164\" width=\"756\" height=\"752\" rx=\"26\" fill=\"#20373D\" stroke=\"#10272D\" stroke-width=\"2\"/><rect x=\"433\" y=\"175\" width=\"734\" height=\"730\" rx=\"18\" fill=\"none\" stroke=\"#657C7D\"/><rect x=\"624\" y=\"364\" width=\"352\" height=\"352\" rx=\"10\" fill=\"#EDF0E7\"/><g fill=\"#9CAFA8\" stroke=\"#11282D\" stroke-width=\"2\"><circle cx=\"437\" cy=\"179\" r=\"4\"/><circle cx=\"1163\" cy=\"179\" r=\"4\"/><circle cx=\"437\" cy=\"901\" r=\"4\"/><circle cx=\"1163\" cy=\"901\" r=\"4\"/></g><g fill=\"none\" stroke=\"#78908F\" stroke-width=\"1.5\" stroke-dasharray=\"6 5\"><rect x=\"454\" y=\"194\" width=\"164\" height=\"164\"/><rect x=\"630\" y=\"194\" width=\"164\" height=\"164\"/><rect x=\"806\" y=\"194\" width=\"164\" height=\"164\"/><rect x=\"982\" y=\"194\" width=\"164\" height=\"164\"/><rect x=\"982\" y=\"370\" width=\"164\" height=\"164\"/><rect x=\"982\" y=\"546\" width=\"164\" height=\"164\"/><rect x=\"982\" y=\"722\" width=\"164\" height=\"164\"/><rect x=\"806\" y=\"722\" width=\"164\" height=\"164\"/><rect x=\"630\" y=\"722\" width=\"164\" height=\"164\"/><rect x=\"454\" y=\"722\" width=\"164\" height=\"164\"/><rect x=\"454\" y=\"546\" width=\"164\" height=\"164\"/><rect x=\"454\" y=\"370\" width=\"164\" height=\"164\"/></g><g fill=\"#C6D2CC\" font-size=\"17\" text-anchor=\"middle\"><text x=\"536\" y=\"282\">M01: missing</text><text x=\"712\" y=\"282\">M02: missing</text><text x=\"888\" y=\"282\">M03: missing</text><text x=\"1064\" y=\"282\">M04: missing</text><text x=\"1064\" y=\"458\">M05: missing</text><text x=\"1064\" y=\"634\">M06: missing</text><text x=\"1064\" y=\"810\">M07: missing</text><text x=\"888\" y=\"810\">M08: missing</text><text x=\"712\" y=\"810\">M09: missing</text><text x=\"536\" y=\"810\">M10: missing</text><text x=\"536\" y=\"634\">M11: missing</text><text x=\"536\" y=\"458\">M12: missing</text></g><g fill=\"none\" stroke=\"#B9C8BD\" stroke-width=\"1.5\"><path d=\"M748 177H848L841 173M848 177L841 181\"/><path d=\"M1165 503V573L1161 566M1165 573L1169 566\"/><path d=\"M850 903H750L757 899M750 903L757 907\"/><path d=\"M435 620V550L431 557M435 550L439 557\"/></g><path d=\"M440 452H408Q396 452 396 440V292Q396 280 408 280H440\" fill=\"none\" stroke=\"#226F70\" stroke-width=\"2.5\"/><path d=\"M432 274L440 280L432 286\" fill=\"none\" stroke=\"#226F70\" stroke-width=\"2.5\"/><path d=\"M288 351H396\" fill=\"none\" stroke=\"#87A39B\" stroke-width=\"1.5\"/><text x=\"78\" y=\"310\" fill=\"#52716E\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"2\">YEAR TURN</text><text x=\"78\" y=\"342\" fill=\"#193C40\" font-size=\"21\" font-weight=\"600\">M12 → M01,</text><text x=\"78\" y=\"372\" fill=\"#193C40\" font-size=\"20\">next annual cycle</text><text x=\"800\" y=\"416\" text-anchor=\"middle\" fill=\"#4E6865\" font-size=\"14\" font-weight=\"600\" letter-spacing=\"4\">ANNUAL</text><text x=\"800\" y=\"452\" text-anchor=\"middle\" fill=\"#173A3E\" font-size=\"30\" font-weight=\"700\" letter-spacing=\"2\">CIRCUIT</text><path d=\"M756 661H844L837 656M844 661L837 666\" fill=\"none\" stroke=\"#607F75\" stroke-width=\"1.5\"/><text x=\"800\" y=\"692\" text-anchor=\"middle\" fill=\"#526C65\" font-size=\"15\">Clockwise by month</text><text x=\"800\" y=\"946\" text-anchor=\"middle\" fill=\"#68746B\" font-size=\"14\">Synthetic development data</text></g>",
+    "layers": [
+      {
+        "id": "monthly_status_plates",
+        "selector": "all",
+        "x": "448+176*(min(3,order-1)-min(3,max(0,order-7)))",
+        "y": "188+176*(min(3,max(0,order-4))-min(3,max(0,order-10)))",
+        "template_svg": "<g font-family=\"sans-serif\"><rect id=\"demand_plate\" x=\"0\" y=\"0\" width=\"176\" height=\"176\" fill=\"#21918C\" stroke=\"#10272D\" stroke-width=\"1.5\"/><rect x=\"54\" y=\"14\" width=\"68\" height=\"31\" rx=\"5\" fill=\"#10272D\"/><text x=\"88\" y=\"36\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-size=\"20\" font-weight=\"600\">{{id}}</text><rect x=\"16\" y=\"65\" width=\"144\" height=\"94\" rx=\"8\" fill=\"#10272D\"/><text x=\"88\" y=\"108\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-size=\"29\" font-weight=\"600\">{{demand}}</text><text x=\"88\" y=\"137\" text-anchor=\"middle\" fill=\"#DAE7E1\" font-size=\"14\" letter-spacing=\"2\">GWh</text></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "demand_plate",
+            "channel": "color",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 0,
+            "palette": [
+              "#440154",
+              "#481467",
+              "#482475",
+              "#463480",
+              "#414487",
+              "#3B528B",
+              "#355F8D",
+              "#2F6C8E",
+              "#2A788E",
+              "#25848E",
+              "#21918C",
+              "#1E9C89",
+              "#22A884",
+              "#2FB47C",
+              "#44BF70",
+              "#5EC962",
+              "#7AD151",
+              "#9BD93C",
+              "#BDDF26",
+              "#DFE318",
+              "#FDE725"
+            ]
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "shared_numeric_color_key",
+        "selector": "all",
+        "x": "674",
+        "y": "496",
+        "template_svg": "<g font-family=\"sans-serif\"><text x=\"126\" y=\"0\" text-anchor=\"middle\" fill=\"#264B4B\" font-size=\"18\" font-weight=\"600\">Demand · GWh</text><rect x=\"0\" y=\"21\" width=\"12\" height=\"25\" fill=\"#440154\"/><rect x=\"12\" y=\"21\" width=\"12\" height=\"25\" fill=\"#481467\"/><rect x=\"24\" y=\"21\" width=\"12\" height=\"25\" fill=\"#482475\"/><rect x=\"36\" y=\"21\" width=\"12\" height=\"25\" fill=\"#463480\"/><rect x=\"48\" y=\"21\" width=\"12\" height=\"25\" fill=\"#414487\"/><rect x=\"60\" y=\"21\" width=\"12\" height=\"25\" fill=\"#3B528B\"/><rect x=\"72\" y=\"21\" width=\"12\" height=\"25\" fill=\"#355F8D\"/><rect x=\"84\" y=\"21\" width=\"12\" height=\"25\" fill=\"#2F6C8E\"/><rect x=\"96\" y=\"21\" width=\"12\" height=\"25\" fill=\"#2A788E\"/><rect x=\"108\" y=\"21\" width=\"12\" height=\"25\" fill=\"#25848E\"/><rect x=\"120\" y=\"21\" width=\"12\" height=\"25\" fill=\"#21918C\"/><rect x=\"132\" y=\"21\" width=\"12\" height=\"25\" fill=\"#1E9C89\"/><rect x=\"144\" y=\"21\" width=\"12\" height=\"25\" fill=\"#22A884\"/><rect x=\"156\" y=\"21\" width=\"12\" height=\"25\" fill=\"#2FB47C\"/><rect x=\"168\" y=\"21\" width=\"12\" height=\"25\" fill=\"#44BF70\"/><rect x=\"180\" y=\"21\" width=\"12\" height=\"25\" fill=\"#5EC962\"/><rect x=\"192\" y=\"21\" width=\"12\" height=\"25\" fill=\"#7AD151\"/><rect x=\"204\" y=\"21\" width=\"12\" height=\"25\" fill=\"#9BD93C\"/><rect x=\"216\" y=\"21\" width=\"12\" height=\"25\" fill=\"#BDDF26\"/><rect x=\"228\" y=\"21\" width=\"12\" height=\"25\" fill=\"#DFE318\"/><rect x=\"240\" y=\"21\" width=\"12\" height=\"25\" fill=\"#FDE725\"/><path d=\"M0 49V56M252 49V56\" stroke=\"#52716B\" stroke-width=\"1.5\"/><text x=\"0\" y=\"81\" fill=\"#173A3E\" font-size=\"21\" font-weight=\"600\">{{min_demand}}</text><text x=\"252\" y=\"81\" text-anchor=\"end\" fill=\"#173A3E\" font-size=\"21\" font-weight=\"600\">{{max_demand}}</text><text x=\"0\" y=\"106\" fill=\"#526C65\" font-size=\"14\">Lower</text><text x=\"252\" y=\"106\" text-anchor=\"end\" fill=\"#526C65\" font-size=\"14\">Higher</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "The renderer supports binned numeric color: 21 viridis levels use the adaptive observed range instead of the proposed continuous, rounded domain.",
+      "Month positions depend on calendar order. Missing observations expose labeled dashed slots beneath the plates.",
+      "Exact demand and units occupy separate lines; the uniform plaques accommodate 109.35.",
+      "Identical shared-key instances overlap at one central position."
+    ]
+  },
+  "checks": {
+    "rendered": true,
+    "execution_pass": true,
+    "errors": [],
+    "warnings": [],
+    "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "layer_bounds": [
+      {
+        "id": "data_layer_0_record_0",
+        "x": 447.25,
+        "y": 187.25,
+        "width": 177.5,
+        "height": 177.5
+      },
+      {
+        "id": "data_layer_0_record_1",
+        "x": 623.25,
+        "y": 187.25,
+        "width": 177.5,
+        "height": 177.5
+      },
+      {
+        "id": "data_layer_0_record_2",
+        "x": 799.25,
+        "y": 187.25,
+        "width": 177.5,
+        "height": 177.5
+      },
+      {
+        "id": "data_layer_0_record_3",
+        "x": 975.25,
+        "y": 187.25,
+        "width": 177.5,
+        "height": 177.5
+      },
+      {
+        "id": "data_layer_0_record_4",
+        "x": 975.25,
+        "y": 363.25,
+        "width": 177.5,
+        "height": 177.5
+      },
+      {
+        "id": "data_layer_0_record_5",
+        "x": 975.25,
+        "y": 539.25,
+        "width": 177.5,
+        "height": 177.5
+      },
+      {
+        "id": "data_layer_0_record_6",
+        "x": 975.25,
+        "y": 715.25,
+        "width": 177.5,
+        "height": 177.5
+      },
+      {
+        "id": "data_layer_0_record_7",
+        "x": 799.25,
+        "y": 715.25,
+        "width": 177.5,
+        "height": 177.5
+      },
+      {
+        "id": "data_layer_0_record_8",
+        "x": 623.25,
+        "y": 715.25,
+        "width": 177.5,
+        "height": 177.5
+      },
+      {
+        "id": "data_layer_0_record_9",
+        "x": 447.25,
+        "y": 715.25,
+        "width": 177.5,
+        "height": 177.5
+      },
+      {
+        "id": "data_layer_0_record_10",
+        "x": 447.25,
+        "y": 539.25,
+        "width": 177.5,
+        "height": 177.5
+      },
+      {
+        "id": "data_layer_0_record_11",
+        "x": 447.25,
+        "y": 363.25,
+        "width": 177.5,
+        "height": 177.5
+      },
+      {
+        "id": "data_layer_1_record_0",
+        "x": 673.25,
+        "y": 482.32421875,
+        "width": 253.5,
+        "height": 122.587890625
+      },
+      {
+        "id": "data_layer_1_record_1",
+        "x": 673.25,
+        "y": 482.32421875,
+        "width": 253.5,
+        "height": 122.587890625
+      },
+      {
+        "id": "data_layer_1_record_2",
+        "x": 673.25,
+        "y": 482.32421875,
+        "width": 253.5,
+        "height": 122.587890625
+      },
+      {
+        "id": "data_layer_1_record_3",
+        "x": 673.25,
+        "y": 482.32421875,
+        "width": 253.5,
+        "height": 122.587890625
+      },
+      {
+        "id": "data_layer_1_record_4",
+        "x": 673.25,
+        "y": 482.32421875,
+        "width": 253.5,
+        "height": 122.587890625
+      },
+      {
+        "id": "data_layer_1_record_5",
+        "x": 673.25,
+        "y": 482.32421875,
+        "width": 253.5,
+        "height": 122.587890625
+      },
+      {
+        "id": "data_layer_1_record_6",
+        "x": 673.25,
+        "y": 482.32421875,
+        "width": 253.5,
+        "height": 122.587890625
+      },
+      {
+        "id": "data_layer_1_record_7",
+        "x": 673.25,
+        "y": 482.32421875,
+        "width": 253.5,
+        "height": 122.587890625
+      },
+      {
+        "id": "data_layer_1_record_8",
+        "x": 673.25,
+        "y": 482.32421875,
+        "width": 253.5,
+        "height": 122.587890625
+      },
+      {
+        "id": "data_layer_1_record_9",
+        "x": 673.25,
+        "y": 482.32421875,
+        "width": 253.5,
+        "height": 122.587890625
+      },
+      {
+        "id": "data_layer_1_record_10",
+        "x": 673.25,
+        "y": 482.32421875,
+        "width": 253.5,
+        "height": 122.587890625
+      },
+      {
+        "id": "data_layer_1_record_11",
+        "x": 673.25,
+        "y": 482.32421875,
+        "width": 253.5,
+        "height": 122.587890625
+      }
+    ],
+    "encoded_cells": 12,
+    "edge_count": 0,
+    "error_categories": [],
+    "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+  },
+  "review": {
+    "observed_mechanism": "Equal-sized, flat-colored month plates form a clockwise square loop. Numeric readings support exact comparison; perimeter arrows and an explicit M12→M01 connection communicate annual recurrence.",
+    "matched_mechanism_ids": [
+      "S06.M1"
+    ],
+    "readability": "clear",
+    "aesthetics": "mixed",
+    "task_fit": "appropriate",
+    "mechanism_visible": "clear",
+    "data_adaptation": "problems",
+    "problems": [
+      "Plate colors disagree with the legend: minimum M01 is teal at 38.0 in the base and cardinality images, and blue at 26.6 in the values probe, while both legend minima are purple.",
+      "The values probe correctly updates readings and extrema to 26.6–109.35. The cardinality probe correctly preserves the missing M02 slot and cyclic order, but its subtitle still promises an exact reading on every plate.",
+      "Central legend lettering appears overprinted. Repeated source notes and the detached lower-left unit label weaken the hierarchy."
+    ],
+    "repair_route": "render",
+    "instructions": [
+      "Use identical normalization and color mapping for plate fills and legend, including both endpoints, across all datasets.",
+      "Adapt the subtitle when months are missing while retaining their calendar positions.",
+      "Render the legend once and consolidate redundant units and source notes."
+    ],
+    "verdict": "revise"
+  },
+  "review_origin": "same_model_visual",
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "layer_bounds": [
+          {
+            "id": "data_layer_0_record_0",
+            "x": 447.25,
+            "y": 187.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_1",
+            "x": 623.25,
+            "y": 187.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_2",
+            "x": 799.25,
+            "y": 187.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_3",
+            "x": 975.25,
+            "y": 187.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_4",
+            "x": 975.25,
+            "y": 363.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_5",
+            "x": 975.25,
+            "y": 539.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_6",
+            "x": 975.25,
+            "y": 715.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_7",
+            "x": 799.25,
+            "y": 715.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_8",
+            "x": 623.25,
+            "y": 715.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_9",
+            "x": 447.25,
+            "y": 715.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_10",
+            "x": 447.25,
+            "y": 539.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_11",
+            "x": 447.25,
+            "y": 363.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_1_record_0",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_1",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_2",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_3",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_4",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_5",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_6",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_7",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_8",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_9",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_10",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_11",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          }
+        ],
+        "encoded_cells": 12,
+        "edge_count": 0,
+        "error_categories": [],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "af5d541a499895721e90a9bd6b00d72dae3abfe5e9d2935224aad83d76cb908d",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "layer_bounds": [
+          {
+            "id": "data_layer_0_record_0",
+            "x": 447.25,
+            "y": 187.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_1",
+            "x": 799.25,
+            "y": 187.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_2",
+            "x": 975.25,
+            "y": 187.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_3",
+            "x": 975.25,
+            "y": 363.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_4",
+            "x": 975.25,
+            "y": 539.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_5",
+            "x": 975.25,
+            "y": 715.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_6",
+            "x": 799.25,
+            "y": 715.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_7",
+            "x": 623.25,
+            "y": 715.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_8",
+            "x": 447.25,
+            "y": 715.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_9",
+            "x": 447.25,
+            "y": 539.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_0_record_10",
+            "x": 447.25,
+            "y": 363.25,
+            "width": 177.5,
+            "height": 177.5
+          },
+          {
+            "id": "data_layer_1_record_0",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_1",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_2",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_3",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_4",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_5",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_6",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_7",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_8",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_9",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          },
+          {
+            "id": "data_layer_1_record_10",
+            "x": 673.25,
+            "y": 482.32421875,
+            "width": 253.5,
+            "height": 122.587890625
+          }
+        ],
+        "encoded_cells": 11,
+        "edge_count": 0,
+        "error_categories": [],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    }
+  ],
+  "folder": "jobs/P03_B_feedback_r1_d21"
+}

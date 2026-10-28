@@ -1,0 +1,88 @@
+{
+  "decision": "transfer",
+  "target_relation": "flow",
+  "vehicle": "绕过导流岛、在中央汇流池汇合再分流的水渠网络",
+  "visual_parts": [
+    "七个明确标注的节点水池",
+    "六条具有清晰边界的弯曲流带",
+    "流带内部局部对齐的细线",
+    "沿路径切向排列的等大方向箭头",
+    "形成弯曲中心的留白导流岛",
+    "流量宽度图例、精确数值标签和来源署名"
+  ],
+  "retained_relationships": [
+    "相邻细线共享局部方向，形成连贯流带。",
+    "路径以开放弧线绕过导流岛，保留围绕局部中心弯曲的关系。",
+    "流线方向与曲率随二维位置变化，呈现连续的流动走廊。"
+  ],
+  "released_elements": [
+    "美国轮廓及原有地理位置",
+    "原图旋涡和流带的具体形状与位置",
+    "灰阶配色及深色地理底图",
+    "原图线条密度、发光质感和画幅比例"
+  ],
+  "conflicts": [
+    "参考图没有确定的旅行方向；目标方向必须依据输入边，用新增箭头明确表达。",
+    "参考图没有可确认的数量编码；流带宽度必须采用新定义的GWh线性尺度。",
+    "闭合旋涡会暗示输入中不存在的循环；仅保留绕中心弯曲的开放路径。",
+    "导流岛仅控制几何曲率，不代表节点、储量或额外连接。"
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "六条流带",
+      "channel": "垂直于局部中心线测量的流带宽度",
+      "scale": "W_GWh：线性比例尺，0–60 GWh映射为0–120设计像素；基线为0 GWh对应零宽度。",
+      "reason": "以统一的截面宽度表达流量，沿每条边保持恒宽，并使汇流与分流的总宽度守恒。"
+    },
+    {
+      "field": "values",
+      "component": "对应边的数值标签",
+      "channel": "数值文本",
+      "scale": "T_GWh：恒等数值尺度，基线为0 GWh；保留整数并附单位GWh。",
+      "reason": "提供精确读数，避免依赖曲线路径的视觉估计。"
+    },
+    {
+      "field": "labels",
+      "component": "流带旁的边标签",
+      "channel": "原文文本",
+      "scale": "L_edge：名义尺度；无数量基线。",
+      "reason": "保持每个标签与其输入流量一一对应。"
+    },
+    {
+      "field": "nodes",
+      "component": "节点水池",
+      "channel": "文本身份与二维布局",
+      "scale": "N_node：名义尺度；无数量基线，节点面积与位置不编码数量。",
+      "reason": "左侧放置Solar和Wind，中间放置Grid，右侧放置四个终端，方便追踪路径。"
+    },
+    {
+      "field": "edges",
+      "component": "流带连接与切向箭头",
+      "channel": "连接关系与箭头朝向",
+      "scale": "E_directed：有向邻接尺度；无数量基线，箭头大小固定。",
+      "reason": "精确表达输入拓扑，补足静态曲线不能独立确定方向的问题。"
+    }
+  ],
+  "data_bindings": [
+    {"label": "Solar→Grid", "value": 60},
+    {"label": "Wind→Grid", "value": 40},
+    {"label": "Grid→Homes", "value": 35},
+    {"label": "Grid→Industry", "value": 25},
+    {"label": "Grid→Transit", "value": 20},
+    {"label": "Grid→Storage", "value": 20}
+  ],
+  "topology": [
+    {"from_index": 0, "to_index": 2},
+    {"from_index": 1, "to_index": 2},
+    {"from_index": 2, "to_index": 3},
+    {"from_index": 2, "to_index": 4},
+    {"from_index": 2, "to_index": 5},
+    {"from_index": 2, "to_index": 6}
+  ],
+  "intervals": [],
+  "design_summary": "以分汊水渠作为新载体，将源图的局部方向一致性、绕中心弯曲和空间曲率变化用于六条能源路径。宽度表达GWh，箭头表达方向，所有路径仅在Grid节点汇合或分出。",
+  "necessary_reconstruction": "无需改变源关系。新增目标节点、精确连边、方向箭头及有零基线的宽度尺度；节点内部不推断Solar或Wind分别供应哪些终端。",
+  "rejection_reason": "",
+  "image_prompt": "制作一幅全新构图的能源流动信息图，标题为“能源从来源到终端的流动”，标明“合成实验数据 · 单位：GWh”。采用浅米色背景、青蓝色水渠流带和清晰深色文字。载体是绕留白导流岛弯曲的分汊水渠：左侧Solar、Wind，中间Grid，右侧自上而下Homes、Industry、Transit、Storage。严格绘制且仅绘制以下六条有向连接：Solar→Grid 60 GWh；Wind→Grid 40 GWh；Grid→Homes 35 GWh；Grid→Industry 25 GWh；Grid→Transit 20 GWh；Grid→Storage 20 GWh。保留全部英文节点名及含箭头的边标签。采用W_GWh线性宽度尺度：0 GWh对应零宽度，每1 GWh对应2设计像素，六条流带宽度依次为120、80、70、50、40、40设计像素；宽度沿局部法线测量，各边恒宽。附零基线和明确单位的宽度图例。每条带内绘制细密、相邻方向一致的连续曲线，并用等大切向箭头明确方向。开放曲线绕导流岛弯曲，呈现局部弯曲中心和变化的曲率，但不得形成闭环。所有汇合与分流仅发生在Grid，避免其他交叉或连接；Grid内部不绘制来源到具体终端的分配路径。岛屿、节点面积、颜色、亮度、细线密度和箭头尺寸不编码流量。数值标签完整清晰，采用恒等数值尺度T_GWh，基线0 GWh。使用自定义非地理流场边界，不沿用美国地图轮廓、原图旋涡位置或灰阶纹理。页脚署名：“关系灵感：Wind Map — Fernanda Viégas; Martin Wattenberg — https://www.bewitched.com/windmap.html”。"
+}

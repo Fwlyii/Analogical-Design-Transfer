@@ -1,0 +1,839 @@
+{
+  "id": "P02_A_data_r1",
+  "case": "P02",
+  "condition": "A_data",
+  "repeat": 1,
+  "dataset": "signed_changes",
+  "source": "S01",
+  "retrieval_pool": [
+    {
+      "source_id": "S01",
+      "mechanism": {
+        "id": "M1",
+        "name": "Repeated branching turns subdivision into an expanding scene",
+        "abstraction": "specific_operation",
+        "roles": [
+          "Base: encompassing entry point.",
+          "Branch junctions: visible subdivisions.",
+          "Fine terminal clusters: local differentiation.",
+          "Central opening: space separating the sweeping arms."
+        ],
+        "relations": [
+          "Smaller branching structures attach to larger connected structures.",
+          "Broad interior paths connect separated peripheral clusters."
+        ],
+        "operation": "Expand a connected branching structure into thick curved arms, repeat smaller branching motifs toward its ends, and distribute these clusters around an open center.",
+        "purpose": "Support a visual progression from one encompassing base toward many differentiated groups while retaining their connection within one scene.",
+        "invariants": [
+          "Preserve nested branch connectivity.",
+          "Keep the major structure readable alongside repeated local detail."
+        ],
+        "freedoms": [
+          "Orientation, curvature, spacing, color, and terminal glyphs may change.",
+          "Botanical styling and biological labels can be replaced with other forms and subject matter."
+        ],
+        "conditions": [
+          "The represented relationships must support nested subdivision.",
+          "Local detail must remain visually subordinate enough for the overall structure to be followed."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": true,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "Repeated motifs suggest continuity of subdivision but do not establish exact self-similarity.",
+          "Branch thickness has no clearly readable quantitative encoding."
+        ]
+      },
+      "conflicts": [
+        "Required hierarchy absent"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "mechanism": {
+        "id": "M2",
+        "name": "Concrete image landmarks anchor an abstract connected landscape",
+        "abstraction": "generalized_operation",
+        "roles": [
+          "Connected structure: relational context.",
+          "Photographic insets: distinctive visual landmarks.",
+          "Adjacent labels: semantic anchors."
+        ],
+        "relations": [
+          "Each inset is spatially associated with a local branch region.",
+          "Separated landmarks share the same continuous visual setting."
+        ],
+        "operation": "Place a sparse set of concrete, visually distinctive images at labeled locations within a dense abstract structure, creating alternating views of overall relationships and local examples.",
+        "purpose": "Help viewers recognize and revisit regions, and read the whole scene as connected biological variety.",
+        "invariants": [
+          "Maintain clear association between each landmark and its local context.",
+          "Keep landmarks visually distinguishable from the surrounding structure."
+        ],
+        "freedoms": [
+          "Photographs may become illustrations, symbols, or other recognizable examples.",
+          "Image subjects, circular crops, colors, placements, and the underlying structural geometry may change."
+        ],
+        "conditions": [
+          "Images must have a meaningful association with their labeled regions.",
+          "Landmarks must remain sparse enough to preserve the connecting structure."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": false,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "The images appear to exemplify nearby groups, but their precise representational scope is unspecified.",
+          "The static image does not establish interactive navigation or zoom behavior."
+        ]
+      },
+      "conflicts": []
+    }
+  ],
+  "plans": [
+    {
+      "options": [
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "data_first",
+          "carrier": "Rail dispatch board",
+          "family": "Aligned diverging bars",
+          "composition": "Four horizontal lanes ordered North, East, South, West share a central zero gate and a signed ruler. Bars extend left for decreases and right for increases. Place region names beside lanes and values at bar endpoints.",
+          "mapping": [
+            "Lane identity → region.",
+            "Central gate → zero net change.",
+            "Bar direction → sign; bar length → absolute change.",
+            "Endpoint label → exact signed value in million barrels."
+          ],
+          "encoding_plan": [
+            "Use a shared domain of -25 to +25 million barrels, with ticks every 5 and an emphasized 0.",
+            "Set zero at x=300 and scale to 10 pixels per million barrels; use equal bar heights.",
+            "North: bar from x=300 to 480, label +18; East: x=180 to 300, label -12; South: x=300 to 370, label +7; West: x=70 to 300, label -23.",
+            "Use teal for positive and orange for negative, reinforced by direction and signed labels.",
+            "Title the ruler 'Net change (million barrels)'; include 'Synthetic development data' beneath the board."
+          ],
+          "rationale": "Common zero alignment supports magnitude and sign comparisons while retaining regional order. Length represents signed change, with no liquid-volume metaphor.",
+          "conflicts": []
+        },
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "data_first",
+          "carrier": "Survey stakes along a signed transect",
+          "family": "Single-axis ordered point plot",
+          "composition": "One horizontal survey ruler spans decreases through a prominent zero datum to increases. Four identical stakes occupy their signed positions on this single ruler. Region names sit above stakes and signed values below.",
+          "mapping": [
+            "Stake identity → region.",
+            "Stake position → signed net change.",
+            "Zero datum → no net change.",
+            "Horizontal separation → difference between changes."
+          ],
+          "encoding_plan": [
+            "Use domain -25 to +25 million barrels, ticks every 5, and x=300+10×change.",
+            "Place all stake bases at the same height: West at x=70, East at x=180, South at x=370, North at x=480.",
+            "Label stakes 'West -23', 'East -12', 'South +7', and 'North +18'; keep stake size constant.",
+            "Mark x=300 as '0 — no net change'; label the left side 'Decrease' and the right side 'Increase'.",
+            "Use identical dark stakes; position and signed text carry the data. Add 'Net change (million barrels)' and 'Synthetic development data'."
+          ],
+          "rationale": "A single ordered axis makes ranking and pairwise differences explicit. Negative values are positions relative to a datum, never negative quantities of liquid.",
+          "conflicts": []
+        }
+      ],
+      "selection_explanation": "Both designs derive solely from the supplied values. The dispatch board uses separate regional lanes and bar lengths; the survey transect organizes all regions by position on one shared axis."
+    },
+    {
+      "options": [
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "data_first",
+          "carrier": "Paper ledger with a central fold",
+          "family": "Aligned diverging bars",
+          "composition": "Four horizontal paper strips occupy labeled rows in North, East, South, West order. A prominent vertical fold marks their shared zero. Decreases extend left and increases right. Place the signed ruler below the rows, the title above, and the data note beneath.",
+          "mapping": [
+            "Ledger row → region.",
+            "Central fold → zero net change.",
+            "Strip direction → sign; strip length → absolute change.",
+            "Endpoint text → exact signed change in million barrels."
+          ],
+          "encoding_plan": [
+            "Use an 820 × 420 canvas. Set x(v)=470+10v, with domain -25 to +25 and ticks every 5. Emphasize the tick labeled 0.",
+            "Place row centers at y=120, 180, 240, 300; region names at x=32. All strips have height 22 and straight rectangular ends.",
+            "North spans x=470 to 650; East spans x=350 to 470; South spans x=470 to 540; West spans x=240 to 470.",
+            "Place +18, -12, +7, -23 outside their respective endpoints, offset 8 pixels. Use teal for increases and orange for decreases, with direction and signed labels providing redundant sign cues.",
+            "Label the ruler 'Net change (million barrels)' and its sides 'Decrease' and 'Increase'. Include 'Synthetic development data'. Strip geometry represents change, never liquid volume.",
+            "Remove letter-spacing from all SVG elements and inherited styles. Use basic rect, line and text primitives with explicit positions.",
+            "For value probes, recompute D=5×ceil(max(25,max(abs(change)))/5) and x(v)=470+250v/D. For cardinality probes, generate one row per record and extend canvas height. Zero values receive a baseline marker labeled 0."
+          ],
+          "rationale": "Retains the previous zero-aligned length encoding, which supports direct sign and magnitude comparison. The recorded failure warrants a rendering repair; it provides no evidence that the row organization failed.",
+          "conflicts": [
+            "Neither the main render nor either internal probe rendered successfully. Readability and adaptation to changed data remain unverified."
+          ]
+        },
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "data_first",
+          "carrier": "Magnetic workbench ruler",
+          "family": "Single-axis ordered point plot",
+          "composition": "One horizontal calibration ruler holds four identical magnetic markers at their signed positions. Read left to right as West, East, South, North. Region names and signed values appear above the markers; a conspicuous zero notch divides decrease and increase. No separate regional rows are used.",
+          "mapping": [
+            "Magnetic marker identity → region.",
+            "Marker horizontal position → signed net change.",
+            "Zero notch → no net change.",
+            "Distance between markers → difference in net changes."
+          ],
+          "encoding_plan": [
+            "Use an 820 × 300 canvas. Draw the ruler at y=160 from x=160 to 660. Set x(v)=410+10v, domain -25 to +25, and ticks every 5.",
+            "Place identical radius-6 markers at (180,160) for West, (290,160) for East, (480,160) for South, and (590,160) for North.",
+            "Center region labels at y=88 and signed labels -23, -12, +7, +18 at y=114 above their corresponding markers. Thin leaders connect labels to markers.",
+            "Use identical dark markers; position and signed text encode the values. Keep marker size and leader styling constant.",
+            "Emphasize x=410 with a zero notch and label '0 — no net change'. Add 'Decrease' on the left, 'Increase' on the right, 'Net change (million barrels)' above, and 'Synthetic development data' below.",
+            "Omit letter-spacing throughout the SVG, including theme styles. Use basic line, circle and text primitives with explicit positions.",
+            "For value probes, recompute D=5×ceil(max(25,max(abs(change)))/5) and x(v)=410+250v/D. Re-sort markers by value. For coincident values or added records, stagger labels with leaders while retaining exact marker positions; annotate coincident markers with every region and value."
+          ],
+          "rationale": "A single shared axis emphasizes ranking and pairwise differences through position. Its organization differs from separate diverging rows while preserving the previous point-plot concept pending a successful render.",
+          "conflicts": [
+            "Independent visual review observed no image, so label clarity is unverified.",
+            "Value and cardinality probes encountered the same rendering error; collision handling still requires rendered checks."
+          ]
+        }
+      ],
+      "selection_explanation": "Both previous candidates and all supplied internal probes failed on unsupported SVG letter-spacing. Independent visual reviews therefore observed no mechanism. Route repair to SVG compatibility first, retain the two task-appropriate organizations, and introduce new carriers without changing the quantitative semantics. These are proposed repairs, not verified successes; rerender both branches and their probes before judging visual quality."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "P02_A_data_r1_d11",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "data_first",
+        "carrier": "Rail dispatch board",
+        "family": "Aligned diverging bars",
+        "composition": "Four horizontal lanes ordered North, East, South, West share a central zero gate and a signed ruler. Bars extend left for decreases and right for increases. Place region names beside lanes and values at bar endpoints.",
+        "mapping": [
+          "Lane identity → region.",
+          "Central gate → zero net change.",
+          "Bar direction → sign; bar length → absolute change.",
+          "Endpoint label → exact signed value in million barrels."
+        ],
+        "encoding_plan": [
+          "Use a shared domain of -25 to +25 million barrels, with ticks every 5 and an emphasized 0.",
+          "Set zero at x=300 and scale to 10 pixels per million barrels; use equal bar heights.",
+          "North: bar from x=300 to 480, label +18; East: x=180 to 300, label -12; South: x=300 to 370, label +7; West: x=70 to 300, label -23.",
+          "Use teal for positive and orange for negative, reinforced by direction and signed labels.",
+          "Title the ruler 'Net change (million barrels)'; include 'Synthetic development data' beneath the board."
+        ],
+        "rationale": "Common zero alignment supports magnitude and sign comparisons while retaining regional order. Length represents signed change, with no liquid-volume metaphor.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "Net change, on track",
+        "subtitle": "Regional inventory movement around a shared zero · million barrels",
+        "carrier": "Rail dispatch board",
+        "family": "Aligned diverging bars",
+        "description": "Four dispatch lanes share a fixed signed ruler. Orange bars extend left for decreases; teal bars extend right for increases. Exact values sit above their endpoints.",
+        "background": "#F4F1E8",
+        "art_svg": "<g><rect x=\"70\" y=\"166\" width=\"1430\" height=\"782\" rx=\"22\" fill=\"#E3E5DB\"/><rect x=\"70\" y=\"160\" width=\"1430\" height=\"780\" rx=\"22\" fill=\"#FCFAF3\" stroke=\"#BFC8BE\" stroke-width=\"2\"/><path d=\"M92 160H1478Q1500 160 1500 182V234H70V182Q70 160 92 160Z\" fill=\"#243F43\"/><text x=\"112\" y=\"206\" fill=\"#F8F5E9\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"700\" letter-spacing=\"3\">REGIONAL DISPATCH</text><text x=\"1448\" y=\"205\" text-anchor=\"end\" fill=\"#BDCEC6\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"2\">INVENTORY CONTROL</text><circle cx=\"1234\" cy=\"199\" r=\"5\" fill=\"#D28A57\"/><circle cx=\"1254\" cy=\"199\" r=\"5\" fill=\"#328E87\"/><text x=\"140\" y=\"287\" fill=\"#667874\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"2\">REGION</text><text x=\"450\" y=\"269\" fill=\"#526863\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"1.5\">NET CHANGE / MILLION BARRELS</text><path d=\"M450 290H477M450 290L458 285M450 290L458 295\" fill=\"none\" stroke=\"#B9603E\" stroke-width=\"2\"/><text x=\"490\" y=\"295\" fill=\"#A45C40\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"600\">DECREASE</text><path d=\"M1250 290H1223M1250 290L1242 285M1250 290L1242 295\" fill=\"none\" stroke=\"#116B66\" stroke-width=\"2\"/><text x=\"1210\" y=\"295\" text-anchor=\"end\" fill=\"#116B66\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"600\">INCREASE</text><path d=\"M826 294V279Q826 271 834 271H866Q874 271 874 279V294\" fill=\"none\" stroke=\"#243F43\" stroke-width=\"3\"/><text x=\"850\" y=\"259\" text-anchor=\"middle\" fill=\"#243F43\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"1\">ZERO GATE</text><path d=\"M345 310V841\" stroke=\"#DCE1D7\" stroke-width=\"1.5\"/><path d=\"M110 866H1460\" stroke=\"#CCD3C7\" stroke-width=\"1.5\"/><text x=\"112\" y=\"900\" fill=\"#526863\" font-family=\"sans-serif\" font-size=\"14\">Synthetic development data</text><text x=\"112\" y=\"922\" fill=\"#7A8980\" font-family=\"sans-serif\" font-size=\"12\">Direction shows the sign. Distance from the gate shows the magnitude.</text><g fill=\"none\" stroke=\"#A5B4A9\" stroke-width=\"2\"><path d=\"M1160 902H1450M1160 914H1450M1270 902L1312 878H1450M1291 914L1333 890H1450\"/><path d=\"M1175 897V919M1200 897V919M1225 897V919M1250 897V919M1360 897V919M1385 897V919M1410 897V919M1435 897V919\"/></g><circle cx=\"109\" cy=\"181\" r=\"3\" fill=\"#9CAF9F\"/><circle cx=\"1462\" cy=\"181\" r=\"3\" fill=\"#9CAF9F\"/></g>",
+        "layers": [
+          {
+            "id": "dispatch_lanes",
+            "selector": "all",
+            "x": "850",
+            "y": "360+i*137",
+            "template_svg": "<g><path d=\"M-740 80H590\" stroke=\"#E3E7DC\" stroke-width=\"1\"/><path d=\"M-736 4L-729 11L-736 18L-743 11Z\" fill=\"#8B9F91\"/><text x=\"-710\" y=\"19\" fill=\"#243F43\" font-family=\"sans-serif\" font-size=\"27\" font-weight=\"600\">{{id}}</text><path d=\"M-548 10H-471M-481 5L-471 10L-481 15\" fill=\"none\" stroke=\"#B7C4B7\" stroke-width=\"1.5\"/><rect x=\"-400\" y=\"-7\" width=\"800\" height=\"36\" rx=\"8\" fill=\"#EBEEE4\"/><path d=\"M-400 -3H400M-400 25H400\" stroke=\"#C8D3C6\" stroke-width=\"1\"/><rect x=\"-8\" y=\"-64\" width=\"16\" height=\"137\" fill=\"#E4E9DC\"/><line x1=\"0\" y1=\"-64\" x2=\"0\" y2=\"73\" stroke=\"#243F43\" stroke-width=\"2\"/><rect id=\"change_bar\" x=\"0\" y=\"0\" width=\"0\" height=\"22\" rx=\"3\" fill=\"#177F78\"/><path d=\"M-400 32V39M-320 32V39M-240 32V39M-160 32V39M-80 32V39M80 32V39M160 32V39M240 32V39M320 32V39M400 32V39\" stroke=\"#AAB8AA\" stroke-width=\"1\"/><g fill=\"#708073\" font-family=\"sans-serif\" font-size=\"13\" text-anchor=\"middle\"><text x=\"-400\" y=\"58\">−25</text><text x=\"-320\" y=\"58\">−20</text><text x=\"-240\" y=\"58\">−15</text><text x=\"-160\" y=\"58\">−10</text><text x=\"-80\" y=\"58\">−5</text><text x=\"80\" y=\"58\">+5</text><text x=\"160\" y=\"58\">+10</text><text x=\"240\" y=\"58\">+15</text><text x=\"320\" y=\"58\">+20</text><text x=\"400\" y=\"58\">+25</text></g><rect x=\"-11\" y=\"43\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#FCFAF3\"/><text x=\"0\" y=\"58\" text-anchor=\"middle\" fill=\"#243F43\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\">0</text></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "change_bar",
+                "channel": "signed_width",
+                "domain_mode": "fixed",
+                "domain_min": -25,
+                "domain_max": 25,
+                "extent": 400,
+                "palette": []
+              },
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "change_bar",
+                "channel": "color",
+                "domain_mode": "fixed",
+                "domain_min": -25,
+                "domain_max": 25,
+                "extent": 0,
+                "palette": [
+                  "#B9603E",
+                  "#D28A57",
+                  "#328E87",
+                  "#116B66"
+                ]
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "endpoint_values",
+            "selector": "all",
+            "x": "850+change*400/25",
+            "y": "360+i*137",
+            "template_svg": "<g><line x1=\"0\" y1=\"-17\" x2=\"0\" y2=\"-5\" stroke=\"#526863\" stroke-width=\"1.5\"/><rect x=\"-44\" y=\"-49\" width=\"88\" height=\"32\" rx=\"7\" fill=\"#FCFAF3\" stroke=\"#C9D2C5\"/><text x=\"0\" y=\"-26\" text-anchor=\"middle\" fill=\"#243F43\" font-family=\"sans-serif\" font-size=\"21\" font-weight=\"700\">{{change}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "The fixed ruler spans −25 to +25 million barrels with ticks every 5; each side has a 400-pixel extent.",
+          "Endpoint labels use actual row values. Orange and teal bins reinforce the signed length encoding; no volume or capacity is implied."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "No image rendered; no visual mechanism is observable.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "Labels, quantitative marks, zero reference, hierarchy, and thematic integration cannot be inspected."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace unsupported letter-spacing attributes in the SVG text styling, then rerender.",
+          "Verify the rendered chart shows North +18, East -12, South +7, and West -23 million barrels around an explicit zero, without representing negative changes as negative liquid volumes."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P02_A_data_r1_d11"
+    },
+    {
+      "id": "P02_A_data_r1_d12",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "data_first",
+        "carrier": "Survey stakes along a signed transect",
+        "family": "Single-axis ordered point plot",
+        "composition": "One horizontal survey ruler spans decreases through a prominent zero datum to increases. Four identical stakes occupy their signed positions on this single ruler. Region names sit above stakes and signed values below.",
+        "mapping": [
+          "Stake identity → region.",
+          "Stake position → signed net change.",
+          "Zero datum → no net change.",
+          "Horizontal separation → difference between changes."
+        ],
+        "encoding_plan": [
+          "Use domain -25 to +25 million barrels, ticks every 5, and x=300+10×change.",
+          "Place all stake bases at the same height: West at x=70, East at x=180, South at x=370, North at x=480.",
+          "Label stakes 'West -23', 'East -12', 'South +7', and 'North +18'; keep stake size constant.",
+          "Mark x=300 as '0 — no net change'; label the left side 'Decrease' and the right side 'Increase'.",
+          "Use identical dark stakes; position and signed text carry the data. Add 'Net change (million barrels)' and 'Synthetic development data'."
+        ],
+        "rationale": "A single ordered axis makes ranking and pairwise differences explicit. Negative values are positions relative to a datum, never negative quantities of liquid.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "Taking the measure of change",
+        "subtitle": "Regional net change from a shared zero · million barrels",
+        "carrier": "Survey stakes along a signed transect",
+        "family": "Single-axis ordered point plot",
+        "description": "Identical survey stakes mark signed changes on one horizontal ruler. Position shows direction and magnitude; bound horizontal spans connect each observation to the zero datum.",
+        "background": "#F5F2E9",
+        "art_svg": "<g><text x=\"90\" y=\"183\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"3\" fill=\"#466052\">REGIONAL BALANCE / FIELD TRANSECT</text><path d=\"M90 204H1260\" fill=\"none\" stroke=\"#CDD3C7\" stroke-width=\"1.5\"/><g fill=\"none\" stroke=\"#788675\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1370\" y=\"198\" width=\"57\" height=\"22\" rx=\"5\"/><circle cx=\"1428\" cy=\"209\" r=\"12\"/><path d=\"M1393 220V233M1383 233H1405M1394 233L1365 280M1394 233L1423 280M1394 233V278M1366 208H1356\"/></g><text x=\"200\" y=\"311\" font-family=\"sans-serif\" font-size=\"19\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#284A3E\">DECREASE</text><path d=\"M370 337H200L210 330M200 337L210 344\" fill=\"none\" stroke=\"#788675\" stroke-width=\"1.8\"/><text x=\"1400\" y=\"311\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"19\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#284A3E\">INCREASE</text><path d=\"M1230 337H1400L1390 330M1400 337L1390 344\" fill=\"none\" stroke=\"#788675\" stroke-width=\"1.8\"/><text x=\"800\" y=\"309\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#AD5C32\">ZERO DATUM</text><text x=\"800\" y=\"335\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#6D7469\">No net change</text><g fill=\"none\" stroke=\"#DDE1D5\" stroke-width=\"1.5\"><path d=\"M70 813C218 740 326 757 430 805S648 866 754 808 941 756 1065 803 1301 871 1490 790\"/><path d=\"M70 841C221 768 322 787 432 834S650 893 759 837 950 787 1070 833 1305 899 1490 820\"/><path d=\"M70 870C220 797 328 817 435 864S652 921 763 865 953 817 1075 862 1306 928 1490 851\"/><path d=\"M70 899C221 827 330 847 440 894S651 946 771 894 961 846 1080 891 1314 950 1490 881\"/></g><rect x=\"368\" y=\"819\" width=\"864\" height=\"65\" rx=\"8\" fill=\"#F5F2E9\"/><text x=\"800\" y=\"847\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#466052\">Position gives direction. Distance from zero gives magnitude.</text><text x=\"800\" y=\"873\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#788675\">A common reference for every region</text><text x=\"90\" y=\"940\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"1\" fill=\"#788675\">Synthetic development data</text></g>",
+        "layers": [
+          {
+            "id": "shared-ruler",
+            "selector": "all",
+            "x": "800",
+            "y": "580",
+            "template_svg": "<g><rect x=\"-600\" y=\"-6\" width=\"1200\" height=\"12\" rx=\"2\" fill=\"#DDE1D5\"/><line x1=\"-600\" y1=\"0\" x2=\"600\" y2=\"0\" stroke=\"#A1AD9D\" stroke-width=\"1\"/><path d=\"M-600 -12V19M-480 8V19M-360 8V19M-240 8V19M-120 8V19M120 8V19M240 8V19M360 8V19M480 8V19M600 -12V19\" fill=\"none\" stroke=\"#788675\" stroke-width=\"1.5\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#667460\"><text x=\"-600\" y=\"44\">−25</text><text x=\"-480\" y=\"44\">−20</text><text x=\"-360\" y=\"44\">−15</text><text x=\"-240\" y=\"44\">−10</text><text x=\"-120\" y=\"44\">−5</text><text x=\"120\" y=\"44\">+5</text><text x=\"240\" y=\"44\">+10</text><text x=\"360\" y=\"44\">+15</text><text x=\"480\" y=\"44\">+20</text><text x=\"600\" y=\"44\">+25</text></g></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "signed-displacements",
+            "selector": "all",
+            "x": "800",
+            "y": "580",
+            "template_svg": "<g><rect id=\"change-span\" x=\"0\" y=\"-2\" width=\"0\" height=\"4\" fill=\"#284A3E\"/></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "change-span",
+                "channel": "signed_width",
+                "domain_mode": "fixed",
+                "domain_min": -25,
+                "domain_max": 25,
+                "extent": 600,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "regional-stakes",
+            "selector": "all",
+            "x": "800+24*change",
+            "y": "580",
+            "template_svg": "<g><text x=\"0\" y=\"-118\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"23\" font-weight=\"700\" fill=\"#284A3E\">{{id}}</text><rect x=\"-10\" y=\"-96\" width=\"20\" height=\"12\" rx=\"2\" fill=\"#284A3E\"/><line x1=\"0\" y1=\"-84\" x2=\"0\" y2=\"0\" stroke=\"#284A3E\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"0\" r=\"7\" fill=\"#284A3E\" stroke=\"#F5F2E9\" stroke-width=\"2\"/><text x=\"0\" y=\"102\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"29\" font-weight=\"700\" fill=\"#284A3E\">{{change}}</text><text x=\"0\" y=\"126\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#667460\">million barrels</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "zero-datum",
+            "selector": "all",
+            "x": "800",
+            "y": "580",
+            "template_svg": "<g><line x1=\"0\" y1=\"-220\" x2=\"0\" y2=\"150\" stroke=\"#B9673B\" stroke-width=\"2\"/><path d=\"M-8 -220H8M-8 150H8\" fill=\"none\" stroke=\"#B9673B\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#F5F2E9\" stroke=\"#B9673B\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"0\" r=\"3\" fill=\"#B9673B\"/><rect x=\"-18\" y=\"25\" width=\"36\" height=\"27\" fill=\"#F5F2E9\"/><text x=\"0\" y=\"45\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#AD5C32\">0</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Shared fixed domain: −25 to +25 million barrels. Stakes and signed spans use 24 pixels per unit.",
+          "Stake size is constant. Negative changes appear left of zero."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "None observable: no candidate image was rendered.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "No image is available to inspect labels, quantitative marks, zero reference, or thematic integration."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace the unsupported letter-spacing attribute in the SVG, then rerender.",
+          "Verify North +18, East -12, South +7, and West -23 million barrels against an explicit zero; represent negatives as signed changes, never negative liquid volumes."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P02_A_data_r1_d12"
+    },
+    {
+      "id": "P02_A_data_r1_d21",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "data_first",
+        "carrier": "Paper ledger with a central fold",
+        "family": "Aligned diverging bars",
+        "composition": "Four horizontal paper strips occupy labeled rows in North, East, South, West order. A prominent vertical fold marks their shared zero. Decreases extend left and increases right. Place the signed ruler below the rows, the title above, and the data note beneath.",
+        "mapping": [
+          "Ledger row → region.",
+          "Central fold → zero net change.",
+          "Strip direction → sign; strip length → absolute change.",
+          "Endpoint text → exact signed change in million barrels."
+        ],
+        "encoding_plan": [
+          "Use an 820 × 420 canvas. Set x(v)=470+10v, with domain -25 to +25 and ticks every 5. Emphasize the tick labeled 0.",
+          "Place row centers at y=120, 180, 240, 300; region names at x=32. All strips have height 22 and straight rectangular ends.",
+          "North spans x=470 to 650; East spans x=350 to 470; South spans x=470 to 540; West spans x=240 to 470.",
+          "Place +18, -12, +7, -23 outside their respective endpoints, offset 8 pixels. Use teal for increases and orange for decreases, with direction and signed labels providing redundant sign cues.",
+          "Label the ruler 'Net change (million barrels)' and its sides 'Decrease' and 'Increase'. Include 'Synthetic development data'. Strip geometry represents change, never liquid volume.",
+          "Remove letter-spacing from all SVG elements and inherited styles. Use basic rect, line and text primitives with explicit positions.",
+          "For value probes, recompute D=5×ceil(max(25,max(abs(change)))/5) and x(v)=470+250v/D. For cardinality probes, generate one row per record and extend canvas height. Zero values receive a baseline marker labeled 0."
+        ],
+        "rationale": "Retains the previous zero-aligned length encoding, which supports direct sign and magnitude comparison. The recorded failure warrants a rendering repair; it provides no evidence that the row organization failed.",
+        "conflicts": [
+          "Neither the main render nor either internal probe rendered successfully. Readability and adaptation to changed data remain unverified."
+        ]
+      },
+      "scene": {
+        "title": "Regional change, across the fold",
+        "subtitle": "Net change in million barrels. Direction shows sign; strip length shows magnitude.",
+        "carrier": "Paper ledger with a central fold",
+        "family": "Aligned diverging bars",
+        "description": "An open paper ledger aligns regional changes around a shared zero fold. Copper strips extend left for decreases; teal strips extend right for increases. Exact values sit outside their endpoints.",
+        "background": "#EDE9DF",
+        "art_svg": "<g><defs><linearGradient id=\"paper_fold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#FBF7EF\"/><stop offset=\"0.45\" stop-color=\"#EAE2D3\"/><stop offset=\"0.5\" stop-color=\"#CFC5B3\"/><stop offset=\"0.58\" stop-color=\"#F2EBDD\"/><stop offset=\"1\" stop-color=\"#FFFCF5\"/></linearGradient></defs><rect x=\"86\" y=\"205\" width=\"1394\" height=\"721\" rx=\"16\" fill=\"#D8D1C3\"/><rect x=\"78\" y=\"191\" width=\"1396\" height=\"724\" rx=\"12\" fill=\"#596968\"/><path d=\"M96 209 L789 199 Q822 199 845 216 L845 902 Q819 889 789 892 L96 907 Z\" fill=\"#FBF7EF\" stroke=\"#D8D0C1\" stroke-width=\"1.5\"/><path d=\"M845 216 Q870 199 900 199 L1455 209 L1455 907 L900 892 Q871 889 845 902 Z\" fill=\"#FFFCF5\" stroke=\"#D8D0C1\" stroke-width=\"1.5\"/><path d=\"M104 912 L789 899 Q820 897 845 908 Q872 897 900 899 L1448 912\" fill=\"none\" stroke=\"#BFB6A5\" stroke-width=\"2\"/><rect x=\"828\" y=\"218\" width=\"34\" height=\"671\" fill=\"url(#paper_fold)\"/><path d=\"M1391 201 L1421 202 L1421 267 L1406 256 L1391 267 Z\" fill=\"#C06F3E\"/><path d=\"M121 227 L121 192 Q121 178 132 178 Q143 178 143 192 L143 224 Q143 233 135 233 Q127 233 127 224 L127 196\" fill=\"none\" stroke=\"#87918B\" stroke-width=\"3\"/><text x=\"164\" y=\"254\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"600\" fill=\"#293F40\">Regional ledger</text><text x=\"1367\" y=\"250\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#69746C\">Signed movement</text><line x1=\"138\" y1=\"280\" x2=\"1419\" y2=\"280\" stroke=\"#DDD5C6\" stroke-width=\"1.5\"/><line x1=\"305\" y1=\"307\" x2=\"305\" y2=\"850\" stroke=\"#DDD5C6\" stroke-width=\"1\"/><text x=\"150\" y=\"318\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#69746C\">Region</text><text x=\"548\" y=\"318\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"600\" fill=\"#AA5C30\">Decrease</text><text x=\"845\" y=\"318\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"600\" fill=\"#293F40\">Zero net change</text><text x=\"1141\" y=\"318\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"600\" fill=\"#267A77\">Increase</text><line x1=\"845\" y1=\"334\" x2=\"845\" y2=\"860\" stroke=\"#71817A\" stroke-width=\"2\"/><path d=\"M801 873 H393 M393 873 L403 867 M393 873 L403 879\" fill=\"none\" stroke=\"#C06F3E\" stroke-width=\"2\"/><path d=\"M889 873 H1297 M1297 873 L1287 867 M1297 873 L1287 879\" fill=\"none\" stroke=\"#267A77\" stroke-width=\"2\"/><text x=\"845\" y=\"902\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#53655F\">Net change · million barrels</text><text x=\"100\" y=\"947\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#677269\">Synthetic development data</text><text x=\"1460\" y=\"947\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#677269\">Read from the fold outward</text></g>",
+        "layers": [
+          {
+            "id": "ledger_rows",
+            "selector": "all",
+            "x": "845",
+            "y": "340+(i+0.5)*500/max(n,1)",
+            "template_svg": "<g><defs><linearGradient id=\"signed_strip_ink\" gradientUnits=\"userSpaceOnUse\" x1=\"-380\" y1=\"0\" x2=\"380\" y2=\"0\"><stop offset=\"0\" stop-color=\"#C06F3E\"/><stop offset=\"0.5\" stop-color=\"#C06F3E\"/><stop offset=\"0.5\" stop-color=\"#267A77\"/><stop offset=\"1\" stop-color=\"#267A77\"/></linearGradient></defs><text x=\"-695\" y=\"8\" font-family=\"sans-serif\" font-size=\"26\" font-weight=\"600\" fill=\"#293F40\">{{id}}</text><line x1=\"-485\" y1=\"0\" x2=\"485\" y2=\"0\" stroke=\"#E0D9CC\" stroke-width=\"1\"/><rect id=\"change_strip\" x=\"0\" y=\"-16\" width=\"0\" height=\"32\" fill=\"url(#signed_strip_ink)\"/><line x1=\"0\" y1=\"-24\" x2=\"0\" y2=\"19\" stroke=\"#293F40\" stroke-width=\"2.5\"/><rect x=\"-10\" y=\"21\" width=\"20\" height=\"17\" fill=\"#F5EFE3\"/><text x=\"0\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#293F40\">0</text></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "change_strip",
+                "channel": "signed_width",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 380,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "endpoint_values",
+            "selector": "all",
+            "x": "845+380*change/max(abs(min_change),abs(max_change),0.000001)+56*change/max(abs(change),0.000001)",
+            "y": "340+(i+0.5)*500/max(n,1)",
+            "template_svg": "<g><rect x=\"-43\" y=\"-21\" width=\"86\" height=\"42\" rx=\"4\" fill=\"#FCF9F1\"/><text x=\"0\" y=\"8\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"600\" fill=\"#293F40\">{{change}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "All records share an automatically scaled, symmetric signed-width domain centered on zero.",
+          "The ink switches color at zero; positive labels omit a leading plus sign. Paper geometry is decorative."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "The ledger fold forms an explicit shared zero. Proportional teal bars extend right for increases and orange bars extend left for decreases. All four region labels, values, signs, and relative lengths match the data.",
+        "matched_mechanism_ids": [],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "clear",
+        "problems": [
+          "The bottom axis title overlaps the book edge and is partly obscured.",
+          "Technical encoding and execution footers distract from the chart."
+        ],
+        "repair_route": "layout",
+        "instructions": [
+          "Move the bottom axis title upward into unobstructed page space.",
+          "Remove the technical footers and retain one synthetic-data note."
+        ],
+        "verdict": "revise"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P02_A_data_r1_d21"
+    },
+    {
+      "id": "P02_A_data_r1_d22",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "data_first",
+        "carrier": "Magnetic workbench ruler",
+        "family": "Single-axis ordered point plot",
+        "composition": "One horizontal calibration ruler holds four identical magnetic markers at their signed positions. Read left to right as West, East, South, North. Region names and signed values appear above the markers; a conspicuous zero notch divides decrease and increase. No separate regional rows are used.",
+        "mapping": [
+          "Magnetic marker identity → region.",
+          "Marker horizontal position → signed net change.",
+          "Zero notch → no net change.",
+          "Distance between markers → difference in net changes."
+        ],
+        "encoding_plan": [
+          "Use an 820 × 300 canvas. Draw the ruler at y=160 from x=160 to 660. Set x(v)=410+10v, domain -25 to +25, and ticks every 5.",
+          "Place identical radius-6 markers at (180,160) for West, (290,160) for East, (480,160) for South, and (590,160) for North.",
+          "Center region labels at y=88 and signed labels -23, -12, +7, +18 at y=114 above their corresponding markers. Thin leaders connect labels to markers.",
+          "Use identical dark markers; position and signed text encode the values. Keep marker size and leader styling constant.",
+          "Emphasize x=410 with a zero notch and label '0 — no net change'. Add 'Decrease' on the left, 'Increase' on the right, 'Net change (million barrels)' above, and 'Synthetic development data' below.",
+          "Omit letter-spacing throughout the SVG, including theme styles. Use basic line, circle and text primitives with explicit positions.",
+          "For value probes, recompute D=5×ceil(max(25,max(abs(change)))/5) and x(v)=410+250v/D. Re-sort markers by value. For coincident values or added records, stagger labels with leaders while retaining exact marker positions; annotate coincident markers with every region and value."
+        ],
+        "rationale": "A single shared axis emphasizes ranking and pairwise differences through position. Its organization differs from separate diverging rows while preserving the previous point-plot concept pending a successful render.",
+        "conflicts": [
+          "Independent visual review observed no image, so label clarity is unverified.",
+          "Value and cardinality probes encountered the same rendering error; collision handling still requires rendered checks."
+        ]
+      },
+      "scene": {
+        "title": "The change bench",
+        "subtitle": "Regional net changes on one shared ruler · million barrels",
+        "carrier": "Magnetic workbench ruler",
+        "family": "Single-axis ordered point plot",
+        "description": "Identical magnetic markers locate each region’s signed change on a continuous ruler. A prominent zero notch separates decreases from increases; staggered annotation tags identify every marker.",
+        "background": "#F3EFE6",
+        "art_svg": "<g font-family='sans-serif'><rect x='96' y='176' width='10' height='10' rx='2' fill='#B87250'/><text x='122' y='187' font-size='16' fill='#566760'>ENERGY / REGIONAL BALANCE</text><text x='1470' y='187' text-anchor='end' font-size='16' fill='#566760'>MAGNETIC COMPARISON BENCH</text><rect x='112' y='249' width='1388' height='603' rx='30' fill='#DCD7CB'/><rect x='96' y='226' width='1400' height='608' rx='28' fill='#E7E6DC' stroke='#B7C0B5' stroke-width='2'/><rect x='144' y='263' width='1304' height='465' rx='16' fill='#FBF9F2' stroke='#CFD5C9'/><path d='M122 809 H1470 V837 Q1470 856 1450 856 H142 Q122 856 122 837 Z' fill='#C7CEC0'/><path d='M145 832 H1446' fill='none' stroke='#A4B2A4' stroke-width='2'/><g fill='#BCC7B9' stroke='#879B8D' stroke-width='1.5'><circle cx='121' cy='253' r='7'/><circle cx='1471' cy='253' r='7'/><circle cx='121' cy='794' r='7'/><circle cx='1471' cy='794' r='7'/></g><path d='M117 253 H125 M1467 253 H1475 M117 794 H125 M1467 794 H1475' stroke='#6E8578' stroke-width='1.5'/><text x='300' y='772' text-anchor='middle' font-size='18' fill='#53685D'>DECREASE</text><text x='1300' y='772' text-anchor='middle' font-size='18' fill='#53685D'>INCREASE</text><path d='M169 768 V785 Q169 801 185 801 Q201 801 201 785 V768' fill='none' stroke='#B87250' stroke-width='10'/><path d='M169 766 V774 M201 766 V774' fill='none' stroke='#314F43' stroke-width='10'/><text x='220' y='798' font-size='14' fill='#5F7066'>MAGNETIC DATUM</text><rect x='1215' y='786' width='211' height='28' rx='5' fill='#EDF0E6' stroke='#AEBBAA'/><circle cx='1228' cy='800' r='2' fill='#738C79'/><circle cx='1413' cy='800' r='2' fill='#738C79'/><text x='1320' y='805' text-anchor='middle' font-size='13' fill='#4C6555'>REGIONAL OBSERVATORY</text><text x='98' y='906' font-size='20' fill='#314F43'>Read left to right. Compare each marker with zero and with its neighbors.</text><text x='98' y='941' font-size='15' fill='#798178'>Synthetic development data</text></g>",
+        "layers": [
+          {
+            "id": "shared_ruler",
+            "selector": "all",
+            "x": "800",
+            "y": "620",
+            "template_svg": "<g font-family='sans-serif'><rect x='-560' y='-30' width='1120' height='91' rx='9' fill='#D7DFD4' stroke='#9AAE9D' stroke-width='1.5'/><rect x='-551' y='-22' width='1102' height='72' rx='5' fill='#E8EDE2'/><line x1='-535' y1='0' x2='535' y2='0' stroke='#8FA392' stroke-width='1.5'/><path d='M-500 25 V43 M-400 32 V43 M-300 32 V43 M-200 32 V43 M-100 32 V43 M100 32 V43 M200 32 V43 M300 32 V43 M400 32 V43 M500 25 V43' fill='none' stroke='#809584' stroke-width='1.5'/><path d='M-9 -43 H9 L0 -31 Z' fill='#B87250'/><line x1='0' y1='-30' x2='0' y2='77' stroke='#B87250' stroke-width='3'/><text x='0' y='106' text-anchor='middle' font-size='27' font-weight='700' fill='#314F43'>0</text><text x='0' y='133' text-anchor='middle' font-size='17' fill='#53685D'>No net change</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "signed_spans",
+            "selector": "all",
+            "x": "800",
+            "y": "620",
+            "template_svg": "<g><rect id='change_span' x='0' y='-3' width='0' height='6' fill='#314F43'/></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "change_span",
+                "channel": "signed_width",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 500,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "magnetic_markers",
+            "selector": "all",
+            "x": "800+500*change/max(abs(min_change),abs(max_change),0.000001)",
+            "y": "620",
+            "template_svg": "<g><line x1='0' y1='-320' x2='0' y2='-15' stroke='#ACBBAE' stroke-width='1.5'/><circle cx='0' cy='0' r='15' fill='#FBF9F2' stroke='#AABBAA' stroke-width='1.5'/><circle cx='0' cy='0' r='10' fill='#314F43'/><circle cx='0' cy='0' r='3' fill='#E8EDE2'/></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "region_tags",
+            "selector": "all",
+            "x": "800+500*change/max(abs(min_change),abs(max_change),0.000001)",
+            "y": "300+230*i/max(1,n-1)",
+            "template_svg": "<g font-family='sans-serif'><rect x='-78' y='-22' width='156' height='54' rx='7' fill='#FBF9F2' stroke='#D4DCCF'/><text x='0' y='0' text-anchor='middle' font-size='20' font-weight='700' fill='#314F43'>{{id}}</text><text x='0' y='24' text-anchor='middle' font-size='18' fill='#53685D'>{{change}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Marker position and bound signed spans use the same symmetric scale, centered on zero and normalized by the largest absolute change.",
+          "All markers share one horizontal axis. Annotation height follows record order and carries no quantitative meaning.",
+          "Coincident markers retain separate vertically staggered labels; dense record sets may require additional annotation space."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Four labeled markers encode change by proportional horizontal position around an explicit orange zero. West −23 and East −12 sit left; South 7 and North 18 sit right. The magnetic bench represents signed displacement without implying negative liquid volume.",
+        "matched_mechanism_ids": [],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "clear",
+        "problems": [],
+        "repair_route": "none",
+        "instructions": [],
+        "verdict": "keep"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P02_A_data_r1_d22"
+    }
+  ],
+  "archive_ids": [
+    "P02_A_data_r1_d21",
+    "P02_A_data_r1_d22"
+  ],
+  "selected_id": "P02_A_data_r1_d21",
+  "selected_folder": "jobs/P02_A_data_r1_d21",
+  "final_source": null,
+  "source_audit": {
+    "inheritance": "not_applicable",
+    "expression_reuse": "not_applicable",
+    "source_specific_details": [],
+    "new_expression": [
+      "Open ledger silhouette uses its central fold as an explicit zero baseline.",
+      "Teal increases extend right; rust decreases extend left, with proportional lengths and endpoint labels.",
+      "Regional rows, outward arrows, paperclip, and bookmark reinforce the ledger presentation."
+    ],
+    "problems": [
+      "The bottom axis caption is partially obscured by the book’s lower edge."
+    ],
+    "judgment_limits": "No source was provided, so source comparisons are unavailable. Visible values, signs, and relative lengths match all four records; negative changes are encoded as direction, not negative liquid volume."
+  },
+  "heldout_probes": [
+    {
+      "kind": "heldout_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "heldout_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 7,
+        "edge_count": 0
+      }
+    }
+  ],
+  "completed_at": "2026-10-27T19:53:33+08:00",
+  "status": "completed",
+  "scope": "same-model-screened development evidence"
+}

@@ -1,0 +1,237 @@
+{
+  "id": "P03_A_fixed_r1_d21",
+  "option": {
+    "source_id": "S03",
+    "mechanism_id": "M1",
+    "decision": "partial",
+    "carrier": "Clockmaker's annual-demand calibration bench",
+    "family": "Central dial with peripheral inspection lenses",
+    "composition": "Center a complete annual dial between two detached inspection lenses: winter at upper left and summer at lower right. Reserve clear corridors for crop-to-lens connectors. Place the title above, exact monthly labels around the dial, and the shared scale, profile key, and provenance below.",
+    "mapping": [
+      "Calendar wheel → annual calibration dial with twelve fixed month positions.",
+      "Observation marks → monthly demand readings positioned radially.",
+      "Year identity → one keyed synthetic annual profile, explicitly year unspecified.",
+      "Lenses → enlarged winter and summer neighborhoods linked to their overview crops.",
+      "Decoding cues → month labels, GWh rings, enlargement factors, and provenance."
+    ],
+    "encoding_plan": [
+      "Use order, never record-array position: θ = 30° × (order − 1), x = cx + r sin θ, y = cy − r cos θ. M01 is at the top; months proceed clockwise.",
+      "For the supplied data, r = R × demand/100. Label the zero origin and rings at 20, 40, 60, 80, and 100 GWh. Equal-sized dots share one profile color; color and area carry no demand values.",
+      "Show exact labels: M01 38, M02 42, M03 55, M04 63, M05 72, M06 81, M07 88, M08 85, M09 69, M10 54, M11 45, M12 40 GWh. Place labels outside the dial with leaders where necessary.",
+      "Keep the outer calendar ring continuous across M12–M01. Label that junction 'annual wrap: next January'; it introduces no additional observation.",
+      "Select winter {M12,M01,M02} and summer {M06,M07,M08}. Define each overview crop as its marks' bounding box expanded by 0.08R on every side. For marks and grid, use p_lens = c_lens + 2 × (p_overview − c_crop). Preserve overview marks and connect matching crop identifiers.",
+      "Size each lens to contain the transformed crop plus an annotation margin. Repeat exact values using readable labels tied to transformed marks. Caption each lens '2× spatial enlargement; values unchanged'.",
+      "Title 'Monthly demand (GWh)'; key 'Synthetic annual profile; year unspecified'; footer 'Synthetic development data'. Restrict clockmaking decoration to frames.",
+      "Repair rendering by omitting letter-spacing from SVG attributes and styles, including inherited templates. Use supported explicit text positioning. Bind overview and lens marks to the same record IDs, then rerun rendering, both supplied data-change probes, and independent visual review."
+    ],
+    "rationale": "Preserves the proposed annual coordinates and linked magnification while using a new thematic carrier. Peripheral lenses keep local comparisons close to the central seasonal overview. The documented failure requires renderer repair before perceptual conclusions.",
+    "conflicts": [
+      "Only one annual profile is supplied, without a year identifier. Cross-year folding and year discrimination remain uninstantiated; this is a partial transfer.",
+      "Previous rendering and both internal probes stopped at the unsupported letter-spacing attribute. No rendered success or quantitative probe success is established."
+    ]
+  },
+  "scene": {
+    "title": "Monthly demand (GWh)",
+    "subtitle": "A clockmaker’s inspection of one synthetic annual cycle",
+    "carrier": "Clockmaker’s annual-demand calibration bench",
+    "family": "Central annual dial with linked seasonal inspection plates",
+    "description": "A continuous calendar dial connects winter and summer inspection plates. Demand controls radial position and short comparison rulers. Both plates double spatial distances while preserving values.",
+    "background": "#F3F0E7",
+    "art_svg": "<g font-family='sans-serif'><rect x='50' y='150' width='1450' height='800' rx='24' fill='#EAE6DB'/><path d='M75 169 H1475 M75 931 H1030' fill='none' stroke='#D4CEBF' stroke-width='1'/><rect x='60' y='155' width='440' height='495' rx='20' fill='#FBF9F2' stroke='#B7A47C' stroke-width='2'/><rect x='73' y='168' width='414' height='469' rx='13' fill='none' stroke='#E0D8C7'/><path d='M83 214 H477' stroke='#D8CFBC'/><text x='85' y='188' font-size='20' font-weight='700' fill='#254D48'>A · YEAR TURN</text><text x='85' y='207' font-size='12' fill='#66716A'>Winter inspection · December through February</text><text x='85' y='630' font-size='12' fill='#66716A'>Double spatial scale · values unchanged</text><circle cx='475' cy='180' r='4' fill='#CAB891' stroke='#95825E'/><path d='M472 180 H478' stroke='#786B52'/><circle cx='85' cy='606' r='4' fill='#CAB891' stroke='#95825E'/><path d='M82 606 H88' stroke='#786B52'/><rect x='1080' y='475' width='420' height='475' rx='20' fill='#FBF9F2' stroke='#B7A47C' stroke-width='2'/><rect x='1093' y='488' width='394' height='449' rx='13' fill='none' stroke='#E0D8C7'/><text x='1103' y='506' font-size='20' font-weight='700' fill='#254D48'>B · SUMMER</text><text x='1103' y='525' font-size='12' fill='#66716A'>Peak-season inspection · June through August</text><text x='1103' y='930' font-size='12' fill='#66716A'>Double spatial scale · values unchanged</text><circle cx='1474' cy='500' r='4' fill='#CAB891' stroke='#95825E'/><path d='M1471 500 H1477' stroke='#786B52'/><text x='790' y='188' text-anchor='middle' font-size='17' font-weight='700' fill='#254D48'>ANNUAL CALIBRATION</text><text x='790' y='211' text-anchor='middle' font-size='13' fill='#66716A'>One profile · clockwise month order</text><circle cx='790' cy='550' r='216' fill='#BCAA83' stroke='#8C7C5A' stroke-width='2'/><circle cx='790' cy='550' r='207' fill='#FBF9F2' stroke='#D6CDBB' stroke-width='2'/><circle cx='790' cy='550' r='224' fill='none' stroke='#A79268' stroke-width='1.5'/><path d='M678 356 A224 224 0 0 1 781 326' fill='none' stroke='#5C7467' stroke-width='3'/><path d='M779 321 L789 326 L779 332 Z' fill='#5C7467'/><text x='566' y='253' font-size='13' font-weight='700' fill='#52665B'>Annual wrap</text><text x='566' y='272' font-size='13' fill='#52665B'>next January</text><path d='M655 270 L700 300 L733 330' fill='none' stroke='#8B9B8C' stroke-width='1.2'/><path d='M684 400 C625 365 553 365 500 365' fill='none' stroke='#A78B53' stroke-width='2'/><path d='M896 702 C965 726 1015 740 1080 740' fill='none' stroke='#A78B53' stroke-width='2'/><text x='681' y='385' font-size='14' font-weight='700' fill='#92743C'>A</text><text x='898' y='722' font-size='14' font-weight='700' fill='#92743C'>B</text><circle cx='639' cy='399' r='4' fill='#E5D9BF' stroke='#927D56'/><path d='M636 399 H642' stroke='#927D56'/><circle cx='941' cy='399' r='4' fill='#E5D9BF' stroke='#927D56'/><path d='M938 399 H944' stroke='#927D56'/><circle cx='639' cy='701' r='4' fill='#E5D9BF' stroke='#927D56'/><path d='M636 701 H642' stroke='#927D56'/><circle cx='941' cy='701' r='4' fill='#E5D9BF' stroke='#927D56'/><path d='M938 701 H944' stroke='#927D56'/><text x='85' y='721' font-size='14' font-weight='700' fill='#52665B'>READING THE BENCH</text><text x='85' y='749' font-size='14' fill='#66716A'>Follow the calendar clockwise.</text><text x='85' y='774' font-size='14' fill='#66716A'>Compare radial reach and the short rulers.</text><text x='85' y='799' font-size='14' fill='#66716A'>Linked plates retain the dial’s geometry.</text><path d='M90 845 H360 L380 827 M90 856 H360 L380 874' fill='none' stroke='#A89A7A' stroke-width='4' stroke-linecap='round'/><rect x='115' y='835' width='45' height='30' rx='5' fill='#D6C7A8' stroke='#A89A7A'/><circle cx='137' cy='850' r='5' fill='#F3F0E7' stroke='#A89A7A'/><path d='M65 901 H1028' stroke='#CEC5B1'/><circle cx='83' cy='920' r='5' fill='#23786D'/><text x='98' y='925' font-size='14' font-weight='600' fill='#254D48'>Synthetic annual profile · year unspecified</text><text x='65' y='946' font-size='12' fill='#66716A'>Radius and rulers share the observed maximum. Synthetic development data.</text></g>",
+    "layers": [
+      {
+        "id": "shared_measurement_grid",
+        "selector": "all",
+        "x": "0",
+        "y": "0",
+        "template_svg": "<g font-family='sans-serif'><path d='M683.944 398.457 A185 185 0 0 1 896.056 398.457 L790 550 Z' fill='#F0EFE4' stroke='#B49B65' stroke-width='1' stroke-dasharray='4 4'/><path d='M896.056 701.543 A185 185 0 0 1 683.944 701.543 L790 550 Z' fill='#F0EFE4' stroke='#B49B65' stroke-width='1' stroke-dasharray='4 4'/><circle cx='790' cy='550' r='56.667' fill='none' stroke='#D8DECF'/><circle cx='790' cy='550' r='113.333' fill='none' stroke='#D8DECF'/><circle cx='790' cy='550' r='170' fill='none' stroke='#A7B5A6' stroke-width='1.3'/><path d='M790 380 V720 M620 550 H960 M705 402.776 L875 697.224 M642.776 465 L937.224 635 M642.776 635 L937.224 465 M705 697.224 L875 402.776' fill='none' stroke='#E0E3D8'/><circle cx='790' cy='550' r='3' fill='#596E62'/><text x='802' y='553' font-size='11' fill='#66716A'>0</text><text x='790' y='365' text-anchor='middle' font-size='11' fill='#66716A'>shared maximum</text><path d='M223.333 476.851 A113.333 113.333 0 0 1 336.667 476.851 M166.667 378.701 A226.667 226.667 0 0 1 393.333 378.701 M110 280.551 A340 340 0 0 1 450 280.551' fill='none' stroke='#CED8C8' stroke-width='1.3'/><path d='M110 280.551 L280 575 L450 280.551 M280 235 V575' fill='none' stroke='#DCE1D4'/><circle cx='280' cy='575' r='3' fill='#596E62'/><text x='291' y='580' font-size='11' fill='#66716A'>0</text><path d='M1346.667 638.149 A113.333 113.333 0 0 1 1233.333 638.149 M1403.333 736.299 A226.667 226.667 0 0 1 1176.667 736.299 M1460 834.449 A340 340 0 0 1 1120 834.449' fill='none' stroke='#CED8C8' stroke-width='1.3'/><path d='M1460 834.449 L1290 540 L1120 834.449 M1290 540 V880' fill='none' stroke='#DCE1D4'/><circle cx='1290' cy='540' r='3' fill='#596E62'/><text x='1302' y='546' font-size='11' fill='#66716A'>0</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "annual_radial_observations",
+        "selector": "all",
+        "x": "790+170*demand/max(0.000001,max_demand)*sin(2*pi*(order-1)/12)",
+        "y": "550-170*demand/max(0.000001,max_demand)*cos(2*pi*(order-1)/12)",
+        "template_svg": "<g font-family='sans-serif'><circle cx='0' cy='0' r='7' fill='#FBF9F2'/><circle cx='0' cy='0' r='4' fill='#23786D'/><text x='0' y='17' text-anchor='middle' font-size='10' fill='#345C53'>{{id}}</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "calendar_readouts",
+        "selector": "all",
+        "x": "790+250*sin(2*pi*(order-1)/12)",
+        "y": "550-250*cos(2*pi*(order-1)/12)",
+        "template_svg": "<g font-family='sans-serif'><text x='0' y='-13' text-anchor='middle' font-size='14' font-weight='700' fill='#254D48'>{{id}}</text><circle cx='0' cy='0' r='4' fill='#23786D'/><text x='0' y='20' text-anchor='middle' font-size='13' fill='#345C53'>{{demand}} GWh</text><rect x='-32' y='28' width='64' height='4' rx='1' fill='#DCDDD0'/><line x1='-32' y1='25' x2='-32' y2='35' stroke='#566D61' stroke-width='1'/><rect id='calendar_demand_ruler' x='-32' y='28' width='64' height='4' fill='#23786D'/></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "calendar_demand_ruler",
+            "channel": "width",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 64,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "winter_inspection",
+        "selector": "all",
+        "x": "790+250*sin(2*pi*(order-1)/12)+max(0,1-min(abs(order-12),abs(order-1),abs(order-2)))*(280+340*demand/max(0.000001,max_demand)*sin(2*pi*(order-1)/12)-790-250*sin(2*pi*(order-1)/12))",
+        "y": "550-250*cos(2*pi*(order-1)/12)+max(0,1-min(abs(order-12),abs(order-1),abs(order-2)))*(575-340*demand/max(0.000001,max_demand)*cos(2*pi*(order-1)/12)-550+250*cos(2*pi*(order-1)/12))",
+        "template_svg": "<g font-family='sans-serif'><text x='0' y='-13' text-anchor='middle' font-size='14' font-weight='700' fill='#254D48'>{{id}}</text><circle cx='0' cy='0' r='4' fill='#23786D'/><text x='0' y='20' text-anchor='middle' font-size='13' fill='#345C53'>{{demand}} GWh</text><rect x='-32' y='28' width='64' height='4' rx='1' fill='#DCDDD0'/><line x1='-32' y1='25' x2='-32' y2='35' stroke='#566D61' stroke-width='1'/><rect id='winter_demand_ruler' x='-32' y='28' width='64' height='4' fill='#23786D'/></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "winter_demand_ruler",
+            "channel": "width",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 64,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "summer_inspection",
+        "selector": "all",
+        "x": "790+250*sin(2*pi*(order-1)/12)+max(0,1-min(abs(order-6),abs(order-7),abs(order-8)))*(1290+340*demand/max(0.000001,max_demand)*sin(2*pi*(order-1)/12)-790-250*sin(2*pi*(order-1)/12))",
+        "y": "550-250*cos(2*pi*(order-1)/12)+max(0,1-min(abs(order-6),abs(order-7),abs(order-8)))*(540-340*demand/max(0.000001,max_demand)*cos(2*pi*(order-1)/12)-550+250*cos(2*pi*(order-1)/12))",
+        "template_svg": "<g font-family='sans-serif'><text x='0' y='-13' text-anchor='middle' font-size='14' font-weight='700' fill='#254D48'>{{id}}</text><circle cx='0' cy='0' r='4' fill='#23786D'/><text x='0' y='20' text-anchor='middle' font-size='13' fill='#345C53'>{{demand}} GWh</text><rect x='-32' y='28' width='64' height='4' rx='1' fill='#DCDDD0'/><line x1='-32' y1='25' x2='-32' y2='35' stroke='#566D61' stroke-width='1'/><rect id='summer_demand_ruler' x='-32' y='28' width='64' height='4' fill='#23786D'/></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "summer_demand_ruler",
+            "channel": "width",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 64,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Month order determines angle on a fixed annual cycle. The December–January junction indicates recurrence without adding an observation.",
+      "Demand uses a shared zero-to-maximum radial scale and executable width bindings on every record. Equal-sized dots and a single profile color carry no magnitude.",
+      "Winter and summer positions and grid spacing are exact twofold enlargements. Fixed angular sectors replace adaptive bounding-box crops; labels, symbols, and comparison rulers retain their size.",
+      "Inspection layers place their selected months in the plates and exactly overlay other records’ existing calendar readouts, preserving coverage without off-canvas marks.",
+      "Only one synthetic annual profile is supplied. Multiple-year comparison remains uninstantiated.",
+      "No letter-spacing attributes, transforms, or external assets are used. Rendering and probe results are not asserted."
+    ]
+  },
+  "checks": {
+    "rendered": true,
+    "execution_pass": false,
+    "errors": [
+      "Layer origin outside plot area: M01",
+      "Layer origin outside plot area: M02",
+      "Layer origin outside plot area: M03",
+      "Layer origin outside plot area: M04",
+      "Layer origin outside plot area: M05",
+      "Layer origin outside plot area: M06",
+      "Layer origin outside plot area: M07",
+      "Layer origin outside plot area: M08",
+      "Layer origin outside plot area: M09",
+      "Layer origin outside plot area: M10",
+      "Layer origin outside plot area: M11",
+      "Layer origin outside plot area: M12"
+    ],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "encoded_cells": 12,
+    "edge_count": 0
+  },
+  "review": {
+    "observed_mechanism": "One annual profile forms a clockwise dial. Demand appears as radial dots and short rulers. Linked winter and summer sectors enlarge the same geometry, while an annual-wrap arrow indicates December-to-January continuity.",
+    "matched_mechanism_ids": [
+      "S03.M1",
+      "S03.M2"
+    ],
+    "readability": "clear",
+    "aesthetics": "coherent",
+    "task_fit": "appropriate",
+    "mechanism_visible": "clear",
+    "problems": [
+      "Radial rings lack numeric GWh ticks, making magnitude comparisons depend on printed values.",
+      "Tiny repeated inner month labels crowd the dial.",
+      "Execution validation reports out-of-bounds origins for all twelve month layers despite the visible rendering."
+    ],
+    "repair_route": "layout",
+    "instructions": [
+      "Correct the declared plot bounds or month-layer coordinates and rerun validation.",
+      "Label existing radial rings in GWh, preserving equivalent values in both enlarged sectors.",
+      "Remove redundant inner month labels and give the shared-maximum annotation more space."
+    ],
+    "verdict": "revise"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": false,
+        "errors": [
+          "Layer origin outside plot area: M01",
+          "Layer origin outside plot area: M02",
+          "Layer origin outside plot area: M03",
+          "Layer origin outside plot area: M04",
+          "Layer origin outside plot area: M05",
+          "Layer origin outside plot area: M06",
+          "Layer origin outside plot area: M07",
+          "Layer origin outside plot area: M08",
+          "Layer origin outside plot area: M09",
+          "Layer origin outside plot area: M10",
+          "Layer origin outside plot area: M11",
+          "Layer origin outside plot area: M12"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 12,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": false,
+        "errors": [
+          "Layer origin outside plot area: M01",
+          "Layer origin outside plot area: M02",
+          "Layer origin outside plot area: M03",
+          "Layer origin outside plot area: M04",
+          "Layer origin outside plot area: M05",
+          "Layer origin outside plot area: M06",
+          "Layer origin outside plot area: M07",
+          "Layer origin outside plot area: M08",
+          "Layer origin outside plot area: M09",
+          "Layer origin outside plot area: M10",
+          "Layer origin outside plot area: M11",
+          "Layer origin outside plot area: M12"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 12,
+        "edge_count": 0
+      }
+    }
+  ],
+  "folder": "jobs/P03_A_fixed_r1_d21"
+}

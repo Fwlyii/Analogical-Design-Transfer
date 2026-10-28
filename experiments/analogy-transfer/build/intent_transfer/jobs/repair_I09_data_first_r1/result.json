@@ -1,0 +1,50 @@
+{
+  "target_id": "nasa_2015_2024",
+  "title": "Global temperature anomalies, 2015–2024",
+  "decision": "reconstruct",
+  "task_summary": "Compare annual temperature anomalies chronologically, with explicit zero anomaly and the 1951–1980 baseline.",
+  "vehicle_name": "thermometer",
+  "analogy_summary": "Liquid-column height represents annual anomaly on a shared zero-based scale. Larger thermometers and wider grid spacing improve comparisons and label readability. Bulbs are decorative.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [
+    "Generated labels cannot be shortened while retaining the required unit metadata; three-column spacing accommodates them.",
+    "SVG text and representative-only glyph changes are unsupported. Annotations provide the numeric tick key shared by every thermometer."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M40 69 V16 A10 10 0 0 1 60 16 V69 C66 73 69 79 68 85 C67 93 59 98 50 98 C41 98 33 93 32 85 C31 79 34 73 40 69 Z\" fill=\"#F3F6F8\"/><circle cx=\"50\" cy=\"84\" r=\"10\" fill=\"#D86B45\"/><rect id=\"anomaly-column\" x=\"44\" y=\"8\" width=\"12\" height=\"66\" fill=\"#D86B45\"/><path d=\"M40 69 V16 A10 10 0 0 1 60 16 V69 C66 73 69 79 68 85 C67 93 59 98 50 98 C41 98 33 93 32 85 C31 79 34 73 40 69 Z\" fill=\"none\" stroke=\"#293D48\" stroke-width=\"2\"/><line x1=\"65\" y1=\"8\" x2=\"75\" y2=\"8\" stroke=\"#293D48\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"30\" x2=\"75\" y2=\"30\" stroke=\"#293D48\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"52\" x2=\"75\" y2=\"52\" stroke=\"#293D48\" stroke-width=\"1.5\"/><line x1=\"36\" y1=\"74\" x2=\"75\" y2=\"74\" stroke=\"#293D48\" stroke-width=\"1.5\"/></g>",
+  "layout": {
+    "kind": "grid",
+    "columns": 3,
+    "radius": 220,
+    "order_field": "year",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "anomaly",
+      "unit": "degrees C relative to 1951-1980",
+      "component_id": "anomaly-column",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 1.5,
+      "range_min": 0,
+      "range_max": 66
+    }
+  ],
+  "palette": [
+    "#D86B45",
+    "#293D48",
+    "#F3F6F8"
+  ],
+  "annotations": [
+    "Read left to right, then top to bottom. Zero anomaly (0 °C, long line) equals the 1951–1980 mean.",
+    "Shared ticks, bottom to top: 0, 0.5, 1.0, 1.5 °C. Compare liquid-column heights; bulb size is decorative."
+  ]
+}

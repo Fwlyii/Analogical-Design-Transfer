@@ -1,0 +1,58 @@
+{
+  "options": [
+    {
+      "source_id": "S06",
+      "mechanism_id": "M1",
+      "decision": "transfer",
+      "carrier": "Ceramic year medallion",
+      "family": "Closed annular color sequence",
+      "composition": "Twelve equal ceramic tiles form one continuous ring. Month IDs sit outside the ring; demand values sit inside their tiles. The center reads 'Monthly demand · GWh'. A horizontal color key and synthetic-data note sit below. A small clockwise arrow identifies the annual boundary.",
+      "mapping": [
+        "Repeated strips become twelve adjacent monthly tiles.",
+        "Sequence adjacency becomes clockwise calendar order, with M12 touching M01.",
+        "Common geometric extent becomes identical angular span and radial thickness.",
+        "Flat tile color carries demand; printed values support exact comparisons."
+      ],
+      "encoding_plan": [
+        "Use a 640 × 560 canvas with ring center (320, 245), inner radius 110 and outer radius 175.",
+        "For month k, use center angle −90 + 30(k−1) degrees, measured clockwise from the rightward axis. Each tile spans 30 degrees. Draw shared boundaries without gaps.",
+        "Map demand d through t=(d−35)/55 using CIELAB interpolation from #F7FBFF at 35 GWh to #08306B at 90 GWh. Keep every tile's geometry constant.",
+        "Place each original month ID at radius 195 and its demand value at radius 143. Use dark value text on an identical white label backing in every tile.",
+        "Label the color key at 35, 40, 50, 60, 70, 80 and 90 GWh. Mark the shared M12–M01 boundary 'Annual repeat'; this denotes calendar continuity without adding a next-year observation.",
+        "Bind tiles, labels and colors directly to the supplied records sorted by order. Include 'Synthetic development data'.",
+        "Remove letter-spacing from all generated SVG text and inherited styles. Rerun the base render and both recorded probe types before visual review.",
+        "For value probes, verify that colors and numeric labels update while geometry stays constant; expand and relabel the color domain if necessary. For cardinality probes, preserve the twelve calendar positions, identify missing months and reject duplicate or out-of-range month indices."
+      ],
+      "rationale": "The closed sequence exposes the seasonal rise and fall while preserving annual adjacency. Exact labels resolve comparisons between similar shades. Retaining the prior mechanism and organization is justified because the recorded failure occurred during rendering, before visual assessment. This transfer remains unvalidated.",
+      "conflicts": []
+    },
+    {
+      "source_id": "S03",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Energy observatory field notebook",
+      "family": "Cartesian profile with paired evidence captions",
+      "composition": "A wide notebook chart shows all twelve monthly observations on one shared scale. Two equal annotation slips above the chart identify the observed minimum and maximum, with leaders to their markers. A separate return arrow below the month labels connects M12 to M01. The title and synthetic-data note frame the page.",
+      "mapping": [
+        "The shared evidence field becomes one monthly demand profile.",
+        "Contrasting selected features become the observed minimum and maximum.",
+        "Paired spotlights become equally styled marker outlines and annotation slips.",
+        "Captions describe measured extrema without proposing seasonal causes.",
+        "A separate calendar return arrow communicates the cyclic relation."
+      ],
+      "encoding_plan": [
+        "Use an 840 × 560 canvas. Place the plotting rectangle from x=80 to 760 and y=160 to 420.",
+        "For month k and demand d, place the marker at x=80+680(k−1)/11 and y=420−260d/100. Label the vertical axis 'Demand (GWh)' with ticks at 0, 20, 40, 60, 80 and 100.",
+        "Draw identical point markers and straight segments between consecutive supplied months. Label every original month ID and demand value; segments serve as visual guides between observations.",
+        "Use two equal annotation slips reading 'Observed minimum: M01, 38 GWh' and 'Observed maximum: M07, 88 GWh'. Connect each slip directly to its marker and apply identical emphasis.",
+        "Draw a return arrow outside the quantitative plot, below the month labels, from M12 toward M01. Label it 'Calendar repeat: M12 → M01'; its height carries no demand value.",
+        "Bind the profile, labels, extrema and annotation leaders to the supplied records sorted by order. Show each observation once and include 'Synthetic development data'.",
+        "Remove letter-spacing from all generated SVG text and inherited styles. Rerun the base render and both recorded probe types before visual review.",
+        "For value probes, recompute marker positions and both extrema captions, reporting ties explicitly; expand the axis if values exceed its domain. For cardinality probes, preserve calendar positions, leave gaps for missing months and reject duplicate or out-of-range month indices."
+      ],
+      "rationale": "A shared vertical scale supports precise monthly comparison, while paired captions make the low and high portions immediately traceable to common evidence. This organization differs substantially from the annular color field. The prior rendering error gives no evidence that a mechanism change would improve it; validation remains pending.",
+      "conflicts": []
+    }
+  ],
+  "selection_explanation": "Both previous candidates and their value/cardinality probes failed on unsupported SVG letter-spacing. Independent reviews observed no images, so readability and mechanism visibility remain untested. Repair shared text generation first; retain the proposed mechanisms and organizations, with new thematic carriers as requested. No essential requirement conflict is established. S03/M1 offers less support here because only one annual series is supplied and no detail requiring magnification has been demonstrated."
+}

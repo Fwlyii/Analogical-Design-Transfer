@@ -1,0 +1,97 @@
+{
+  "target_id": "oil_hierarchy",
+  "title": "Oil stock supply hierarchy",
+  "decision": "reconstruct",
+  "task_summary": "Show the six actual parent–child relationships, compare stock in million barrels, and distinguish aggregate parents from leaves. Use recognizable oil barrels, canonical CSV values, and a shared zero-based stock scale.",
+  "vehicle_name": "oil barrel",
+  "analogy_summary": "R1 supplies traceable parent–child connections between barrels. The minimum reconstruction replaces branching silhouettes with explicit hierarchy connectors and adds stock windows and aggregate/leaf lid colors. Essential R2 is released: this is partial borrowing and a new design, not a full transfer.",
+  "preserved_rule_ids": [
+    "R1"
+  ],
+  "released_rule_ids": [
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "alignment": [
+    {
+      "source_rule_id": "R1",
+      "target_role": "Actual rooted supply relationships",
+      "realization": "The hierarchy layout uses id and the actual parent column to connect Total to North/South and each region to its two leaves. Connections meet their associated parent barrels, supporting continuous tracing through successive ancestors."
+    },
+    {
+      "source_rule_id": "R2",
+      "target_role": "Structural depth",
+      "realization": "Released. The executable hierarchy exposes no depth-dependent connector width or local glyph scale. All barrels retain identical geometry; stock changes only the interior fill height."
+    },
+    {
+      "source_rule_id": "R3",
+      "target_role": "Group identification",
+      "realization": "Released. Renderer-provided labels appear below every barrel, rather than inside round badges overlapping selected branches."
+    },
+    {
+      "source_rule_id": "R4",
+      "target_role": "Pictorial recognition",
+      "realization": "Released. Every node receives the mandatory new barrel drawing. Uniform repeated carriers do not reproduce sparse circular photographic anchors."
+    }
+  ],
+  "conflicts": [
+    "Essential multiscale branching in R2 cannot be executed with the available hierarchy controls.",
+    "Fixed external label placement prevents the embedded label badges of R3.",
+    "Mandatory repeated barrels and the restricted SVG grammar do not support R4's selective photographic insets.",
+    "Parent stocks aggregate descendant stocks; adding quantities across hierarchy levels would double-count."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M22 21 C18 38 18 67 22 83 C25 93 75 93 78 83 C82 67 82 38 78 21 Z\" fill=\"#FAF3E7\"/><rect x=\"33\" y=\"33\" width=\"34\" height=\"48\" fill=\"#FFFFFF\"/><rect id=\"stock_fill\" x=\"34\" y=\"34\" width=\"32\" height=\"46\" fill=\"#476FD4\"/><rect x=\"33\" y=\"33\" width=\"34\" height=\"48\" fill=\"none\" stroke=\"#18344A\" stroke-width=\"1.5\"/><path d=\"M22 21 C18 38 18 67 22 83 C25 93 75 93 78 83 C82 67 82 38 78 21\" fill=\"none\" stroke=\"#18344A\" stroke-width=\"2.5\"/><path d=\"M20 39 L29 41 M71 41 L80 39 M20 67 L29 70 M71 70 L80 67\" fill=\"none\" stroke=\"#18344A\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M22 82 Q50 94 78 82\" fill=\"none\" stroke=\"#18344A\" stroke-width=\"2\"/><line x1=\"30\" y1=\"80\" x2=\"70\" y2=\"80\" stroke=\"#18344A\" stroke-width=\"1.5\"/><ellipse id=\"barrel_lid\" cx=\"50\" cy=\"21\" rx=\"28\" ry=\"9\" fill=\"#B45F3A\" stroke=\"#18344A\" stroke-width=\"2.5\"/><path d=\"M47 14 C45 18 42 20 42 23 C42 29 52 29 52 23 C52 20 49 17 47 14 Z\" fill=\"#18344A\"/><circle cx=\"63\" cy=\"20\" r=\"2.5\" fill=\"#FAF3E7\" stroke=\"#18344A\" stroke-width=\"1.2\"/></g>",
+  "layout": {
+    "kind": "hierarchy",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "parent",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "stock_fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 150,
+      "range_min": 0,
+      "range_max": 46
+    },
+    {
+      "field": "id",
+      "unit": "identifier",
+      "component_id": "barrel_lid",
+      "channel": "color",
+      "scale": "categorical",
+      "domain_min": 0,
+      "domain_max": 6,
+      "range_min": 0,
+      "range_max": 6
+    }
+  ],
+  "palette": [
+    "#B45F3A",
+    "#B45F3A",
+    "#B45F3A",
+    "#168A86",
+    "#168A86",
+    "#168A86",
+    "#168A86"
+  ],
+  "annotations": [
+    "Window fill height: stock, 0–150 million barrels; zero is the window's bottom line.",
+    "Lid colors follow CSV id order: copper for Total, North, South; teal for N1, N2, S1, S2.",
+    "Copper nodes aggregate their children. Do not sum across levels.",
+    "Partial borrowing: R1 connections retained; essential R2 multiscale branching released.",
+    "Synthetic data. Barrel dimensions and connector widths encode no quantity."
+  ]
+}

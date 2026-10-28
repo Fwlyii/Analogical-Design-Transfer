@@ -1,0 +1,95 @@
+{
+  "decision": "transfer",
+  "target_relation": "stock",
+  "vehicle": "A branching oil-pipe illustration with six circular windows containing upright storage-tank cutaways.",
+  "visual_parts": [
+    "One broad trunk dividing into curved, tapering branches.",
+    "Six terminal circular windows, one for each region A–F.",
+    "Identical rectangular measuring chambers inside the tank windows.",
+    "Amber liquid fills, exact stock labels, and a shared capacity legend.",
+    "Chinese title, synthetic-data notice, illustrative-layout note, and source attribution."
+  ],
+  "retained_relationships": [
+    "Retain the source's rooted branching organization, curved connections, and circular imagery windows.",
+    "Preserve each region's association with its supplied stock value.",
+    "Compare all six stocks against the same capacity of 100 million barrels.",
+    "Treat the inherited branching structure as illustrative organization; no target graph edges are supplied."
+  ],
+  "released_elements": [
+    "Organism photographs, biological leaf silhouettes, and original distinctive marks.",
+    "Taxonomic names, evolutionary ages, and species-count annotations.",
+    "Original palette, exact branch geometry, and exact composition."
+  ],
+  "conflicts": [
+    "The source expresses hierarchy, while the target contains independent regional stocks with no parent–child relationships.",
+    "Pipe connections can suggest oil movement or operational infrastructure, neither of which is supplied.",
+    "Branch thickness, depth, and placement have no quantitative meaning. Reading them as stock, capacity, or importance would be incorrect.",
+    "The required baseline retains this structural mismatch. An illustrative-layout caption can disclose it but cannot eliminate the visual implication."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "Liquid inside each identical rectangular measuring chamber",
+      "channel": "Vertical fill height",
+      "scale": "ReserveHeight: linear domain [0, 100] million barrels; baseline 0 at the chamber floor; 100 at its ceiling.",
+      "reason": "Encodes stock against shared capacity while keeping the source's circular imagery-window organization. The outer circular window is not the measuring vessel."
+    },
+    {
+      "field": "values",
+      "component": "Stock annotation beside each region label",
+      "channel": "Exact numeric text",
+      "scale": "ReserveText: identity scale in million barrels; baseline 0; displayed values remain unrounded.",
+      "reason": "Preserves every supplied quantity for precise reading."
+    },
+    {
+      "field": "capacity",
+      "component": "Common chamber ceiling and shared capacity legend",
+      "channel": "Fixed reference height and numeric text",
+      "scale": "CapacityReference: linear domain [0, 100] million barrels; baseline 0 at the chamber floor; common endpoint 100.",
+      "reason": "Applies the supplied capacity equally to every region without implying a combined capacity."
+    },
+    {
+      "field": "labels",
+      "component": "Six terminal tank windows",
+      "channel": "Nominal text identity",
+      "scale": "RegionIdentity: categorical A–F in input reading order; no quantitative baseline.",
+      "reason": "Identifies regions without assigning meaning to branching depth or distance."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "A",
+      "value": 22
+    },
+    {
+      "label": "B",
+      "value": 36
+    },
+    {
+      "label": "C",
+      "value": 41
+    },
+    {
+      "label": "D",
+      "value": 58
+    },
+    {
+      "label": "E",
+      "value": 64
+    },
+    {
+      "label": "F",
+      "value": 79
+    },
+    {
+      "label": "capacity",
+      "value": 100
+    }
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Keep the source's branching spatial organization and circular imagery windows, replacing biological imagery with oil-storage cutaways. Use equal measuring chambers and a common zero-based fill scale for regional stocks. Explicitly disclose the unsupported hierarchy and flow implications.",
+  "necessary_reconstruction": "",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh editorial visualization titled “区域战略石油储备”. Follow a rooted, curved branching organization with circular imagery windows, referencing the organizational principle of OneZoom while using newly drawn geometry and a different composition. Place the broad trunk toward the lower right and distribute six terminal windows in clear A–F reading order. Replace biological imagery with illustrated oil-storage tank cutaways and use a cream background, dark indigo outlines, copper pipes, and amber liquid. Each circular window contains an identical upright rectangular measuring chamber: its floor is zero and its ceiling is 100 million barrels. Fill height must be linear: A 22, B 36, C 41, D 58, E 64, F 79. Print each exact label and amount with the unit million barrels. Show one shared legend stating “Capacity per region: 100 million barrels”. Outer circular windows, pipe widths, branch lengths, and branching depth carry no quantitative meaning. Retain the broad-to-fine branching scaffold as required by this experimental baseline; use no arrows, flow amounts, group totals, or ancestor labels. Add “Synthetic experimental fixtures” and “Illustrative branching layout; no regional hierarchy or operational connections are specified.” Avoid the original organism images, biological silhouettes, distinctive marks, palette, text annotations, and exact composition. Include a readable attribution footer: “Layout reference: OneZoom Tree of Life — OneZoom; Yan Wong; James Rosindell and contributors — https://www.onezoom.org/”."
+}

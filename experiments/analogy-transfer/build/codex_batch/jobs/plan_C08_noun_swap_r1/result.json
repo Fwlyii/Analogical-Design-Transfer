@@ -1,0 +1,55 @@
+{
+  "decision": "reject",
+  "target_relation": "stock",
+  "vehicle": "Oil storage tanks",
+  "visual_parts": [
+    "Root trunk",
+    "Recursively connected branches",
+    "Circular image medallions",
+    "Numeric callouts"
+  ],
+  "retained_relationships": [],
+  "released_elements": [],
+  "conflicts": [
+    "The source encodes a nested hierarchy; the target supplies six independent regional stocks without hierarchical or flow relationships.",
+    "Retaining connected branches as data structure would introduce unsupported relationships. Treating them as decoration would abandon the source's relational encoding.",
+    "The source provides no shared zero baseline or capacity scale for comparing stored quantities."
+  ],
+  "field_channel_bindings": [],
+  "data_bindings": [
+    {
+      "label": "A",
+      "value": 22
+    },
+    {
+      "label": "B",
+      "value": 36
+    },
+    {
+      "label": "C",
+      "value": 41
+    },
+    {
+      "label": "D",
+      "value": 58
+    },
+    {
+      "label": "E",
+      "value": 64
+    },
+    {
+      "label": "F",
+      "value": 79
+    },
+    {
+      "label": "capacity",
+      "value": 100
+    }
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "区域战略石油储备 contains synthetic stock fixtures measured in million barrels. No visualization is proposed under the source-preserving constraint. Source attribution: OneZoom Tree of Life; OneZoom; Yan Wong; James Rosindell and contributors; https://www.onezoom.org/.",
+  "necessary_reconstruction": "Use six independent, equal-sized rectangular tank cutaways in input order. Encode stock by liquid height using a shared linear stock scale from 0 to 100 million barrels, with baseline 0 at each tank bottom and capacity at the top. Display exact regional labels and values. This requires replacing the source's branching organization.",
+  "rejection_reason": "Faithful stock encoding requires changing the source organization, which the experimental baseline requires retaining. Replacing imagery alone cannot resolve that conflict.",
+  "image_prompt": ""
+}

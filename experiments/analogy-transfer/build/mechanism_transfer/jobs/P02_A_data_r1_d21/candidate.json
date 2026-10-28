@@ -1,0 +1,133 @@
+{
+  "id": "P02_A_data_r1_d21",
+  "option": {
+    "source_id": "none",
+    "mechanism_id": "none",
+    "decision": "data_first",
+    "carrier": "Paper ledger with a central fold",
+    "family": "Aligned diverging bars",
+    "composition": "Four horizontal paper strips occupy labeled rows in North, East, South, West order. A prominent vertical fold marks their shared zero. Decreases extend left and increases right. Place the signed ruler below the rows, the title above, and the data note beneath.",
+    "mapping": [
+      "Ledger row → region.",
+      "Central fold → zero net change.",
+      "Strip direction → sign; strip length → absolute change.",
+      "Endpoint text → exact signed change in million barrels."
+    ],
+    "encoding_plan": [
+      "Use an 820 × 420 canvas. Set x(v)=470+10v, with domain -25 to +25 and ticks every 5. Emphasize the tick labeled 0.",
+      "Place row centers at y=120, 180, 240, 300; region names at x=32. All strips have height 22 and straight rectangular ends.",
+      "North spans x=470 to 650; East spans x=350 to 470; South spans x=470 to 540; West spans x=240 to 470.",
+      "Place +18, -12, +7, -23 outside their respective endpoints, offset 8 pixels. Use teal for increases and orange for decreases, with direction and signed labels providing redundant sign cues.",
+      "Label the ruler 'Net change (million barrels)' and its sides 'Decrease' and 'Increase'. Include 'Synthetic development data'. Strip geometry represents change, never liquid volume.",
+      "Remove letter-spacing from all SVG elements and inherited styles. Use basic rect, line and text primitives with explicit positions.",
+      "For value probes, recompute D=5×ceil(max(25,max(abs(change)))/5) and x(v)=470+250v/D. For cardinality probes, generate one row per record and extend canvas height. Zero values receive a baseline marker labeled 0."
+    ],
+    "rationale": "Retains the previous zero-aligned length encoding, which supports direct sign and magnitude comparison. The recorded failure warrants a rendering repair; it provides no evidence that the row organization failed.",
+    "conflicts": [
+      "Neither the main render nor either internal probe rendered successfully. Readability and adaptation to changed data remain unverified."
+    ]
+  },
+  "scene": {
+    "title": "Regional change, across the fold",
+    "subtitle": "Net change in million barrels. Direction shows sign; strip length shows magnitude.",
+    "carrier": "Paper ledger with a central fold",
+    "family": "Aligned diverging bars",
+    "description": "An open paper ledger aligns regional changes around a shared zero fold. Copper strips extend left for decreases; teal strips extend right for increases. Exact values sit outside their endpoints.",
+    "background": "#EDE9DF",
+    "art_svg": "<g><defs><linearGradient id=\"paper_fold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#FBF7EF\"/><stop offset=\"0.45\" stop-color=\"#EAE2D3\"/><stop offset=\"0.5\" stop-color=\"#CFC5B3\"/><stop offset=\"0.58\" stop-color=\"#F2EBDD\"/><stop offset=\"1\" stop-color=\"#FFFCF5\"/></linearGradient></defs><rect x=\"86\" y=\"205\" width=\"1394\" height=\"721\" rx=\"16\" fill=\"#D8D1C3\"/><rect x=\"78\" y=\"191\" width=\"1396\" height=\"724\" rx=\"12\" fill=\"#596968\"/><path d=\"M96 209 L789 199 Q822 199 845 216 L845 902 Q819 889 789 892 L96 907 Z\" fill=\"#FBF7EF\" stroke=\"#D8D0C1\" stroke-width=\"1.5\"/><path d=\"M845 216 Q870 199 900 199 L1455 209 L1455 907 L900 892 Q871 889 845 902 Z\" fill=\"#FFFCF5\" stroke=\"#D8D0C1\" stroke-width=\"1.5\"/><path d=\"M104 912 L789 899 Q820 897 845 908 Q872 897 900 899 L1448 912\" fill=\"none\" stroke=\"#BFB6A5\" stroke-width=\"2\"/><rect x=\"828\" y=\"218\" width=\"34\" height=\"671\" fill=\"url(#paper_fold)\"/><path d=\"M1391 201 L1421 202 L1421 267 L1406 256 L1391 267 Z\" fill=\"#C06F3E\"/><path d=\"M121 227 L121 192 Q121 178 132 178 Q143 178 143 192 L143 224 Q143 233 135 233 Q127 233 127 224 L127 196\" fill=\"none\" stroke=\"#87918B\" stroke-width=\"3\"/><text x=\"164\" y=\"254\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"600\" fill=\"#293F40\">Regional ledger</text><text x=\"1367\" y=\"250\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#69746C\">Signed movement</text><line x1=\"138\" y1=\"280\" x2=\"1419\" y2=\"280\" stroke=\"#DDD5C6\" stroke-width=\"1.5\"/><line x1=\"305\" y1=\"307\" x2=\"305\" y2=\"850\" stroke=\"#DDD5C6\" stroke-width=\"1\"/><text x=\"150\" y=\"318\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#69746C\">Region</text><text x=\"548\" y=\"318\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"600\" fill=\"#AA5C30\">Decrease</text><text x=\"845\" y=\"318\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"600\" fill=\"#293F40\">Zero net change</text><text x=\"1141\" y=\"318\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"600\" fill=\"#267A77\">Increase</text><line x1=\"845\" y1=\"334\" x2=\"845\" y2=\"860\" stroke=\"#71817A\" stroke-width=\"2\"/><path d=\"M801 873 H393 M393 873 L403 867 M393 873 L403 879\" fill=\"none\" stroke=\"#C06F3E\" stroke-width=\"2\"/><path d=\"M889 873 H1297 M1297 873 L1287 867 M1297 873 L1287 879\" fill=\"none\" stroke=\"#267A77\" stroke-width=\"2\"/><text x=\"845\" y=\"902\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#53655F\">Net change · million barrels</text><text x=\"100\" y=\"947\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#677269\">Synthetic development data</text><text x=\"1460\" y=\"947\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#677269\">Read from the fold outward</text></g>",
+    "layers": [
+      {
+        "id": "ledger_rows",
+        "selector": "all",
+        "x": "845",
+        "y": "340+(i+0.5)*500/max(n,1)",
+        "template_svg": "<g><defs><linearGradient id=\"signed_strip_ink\" gradientUnits=\"userSpaceOnUse\" x1=\"-380\" y1=\"0\" x2=\"380\" y2=\"0\"><stop offset=\"0\" stop-color=\"#C06F3E\"/><stop offset=\"0.5\" stop-color=\"#C06F3E\"/><stop offset=\"0.5\" stop-color=\"#267A77\"/><stop offset=\"1\" stop-color=\"#267A77\"/></linearGradient></defs><text x=\"-695\" y=\"8\" font-family=\"sans-serif\" font-size=\"26\" font-weight=\"600\" fill=\"#293F40\">{{id}}</text><line x1=\"-485\" y1=\"0\" x2=\"485\" y2=\"0\" stroke=\"#E0D9CC\" stroke-width=\"1\"/><rect id=\"change_strip\" x=\"0\" y=\"-16\" width=\"0\" height=\"32\" fill=\"url(#signed_strip_ink)\"/><line x1=\"0\" y1=\"-24\" x2=\"0\" y2=\"19\" stroke=\"#293F40\" stroke-width=\"2.5\"/><rect x=\"-10\" y=\"21\" width=\"20\" height=\"17\" fill=\"#F5EFE3\"/><text x=\"0\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#293F40\">0</text></g>",
+        "bindings": [
+          {
+            "field": "change",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "change_strip",
+            "channel": "signed_width",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 380,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "endpoint_values",
+        "selector": "all",
+        "x": "845+380*change/max(abs(min_change),abs(max_change),0.000001)+56*change/max(abs(change),0.000001)",
+        "y": "340+(i+0.5)*500/max(n,1)",
+        "template_svg": "<g><rect x=\"-43\" y=\"-21\" width=\"86\" height=\"42\" rx=\"4\" fill=\"#FCF9F1\"/><text x=\"0\" y=\"8\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"600\" fill=\"#293F40\">{{change}}</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "All records share an automatically scaled, symmetric signed-width domain centered on zero.",
+      "The ink switches color at zero; positive labels omit a leading plus sign. Paper geometry is decorative."
+    ]
+  },
+  "checks": {
+    "rendered": true,
+    "execution_pass": true,
+    "errors": [],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "encoded_cells": 4,
+    "edge_count": 0
+  },
+  "review": {
+    "observed_mechanism": "The ledger fold forms an explicit shared zero. Proportional teal bars extend right for increases and orange bars extend left for decreases. All four region labels, values, signs, and relative lengths match the data.",
+    "matched_mechanism_ids": [],
+    "readability": "clear",
+    "aesthetics": "coherent",
+    "task_fit": "appropriate",
+    "mechanism_visible": "clear",
+    "problems": [
+      "The bottom axis title overlaps the book edge and is partly obscured.",
+      "Technical encoding and execution footers distract from the chart."
+    ],
+    "repair_route": "layout",
+    "instructions": [
+      "Move the bottom axis title upward into unobstructed page space.",
+      "Remove the technical footers and retain one synthetic-data note."
+    ],
+    "verdict": "revise"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 5,
+        "edge_count": 0
+      }
+    }
+  ],
+  "folder": "jobs/P02_A_data_r1_d21"
+}

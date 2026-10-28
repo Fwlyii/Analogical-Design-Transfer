@@ -1,0 +1,57 @@
+{
+  "options": [
+    {
+      "source_id": "S01",
+      "mechanism_id": "M1",
+      "decision": "reject",
+      "carrier": "Rail-switch concourse",
+      "family": "Bilateral branching fan",
+      "composition": "Candidate M1 scene: one encompassing entrance divides into thick curved arms sweeping around a central opening, with repeated smaller switches toward regional terminals. The supplied records cannot populate the nested switches. DATA-FIRST FALLBACK: four horizontal diverging bars sharing a vertical zero line.",
+      "mapping": [
+        "Base → the complete set of regional observations.",
+        "Branch junctions → unavailable nested subdivisions; leave unresolved.",
+        "Fine terminal clusters → would require groups beneath the regions; none are supplied.",
+        "Central opening → whitespace between sweeping arms; zero remains a separate numeric reference."
+      ],
+      "encoding_plan": [
+        "Do not construct the candidate's unsupported junctions or repeated terminal groups. Branch thickness has no quantitative meaning.",
+        "DATA-FIRST FALLBACK: rows follow North, East, South, West. Use a common change axis from −25 to +25 million barrels.",
+        "Set zero at x=100 px and x=100+4×change. Bars end at North 172, East 52, South 128, West 8 px.",
+        "Label bars +18, −12, +7, −23 million barrels. Horizontal direction encodes sign; length from zero encodes absolute change. Use no liquid-volume encoding.",
+        "Caption: Synthetic development data."
+      ],
+      "rationale": "M1 requires nested subdivision. These four flat regional observations support signed comparison but cannot justify repeated branching.",
+      "conflicts": [
+        "Required hierarchy absent.",
+        "Adding intermediate switches or subordinate regional clusters would fabricate relationships."
+      ]
+    },
+    {
+      "source_id": "S01",
+      "mechanism_id": "M1",
+      "decision": "reject",
+      "carrier": "Orbital communications array",
+      "family": "Annular branching network",
+      "composition": "Candidate M1 scene: an encompassing gateway feeds curved arms around an open center; smaller branching relays repeat outward toward peripheral terminal clusters. This radial organization requires unavailable nested groups. DATA-FIRST FALLBACK: four vertical stems on one horizontal zero baseline, with regions spaced across the page.",
+      "mapping": [
+        "Base → the complete observation set represented by the gateway.",
+        "Branch junctions → unavailable parent–child groups represented by relays.",
+        "Fine terminal clusters → require differentiated descendants absent from the records.",
+        "Central opening → spatial separation of the curved arms, with no implied numeric magnitude."
+      ],
+      "encoding_plan": [
+        "Do not invent relay levels or duplicate observations to fill terminal clusters. Arm width and curvature carry no values.",
+        "DATA-FIRST FALLBACK: place North, East, South, West at equally spaced category positions. Use a shared vertical change axis from −25 to +25 million barrels.",
+        "On a 200 px-high plotting area, set zero at y=100 px and y=100−4×change. Endpoint heights are North 28, East 148, South 72, West 192 px.",
+        "Draw equal-sized endpoint circles and stems connecting each endpoint to zero. Above/below encodes sign; distance from zero encodes absolute change. Label +18, −12, +7, −23 million barrels.",
+        "Caption: Synthetic development data."
+      ],
+      "rationale": "The annular layout changes scene organization while retaining M1's nested branching requirement. Radial placement cannot supply the missing hierarchy.",
+      "conflicts": [
+        "Required hierarchy absent.",
+        "Gateway–relay–terminal nesting would assert unsupported relationships."
+      ]
+    }
+  ],
+  "selection_explanation": "Both branches retain S01/M1 as the proposed mechanism and reject its transfer because the required hierarchy is absent. The labeled data-first fallbacks provide exact signed comparisons around zero; neither is claimed as a successful M1 transfer."
+}

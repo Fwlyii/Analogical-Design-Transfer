@@ -1,0 +1,91 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "interval",
+  "vehicle": "Construction trajectories with capacity-scaled endpoint disks",
+  "visual_parts": [
+    "Shared calendar-year horizontal axis",
+    "Linear elapsed-duration vertical axis",
+    "Six individually traceable construction paths",
+    "Equal-sized start anchors and capacity-scaled endpoint disks",
+    "Direct project labels with capacity and construction interval",
+    "Calibrated area legend, synthetic-data notice, and source attribution"
+  ],
+  "retained_relationships": [
+    "Essential: each project connects its own start year to its own end year.",
+    "Essential: endpoint height represents duration, calculated as end minus start without inclusive-year adjustment.",
+    "Essential: a shared calendar preserves overlapping construction intervals.",
+    "Essential: each project's independent magnitude remains attached to its endpoint glyph; the target magnitude is capacity in MW.",
+    "Optional, retained: direct labels and an annotated example explain the combined encoding."
+  ],
+  "released_elements": [
+    "Optional geographic grouping and composite region membership: the target has no geographic field.",
+    "Optional logarithmic duration spacing: replace it with a linear scale for the target's one-to-five-year durations.",
+    "Optional selected-conflict callouts: label all six projects.",
+    "Poppy shapes, botanical styling, remembrance symbolism, and war-specific narrative.",
+    "Original palette, gradient, typography, border, and composition."
+  ],
+  "conflicts": [
+    "The source's geographic colors cannot represent an absent target category; use one uniform endpoint color.",
+    "The source's size calibration is unspecified; explicitly define disk area as proportional to MW.",
+    "Projects share some start years and end years. Preserve exact positions and separate path routing without temporal jitter.",
+    "Source death counts and target capacity have different meanings and units; retain the magnitude role while replacing its semantic label."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "start",
+      "component": "Project start anchor",
+      "channel": "Horizontal position",
+      "scale": "CalendarYear: continuous linear scale from 2020 to 2026, reference baseline 2020; start anchors sit at duration baseline 0 years.",
+      "reason": "Preserves every construction start and aligns projects on one calendar."
+    },
+    {
+      "field": "end",
+      "component": "Endpoint disk center",
+      "channel": "Horizontal position",
+      "scale": "CalendarYear: the same continuous linear scale from 2020 to 2026, reference baseline 2020.",
+      "reason": "Makes completion dates comparable and preserves interval endpoints."
+    },
+    {
+      "field": "end - start",
+      "component": "Endpoint disk center",
+      "channel": "Vertical position",
+      "scale": "ElapsedDuration: linear scale from 0 to 5 years, baseline 0 years, ticks every 1 year.",
+      "reason": "Encodes derived durations of 2, 3, 1, 5, 2, and 4 years in input order."
+    },
+    {
+      "field": "values",
+      "component": "Endpoint disk",
+      "channel": "Filled area",
+      "scale": "CapacityArea: A = 20 × capacity square pixels at the specified 1600-pixel canvas width; baseline 0 MW maps to zero area. Radius = sqrt(A/pi). Scale the entire graphic uniformly if resized.",
+      "reason": "Provides a calibrated magnitude encoding; area, rather than diameter, is proportional to capacity."
+    },
+    {
+      "field": "labels",
+      "component": "Direct project labels",
+      "channel": "Text identity",
+      "scale": "Nominal identity mapping; no quantitative baseline applies.",
+      "reason": "Preserves P1 through P6 and distinguishes trajectories without inventing categories."
+    }
+  ],
+  "data_bindings": [
+    {"label": "P1", "value": 45},
+    {"label": "P2", "value": 120},
+    {"label": "P3", "value": 80},
+    {"label": "P4", "value": 150},
+    {"label": "P5", "value": 65},
+    {"label": "P6", "value": 100}
+  ],
+  "topology": [],
+  "intervals": [
+    {"label": "P1", "start": 2020, "end": 2022},
+    {"label": "P2", "start": 2021, "end": 2024},
+    {"label": "P3", "start": 2022, "end": 2023},
+    {"label": "P4", "start": 2020, "end": 2025},
+    {"label": "P5", "start": 2023, "end": 2025},
+    {"label": "P6", "start": 2022, "end": 2026}
+  ],
+  "design_summary": "Typed target constraints: six nominally identified projects, each with an exact start/end calendar interval and positive capacity measured in MW. Dates span 2020–2026; elapsed durations are end minus start. There are no geographic categories, directed graph edges, or uncertainty intervals. Align source start origins, completion markers, duration height, and magnitude size with these fields. Preserve those essential relationships while reconstructing optional scale, category, and pictorial choices. The result continues the source's temporal logic through a fresh engineering-style visual expression.",
+  "necessary_reconstruction": "Replace flowers with plain disks, establish an explicit zero-based capacity-area scale, change duration from suggested logarithmic spacing to linear spacing, and remove geographic color coding. Retain start-to-end trajectories. Use distinct monotone curves for projects sharing start anchors; curvature is routing only and carries no quantitative meaning. Endpoint centers and start coordinates remain exact.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh, precise 1600 × 1100 visualization titled '风电项目建设区间', with the subtitle '合成实验数据'. Use a white background, charcoal text, light gray gridlines, thin slate construction paths, and uniform teal endpoint disks. Reserve ample space for labels and legends. Horizontal axis '年份': linear calendar scale 2020–2026, reference baseline 2020, annual ticks. Vertical axis '建设时长（年）': linear scale 0–5 years, baseline zero, annual ticks; allow visual padding beyond the top and right ticks so disks are not clipped. For each project, draw a path from (start year, 0) to a disk centered at (end year, end minus start). Exact data: P1, 45 MW, 2020–2022, duration 2; P2, 120 MW, 2021–2024, duration 3; P3, 80 MW, 2022–2023, duration 1; P4, 150 MW, 2020–2025, duration 5; P5, 65 MW, 2023–2025, duration 2; P6, 100 MW, 2022–2026, duration 4. Disk filled area must equal 20 times capacity in square pixels, with zero MW corresponding to zero area. Label every disk externally with its exact project ID, MW value, and date interval. Use equal-sized start anchors. P1 and P4 share the exact 2020 start anchor; P3 and P6 share the exact 2022 start anchor. Separate their monotone curve routes without moving any data coordinates or making one project appear to continue another. Curvature and line thickness encode nothing. These paths connect each project's temporal endpoints and do not represent dependencies between projects. Include an area legend titled '装机容量（MW）' with calibrated 45, 100, and 150 MW disks. Add a small annotated example explaining start, completion, duration, and capacity, explicitly marked as an encoding guide. Preserve the exact title, labels, values, units, and intervals. Avoid botanical motifs and recreate the layout independently. Include a readable footer: 'Visual relationship adapted from Poppy Field — Valentina D’Efilippo; Nicolas Pigelet — https://apostrophe.one/case-studies/poppy-field'."
+}

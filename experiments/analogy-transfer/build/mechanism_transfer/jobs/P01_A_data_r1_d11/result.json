@@ -1,0 +1,56 @@
+{
+  "title": "Regional oil stock",
+  "subtitle": "Regional holdings compared on one shared zero-based scale",
+  "carrier": "Depot measuring rails",
+  "family": "Common-baseline horizontal bars",
+  "description": "An editorial depot inspection board presents four aligned measuring rails, exact endpoint labels and a shared ruler.",
+  "background": "#F3F1E8",
+  "art_svg": "<g><line x1='70' y1='184' x2='1450' y2='184' stroke='#B9C3B7' stroke-width='1'/><text x='70' y='165' fill='#53645B' font-family='sans-serif' font-size='12' letter-spacing='2'>INVENTORY / REGIONAL COMPARISON</text><text x='1450' y='165' text-anchor='end' fill='#53645B' font-family='sans-serif' font-size='12' letter-spacing='2'>DEPOT MEASURING RAILS</text><rect x='290' y='207' width='1160' height='692' rx='18' fill='#FCFCF6' stroke='#D5DACE'/><path d='M310 207 H1430' stroke='#254F48' stroke-width='5'/><text x='350' y='258' fill='#69766A' font-family='sans-serif' font-size='12' letter-spacing='2'>REGION</text><text x='650' y='258' fill='#69766A' font-family='sans-serif' font-size='12' letter-spacing='2'>STOCK ON HAND</text><text x='1390' y='258' text-anchor='end' fill='#69766A' font-family='sans-serif' font-size='12' letter-spacing='2'>COMMON SCALE</text><text x='83' y='265' fill='#254F48' font-family='sans-serif' font-size='34' font-weight='700'>DEPOT</text><text x='84' y='295' fill='#69766A' font-family='sans-serif' font-size='16'>measuring rails</text><line x1='84' y1='318' x2='238' y2='318' stroke='#C7CEC1'/><path d='M121 678 V557 Q121 535 143 535 H205 V390 Q205 368 227 368 H247' fill='none' stroke='#AAB9AC' stroke-width='19' stroke-linejoin='round'/><path d='M121 678 V557 Q121 535 143 535 H205 V390 Q205 368 227 368 H247' fill='none' stroke='#E2E7DB' stroke-width='10' stroke-linejoin='round'/><rect x='236' y='351' width='12' height='34' rx='2' fill='#254F48'/><rect x='105' y='665' width='32' height='12' rx='2' fill='#254F48'/><line x1='151' y1='493' x2='151' y2='577' stroke='#B26B42' stroke-width='4'/><circle cx='151' cy='535' r='34' fill='#F3F1E8' stroke='#B26B42' stroke-width='5'/><path d='M151 503 V567 M123 519 L179 551 M123 551 L179 519' fill='none' stroke='#B26B42' stroke-width='3'/><circle cx='151' cy='535' r='8' fill='#254F48'/><path d='M87 690 H155 M97 683 V697 M145 683 V697' fill='none' stroke='#AAB9AC' stroke-width='2'/><text x='84' y='744' fill='#254F48' font-family='sans-serif' font-size='15'>Aligned at zero.</text><text x='84' y='768' fill='#69766A' font-family='sans-serif' font-size='14'>Read the length.</text><path d='M84 805 H240' stroke='#C7CEC1'/><text x='84' y='831' fill='#69766A' font-family='sans-serif' font-size='11' letter-spacing='1.5'>VOLUME BY REGION</text><text x='650' y='927' fill='#69766A' font-family='sans-serif' font-size='13'>The ruler limit is a display bound, not storage capacity.</text><text x='70' y='945' fill='#69766A' font-family='sans-serif' font-size='12'>Synthetic development data</text></g>",
+  "layers": [
+    {
+      "id": "shared_ruler",
+      "selector": "all",
+      "x": "650",
+      "y": "800",
+      "template_svg": "<g><path d='M80 -505 V-40 M160 -505 V-40 M240 -505 V-40 M320 -505 V-40 M400 -505 V-40' fill='none' stroke='#E4E8DE' stroke-width='1'/><line x1='0' y1='-505' x2='0' y2='8' stroke='#526B5E' stroke-width='1.5'/><line x1='0' y1='0' x2='400' y2='0' stroke='#526B5E' stroke-width='1.5'/><path d='M80 0 V8 M160 0 V8 M240 0 V8 M320 0 V8 M400 0 V8' fill='none' stroke='#526B5E' stroke-width='1.5'/><g fill='#526B5E' font-family='sans-serif' font-size='13' text-anchor='middle'><text x='0' y='31'>0</text><text x='80' y='31'>20</text><text x='160' y='31'>40</text><text x='240' y='31'>60</text><text x='320' y='31'>80</text><text x='400' y='31'>100</text></g><text x='200' y='63' text-anchor='middle' fill='#69766A' font-family='sans-serif' font-size='12' letter-spacing='1'>MILLION BARRELS</text></g>",
+      "bindings": [],
+      "connect_parent": false
+    },
+    {
+      "id": "regional_rails",
+      "selector": "all",
+      "x": "650",
+      "y": "315+i*390/max(1,n-1)",
+      "template_svg": "<g><text x='-300' y='23' fill='#254F48' font-family='sans-serif' font-size='27' font-weight='600'>{{id}}</text><rect x='0' y='0' width='400' height='28' fill='#E7EBE1'/><rect id='stock_length' x='0' y='0' width='400' height='28' fill='#2C6960'/><line x1='0' y1='-8' x2='0' y2='36' stroke='#254F48' stroke-width='2'/></g>",
+      "bindings": [
+        {
+          "field": "stock",
+          "second_field": "",
+          "unit": "million barrels",
+          "element_id": "stock_length",
+          "channel": "width",
+          "domain_mode": "fixed",
+          "domain_min": 0,
+          "domain_max": 100,
+          "extent": 400,
+          "palette": []
+        }
+      ],
+      "connect_parent": false
+    },
+    {
+      "id": "endpoint_values",
+      "selector": "all",
+      "x": "670+stock*4",
+      "y": "337+i*390/max(1,n-1)",
+      "template_svg": "<g><text x='0' y='0' fill='#254F48' font-family='sans-serif' font-size='24' font-weight='600'>{{stock}}<tspan dx='8' fill='#69766A' font-size='12' font-weight='400'>million barrels</tspan></text></g>",
+      "bindings": [],
+      "connect_parent": false
+    }
+  ],
+  "notes": [
+    "All stock bars use the same fixed linear domain: 0–100 million barrels across 400 pixels.",
+    "Record order follows the supplied data. Exact values sit beside their bar endpoints.",
+    "Identical ruler instances coincide to display one shared axis."
+  ]
+}

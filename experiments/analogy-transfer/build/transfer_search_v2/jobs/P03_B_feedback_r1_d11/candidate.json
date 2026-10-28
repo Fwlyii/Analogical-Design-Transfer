@@ -1,0 +1,399 @@
+{
+  "id": "P03_B_feedback_r1_d11",
+  "option": {
+    "source_id": "S06",
+    "mechanism_id": "M1",
+    "decision": "transfer",
+    "carrier": "Annual signal lantern",
+    "family": "Closed cyclic color field",
+    "composition": "A lantern viewed from above has twelve equal illuminated windows forming one continuous annulus. Month and demand labels surround the windows. The center holds the title; a horizontal color key and synthetic-data note sit below.",
+    "mapping": [
+      "Repeated strips become equal annular windows representing months.",
+      "Sequence adjacency becomes clockwise month order, including direct M12–M01 adjacency.",
+      "Common strip height becomes constant radial thickness.",
+      "Flat window color carries demand; labels provide exact readings."
+    ],
+    "encoding_plan": [
+      "Use inner radius 90 and outer radius 150 layout units. Center M01 at 12 o'clock; place subsequent months clockwise at 30-degree intervals.",
+      "Give every window the same area, thickness, border and opacity. Add a clockwise direction arrow outside the annulus.",
+      "For demand d, set t=(d−30)/60. Interpolate each sRGB channel from #F7FBFF at t=0 to #08306B at t=1, rounding to the nearest integer. Higher demand is darker.",
+      "Label the color key from 30 to 90 GWh in 10-GWh steps; identify these as color-scale limits.",
+      "Print each month and its supplied demand beside its window: 38, 42, 55, 63, 72, 81, 88, 85, 69, 54, 45, 40 GWh in M01–M12 order.",
+      "Label the shared M12–M01 boundary 'Annual cycle continues'. Include 'Synthetic development data'."
+    ],
+    "rationale": "Closing the uniform color sequence preserves adjacency and exposes the broad high-demand and low-demand runs. Exact labels support comparisons between nearby values without introducing variable geometry.",
+    "conflicts": [
+      "Nearby demands can produce similar colors; exact comparison depends on the printed values."
+    ]
+  },
+  "scene": {
+    "title": "A year in the lantern",
+    "subtitle": "Monthly electricity demand · Read clockwise · Darker blue means higher demand",
+    "carrier": "Annual signal lantern",
+    "family": "Closed cyclic color field",
+    "description": "Equal illuminated panes form a continuous annual ring. Color reveals seasonal runs, while surrounding labels give exact monthly demand.",
+    "background": "#F5F2E8",
+    "art_svg": "<g font-family='sans-serif'><circle cx='800' cy='557' r='294' fill='#E5DDCE'/><circle cx='800' cy='550' r='289' fill='#243A43' stroke='#B78D57' stroke-width='4'/><circle cx='800' cy='550' r='280' fill='#F5F2E8' stroke='#D0AD76' stroke-width='2'/><circle cx='800' cy='550' r='164' fill='#F5F2E8' stroke='#D0AD76' stroke-width='3'/><circle cx='800' cy='550' r='150' fill='none' stroke='#DDD3BF'/><path d='M800 436 C803 452 821 460 816 475 C813 486 790 491 783 476 C778 465 791 455 800 436 Z' fill='#D5AA62' stroke='#987340' stroke-width='1.5'/><path d='M800 459 C805 467 810 473 803 481 C794 482 791 474 800 459 Z' fill='#F5F2E8'/><text x='800' y='535' text-anchor='middle' fill='#243A43' font-size='31' font-weight='700' letter-spacing='3'>ANNUAL</text><text x='800' y='573' text-anchor='middle' fill='#243A43' font-size='31' font-weight='700' letter-spacing='3'>SIGNAL</text><line x1='753' y1='595' x2='847' y2='595' stroke='#B78D57'/><text x='800' y='623' text-anchor='middle' fill='#667075' font-size='16'>Monthly demand</text><text x='570' y='168' text-anchor='end' fill='#66543D' font-size='15' font-weight='600'>Annual cycle continues</text><path d='M589 172 C646 174 699 216 725 270' fill='none' stroke='#987340' stroke-width='1.5'/><path d='M717 262 L725 270 L727 259' fill='none' stroke='#987340' stroke-width='1.5'/><path d='M1040 219 A410 410 0 0 1 1201 465' fill='none' stroke='#987340' stroke-width='2'/><path d='M1193 453 L1201 465 L1206 451' fill='none' stroke='#987340' stroke-width='2'/><text x='1190' y='273' text-anchor='middle' fill='#66543D' font-size='15'>Clockwise</text><text x='800' y='947' text-anchor='middle' fill='#74766E' font-size='13'>Synthetic development data</text></g>",
+    "layers": [
+      {
+        "id": "monthly_windows",
+        "selector": "all",
+        "x": "800",
+        "y": "550",
+        "template_svg": "<g font-family='sans-serif'><path id='demand_pane' d='M {{=275*sin((order-1)*pi/6-pi/12)}} {{=-275*cos((order-1)*pi/6-pi/12)}} A 275 275 0 0 1 {{=275*sin((order-1)*pi/6+pi/12)}} {{=-275*cos((order-1)*pi/6+pi/12)}} L {{=165*sin((order-1)*pi/6+pi/12)}} {{=-165*cos((order-1)*pi/6+pi/12)}} A 165 165 0 0 0 {{=165*sin((order-1)*pi/6-pi/12)}} {{=-165*cos((order-1)*pi/6-pi/12)}} Z' fill='#F7FBFF' stroke='#F5F2E8' stroke-width='2.2' stroke-linejoin='round'/><line x1='{{=285*sin((order-1)*pi/6)}}' y1='{{=-285*cos((order-1)*pi/6)}}' x2='{{=308*sin((order-1)*pi/6)}}' y2='{{=-308*cos((order-1)*pi/6)}}' stroke='#B5A486' stroke-width='1.3'/><text x='{{=343*sin((order-1)*pi/6)}}' y='{{=-343*cos((order-1)*pi/6)-8}}' text-anchor='middle' fill='#243A43' font-size='17' font-weight='700'>{{id}}</text><text x='{{=343*sin((order-1)*pi/6)}}' y='{{=-343*cos((order-1)*pi/6)+15}}' text-anchor='middle' fill='#4F5E65' font-size='16'>{{demand}} GWh</text></g>",
+        "bindings": [
+          {
+            "field": "demand",
+            "second_field": "",
+            "unit": "GWh",
+            "element_id": "demand_pane",
+            "channel": "color",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 0,
+            "palette": [
+              "#F7FBFF",
+              "#E3EAF3",
+              "#CFD9E6",
+              "#BBC8DA",
+              "#A7B7CE",
+              "#93A6C1",
+              "#8096B5",
+              "#6C85A9",
+              "#58749C",
+              "#446390",
+              "#305284",
+              "#1C4177",
+              "#08306B"
+            ]
+          }
+        ],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Positions use the supplied month order on a twelve-month cycle; missing months retain their calendar positions.",
+      "All panes have equal area and thickness. Demand uses one shared adaptive color domain and thirteen blue bins; labels provide exact comparisons.",
+      "The shared M12–M01 seam explicitly marks annual continuity."
+    ]
+  },
+  "checks": {
+    "rendered": true,
+    "execution_pass": true,
+    "errors": [],
+    "warnings": [],
+    "compiler_sha256": "288f69c26b82e0b17d1aed3ca4d43a25f963f349d7601d9ba59ee694ba727a53",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "layer_bounds": [
+      {
+        "id": "data_layer_0_record_0",
+        "x": 727.4765625,
+        "y": 186.3828125,
+        "width": 144.76171875,
+        "height": 363.6171875
+      },
+      {
+        "id": "data_layer_0_record_1",
+        "x": 800.0,
+        "y": 232.33609008789062,
+        "width": 209.67578125,
+        "height": 317.6639099121094
+      },
+      {
+        "id": "data_layer_0_record_2",
+        "x": 800.0,
+        "y": 353.9921875,
+        "width": 335.2225036621094,
+        "height": 196.0078125
+      },
+      {
+        "id": "data_layer_0_record_3",
+        "x": 800.0,
+        "y": 477.4765625,
+        "width": 381.17578125,
+        "height": 144.76171875
+      },
+      {
+        "id": "data_layer_0_record_4",
+        "x": 800.0,
+        "y": 550.0,
+        "width": 335.2225036621094,
+        "height": 195.23046875
+      },
+      {
+        "id": "data_layer_0_record_5",
+        "x": 800.0,
+        "y": 550.0,
+        "width": 209.67578125,
+        "height": 312.2732849121094
+      },
+      {
+        "id": "data_layer_0_record_6",
+        "x": 727.76171875,
+        "y": 550.0,
+        "width": 144.76171875,
+        "height": 358.2265625
+      },
+      {
+        "id": "data_layer_0_record_7",
+        "x": 590.05078125,
+        "y": 550.0,
+        "width": 209.94921875,
+        "height": 312.2732849121094
+      },
+      {
+        "id": "data_layer_0_record_8",
+        "x": 464.5353088378906,
+        "y": 550.0,
+        "width": 335.4646911621094,
+        "height": 196.0078125
+      },
+      {
+        "id": "data_layer_0_record_9",
+        "x": 418.69921875,
+        "y": 477.76171875,
+        "width": 381.30078125,
+        "height": 144.76171875
+      },
+      {
+        "id": "data_layer_0_record_10",
+        "x": 464.1993713378906,
+        "y": 354.76953125,
+        "width": 335.8006286621094,
+        "height": 195.23046875
+      },
+      {
+        "id": "data_layer_0_record_11",
+        "x": 589.74609375,
+        "y": 232.33609008789062,
+        "width": 210.25390625,
+        "height": 317.6639099121094
+      }
+    ],
+    "encoded_cells": 12,
+    "edge_count": 0,
+    "error_categories": [],
+    "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+  },
+  "review": {
+    "observed_mechanism": "Adjacent, constant-thickness annular sectors encode monthly demand through flat blue lightness. Clockwise ordering, M12–M01 adjacency and arrows express recurrence; external labels provide exact values. The value probe correctly shifts the darkest sector to M06. The cardinality probe removes M02 while preserving calendar positions and cyclic order.",
+    "matched_mechanism_ids": [
+      "S06.M1"
+    ],
+    "readability": "clear",
+    "aesthetics": "coherent",
+    "task_fit": "appropriate",
+    "mechanism_visible": "clear",
+    "data_adaptation": "consistent",
+    "problems": [
+      "The isolated 'demand (GWh)' footer has no accompanying color scale, and the data note appears twice.",
+      "The cardinality probe leaves M02's missing-data status implicit through an unlabeled empty sector."
+    ],
+    "repair_route": "layout",
+    "instructions": [
+      "Replace the isolated unit label with a compact legend explaining the blue scale; retain one data note.",
+      "Identify missing calendar slots explicitly while preserving month positions and M12–M01 adjacency."
+    ],
+    "verdict": "revise"
+  },
+  "review_origin": "same_model_visual",
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "288f69c26b82e0b17d1aed3ca4d43a25f963f349d7601d9ba59ee694ba727a53",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "layer_bounds": [
+          {
+            "id": "data_layer_0_record_0",
+            "x": 727.4765625,
+            "y": 186.3828125,
+            "width": 144.76171875,
+            "height": 363.6171875
+          },
+          {
+            "id": "data_layer_0_record_1",
+            "x": 800.0,
+            "y": 232.33609008789062,
+            "width": 209.67578125,
+            "height": 317.6639099121094
+          },
+          {
+            "id": "data_layer_0_record_2",
+            "x": 800.0,
+            "y": 353.9921875,
+            "width": 335.2225036621094,
+            "height": 196.0078125
+          },
+          {
+            "id": "data_layer_0_record_3",
+            "x": 800.0,
+            "y": 477.4765625,
+            "width": 386.265625,
+            "height": 144.76171875
+          },
+          {
+            "id": "data_layer_0_record_4",
+            "x": 800.0,
+            "y": 550.0,
+            "width": 335.2225036621094,
+            "height": 195.23046875
+          },
+          {
+            "id": "data_layer_0_record_5",
+            "x": 800.0,
+            "y": 550.0,
+            "width": 219.85546875,
+            "height": 312.2732849121094
+          },
+          {
+            "id": "data_layer_0_record_6",
+            "x": 727.76171875,
+            "y": 550.0,
+            "width": 144.76171875,
+            "height": 358.2265625
+          },
+          {
+            "id": "data_layer_0_record_7",
+            "x": 584.8828125,
+            "y": 550.0,
+            "width": 215.1171875,
+            "height": 312.2732849121094
+          },
+          {
+            "id": "data_layer_0_record_8",
+            "x": 464.1993713378906,
+            "y": 550.0,
+            "width": 335.8006286621094,
+            "height": 196.0078125
+          },
+          {
+            "id": "data_layer_0_record_9",
+            "x": 418.77734375,
+            "y": 477.76171875,
+            "width": 381.22265625,
+            "height": 144.76171875
+          },
+          {
+            "id": "data_layer_0_record_10",
+            "x": 464.1993713378906,
+            "y": 354.76953125,
+            "width": 335.8006286621094,
+            "height": 195.23046875
+          },
+          {
+            "id": "data_layer_0_record_11",
+            "x": 589.74609375,
+            "y": 232.33609008789062,
+            "width": 210.25390625,
+            "height": 317.6639099121094
+          }
+        ],
+        "encoded_cells": 12,
+        "edge_count": 0,
+        "error_categories": [],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "288f69c26b82e0b17d1aed3ca4d43a25f963f349d7601d9ba59ee694ba727a53",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "layer_bounds": [
+          {
+            "id": "data_layer_0_record_0",
+            "x": 727.4765625,
+            "y": 186.3828125,
+            "width": 144.76171875,
+            "height": 363.6171875
+          },
+          {
+            "id": "data_layer_0_record_1",
+            "x": 800.0,
+            "y": 353.9921875,
+            "width": 335.2225036621094,
+            "height": 196.0078125
+          },
+          {
+            "id": "data_layer_0_record_2",
+            "x": 800.0,
+            "y": 477.4765625,
+            "width": 381.17578125,
+            "height": 144.76171875
+          },
+          {
+            "id": "data_layer_0_record_3",
+            "x": 800.0,
+            "y": 550.0,
+            "width": 335.2225036621094,
+            "height": 195.23046875
+          },
+          {
+            "id": "data_layer_0_record_4",
+            "x": 800.0,
+            "y": 550.0,
+            "width": 209.67578125,
+            "height": 312.2732849121094
+          },
+          {
+            "id": "data_layer_0_record_5",
+            "x": 727.76171875,
+            "y": 550.0,
+            "width": 144.76171875,
+            "height": 358.2265625
+          },
+          {
+            "id": "data_layer_0_record_6",
+            "x": 590.05078125,
+            "y": 550.0,
+            "width": 209.94921875,
+            "height": 312.2732849121094
+          },
+          {
+            "id": "data_layer_0_record_7",
+            "x": 464.5353088378906,
+            "y": 550.0,
+            "width": 335.4646911621094,
+            "height": 196.0078125
+          },
+          {
+            "id": "data_layer_0_record_8",
+            "x": 418.69921875,
+            "y": 477.76171875,
+            "width": 381.30078125,
+            "height": 144.76171875
+          },
+          {
+            "id": "data_layer_0_record_9",
+            "x": 464.1993713378906,
+            "y": 354.76953125,
+            "width": 335.8006286621094,
+            "height": 195.23046875
+          },
+          {
+            "id": "data_layer_0_record_10",
+            "x": 589.74609375,
+            "y": 232.33609008789062,
+            "width": 210.25390625,
+            "height": 317.6639099121094
+          }
+        ],
+        "encoded_cells": 11,
+        "edge_count": 0,
+        "error_categories": [],
+        "geometry_limits": "Painted bounds are conservative and do not subtract clip paths or establish readability/occlusion."
+      }
+    }
+  ],
+  "folder": "jobs/P03_B_feedback_r1_d11"
+}

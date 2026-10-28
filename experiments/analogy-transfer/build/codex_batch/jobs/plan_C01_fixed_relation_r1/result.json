@@ -1,0 +1,87 @@
+{
+  "decision": "transfer",
+  "target_relation": "stock",
+  "vehicle": "Circular reservoir glyphs whose filled disk area represents accumulated oil stock.",
+  "visual_parts": [
+    "Six independent filled disks arranged in input order A–F.",
+    "An identical thin capacity ring around each disk.",
+    "Category labels and exact stock annotations.",
+    "A shared area-scale legend, title, unit, and attribution."
+  ],
+  "retained_relationships": [
+    "Nonnegative accumulated stock is encoded by glyph size.",
+    "Filled disk area is directly proportional to stock, preserving ordering and magnitude ratios.",
+    "Each stock is compared with the supplied capacity of 100 million barrels."
+  ],
+  "released_elements": [
+    "Tree silhouette and botanical imagery.",
+    "Branching hierarchy as a separate, unused interpretation."
+  ],
+  "conflicts": [],
+  "field_channel_bindings": [
+    {
+      "field": "values",
+      "component": "Filled reservoir disks",
+      "channel": "area",
+      "scale": "StockArea100: linear area, domain 0–100 million barrels; baseline 0 means zero filled area. Area(v) = maximum_area × v/100; radius(v) = maximum_radius × sqrt(v/100).",
+      "reason": "Transfers the source size-to-stock invariant without introducing hierarchy."
+    },
+    {
+      "field": "capacity",
+      "component": "Identical capacity rings",
+      "channel": "enclosed area",
+      "scale": "StockArea100: capacity 100 million barrels maps to maximum_area; baseline 0 means zero enclosed area.",
+      "reason": "Provides a common capacity reference using the same area scale."
+    },
+    {
+      "field": "labels",
+      "component": "Category captions",
+      "channel": "text and reading order",
+      "scale": "CategoryOrder: nominal labels A, B, C, D, E, F in input order; quantitative baseline not applicable.",
+      "reason": "Preserves identity without implying connections or rank-based positioning."
+    },
+    {
+      "field": "values and capacity",
+      "component": "Exact numerical annotations",
+      "channel": "text",
+      "scale": "ExactStockText: identity mapping in million barrels; numerical reference baseline 0.",
+      "reason": "Makes every supplied quantity directly readable."
+    }
+  ],
+  "data_bindings": [
+    {
+      "label": "A",
+      "value": 22
+    },
+    {
+      "label": "B",
+      "value": 36
+    },
+    {
+      "label": "C",
+      "value": 41
+    },
+    {
+      "label": "D",
+      "value": 58
+    },
+    {
+      "label": "E",
+      "value": 64
+    },
+    {
+      "label": "F",
+      "value": 79
+    },
+    {
+      "label": "capacity",
+      "value": 100
+    }
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Use proportional circular areas to express regional oil stocks. Uniform capacity rings establish a shared reference; spacing and color carry no quantitative meaning.",
+  "necessary_reconstruction": "",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh, flat editorial visualization titled “区域战略石油储备”. Show six independent circular reservoir glyphs in a spacious two-row grid, reading A, B, C, D, E, F. Each glyph has an identical thin capacity ring and a concentric solid petroleum-blue disk. Use the named StockArea100 scale: filled area is linear in stock, baseline 0 is an absent disk, and the capacity ring encloses the area for 100 million barrels. Disk radius must equal ring radius × sqrt(value/100); do not scale diameter linearly. Display exact captions A: 22, B: 36, C: 41, D: 58, E: 64, F: 79, with shared unit “million barrels”. Label the common reference “capacity: 100 million barrels”. Include a compact legend explaining that area represents stock and zero means no filled disk. Keep colors, ring sizes, and spacing uniform. Avoid perspective, branches, connectors, arrows, and pie sectors. Include the footer “Synthetic experimental fixtures. Concept reference: user conceptual example, not an author artwork.”"
+}

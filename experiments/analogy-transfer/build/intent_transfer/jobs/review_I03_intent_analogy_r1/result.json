@@ -1,0 +1,19 @@
+{
+  "reference_inheritance": "partial",
+  "new_carrier_visible": "yes",
+  "data_expression": "consistent",
+  "readability": "problems",
+  "observed_problems": [
+    "P1’s 28 MW and P3’s 38 MW labels sit immediately above the following project’s bar, weakening row separation.",
+    "Turbine components obscure the bar termini, and hubs sit above the bars, making endpoint attachment less explicit.",
+    "Fixed blades and towers dominate the small capacity-bearing hubs; the rendered annotations omit the explanation that these components encode no values."
+  ],
+  "source_expression_similarity": "needs_human_comparison",
+  "verdict": "revise",
+  "repair_instructions": [
+    "Move project IDs and MW labels closer to their own turbines or increase row spacing to clear subsequent bars.",
+    "Add a visible endpoint tick at each turbine’s horizontal center while preserving all interval coordinates.",
+    "Include the supplied explanation that only teal hub area encodes capacity; add a compact labeled hub-size key."
+  ],
+  "limits": "Wind turbines are recognizable. Displayed years and MW values match the records; interval lengths and hub-size ordering are consistent. MW units, the 0–80 domain, and zero-based area mapping are stated, though exact area calibration cannot be certified from the raster. Conceptual interval-plus-endpoint-magnitude borrowing is visible; released source rules are not treated as failures. No original reference image is available, so exact similarity and originality remain unverified. This is a same-model review, not independent expert evidence."
+}

@@ -1,0 +1,62 @@
+{
+  "target_id": "wind_projects",
+  "title": "Wind project lifetimes and capacity",
+  "decision": "reconstruct",
+  "task_summary": "Compare five synthetic projects using exact start/end years and capacity in MW. Preserve canonical CSV values, interval layout, recognizable wind turbines, and a zero-based executable capacity binding.",
+  "vehicle_name": "wind turbine",
+  "analogy_summary": "Partial borrowing/new design, not a full transfer. Borrow the interval-plus-endpoint-magnitude intention while releasing all frozen rules under their stated conditions. Retain exact interval bars, enlarge the capacity-bearing hubs, simplify decorative components, and add explicit endpoint ticks.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "alignment": [],
+  "conflicts": [
+    "R1 released: interval layout preserves exact horizontal endpoints and duration through bar span, but cannot position endpoints vertically by duration from a common baseline.",
+    "R2 released: capacity in MW is rated power, outside the rule's nonnegative consequence-total meaning. Proportional hub area is a new encoding with an explicit calibration.",
+    "R3 released: no geographic category field supports a categorical fill mapping.",
+    "R4 released: durations span only three to five years; exact linear interval spans suffice.",
+    "R5 released: no global or regional scope classification is supplied.",
+    "The renderer fixes interval row spacing and external label positions. Glyph changes cannot eliminate the reported proximity between capacity labels and subsequent bars; this remains a readability limitation.",
+    "The hub-size key is textual. Custom graphical legend samples and their labels are unavailable within the executable grammar."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path id=\"tower_outline\" d=\"M47 34 L42 96 L58 96 L53 34\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/><rect id=\"foundation\" x=\"39\" y=\"96\" width=\"22\" height=\"3\" rx=\"1\" fill=\"#334155\"/><path id=\"upper_blade\" d=\"M48 27 L48 13 L51 1 L54 3 L53 24 L51 29 Z\" fill=\"#CBD5E1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path id=\"left_blade\" d=\"M49 24 L44 31 L16 49 L14 46 L36 27 L47 23 Z\" fill=\"#CBD5E1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path id=\"right_blade\" d=\"M51 24 L59 32 L84 49 L82 53 L57 39 L48 29 Z\" fill=\"#CBD5E1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linejoin=\"round\"/><circle id=\"capacity_hub\" cx=\"50\" cy=\"26\" r=\"16\" fill=\"#0F766E\"/><line id=\"endpoint_tick\" x1=\"50\" y1=\"44\" x2=\"50\" y2=\"59\" stroke=\"#334155\" stroke-width=\"2.5\"/></g>",
+  "layout": {
+    "kind": "interval",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "start",
+    "end_field": "end",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "capacity",
+      "unit": "MW",
+      "component_id": "capacity_hub",
+      "channel": "radius",
+      "scale": "area",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 16
+    }
+  ],
+  "palette": [
+    "#0F766E",
+    "#CBD5E1",
+    "#334155",
+    "#FFFFFF"
+  ],
+  "annotations": [
+    "Synthetic projects; bars retain exact start/end years; dark ticks mark end years. Partial borrowing/new design.",
+    "Only teal hub area encodes capacity; blades/towers are decorative. Hub key: 0 MW = zero area; 20 MW = r8; 80 MW = r16 (local SVG units)."
+  ]
+}

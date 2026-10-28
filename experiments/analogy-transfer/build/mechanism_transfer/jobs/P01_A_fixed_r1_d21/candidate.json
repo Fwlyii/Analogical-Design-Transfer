@@ -1,0 +1,122 @@
+{
+  "id": "P01_A_fixed_r1_d21",
+  "option": {
+    "source_id": "S01",
+    "mechanism_id": "M1",
+    "decision": "reject",
+    "carrier": "Pneumatic workshop manifold",
+    "family": "Single-root horseshoe branching frame",
+    "composition": "Rejected M1 proposal: a left-side inlet divides into thick curved upper and lower arms surrounding an open center. Repeated smaller connected tubes end in peripheral nozzle clusters. DATA-FIRST FALLBACK, outside M1: four horizontal bars with region labels on the left, one shared scale below, and a units heading above.",
+    "mapping": [
+      "Base → dataset container; no measured total is implied.",
+      "Major arms → no supplied intermediate regional groups.",
+      "Branch junctions → missing nested subdivisions.",
+      "Fine terminal clusters → regions only if their parent subdivisions were supplied.",
+      "Central opening → comparison space; empty space supplies no hierarchy."
+    ],
+    "encoding_plan": [
+      "Do not instantiate the rejected branching scene. Tube thickness, branching count and curved path length have no supported stock encoding.",
+      "DATA-FIRST FALLBACK: use a linear horizontal domain of 0–80 million barrels, with ticks at 0, 20, 40, 60 and 80.",
+      "Set x(value) = 140 + 4 × value pixels. All bars begin at x=140; endpoints are North 236, East 372, South 456 and West 312.",
+      "Place rows at y=80, 132, 184 and 236 in supplied order. Use equal 18-pixel bar heights, one neutral color, and endpoint labels 24.0, 58.0, 79.0 and 43.0.",
+      "Caption: Synthetic development data. Use explicit text coordinates and omit the unsupported letter-spacing attribute before any future render.",
+      "After rendering repair, rerun the value and cardinality probes. Bind lengths directly to stock and allocate one row per supplied record; flag values outside the declared domain."
+    ],
+    "rationale": "The proposed horseshoe retains M1's nested connectivity, repeated terminal branching and open center, but the flat regional records cannot populate its hierarchy. The fallback preserves the previously specified shared zero-based scale and exact values without claiming a successful mechanism transfer.",
+    "conflicts": [
+      "M1 requires nested subdivision; the target explicitly declares a flat relation.",
+      "Inventing intermediate groups, regional members or stock-unit branches would manufacture hierarchy.",
+      "The fallback satisfies comparison only by waiving M1 retention.",
+      "The prior render and both internal probes failed on letter-spacing; no visual or probe success was established."
+    ]
+  },
+  "scene": {
+    "title": "Oil stocks, in common measure",
+    "subtitle": "Regional inventory · million barrels · one shared zero-based scale",
+    "carrier": "Harbor master’s inventory folio",
+    "family": "Flat maritime ledger",
+    "description": "A coastal illustration anchors an editorial ledger. Aligned horizontal ink bars compare every region on the same linear scale, with exact stock values in a separate reading column.",
+    "background": "#EAE7DE",
+    "art_svg": "<g font-family=\"sans-serif\"><path d=\"M70 188 H1500\" fill=\"none\" stroke=\"#B7BDB6\" stroke-width=\"1\"/><text x=\"70\" y=\"169\" font-size=\"13\" font-weight=\"700\" fill=\"#36535A\">ENERGY / REGIONAL INVENTORY</text><text x=\"1500\" y=\"169\" text-anchor=\"end\" font-size=\"13\" fill=\"#64716D\">THE RESERVE REGISTER</text><rect x=\"78\" y=\"248\" width=\"1422\" height=\"654\" rx=\"8\" fill=\"#D8D6CC\"/><rect x=\"70\" y=\"240\" width=\"1430\" height=\"654\" rx=\"8\" fill=\"#FFFCF5\"/><path d=\"M78 240 H315 V894 H78 Q70 894 70 886 V248 Q70 240 78 240Z\" fill=\"#193F4B\"/><rect x=\"70\" y=\"240\" width=\"245\" height=\"8\" fill=\"#CD704C\"/><text x=\"100\" y=\"302\" font-size=\"12\" font-weight=\"700\" fill=\"#ACC3C3\">COASTAL FIELDNOTES</text><text x=\"100\" y=\"351\" font-size=\"30\" font-weight=\"700\" fill=\"#FFF9EC\">The reserve</text><text x=\"100\" y=\"388\" font-size=\"30\" font-weight=\"700\" fill=\"#FFF9EC\">register</text><path d=\"M100 416 H158\" fill=\"none\" stroke=\"#CD704C\" stroke-width=\"3\"/><text x=\"100\" y=\"454\" font-size=\"17\" fill=\"#C6D6D3\">Regional stocks,</text><text x=\"100\" y=\"480\" font-size=\"17\" fill=\"#C6D6D3\">read side by side.</text><circle cx=\"251\" cy=\"560\" r=\"22\" fill=\"#D18A60\"/><path d=\"M91 599 C124 581 140 601 166 585 C197 568 220 591 248 578 C265 571 284 576 296 570\" fill=\"none\" stroke=\"#597C81\" stroke-width=\"1.5\"/><path d=\"M101 670 H289 L266 700 H133 Q116 697 101 670Z\" fill=\"#F4EBD7\"/><path d=\"M120 661 H272 V670 H120Z\" fill=\"#B2C9C7\"/><path d=\"M135 636 H173 V661 H135Z M142 622 H166 V636 H142Z\" fill=\"#F4EBD7\"/><path d=\"M147 644 H160 M176 652 H258\" fill=\"none\" stroke=\"#193F4B\" stroke-width=\"4\"/><path d=\"M190 636 V661 M229 636 V661 M183 636 H236\" fill=\"none\" stroke=\"#B2C9C7\" stroke-width=\"3\"/><path d=\"M154 607 V622\" fill=\"none\" stroke=\"#F4EBD7\" stroke-width=\"2\"/><path d=\"M95 716 C120 705 138 727 162 716 S205 705 229 716 S273 727 296 716 M95 739 C120 728 138 750 162 739 S205 728 229 739 S273 750 296 739 M112 762 C135 751 154 773 179 762 S221 751 245 762 S277 772 291 766\" fill=\"none\" stroke=\"#6A9295\" stroke-width=\"1.5\"/><text x=\"100\" y=\"842\" font-size=\"13\" fill=\"#ACC3C3\">Illustrative harbor</text><text x=\"390\" y=\"285\" font-size=\"12\" font-weight=\"700\" fill=\"#65736E\">REGION</text><text x=\"570\" y=\"285\" font-size=\"12\" font-weight=\"700\" fill=\"#65736E\">STOCK / COMMON LINEAR SCALE</text><text x=\"1330\" y=\"285\" font-size=\"12\" font-weight=\"700\" fill=\"#65736E\">RECORDED</text><path d=\"M390 302 H1455\" fill=\"none\" stroke=\"#D5D9CE\" stroke-width=\"1\"/><text x=\"390\" y=\"928\" font-size=\"14\" fill=\"#566960\">Synthetic development data</text><text x=\"1500\" y=\"928\" text-anchor=\"end\" font-size=\"14\" fill=\"#566960\">Scale extends from zero to the largest observed stock.</text></g>",
+    "layers": [
+      {
+        "id": "regional_stock_rows",
+        "selector": "all",
+        "x": "570",
+        "y": "345+i*460/max(1,n-1)",
+        "template_svg": "<g font-family=\"sans-serif\"><text x=\"-180\" y=\"24\" font-size=\"25\" font-weight=\"700\" fill=\"#193F4B\">{{id}}</text><line x1=\"0\" y1=\"32\" x2=\"720\" y2=\"32\" stroke=\"#C9D1C9\" stroke-width=\"1\"/><line x1=\"0\" y1=\"-8\" x2=\"0\" y2=\"43\" stroke=\"#193F4B\" stroke-width=\"2\"/><text x=\"-9\" y=\"52\" text-anchor=\"end\" font-size=\"12\" fill=\"#65736E\">0</text><rect id=\"stock_ink\" x=\"0\" y=\"0\" width=\"720\" height=\"30\" fill=\"#193F4B\"/><text x=\"760\" y=\"25\" font-size=\"32\" font-weight=\"700\" fill=\"#193F4B\">{{stock}}</text><text x=\"760\" y=\"48\" font-size=\"13\" fill=\"#65736E\">million barrels</text></g>",
+        "bindings": [
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_ink",
+            "channel": "width",
+            "domain_mode": "auto",
+            "domain_min": 0,
+            "domain_max": 1,
+            "extent": 720,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "M1 remains rejected: flat regional records do not support nested branching.",
+      "The fallback uses an adaptive shared zero-based domain instead of the proposed fixed upper limit, preserving comparison when values change.",
+      "Bar length alone encodes stock. The harbor illustration carries no quantities, hierarchy, or capacity meaning."
+    ]
+  },
+  "checks": {
+    "rendered": true,
+    "execution_pass": true,
+    "errors": [],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+    "encoded_cells": 4,
+    "edge_count": 0
+  },
+  "review": {
+    "observed_mechanism": "Four horizontal bars encode stock through proportional lengths from aligned zero baselines on a declared 0–79 million-barrel scale. Regional labels and exact values support comparison. The harbor illustration is separate decoration.",
+    "matched_mechanism_ids": [],
+    "readability": "clear",
+    "aesthetics": "coherent",
+    "task_fit": "appropriate",
+    "mechanism_visible": "absent",
+    "problems": [],
+    "repair_route": "none",
+    "instructions": [],
+    "verdict": "keep"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 5,
+        "edge_count": 0
+      }
+    }
+  ],
+  "folder": "jobs/P01_A_fixed_r1_d21"
+}

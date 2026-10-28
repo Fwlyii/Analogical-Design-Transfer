@@ -1,0 +1,56 @@
+{
+  "options": [
+    {
+      "source_id": "S03",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Railway dispatch indicator board",
+      "family": "Linear diverging bars",
+      "composition": "Four labeled horizontal tracks share one signed axis and a prominent vertical zero rail. Two equally sized caption boxes beside the plot connect to North and West. All four records remain visible within the same evidence field.",
+      "mapping": [
+        "Shared plot → all four tracks on one common signed scale.",
+        "Contrasting selected regions → North, the largest increase, and West, the largest decrease.",
+        "Captions → paired gains-focused and declines-focused interpretations.",
+        "Paired spotlights → identical fixed-size endpoint outlines and leader lines linking each selected record to its caption."
+      ],
+      "encoding_plan": [
+        "Title: Signed net change (million barrels). Preserve row order: North, East, South, West.",
+        "Use x = 250 + 8 × change pixels. Show an axis from -25 to +25 with ticks every 5 and label the central rail 0.",
+        "Draw equal-thickness bars from zero to each endpoint: North x=394, East x=154, South x=306, West x=66. Length encodes absolute magnitude; direction encodes sign.",
+        "Directly label endpoints North +18, East -12, South +7, West -23. Use teal for positive and orange for negative, reinforced by position and signed labels.",
+        "North caption: Observed: +18, largest increase. Proposed reading: A gains-focused account might foreground North.",
+        "West caption: Observed: -23, largest decrease. Proposed reading: A declines-focused account might foreground West.",
+        "Give both spotlights identical styling without changing bar lengths. Footer: Synthetic development data. Interpretations describe selective emphasis; causes are unspecified."
+      ],
+      "rationale": "The common zero makes signed comparison immediate. Equal spotlights pair two interpretations while preserving the surrounding evidence. Negative changes appear as leftward displacement.",
+      "conflicts": []
+    },
+    {
+      "source_id": "S03",
+      "mechanism_id": "M2",
+      "decision": "transfer",
+      "carrier": "Observatory calibration dial",
+      "family": "Radial signed deviations",
+      "composition": "One circular instrument places four category spokes around a shared zero ring. Changes extend outward or inward from that ring. Matching caption boxes flank the dial and connect directly to the highlighted North and West endpoints; the complete dial remains visible.",
+      "mapping": [
+        "Shared plot → a single dial with common signed reference rings.",
+        "Contrasting selected regions → North's outward extension and West's inward extension.",
+        "Captions → parallel gains-focused and declines-focused readings of the shared measurements.",
+        "Paired spotlights → identical endpoint halos and equally weighted caption connections."
+      ],
+      "encoding_plan": [
+        "Title: Signed net change (million barrels). Assign North, East, South, West clockwise from the top; angle encodes category only.",
+        "Set zero-ring radius to 120 pixels and endpoint radius r = 120 + 3 × change. Label the zero ring 0 million barrels; explicitly label outward as positive and inward as negative.",
+        "Draw reference rings every 5 units from -25 at radius 45 to +25 at radius 195. Repeat signed tick labels along each spoke.",
+        "Draw equal-width stems from radius 120 to each endpoint: North 174, East 84, South 141, West 51 pixels. Stem lengths are respectively 54, 36, 21, 69 pixels.",
+        "Label endpoints +18, -12, +7, -23 beside their category names. Use teal for positive and orange for negative. Encode no quantity through filled circular area.",
+        "North caption: Observed: +18, largest increase. Proposed reading: A gains-focused account might foreground North.",
+        "West caption: Observed: -23, largest decrease. Proposed reading: A declines-focused account might foreground West.",
+        "Use identical fixed-size halos for both selected endpoints. Footer: Synthetic development data. Interpretations describe selective emphasis; causes are unspecified."
+      ],
+      "rationale": "The radial organization retains both interpretations within one evidence field. Negative values become inward deviations from an explicit zero ring, with positive physical radii and no liquid-volume encoding.",
+      "conflicts": []
+    }
+  ],
+  "selection_explanation": "Both branches retain S03/M2 through paired interpretive captions anchored to contrasting features in shared evidence. Their organization differs substantially: aligned linear tracks versus radial deviations. The linear branch supports easier precise comparison; the dial provides a distinct thematic realization."
+}

@@ -1,0 +1,726 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>类比设计闭环实验</title><style>body{margin:0;background:#f4f3ee;color:#203540;font:16px/1.65 system-ui}main{max-width:1500px;margin:auto;padding:32px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(410px,1fr));gap:20px}article,details{background:#fff;padding:18px;border-radius:12px;margin:14px 0}img{width:100%;background:white}a{color:#216b7b}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse}td,th{padding:8px 18px;border-bottom:1px solid #ddd}.bad{color:#ac432c}select{font-size:16px;padding:6px}</style><main><h1>参考驱动的类比设计 · 闭环开发实验</h1>
+<p>指定参考与自动检索共享机制搜索、成图检查和反馈。此页保留所有候选和失败；模型评价不等于专家评价，也不构成版权判断。</p>
+<p>更新：2026-10-28T13:34:09+08:00 · 已完成 0/72 个实验单元 · 状态 running</p>
+<p><a href="status.json">实时状态与预计完成时间</a> · <a href="protocol.json">实验协议</a> · <a href="usage.json">实际调用成本</a> · <a href="summary.json">汇总</a></p>
+<p>筛选：<select onchange="document.querySelectorAll('article[data-condition]').forEach(x=>x.hidden=this.value!=='all'&&x.dataset.condition!==this.value)"><option value="all">全部条件</option><option value="A_direct">指定参考：直接设计</option><option value="A_fixed">指定参考：固定机制</option><option value="A_adaptive">指定参考：机制反馈</option><option value="A_data">无参考：数据优先</option><option value="B_fixed">检索：固定首选机制</option><option value="B_feedback">检索：试设计反馈重排</option></select></p>
+<table><tr><th>条件</th><th>完成单元</th><th>执行通过</th><th>模型建议保留</th></tr>
+<tr><td>指定参考：直接设计</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>指定参考：固定机制</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>指定参考：机制反馈</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>无参考：数据优先</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>检索：固定首选机制</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>检索：试设计反馈重排</td><td>0</td><td>0</td><td>0</td></tr>
+</table><h2>参考素材与机制库</h2><div class="grid">
+<details><summary>S01 · OneZoom Tree of Life</summary><img loading="lazy" src="../../assets/references/onezoom.jpg" alt="OneZoom Tree of Life"><p>OneZoom; Yan Wong; James Rosindell and contributors · <a href="https://www.onezoom.org/">来源</a></p><pre>{
+  &quot;observations&quot;: [
+    &quot;A thick gray trunk labeled &#x27;All life&#x27; enters from the bottom and divides into curved branches.&quot;,
+    &quot;Major branches carry labels including &#x27;Eubacteria&#x27; and &#x27;Archaea and Eukaryotes&#x27;; smaller branches repeatedly subdivide.&quot;,
+    &quot;Fine twigs and leaf-like tips cluster around the outer edges.&quot;,
+    &quot;A broad branch arches around a large white opening, ending near the lower-right &#x27;Eukaryotes&#x27; label.&quot;,
+    &quot;Circular photographic insets show yellow rods, teal rounded forms, gray texture, a green form, and a ladybird.&quot;,
+    &quot;Circular text nodes include ages marked &#x27;Ma&#x27; and species counts; much of the smaller text is difficult to read.&quot;
+  ],
+  &quot;mechanisms&quot;: [
+    {
+      &quot;id&quot;: &quot;M1&quot;,
+      &quot;name&quot;: &quot;Repeated branching turns subdivision into an expanding scene&quot;,
+      &quot;abstraction&quot;: &quot;specific_operation&quot;,
+      &quot;evidence&quot;: [
+        &quot;The labeled base visibly connects to major arms and progressively smaller branches.&quot;,
+        &quot;Similar twig-and-tip motifs recur at different sizes.&quot;,
+        &quot;The largest arm frames an open white center while fine detail accumulates along the perimeter.&quot;
+      ],
+      &quot;roles&quot;: [
+        &quot;Base: encompassing entry point.&quot;,
+        &quot;Branch junctions: visible subdivisions.&quot;,
+        &quot;Fine terminal clusters: local differentiation.&quot;,
+        &quot;Central opening: space separating the sweeping arms.&quot;
+      ],
+      &quot;relations&quot;: [
+        &quot;Smaller branching structures attach to larger connected structures.&quot;,
+        &quot;Broad interior paths connect separated peripheral clusters.&quot;
+      ],
+      &quot;operation&quot;: &quot;Expand a connected branching structure into thick curved arms, repeat smaller branching motifs toward its ends, and distribute these clusters around an open center.&quot;,
+      &quot;purpose&quot;: &quot;Support a visual progression from one encompassing base toward many differentiated groups while retaining their connection within one scene.&quot;,
+      &quot;invariants&quot;: [
+        &quot;Preserve nested branch connectivity.&quot;,
+        &quot;Keep the major structure readable alongside repeated local detail.&quot;
+      ],
+      &quot;freedoms&quot;: [
+        &quot;Orientation, curvature, spacing, color, and terminal glyphs may change.&quot;,
+        &quot;Botanical styling and biological labels can be replaced with other forms and subject matter.&quot;
+      ],
+      &quot;conditions&quot;: [
+        &quot;The represented relationships must support nested subdivision.&quot;,
+        &quot;Local detail must remain visually subordinate enough for the overall structure to be followed.&quot;
+      ],
+      &quot;requirements&quot;: {
+        &quot;capacity&quot;: false,
+        &quot;time&quot;: false,
+        &quot;hierarchy&quot;: true,
+        &quot;nonnegative&quot;: false,
+        &quot;additive&quot;: false
+      },
+      &quot;uncertainties&quot;: [
+        &quot;Repeated motifs suggest continuity of subdivision but do not establish exact self-similarity.&quot;,
+        &quot;Branch thickness has no clearly readable quantitative encoding.&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;M2&quot;,
+      &quot;name&quot;: &quot;Concrete image landmarks anchor an abstract connected landscape&quot;,
+      &quot;abstraction&quot;: &quot;generalized_operation&quot;,
+      &quot;evidence&quot;: [
+        &quot;Several large photographic circles interrupt the mostly gray branching structure.&quot;,
+        &quot;Photographic insets occupy widely separated regions of the composition.&quot;,
+        &quot;Nearby group labels associate recognizable imagery with locations on the structure.&quot;
+      ],
+      &quot;roles&quot;: [
+        &quot;Connected structure: relational context.&quot;,
+        &quot;Photographic insets: distinctive visual landmarks.&quot;,
+        &quot;Adjacent labels: semantic anchors.&quot;
+      ],
+      &quot;relations&quot;: [
+        &quot;Each inset is spatially associated with a local branch region.&quot;,
+        &quot;Separated landmarks share the same continuous visual setting.&quot;
+      ],
+      &quot;operation&quot;: &quot;Place a sparse set of concrete, visually distinctive images at labeled locations within a dense abstract structure, creating alternating views of overall relationships and local examples.&quot;,
+      &quot;purpose&quot;: &quot;Help viewers recognize and revisit regions, and read the whole scene as connected biological variety.&quot;,
+      &quot;invariants&quot;: [
+        &quot;Maintain clear association between each landmark and its local context.&quot;,
+        &quot;Keep landmarks visually distinguishable from the surrounding structure.&quot;
+      ],
+      &quot;freedoms&quot;: [
+        &quot;Photographs may become illustrations, symbols, or other recognizable examples.&quot;,
+        &quot;Image subjects, circular crops, colors, placements, and the underlying structural geometry may change.&quot;
+      ],
+      &quot;conditions&quot;: [
+        &quot;Images must have a meaningful association with their labeled regions.&quot;,
+        &quot;Landmarks must remain sparse enough to preserve the connecting structure.&quot;
+      ],
+      &quot;requirements&quot;: {
+        &quot;capacity&quot;: false,
+        &quot;time&quot;: false,
+        &quot;hierarchy&quot;: false,
+        &quot;nonnegative&quot;: false,
+        &quot;additive&quot;: false
+      },
+      &quot;uncertainties&quot;: [
+        &quot;The images appear to exemplify nearby groups, but their precise representational scope is unspecified.&quot;,
+        &quot;The static image does not establish interactive navigation or zoom behavior.&quot;
+      ]
+    }
+  ],
+  &quot;distinctive_expression&quot;: [
+    &quot;A cropped basal trunk and sweeping gray arch surround a large white opening.&quot;,
+    &quot;Leaf-like tips, circular annotations, and photographic disks combine organic ornament with scientific labeling.&quot;,
+    &quot;Colorful biological imagery punctuates a largely monochrome network.&quot;
+  ],
+  &quot;uncertainties&quot;: [
+    &quot;Small labels and numbers cannot all be read reliably.&quot;,
+    &quot;The image alone does not establish whether lengths, widths, areas, or tip counts encode quantities.&quot;
+  ]
+}</pre></details>
+<details><summary>S02 · Film Flowers</summary><img loading="lazy" src="../../assets/references/filmflowers.png" alt="Film Flowers"><p>Shirley Wu · <a href="https://sxywu.com/filmflowers/">来源</a></p><pre>{
+  &quot;observations&quot;: [
+    &quot;A centered serif headline reads “film flowers,” followed by “top summer blockbusters reimagined as flowers” and an underlined attribution to Shirley Wu.&quot;,
+    &quot;Four outlined petal shapes are labeled G, PG, PG-13, and R.&quot;,
+    &quot;Five softly blurred color patches are labeled Drama, Comedy, Adventure, Action, and Other.&quot;,
+    &quot;Five outlined flowers show increasing petal density beside vote labels ranging from “1k imdb votes” to “1,653k.”&quot;,
+    &quot;Another row shows progressively larger flowers labeled 3.7 / 10, 5.0 / 10, 6.3 / 10, 7.7 / 10, and 9.0 / 10.&quot;,
+    &quot;The white page stacks these explanatory rows beneath the title, with generous spacing. Only small fragments of colored flowers appear near the bottom.&quot;
+  ],
+  &quot;mechanisms&quot;: [
+    {
+      &quot;id&quot;: &quot;M1&quot;,
+      &quot;name&quot;: &quot;Compose a film portrait from attribute-controlled flower parts&quot;,
+      &quot;abstraction&quot;: &quot;specific_operation&quot;,
+      &quot;evidence&quot;: [
+        &quot;The subtitle explicitly connects films with flowers.&quot;,
+        &quot;Classification labels accompany distinct petal contours; genre labels accompany distinct colors.&quot;,
+        &quot;Vote examples vary flower density, while score examples vary overall flower size.&quot;
+      ],
+      &quot;roles&quot;: [
+        &quot;Film: proposed entity represented by a composite flower.&quot;,
+        &quot;Classification and genre: categorical inputs to contour and color.&quot;,
+        &quot;Votes and score: quantitative inputs to density and size.&quot;,
+        &quot;Legend rows: decoding examples for the visual channels.&quot;
+      ],
+      &quot;relations&quot;: [
+        &quot;Petal contour corresponds to film classification.&quot;,
+        &quot;Color corresponds to genre.&quot;,
+        &quot;Greater vote labels accompany denser flowers; greater score labels accompany larger flowers.&quot;,
+        &quot;The shared botanical vocabulary connects the headline, component examples, and assembled symbols.&quot;
+      ],
+      &quot;operation&quot;: &quot;Hypothesis: construct one flower per film by combining a classification-specific petal contour, genre color, vote-dependent petal repetition, and score-dependent overall scale.&quot;,
+      &quot;purpose&quot;: &quot;Make several film attributes readable as one recognizable visual object while giving the collection a coherent botanical identity.&quot;,
+      &quot;invariants&quot;: [
+        &quot;Multiple attributes control distinguishable properties of one composite symbol.&quot;,
+        &quot;Consistent mappings connect the decoding examples to the represented entities.&quot;
+      ],
+      &quot;freedoms&quot;: [
+        &quot;The film subject and botanical motif can be replaced.&quot;,
+        &quot;Exact contours, colors, outlines, and blur effects are optional.&quot;,
+        &quot;Specific numeric examples, typeface, and page alignment need not be retained.&quot;
+      ],
+      &quot;conditions&quot;: [
+        &quot;The visual channels must remain distinguishable when combined.&quot;,
+        &quot;A legend or equivalent context must establish the attribute mappings.&quot;
+      ],
+      &quot;requirements&quot;: {
+        &quot;capacity&quot;: false,
+        &quot;time&quot;: false,
+        &quot;hierarchy&quot;: false,
+        &quot;nonnegative&quot;: false,
+        &quot;additive&quot;: false
+      },
+      &quot;uncertainties&quot;: [
+        &quot;Complete film examples are outside the visible area, so simultaneous application of all four channels is inferred.&quot;,
+        &quot;Exact petal-count rules and size scaling are unspecified; linearity and area proportionality cannot be established.&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;M2&quot;,
+      &quot;name&quot;: &quot;Teach a visual vocabulary through a component-to-whole composition&quot;,
+      &quot;abstraction&quot;: &quot;generalized_operation&quot;,
+      &quot;evidence&quot;: [
+        &quot;The title and subtitle establish the transformation before any encoding examples.&quot;,
+        &quot;Isolated petal contours and color patches appear above complete flower examples.&quot;,
+        &quot;Separate rows demonstrate density and size variation.&quot;,
+        &quot;Partial colored flowers appear below the explanatory sequence.&quot;
+      ],
+      &quot;roles&quot;: [
+        &quot;Headline and subtitle: conceptual entry point.&quot;,
+        &quot;Isolated shapes and colors: visual vocabulary.&quot;,
+        &quot;Repeated complete symbols: demonstrations of how the vocabulary varies.&quot;,
+        &quot;Vertical spacing and alignment: organizers of the reading sequence.&quot;
+      ],
+      &quot;relations&quot;: [
+        &quot;The scene moves spatially from a named metaphor to components and then to assembled examples.&quot;,
+        &quot;Each explanatory row concentrates on a distinct property.&quot;,
+        &quot;Repeated floral forms connect the separate demonstrations into one visual language.&quot;
+      ],
+      &quot;operation&quot;: &quot;Hypothesis: organize an unfamiliar representation as a spatial lesson, introducing its premise, isolating its component choices, and then demonstrating variation in complete symbols.&quot;,
+      &quot;purpose&quot;: &quot;Help viewers learn how to read the representation while making the explanation itself participate in the visual theme.&quot;,
+      &quot;invariants&quot;: [
+        &quot;Component demonstrations remain visibly connected to assembled examples.&quot;,
+        &quot;Spatial grouping separates decoding steps without implying a hierarchy among the represented entities.&quot;
+      ],
+      &quot;freedoms&quot;: [
+        &quot;The sequence can use another orientation or grouping arrangement.&quot;,
+        &quot;The title wording, serif typography, white background, and generous margins are optional.&quot;,
+        &quot;Other motifs and component systems can replace flowers, petals, and color glows.&quot;
+      ],
+      &quot;conditions&quot;: [
+        &quot;The representation must have components or properties that can be demonstrated separately.&quot;,
+        &quot;The viewing arrangement must make the explanatory sequence legible.&quot;
+      ],
+      &quot;requirements&quot;: {
+        &quot;capacity&quot;: false,
+        &quot;time&quot;: false,
+        &quot;hierarchy&quot;: false,
+        &quot;nonnegative&quot;: false,
+        &quot;additive&quot;: false
+      },
+      &quot;uncertainties&quot;: [
+        &quot;The proposed teaching function is an interpretation of the layout, not a verified statement of author intent.&quot;,
+        &quot;The bottom fragments do not establish the organization of the full collection or whether their partial visibility is deliberate.&quot;
+      ]
+    }
+  ],
+  &quot;distinctive_expression&quot;: [
+    &quot;The “film flowers” metaphor pairs movie metadata with botanical forms.&quot;,
+    &quot;Thin dark floral outlines contrast with softly glowing pastel genre colors.&quot;,
+    &quot;A spacious, centered typographic introduction leads into successive rows of visual decoding examples.&quot;
+  ],
+  &quot;uncertainties&quot;: [
+    &quot;The image does not show complete individual-film records or the full collection.&quot;,
+    &quot;No temporal sequence, causal relationship, additive decomposition, or entity hierarchy is established.&quot;
+  ]
+}</pre></details>
+<details><summary>S03 · The Rhythm of Food</summary><img loading="lazy" src="../../assets/references/foodrhythm.png" alt="The Rhythm of Food"><p>Moritz Stefaner; Google News Lab · <a href="https://rhythm-of-food.net/">来源</a></p><pre>{
+  &quot;observations&quot;: [
+    &quot;A large APRICOT title anchors the bottom of the composition.&quot;,
+    &quot;Colored rectangular marks form a circular plot with month labels, pale dashed rings, outer arcs, and a gray center dot.&quot;,
+    &quot;Green text and a radial line identify radius as the number of Google searches.&quot;,
+    &quot;A lower-left color legend identifies year, ranging from yellow at 2004 to purple at 2018.&quot;,
+    &quot;Marks extend outward around June–July and include distant groups around November–December.&quot;,
+    &quot;Two circular lens-like overlays enlarge the upper-left and lower regions while retaining the surrounding calendar.&quot;,
+    &quot;Green captions label the upper feature &#x27;Peaks at holidays&#x27; and the lower feature &#x27;Natural season&#x27;.&quot;
+  ],
+  &quot;mechanisms&quot;: [
+    {
+      &quot;id&quot;: &quot;M1&quot;,
+      &quot;name&quot;: &quot;Folded calendar with selective magnification&quot;,
+      &quot;abstraction&quot;: &quot;specific_operation&quot;,
+      &quot;evidence&quot;: [
+        &quot;Months occupy positions around one circular frame.&quot;,
+        &quot;Radius and color are explicitly assigned to searches and year.&quot;,
+        &quot;Two enlarged circular regions remain positioned over their calendar neighborhoods.&quot;
+      ],
+      &quot;roles&quot;: [
+        &quot;Calendar wheel: shared seasonal coordinate system.&quot;,
+        &quot;Colored marks: observations distinguished by year.&quot;,
+        &quot;Lenses: local detail and attention.&quot;,
+        &quot;Title, legend, and annotations: subject identification and decoding.&quot;
+      ],
+      &quot;relations&quot;: [
+        &quot;Angular position relates marks to the annual cycle.&quot;,
+        &quot;Radial position represents the stated search quantity; color distinguishes years.&quot;,
+        &quot;Each lens connects enlarged marks to their location in the overview.&quot;
+      ],
+      &quot;operation&quot;: &quot;Hypothesis: fold multiple years onto a shared annual wheel, then enlarge selected regions in place. Surround the overview with decoding cues and a subject title.&quot;,
+      &quot;purpose&quot;: &quot;Make recurring calendar structure and local peak patterns inspectable within one scene.&quot;,
+      &quot;invariants&quot;: [
+        &quot;Retain a shared within-year coordinate system across years.&quot;,
+        &quot;Keep year identity distinguishable.&quot;,
+        &quot;Preserve the connection between enlarged details and their overview locations.&quot;
+      ],
+      &quot;freedoms&quot;: [
+        &quot;Release the apricot subject and the particular highlighted months.&quot;,
+        &quot;Allow different palettes, typography, lens shapes, and annotation placement.&quot;,
+        &quot;Do not require the pictured year range or decorative shadows.&quot;
+      ],
+      &quot;conditions&quot;: [
+        &quot;Observations have comparable positions within a recurring annual cycle.&quot;,
+        &quot;Selected regions contain detail that benefits from enlargement.&quot;
+      ],
+      &quot;requirements&quot;: {
+        &quot;capacity&quot;: false,
+        &quot;time&quot;: true,
+        &quot;hierarchy&quot;: false,
+        &quot;nonnegative&quot;: false,
+        &quot;additive&quot;: false
+      },
+      &quot;uncertainties&quot;: [
+        &quot;The image does not establish sampling frequency, radial scale, or a zero baseline.&quot;,
+        &quot;The marks do not establish additive stacking.&quot;,
+        &quot;Exact correspondence between enlarged and underlying marks cannot be verified visually.&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;M2&quot;,
+      &quot;name&quot;: &quot;Paired interpretive framing within shared evidence&quot;,
+      &quot;abstraction&quot;: &quot;generalized_operation&quot;,
+      &quot;evidence&quot;: [
+        &quot;Two prominent regions receive separate visual spotlights.&quot;,
+        &quot;One caption invokes holidays; the other invokes a natural season.&quot;,
+        &quot;Both regions belong to the same plot and the same APRICOT subject.&quot;
+      ],
+      &quot;roles&quot;: [
+        &quot;Shared plot: common evidentiary context.&quot;,
+        &quot;Selected regions: contrasting examples of prominence.&quot;,
+        &quot;Captions: proposed interpretations.&quot;,
+        &quot;Paired spotlights: parallel narrative anchors.&quot;
+      ],
+      &quot;relations&quot;: [
+        &quot;The common backdrop links the two examples without separating them into independent stories.&quot;,
+        &quot;Different captions assign different meanings to visually prominent regions.&quot;,
+        &quot;Similar spotlight treatment gives both interpretations visible emphasis.&quot;
+      ],
+      &quot;operation&quot;: &quot;Hypothesis: select two contrasting features from one evidence field and pair each with an interpretive caption, creating a two-part narrative while leaving the shared context visible.&quot;,
+      &quot;purpose&quot;: &quot;Suggest that one subject can exhibit multiple recognizable patterns, inviting readers to connect each interpretation with localized evidence.&quot;,
+      &quot;invariants&quot;: [
+        &quot;Keep both examples traceable to a common context.&quot;,
+        &quot;Make each caption&#x27;s visual referent clear.&quot;,
+        &quot;Distinguish observed patterns from their proposed explanations.&quot;
+      ],
+      &quot;freedoms&quot;: [
+        &quot;Release the fruit subject and the holiday-versus-season categories.&quot;,
+        &quot;Allow noncircular layouts and alternatives to magnifying lenses.&quot;,
+        &quot;Change colors, positions, wording, and decorative treatments.&quot;
+      ],
+      &quot;conditions&quot;: [
+        &quot;At least two distinguishable features support a meaningful paired reading.&quot;,
+        &quot;Interpretive labels remain qualified when evidence does not establish their explanation.&quot;
+      ],
+      &quot;requirements&quot;: {
+        &quot;capacity&quot;: false,
+        &quot;time&quot;: false,
+        &quot;hierarchy&quot;: false,
+        &quot;nonnegative&quot;: false,
+        &quot;additive&quot;: false
+      },
+      &quot;uncertainties&quot;: [
+        &quot;The captions suggest cultural and seasonal readings but do not establish causes.&quot;,
+        &quot;The image does not establish whether the two labeled patterns are independent or exhaustive.&quot;
+      ]
+    }
+  ],
+  &quot;distinctive_expression&quot;: [
+    &quot;A pale calendar wheel with small yellow-to-purple rectangular marks.&quot;,
+    &quot;Two oversized circular lenses with soft gray rims and shadows.&quot;,
+    &quot;Bright green explanatory text contrasted with gray calendar labels.&quot;,
+    &quot;A widely spaced APRICOT title beneath the plot.&quot;
+  ],
+  &quot;uncertainties&quot;: [
+    &quot;Exact values, data provenance, geographic coverage, and search normalization are unavailable.&quot;,
+    &quot;No specific holiday or causal explanation can be verified from the image alone.&quot;
+  ]
+}</pre></details>
+<details><summary>S04 · Poppy Field</summary><img loading="lazy" src="../../assets/references/poppy.jpg" alt="Poppy Field"><p>Valentina D&#x27;Efilippo; Nicolas Pigelet · <a href="https://apostrophe.one/case-studies/poppy-field">来源</a></p><pre>{
+  &quot;observations&quot;: [
+    &quot;A large upper plot sits above two explanatory sections: a reading guide and a regional color legend.&quot;,
+    &quot;The horizontal timeline spans 1899–2014. Vertical duration ticks read 1, 2, 4, 8, 16, 32 and 64 years at approximately equal spacing.&quot;,
+    &quot;Thin curved stems connect positions near the timeline to flower heads above and to the right.&quot;,
+    &quot;The guide states that stems begin at conflict start years, flowers mark end years, and flower size represents deaths.&quot;,
+    &quot;The regional legend uses red, orange and magenta variations; its global symbol combines several colors.&quot;,
+    &quot;Two exceptionally large, multicolored flowers carry World War I and World War II annotations. Israel vs Palestine is annotated near the upper-right edge.&quot;,
+    &quot;Many small flowers run along the baseline, while numerous later flowers and crossing stems occupy the right side.&quot;,
+    &quot;The explanatory text explicitly connects remembrance poppies with soldiers who died in war. A pale peach-to-teal background unifies the scene.&quot;
+  ],
+  &quot;mechanisms&quot;: [
+    {
+      &quot;id&quot;: &quot;M1&quot;,
+      &quot;name&quot;: &quot;Render an event interval as a growing stem ending in a bloom&quot;,
+      &quot;abstraction&quot;: &quot;specific_operation&quot;,
+      &quot;evidence&quot;: [
+        &quot;The reading guide identifies start, end, duration and death-count size within one flower-and-stem diagram.&quot;,
+        &quot;Visible stems rise from the timeline toward flower centers.&quot;,
+        &quot;Flower colors and combinations correspond to the regional legend.&quot;
+      ],
+      &quot;roles&quot;: [
+        &quot;Stem origin: conflict start year.&quot;,
+        &quot;Flower center: end year horizontally and duration vertically.&quot;,
+        &quot;Flower size: death magnitude.&quot;,
+        &quot;Flower color composition: geographic category.&quot;
+      ],
+      &quot;relations&quot;: [
+        &quot;A continuous stem binds the start and endpoint into one event.&quot;,
+        &quot;The endpoint coordinates express when the event ended and how long it lasted.&quot;,
+        &quot;Size and color attach additional attributes to the same endpoint.&quot;
+      ],
+      &quot;operation&quot;: &quot;Replace a plain interval mark with a curved stem and terminal flower, combining temporal coordinates with size and color encodings in one recognizable object.&quot;,
+      &quot;purpose&quot;: &quot;Potential effect: make event timing, persistence and loss readable through a familiar growth form, while connecting the chart to the stated remembrance theme.&quot;,
+      &quot;invariants&quot;: [
+        &quot;Each origin remains visibly connected to its own endpoint.&quot;,
+        &quot;Start, end and duration retain consistent positional meanings.&quot;,
+        &quot;Size and color retain stable attribute meanings across records.&quot;
+      ],
+      &quot;freedoms&quot;: [
+        &quot;The flower species, petal geometry, center treatment and exact colors may change.&quot;,
+        &quot;The date range, named events, typography and background need not be retained.&quot;
+      ],
+      &quot;conditions&quot;: [
+        &quot;Records need compatible start, end, duration and magnitude values for these encodings.&quot;,
+        &quot;A guide must make the pictorial mappings interpretable.&quot;,
+        &quot;Connections must remain sufficiently traceable despite overlap.&quot;
+      ],
+      &quot;requirements&quot;: {
+        &quot;capacity&quot;: false,
+        &quot;time&quot;: true,
+        &quot;hierarchy&quot;: false,
+        &quot;nonnegative&quot;: true,
+        &quot;additive&quot;: false
+      },
+      &quot;uncertainties&quot;: [
+        &quot;The image does not establish whether flower area, diameter or another measure scales with deaths.&quot;,
+        &quot;The doubling duration ticks suggest a logarithmic scale; treatment of very short or ongoing conflicts is unclear.&quot;,
+        &quot;The stem&#x27;s growth analogy is visual and does not establish a causal account of conflict.&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;M2&quot;,
+      &quot;name&quot;: &quot;Build a collective landscape from repeated thematic symbols and distinct landmarks&quot;,
+      &quot;abstraction&quot;: &quot;generalized_operation&quot;,
+      &quot;evidence&quot;: [
+        &quot;Many similarly formed poppies share one continuous plotting field.&quot;,
+        &quot;The remembrance explanation supplies a common thematic association for the repeated motif.&quot;,
+        &quot;Large world-war flowers and a high upper-right annotated flower create different focal landmarks.&quot;,
+        &quot;The lower explanatory band provides a separate space for decoding the dense upper scene.&quot;
+      ],
+      &quot;roles&quot;: [
+        &quot;Repeated motif: individual record with membership in a shared theme.&quot;,
+        &quot;Continuous field: collective context containing prominent and small records together.&quot;,
+        &quot;Exceptional marks and sparse annotations: recognizable landmarks.&quot;,
+        &quot;Explanatory band: bridge between symbolic scene and encoded information.&quot;
+      ],
+      &quot;relations&quot;: [
+        &quot;Common form links dispersed records without requiring a parent-child hierarchy.&quot;,
+        &quot;Differences in scale and position create attention landmarks within the shared field.&quot;,
+        &quot;Small surrounding marks keep the composition from reducing to only the annotated events.&quot;,
+        &quot;The reading guide connects the scene&#x27;s commemorative association to its factual encodings.&quot;
+      ],
+      &quot;operation&quot;: &quot;Repeat a thematically meaningful symbol across a common scene, preserve differences in prominence, annotate selected landmarks, and place decoding material alongside the whole.&quot;,
+      &quot;purpose&quot;: &quot;Potential effect: support reading individual events as parts of a collective history of loss, with recognizable landmarks embedded in a larger population.&quot;,
+      &quot;invariants&quot;: [
+        &quot;Repeated units retain a recognizable shared identity.&quot;,
+        &quot;Prominent instances remain visibly situated among other instances.&quot;,
+        &quot;Thematic meaning and data meanings remain distinguishable and interpretable.&quot;
+      ],
+      &quot;freedoms&quot;: [
+        &quot;The repeated symbol need not be a poppy or use botanical imagery.&quot;,
+        &quot;The exact palette, focal events, background gradient and lower-band layout may change.&quot;,
+        &quot;A transferred composition need not use calendar time or the same chart geometry.&quot;
+      ],
+      &quot;conditions&quot;: [
+        &quot;The motif&#x27;s thematic association is recognizable or explained.&quot;,
+        &quot;Prominence has an interpretable basis rather than implying an unsupported ranking.&quot;,
+        &quot;The overall field and its smaller members remain perceptible around focal marks.&quot;
+      ],
+      &quot;requirements&quot;: {
+        &quot;capacity&quot;: false,
+        &quot;time&quot;: false,
+        &quot;hierarchy&quot;: false,
+        &quot;nonnegative&quot;: false,
+        &quot;additive&quot;: false
+      },
+      &quot;uncertainties&quot;: [
+        &quot;The collective-landscape reading is an interpretation supported by the repetition and remembrance text.&quot;,
+        &quot;The image cannot establish viewers&#x27; emotional responses or a fixed viewing sequence.&quot;,
+        &quot;Large size and high position represent different attributes and should not be collapsed into one importance ranking.&quot;
+      ]
+    }
+  ],
+  &quot;distinctive_expression&quot;: [
+    &quot;Rounded poppy petals, dark centers and pale gaps form the repeated pictorial vocabulary.&quot;,
+    &quot;Overlapping multicolored world-war blooms dominate the left-middle region.&quot;,
+    &quot;Fine curved gray stems create a tangled field beneath scattered flower heads.&quot;,
+    &quot;A peach-to-teal background and broad lower legend band frame the commemorative chart.&quot;
+  ],
+  &quot;uncertainties&quot;: [
+    &quot;Exact death counts, source records and scaling formulas are not recoverable from the visible image.&quot;,
+    &quot;Overlap prevents reliable identification or enumeration of every individual conflict.&quot;
+  ]
+}</pre></details>
+<details><summary>S05 · Writing Without Words</summary><img loading="lazy" src="../../assets/intent-references/writing.webp" alt="Writing Without Words"><p>Stefanie Posavec · <a href="https://www.stefanieposavec.com/archive/writing-without-words">来源</a></p><pre>{
+  &quot;observations&quot;: [
+    &quot;An open book occupies most of the photograph, surrounded by a dark surface; a hand holds its lower-left corner.&quot;,
+    &quot;The left page is dominated by a branching radial diagram beneath &#x27;FINAL STRUCTURE&#x27; and &#x27;diagram of a chapter.&#x27;&quot;,
+    &quot;Thin connectors extend from a central junction toward smaller junctions and pale, densely lined fan shapes.&quot;,
+    &quot;Rust-colored curved arrows appear at multiple junctions. The caption describes reading clockwise from a chapter &#x27;stalk.&#x27;&quot;,
+    &quot;The right page contains a compact explanatory text block and five vertically arranged circular samples labeled WORD, SENTENCE, PARAGRAPH, CHAPTER and PART.&quot;,
+    &quot;The diagram page is visually dense; the facing page has substantial whitespace. A lower-page note identifies a pull-out diagram.&quot;
+  ],
+  &quot;mechanisms&quot;: [
+    {
+      &quot;id&quot;: &quot;M1&quot;,
+      &quot;name&quot;: &quot;Recompose textual structure as branching radial fans&quot;,
+      &quot;abstraction&quot;: &quot;specific_operation&quot;,
+      &quot;evidence&quot;: [
+        &quot;The diagram is explicitly labeled as a chapter structure.&quot;,
+        &quot;Chapter and paragraph labels accompany connected junctions.&quot;,
+        &quot;Repeated fan structures occur around several junctions.&quot;,
+        &quot;Curved arrows and the caption establish a clockwise reading convention.&quot;
+      ],
+      &quot;roles&quot;: [
+        &quot;The main stalk supplies an entry point.&quot;,
+        &quot;Connected junctions represent grouped textual components.&quot;,
+        &quot;Repeated fans make local groupings visually recognizable.&quot;,
+        &quot;Curved arrows supply traversal cues.&quot;
+      ],
+      &quot;relations&quot;: [
+        &quot;Branches connect larger textual groupings to smaller groupings.&quot;,
+        &quot;Angular succession provides an ordered route around a junction.&quot;,
+        &quot;Similar local forms recur within the larger chapter diagram.&quot;
+      ],
+      &quot;operation&quot;: &quot;Interpretation: redistribute nested textual units around branching junctions, replacing a linear outline with an organic radial arrangement while retaining connections and explicit reading-order cues.&quot;,
+      &quot;purpose&quot;: &quot;Could make textual organization visible as an overall shape while allowing the reader to trace its local sequence.&quot;,
+      &quot;invariants&quot;: [
+        &quot;Parent–component associations must remain recoverable.&quot;,
+        &quot;A starting point and traversal convention must remain distinguishable.&quot;,
+        &quot;Recurring structural roles must receive recognizable visual treatment.&quot;
+      ],
+      &quot;freedoms&quot;: [
+        &quot;Release the botanical appearance: other connected modules could express the same relationships.&quot;,
+        &quot;Angles, spacing, palette, line texture and traversal direction may change.&quot;,
+        &quot;The physical book format and exact typography are unnecessary.&quot;
+      ],
+      &quot;conditions&quot;: [
+        &quot;The source must supply actual grouping relationships and an order to represent.&quot;,
+        &quot;Connections and directional cues must remain legible despite branching density.&quot;
+      ],
+      &quot;requirements&quot;: {
+        &quot;capacity&quot;: false,
+        &quot;time&quot;: false,
+        &quot;hierarchy&quot;: true,
+        &quot;nonnegative&quot;: false,
+        &quot;additive&quot;: false
+      },
+      &quot;uncertainties&quot;: [
+        &quot;The precise mapping between individual rays, fan areas and textual units is not recoverable.&quot;,
+        &quot;Visible order does not establish elapsed time.&quot;,
+        &quot;No quantitative meaning for angles, lengths or areas is established.&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;M2&quot;,
+      &quot;name&quot;: &quot;Pair a complex specimen with a sparse decoding field&quot;,
+      &quot;abstraction&quot;: &quot;generalized_operation&quot;,
+      &quot;evidence&quot;: [
+        &quot;A large, unfamiliar-looking diagram occupies one page.&quot;,
+        &quot;The facing page isolates labeled visual samples in a regular vertical sequence.&quot;,
+        &quot;The explanatory text connects the chapter example to a larger Part One structure.&quot;,
+        &quot;Both pages are visible together within the photographed book spread.&quot;
+      ],
+      &quot;roles&quot;: [
+        &quot;The dense diagram acts as the specimen to inspect.&quot;,
+        &quot;The isolated samples act as a visual vocabulary.&quot;,
+        &quot;The short prose supplies reading context.&quot;,
+        &quot;The facing-page arrangement keeps specimen and explanation simultaneously available.&quot;
+      ],
+      &quot;relations&quot;: [
+        &quot;Labels associate visual samples with textual component types.&quot;,
+        &quot;The spread supports looking between an assembled example and its explanatory vocabulary.&quot;,
+        &quot;The prose relates the local chapter example to a larger structural application.&quot;
+      ],
+      &quot;operation&quot;: &quot;Interpretation: stage a complex representation beside a quieter field of named visual components, using differences in density and isolation to support movement between overall impression and decoding.&quot;,
+      &quot;purpose&quot;: &quot;Could preserve the diagram&#x27;s expressive impact while giving readers a nearby route to interpreting it.&quot;,
+      &quot;invariants&quot;: [
+        &quot;The assembled example and its explanatory vocabulary must have recognizable correspondences.&quot;,
+        &quot;The decoding field must provide clearer separation and naming than the assembled example.&quot;,
+        &quot;Both views must remain easy to consult together.&quot;
+      ],
+      &quot;freedoms&quot;: [
+        &quot;Release the facing-page format: adjacent panels or linked views could serve the same function.&quot;,
+        &quot;The left/right placement, circular samples, muted colors and generous paper margins are optional.&quot;,
+        &quot;The hand, binding, ribbon and photographic setting need not be reproduced.&quot;
+      ],
+      &quot;conditions&quot;: [
+        &quot;The specimen contains recurring visual distinctions that can be named.&quot;,
+        &quot;Readers can associate the isolated samples with features in the assembled representation.&quot;
+      ],
+      &quot;requirements&quot;: {
+        &quot;capacity&quot;: false,
+        &quot;time&quot;: false,
+        &quot;hierarchy&quot;: false,
+        &quot;nonnegative&quot;: false,
+        &quot;additive&quot;: false
+      },
+      &quot;uncertainties&quot;: [
+        &quot;The composition supports this reading strategy, but actual reader behavior is unobserved.&quot;,
+        &quot;The photographed spread does not reveal the referenced pull-out diagram.&quot;
+      ]
+    }
+  ],
+  &quot;distinctive_expression&quot;: [
+    &quot;Pale botanical-looking fans joined by delicate blue-green connectors and rust-colored arcs.&quot;,
+    &quot;Cream paper, widely spaced uppercase headings and small serif explanatory text.&quot;,
+    &quot;A dense diagram facing an airy column of soft circular legend samples.&quot;,
+    &quot;The held-open book, visible gutter and trailing ribbon give the abstract structure a physical setting.&quot;
+  ],
+  &quot;uncertainties&quot;: [
+    &quot;Fine marks and small text cannot all be resolved reliably.&quot;,
+    &quot;Exact counts, measurement rules and the complete underlying textual structure are unavailable.&quot;,
+    &quot;The proposed mechanisms are interpretations of visible organization, not verified author intentions.&quot;
+  ]
+}</pre></details>
+<details><summary>S06 · Warming Stripes</summary><img loading="lazy" src="../../assets/intent-references/stripes.png" alt="Warming Stripes"><p>Ed Hawkins; University of Reading · <a href="https://showyourstripes.info/">来源</a></p><pre>{
+  &quot;observations&quot;: [
+    &quot;Full-height vertical bands fill the rectangular canvas without gaps or margins.&quot;,
+    &quot;Each band has a flat color; visible widths vary, and neighboring similar colors sometimes merge perceptually.&quot;,
+    &quot;Dark and medium blues dominate the left; lighter blues and pale tones occupy much of the middle.&quot;,
+    &quot;Pale warm bands appear intermittently before reds become dominant toward the right edge.&quot;,
+    &quot;Local color reversals interrupt the overall cool-to-warm progression.&quot;,
+    &quot;No text, legend, axes, numerical values, or recognizable objects are visible.&quot;
+  ],
+  &quot;mechanisms&quot;: [
+    {
+      &quot;id&quot;: &quot;M1&quot;,
+      &quot;name&quot;: &quot;Serial variation carried entirely by color&quot;,
+      &quot;abstraction&quot;: &quot;specific_operation&quot;,
+      &quot;evidence&quot;: [
+        &quot;Bands share the same height and vertical alignment.&quot;,
+        &quot;Color changes sharply across adjacent band boundaries.&quot;,
+        &quot;The repeated geometry makes local color differences the principal visible variation.&quot;
+      ],
+      &quot;roles&quot;: [
+        &quot;Bands: repeated visual units.&quot;,
+        &quot;Horizontal position: sequence placement.&quot;,
+        &quot;Hue and lightness: distinguish each unit&#x27;s visible state.&quot;,
+        &quot;Common height: stable backdrop for detecting variation.&quot;
+      ],
+      &quot;relations&quot;: [
+        &quot;Adjacency exposes abrupt changes and runs of similar states.&quot;,
+        &quot;Uniform vertical extent makes the sequence readable across its horizontal direction.&quot;
+      ],
+      &quot;operation&quot;: &quot;Partition a continuous field into adjacent strips, hold their vertical extent constant, and vary their flat colors to expose local changes within an ordered sequence.&quot;,
+      &quot;purpose&quot;: &quot;Hypothesis: compress many successive differences into a single field that supports both close inspection and an immediate overall impression.&quot;,
+      &quot;invariants&quot;: [
+        &quot;Repeated units preserve sequence adjacency.&quot;,
+        &quot;A shared geometric extent reduces competing variation.&quot;,
+        &quot;Color differences remain perceptible between relevant units.&quot;
+      ],
+      &quot;freedoms&quot;: [
+        &quot;The exact palette, band count, widths, orientation, and canvas proportions may change.&quot;,
+        &quot;The blue-to-red direction is not required.&quot;
+      ],
+      &quot;conditions&quot;: [
+        &quot;Useful when sequence adjacency matters.&quot;,
+        &quot;Without a key, color communicates visual difference but cannot establish precise numerical meaning.&quot;
+      ],
+      &quot;requirements&quot;: {
+        &quot;capacity&quot;: false,
+        &quot;time&quot;: false,
+        &quot;hierarchy&quot;: false,
+        &quot;nonnegative&quot;: false,
+        &quot;additive&quot;: false
+      },
+      &quot;uncertainties&quot;: [
+        &quot;The image does not establish whether bands represent measurements, dates, categories, or purely visual choices.&quot;,
+        &quot;Apparent wider bands may include adjacent units with identical colors.&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;M2&quot;,
+      &quot;name&quot;: &quot;A global transition assembled from local reversals&quot;,
+      &quot;abstraction&quot;: &quot;generalized_operation&quot;,
+      &quot;evidence&quot;: [
+        &quot;A broad cool region precedes a narrower warm region along a left-to-right scan.&quot;,
+        &quot;The intervening region contains pale colors and intermittent warm appearances.&quot;,
+        &quot;Strong reds cluster near the right boundary despite earlier fluctuations.&quot;
+      ],
+      &quot;roles&quot;: [
+        &quot;Broad initial region: establishes a prevailing visual condition.&quot;,
+        &quot;Mixed intermediate region: makes the change gradual and irregular.&quot;,
+        &quot;Contrasting terminal region: supplies a visually concentrated destination.&quot;,
+        &quot;Local reversals: interrupt a simple smooth progression.&quot;
+      ],
+      &quot;relations&quot;: [
+        &quot;Regional dominance changes across the whole scene.&quot;,
+        &quot;Neighboring exceptions coexist with a coherent larger transition.&quot;,
+        &quot;Unequal regional spans make the composition asymmetric.&quot;
+      ],
+      &quot;operation&quot;: &quot;Arrange repeated elements so one visual family dominates initially, passes through a mixed interval, and gives way to a contrasting family near an edge, while preserving local departures from that trajectory.&quot;,
+      &quot;purpose&quot;: &quot;Hypothesis: invite a narrative of changing conditions and culmination through whole-scene organization, without requiring explicit narration.&quot;,
+      &quot;invariants&quot;: [
+        &quot;A readable shift in dominant visual character spans the composition.&quot;,
+        &quot;Local irregularities remain subordinate to the larger directional pattern.&quot;,
+        &quot;The terminal region differs clearly from the initial region.&quot;
+      ],
+      &quot;freedoms&quot;: [
+        &quot;Color may be replaced by texture, shape, or another perceptible attribute.&quot;,
+        &quot;Exact stripes, hues, proportions, transition location, and reading direction may change.&quot;
+      ],
+      &quot;conditions&quot;: [
+        &quot;The viewer must be able to group local elements into larger visual regions.&quot;,
+        &quot;A directional reading supports the narrative interpretation; temporal meaning is optional.&quot;
+      ],
+      &quot;requirements&quot;: {
+        &quot;capacity&quot;: false,
+        &quot;time&quot;: false,
+        &quot;hierarchy&quot;: false,
+        &quot;nonnegative&quot;: false,
+        &quot;additive&quot;: false
+      },
+      &quot;uncertainties&quot;: [
+        &quot;Progression and culmination are interpretations of spatial composition.&quot;,
+        &quot;The scene could also be read as an abstract color arrangement without a narrative.&quot;
+      ]
+    }
+  ],
+  &quot;distinctive_expression&quot;: [
+    &quot;An uninterrupted, edge-to-edge field of narrow vertical color bands.&quot;,
+    &quot;A predominantly blue expanse shifts irregularly through pale tones into concentrated reds at the right edge.&quot;,
+    &quot;Identical band height combines visual uniformity with frequent color discontinuities.&quot;
+  ],
+  &quot;uncertainties&quot;: [
+    &quot;No visible evidence establishes a dataset, chronological direction, reference baseline, or quantitative color scale.&quot;,
+    &quot;Subject matter, causal meaning, and author intention cannot be determined from the image alone.&quot;
+  ]
+}</pre></details>
+</div><h2>成图与试设计轨迹</h2>
+<details open><summary>正在探索的候选（尚未完成整个单元）</summary><div class="grid">
+<div><h3>P03_B_feedback_r1_d11</h3><img loading="lazy" src="jobs/P03_B_feedback_r1_d11/scene.png" alt="P03_B_feedback_r1_d11"><p>执行：True；模型意见：revise</p></div>
+</div></details>
+</main></html>

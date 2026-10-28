@@ -1,0 +1,50 @@
+{
+  "target_id": "oil_stock",
+  "title": "Regional Oil Stocks",
+  "decision": "reconstruct",
+  "task_summary": "Compare four regional stocks using a shared zero-based fill-height scale.",
+  "vehicle_name": "oil barrel",
+  "analogy_summary": "Loosely borrows the reference's use of recognizable imagery within repeated enclosing forms. Reconstructs this as equal-sized oil barrels with quantitative windows. The reference's branching hierarchy does not apply to these independent regions.",
+  "preserved_rule_ids": [],
+  "released_rule_ids": [],
+  "alignment": [],
+  "conflicts": [
+    "The source shows hierarchical relationships; the target is flat, so branching is omitted."
+  ],
+  "rejection_reason": "",
+  "glyph_svg": "<g><path d=\"M20 19 C20 8 80 8 80 19 L80 81 C80 93 20 93 20 81 Z\" fill=\"#FFF2DA\"/><rect x=\"32\" y=\"32\" width=\"36\" height=\"48\" fill=\"#FFFFFF\"/><rect id=\"stock-fill\" x=\"32\" y=\"32\" width=\"36\" height=\"48\" fill=\"#E08038\"/><path d=\"M20 19 L20 81 C20 93 80 93 80 81 L80 19\" fill=\"none\" stroke=\"#173B57\" stroke-width=\"2.5\"/><ellipse cx=\"50\" cy=\"19\" rx=\"30\" ry=\"8\" fill=\"#FFF2DA\" stroke=\"#173B57\" stroke-width=\"2.5\"/><ellipse cx=\"61\" cy=\"18\" rx=\"4\" ry=\"2.3\" fill=\"#173B57\"/><path d=\"M20 38 Q25 41 30 41 M70 41 Q75 41 80 38 M20 44 Q25 47 30 47 M70 47 Q75 47 80 44 M20 62 Q25 65 30 65 M70 65 Q75 65 80 62 M20 68 Q25 71 30 71 M70 71 Q75 71 80 68\" fill=\"none\" stroke=\"#173B57\" stroke-width=\"2\"/><rect x=\"32\" y=\"32\" width=\"36\" height=\"48\" fill=\"none\" stroke=\"#173B57\" stroke-width=\"1.5\"/><line x1=\"29\" y1=\"80\" x2=\"71\" y2=\"80\" stroke=\"#173B57\" stroke-width=\"2\"/></g>",
+  "layout": {
+    "kind": "row",
+    "columns": 1,
+    "radius": 220,
+    "order_field": "",
+    "parent_field": "",
+    "start_field": "",
+    "end_field": "",
+    "source_field": "",
+    "target_field": ""
+  },
+  "bindings": [
+    {
+      "field": "stock",
+      "unit": "million barrels",
+      "component_id": "stock-fill",
+      "channel": "fill_height",
+      "scale": "linear",
+      "domain_min": 0,
+      "domain_max": 80,
+      "range_min": 0,
+      "range_max": 48
+    }
+  ],
+  "palette": [
+    "#E08038",
+    "#173B57",
+    "#FFF2DA"
+  ],
+  "annotations": [
+    "Window fill height: shared 0–80 million barrels; window bottom marks zero.",
+    "80 is a display-scale maximum, not regional storage capacity.",
+    "Synthetic data."
+  ]
+}

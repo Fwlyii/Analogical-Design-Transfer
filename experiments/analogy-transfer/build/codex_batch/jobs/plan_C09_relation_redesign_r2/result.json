@@ -1,0 +1,89 @@
+{
+  "decision": "reconstruct",
+  "target_relation": "cyclic",
+  "vehicle": "A circular monthly calendar with area-scaled geometric disks",
+  "visual_parts": [
+    "A closed circular guide with twelve equally spaced month positions",
+    "One uniformly colored disk per month",
+    "Direct month and GWh labels",
+    "A calibrated disk-area legend",
+    "Title, synthetic-data notice, and source attribution"
+  ],
+  "retained_relationships": [
+    "Essential transferable source relation: each temporal record corresponds to one identifiable magnitude glyph.",
+    "Essential transferable source relation: temporal placement preserves record order; the target requires clockwise monthly order and adjacency between 12 and 1.",
+    "Essential magnitude relationship: larger quantities produce larger glyphs. Use explicitly calibrated area because the source's exact size scale is unspecified.",
+    "Optional source relationship retained: explanatory annotations connect visible marks to their meanings."
+  ],
+  "released_elements": [
+    "Optional for this transfer, although essential to the original interval account: separate start and end anchors, elapsed duration, and overlapping intervals.",
+    "Optional source relationship: geographic category mapped to flower color; the target supplies no category field.",
+    "Open historical timeline and logarithmic duration axis",
+    "Botanical stems, poppy shapes, remembrance symbolism, and conflict callouts",
+    "Original palette, gradient, typography, border, placements, and overlaps"
+  ],
+  "conflicts": [
+    "Typed target constraints: twelve nonnegative quantitative observations in GWh, indexed by the exact ordered labels 1 through 12, with period 12. These are synthetic monthly quantities, not supplied intervals or graph edges.",
+    "An open timeline would obscure the required wraparound from month 12 to month 1.",
+    "Source stems encode temporal endpoints, and source height encodes duration. Reusing either meaning would invent unavailable fields.",
+    "The source establishes a size–magnitude relationship without specifying area versus diameter. The reconstruction must explicitly define its own area scale.",
+    "The original interval relation cannot survive literally; it is unnecessary for the essential target task of expressing cyclic monthly magnitude."
+  ],
+  "field_channel_bindings": [
+    {
+      "field": "labels; period",
+      "component": "month positions on the circular guide",
+      "channel": "angular position",
+      "scale": "MonthPhase12: theta = 30 degrees × (numeric label − 1), clockwise modulo 360 degrees; phase baseline is label 1 at twelve o'clock; period = 12.",
+      "reason": "Preserves monthly order and closes the annual cycle without implying directed graph edges."
+    },
+    {
+      "field": "values",
+      "component": "monthly disks",
+      "channel": "area",
+      "scale": "DemandArea: linear domain [0, 100] GWh mapped to [0, 1600] square pixels; A(v) = 16v; baseline 0 GWh corresponds to zero area.",
+      "reason": "Retains magnitude through glyph size with explicit calibration. Disk radius is sqrt(A/pi), so diameter is not proportional to demand."
+    },
+    {
+      "field": "labels",
+      "component": "month labels",
+      "channel": "text",
+      "scale": "Exact nominal identity mapping, preserving labels 1 through 12; quantitative baseline not applicable.",
+      "reason": "Keeps every input label identifiable."
+    },
+    {
+      "field": "values",
+      "component": "direct value labels",
+      "channel": "numeric text",
+      "scale": "DemandText: identity mapping in GWh, with no rounding or transformation; reference baseline 0 GWh.",
+      "reason": "Supports exact reading alongside approximate area comparisons."
+    },
+    {
+      "field": "synthetic",
+      "component": "subtitle",
+      "channel": "text",
+      "scale": "Boolean identity: true displays '合成实验数据'; quantitative baseline not applicable.",
+      "reason": "Clearly distinguishes fixtures from observations."
+    }
+  ],
+  "data_bindings": [
+    {"label": "1", "value": 82},
+    {"label": "2", "value": 76},
+    {"label": "3", "value": 60},
+    {"label": "4", "value": 48},
+    {"label": "5", "value": 52},
+    {"label": "6", "value": 67},
+    {"label": "7", "value": 95},
+    {"label": "8", "value": 91},
+    {"label": "9", "value": 68},
+    {"label": "10", "value": 55},
+    {"label": "11", "value": 62},
+    {"label": "12", "value": 79}
+  ],
+  "topology": [],
+  "intervals": [],
+  "design_summary": "Arrange twelve disks clockwise around one closed ring, starting with month 1 at the top. All disk centers share a fixed radius; only disk area encodes demand. Preserve the source's temporal indexing, one-record–one-glyph correspondence, magnitude sizing, and explanatory legend. Replace interval geometry with cyclic placement and omit unsupported duration and category dimensions.",
+  "necessary_reconstruction": "Close the temporal axis into a twelve-position ring, remove interval-bearing stems and the duration axis, and replace flowers with plain disks. These changes express the supplied cycle while retaining the useful temporal and magnitude relationships. The ring is a phase guide, not a graph connection or interpolated demand curve.",
+  "rejection_reason": "",
+  "image_prompt": "Create a fresh, precise editorial visualization titled '年度用能的季节节律', with subtitle '合成实验数据' and unit GWh. Use a white background, restrained navy typography, uniform teal disks, and a thin light-gray circular phase guide. Place twelve disk centers at a constant radius, month 1 at twelve o'clock, proceeding clockwise in exact 30-degree steps; month 12 must sit adjacent to month 1 across the closed cycle. Preserve these exact month–value pairs: 1:82, 2:76, 3:60, 4:48, 5:52, 6:67, 7:95, 8:91, 9:68, 10:55, 11:62, 12:79. Label every month with its exact numeric label and every value with GWh. Encode demand ONLY through disk area using the named DemandArea scale: domain 0–100 GWh, area 0–1600 square pixels, A(v)=16v, baseline zero GWh equals zero area. Scale the entire composition uniformly if needed. Keep disks separated and labels readable. Add an area legend with 50 and 100 GWh examples and explain that zero GWh has zero area. Explain clockwise monthly order and the 12-to-1 wraparound. Do not encode quantities through radial position, color, petal counts, stems, or diameter. Do not draw interval spans, graph arrows, duration axes, or a demand interpolation curve. Include readable attribution: 'Conceptual reference: Poppy Field — Valentina D'Efilippo; Nicolas Pigelet' and 'https://apostrophe.one/case-studies/poppy-field'. Use an independent composition without copying the reference's botanical forms, palette, gradient, or layout."
+}

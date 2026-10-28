@@ -1,0 +1,51 @@
+{
+  "options": [
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "data_first",
+      "carrier": "Rail dispatch board",
+      "family": "Aligned diverging bars",
+      "composition": "Four horizontal lanes ordered North, East, South, West share a central zero gate and a signed ruler. Bars extend left for decreases and right for increases. Place region names beside lanes and values at bar endpoints.",
+      "mapping": [
+        "Lane identity → region.",
+        "Central gate → zero net change.",
+        "Bar direction → sign; bar length → absolute change.",
+        "Endpoint label → exact signed value in million barrels."
+      ],
+      "encoding_plan": [
+        "Use a shared domain of -25 to +25 million barrels, with ticks every 5 and an emphasized 0.",
+        "Set zero at x=300 and scale to 10 pixels per million barrels; use equal bar heights.",
+        "North: bar from x=300 to 480, label +18; East: x=180 to 300, label -12; South: x=300 to 370, label +7; West: x=70 to 300, label -23.",
+        "Use teal for positive and orange for negative, reinforced by direction and signed labels.",
+        "Title the ruler 'Net change (million barrels)'; include 'Synthetic development data' beneath the board."
+      ],
+      "rationale": "Common zero alignment supports magnitude and sign comparisons while retaining regional order. Length represents signed change, with no liquid-volume metaphor.",
+      "conflicts": []
+    },
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "data_first",
+      "carrier": "Survey stakes along a signed transect",
+      "family": "Single-axis ordered point plot",
+      "composition": "One horizontal survey ruler spans decreases through a prominent zero datum to increases. Four identical stakes occupy their signed positions on this single ruler. Region names sit above stakes and signed values below.",
+      "mapping": [
+        "Stake identity → region.",
+        "Stake position → signed net change.",
+        "Zero datum → no net change.",
+        "Horizontal separation → difference between changes."
+      ],
+      "encoding_plan": [
+        "Use domain -25 to +25 million barrels, ticks every 5, and x=300+10×change.",
+        "Place all stake bases at the same height: West at x=70, East at x=180, South at x=370, North at x=480.",
+        "Label stakes 'West -23', 'East -12', 'South +7', and 'North +18'; keep stake size constant.",
+        "Mark x=300 as '0 — no net change'; label the left side 'Decrease' and the right side 'Increase'.",
+        "Use identical dark stakes; position and signed text carry the data. Add 'Net change (million barrels)' and 'Synthetic development data'."
+      ],
+      "rationale": "A single ordered axis makes ranking and pairwise differences explicit. Negative values are positions relative to a datum, never negative quantities of liquid.",
+      "conflicts": []
+    }
+  ],
+  "selection_explanation": "Both designs derive solely from the supplied values. The dispatch board uses separate regional lanes and bar lengths; the survey transect organizes all regions by position on one shared axis."
+}

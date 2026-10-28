@@ -1,0 +1,60 @@
+{
+  "options": [
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Branching signal tower",
+      "family": "Aligned diverging position",
+      "composition": "A central vertical mast marked ZERO serves four horizontal lanes: North, East, South, West. Curved cables extend left or right to circular regional signal badges. A shared horizontal scale spans −25 to +25, with a bottom root medallion labeled “0 change.”",
+      "mapping": [
+        "Reference trunk → shared zero mast.",
+        "Reference sweeping branches → regional cables connecting zero to signed endpoints.",
+        "Reference circular image medallions → equal-sized regional badges containing exact values.",
+        "Reference recursive hierarchy → four independent lanes; branching implies no regional ancestry."
+      ],
+      "encoding_plan": [
+        "Encode change by endpoint horizontal position: x = 10 × change pixels relative to the zero mast.",
+        "North: +180 px, labeled “North +18”; East: −120 px, labeled “East −12”; South: +70 px, labeled “South +7”; West: −230 px, labeled “West −23.”",
+        "Use evenly spaced lanes and shared ticks every 5 million barrels. Title the scale “Net change (million barrels).”",
+        "Keep cable widths and badge sizes constant. Horizontal displacement carries magnitude; curved cable length carries no value.",
+        "Use teal for positive and orange for negative, reinforced by direction and explicit signs.",
+        "Add “Synthetic development data” below the scale. Use no liquid or vessel encoding."
+      ],
+      "rationale": "Transfers the reference’s trunk, flowing connectors, and circular focal points into a common-zero comparison. Aligned endpoints make both sign and magnitude directly comparable.",
+      "conflicts": [
+        "The source suggests hierarchy; independent labeled lanes remove that implication.",
+        "Curved paths can distort perceived length; shared gridlines and endpoint positions define the quantitative reading."
+      ]
+    },
+    {
+      "source_id": "none",
+      "mechanism_id": "none",
+      "decision": "partial",
+      "carrier": "Clockwork observatory",
+      "family": "Concentric signed angular gauges",
+      "composition": "Four concentric orbital tracks surround a central observatory hub. A prominent vertical spoke at twelve o’clock marks zero across every track. Regional arcs sweep clockwise for gains and counterclockwise for losses, ending in circular station badges. Outer ticks provide one shared angular scale.",
+      "mapping": [
+        "Reference broad curved limbs → orbital arcs.",
+        "Reference common trunk → shared zero spoke.",
+        "Reference circular image insets → equal-sized endpoint station badges.",
+        "Reference branching organization → nested categorical tracks with no parent–child relationships."
+      ],
+      "encoding_plan": [
+        "Assign North, East, South, West to radii of 70, 100, 130, and 160 px respectively; radius identifies the region only.",
+        "Encode change as signed angular displacement from twelve o’clock: 6 degrees per million barrels, clockwise positive.",
+        "North ends at +108°; East at −72°; South at +42°; West at −138°.",
+        "Show shared ticks every 30°, labeled in 5-million-barrel increments, spanning −25 to +25. Label the zero spoke “0 million barrels.”",
+        "Draw constant-width arcs without filled sectors. Magnitude is absolute angle, not arc length, area, or liquid volume.",
+        "Label endpoints “North +18,” “East −12,” “South +7,” and “West −23”; reinforce direction with teal positive and orange negative arcs.",
+        "Place “Net change (million barrels)” above and “Synthetic development data” below."
+      ],
+      "rationale": "Transfers the reference’s curling forms and circular focal points into a rotational composition. Every region starts from an explicit shared zero, while direction expresses sign.",
+      "conflicts": [
+        "Different radii produce different arc lengths for equal values; angular ticks and exact labels must establish angle as the measure.",
+        "Angular comparison is less precise than aligned position, making this the more expressive but less efficient branch."
+      ]
+    }
+  ],
+  "selection_explanation": "Prefer the signal tower for precise comparison around zero. The observatory offers a meaningfully different radial organization. Both selectively adapt visible reference features without assuming an extracted mechanism."
+}

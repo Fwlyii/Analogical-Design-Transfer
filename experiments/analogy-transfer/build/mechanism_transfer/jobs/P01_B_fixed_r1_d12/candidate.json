@@ -1,0 +1,240 @@
+{
+  "id": "P01_B_fixed_r1_d12",
+  "option": {
+    "source_id": "S04",
+    "mechanism_id": "M2",
+    "decision": "transfer",
+    "carrier": "Cargo pallets in a shared inventory yard",
+    "family": "Distributed unit-grid landscape",
+    "composition": "Four pallet-shaped glyphs occupy a two-by-two arrangement on one continuous yard surface: North and East above South and West. Each contains an identical unit grid. South's larger occupied area becomes the annotated landmark, surrounded by the other three records. A decoding strip runs beside the whole yard.",
+    "mapping": [
+      "Repeated pallet glyph → one regional stock record.",
+      "Continuous yard → the collective inventory context.",
+      "Occupied grid area → stock prominence; individual cells represent quantity units, not additional records.",
+      "Explanatory strip → counting rule, common reference scale and factual readout."
+    ],
+    "encoding_plan": [
+      "Use identical 10-by-10 grids with a declared reference scale of 0–100 million barrels; zero means no filled cells.",
+      "Each filled cell represents exactly 1 million barrels. Use identical 8 px squares on a 10 px pitch throughout.",
+      "Fill left to right, then bottom to top: North has 2 complete rows plus 4 cells; East 5 plus 8; South 7 plus 9; West 4 plus 3.",
+      "Keep unfilled cells faintly visible and mark row boundaries at 0, 10, 20 through 100. The reference frame denotes the plotting scale, not measured storage capacity.",
+      "Use identical pallet footprints and fill styles. Placement follows reading order and encodes neither geography nor rank.",
+      "Label every region and annotate only South as '79, largest stock'. The side strip gives all four exact values, explains the pallet metaphor, and states 'Synthetic development data'."
+    ],
+    "rationale": "Repeated record glyphs and differing occupied areas preserve the collective landscape and its landmarks. Equal unit grids provide an exact common zero-based scale, though comparison requires more counting than the skyline.",
+    "conflicts": []
+  },
+  "scene": {
+    "title": "The stockyard",
+    "subtitle": "Regional oil stocks on a shared zero-based reference",
+    "carrier": "Cargo pallets in a shared inventory yard",
+    "family": "Distributed unit-grid landscape",
+    "description": "Four matching pallets share one continuous yard. Copper cells encode stock on identical grids; larger occupied areas form landmarks within the collective inventory.",
+    "background": "#F6F1E6",
+    "art_svg": "<g font-family=\"sans-serif\"><defs><linearGradient id=\"yard_surface\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#EAF0E7\"/><stop offset=\"1\" stop-color=\"#DDE6DC\"/></linearGradient></defs><text x=\"80\" y=\"181\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#53675A\">ENERGY / INVENTORY FIELD NOTES</text><path d=\"M80 204H1180\" stroke=\"#BFCABD\" stroke-width=\"1\"/><text x=\"82\" y=\"225\" font-size=\"11\" letter-spacing=\"1.5\" fill=\"#728171\">SHARED INVENTORY YARD</text><rect x=\"80\" y=\"242\" width=\"1100\" height=\"680\" rx=\"28\" fill=\"#CAD5C9\"/><rect x=\"80\" y=\"235\" width=\"1100\" height=\"680\" rx=\"28\" fill=\"url(#yard_surface)\" stroke=\"#B9C7B8\" stroke-width=\"1.5\"/><path d=\"M105 276V875H1154V276\" fill=\"none\" stroke=\"#C3CFC0\" stroke-width=\"2\"/><path d=\"M587 257H635V889H587Z\" fill=\"#F4F4E9\"/><path d=\"M106 568H1154V610H106Z\" fill=\"#F4F4E9\"/><path d=\"M611 270V553M611 627V878\" fill=\"none\" stroke=\"#C1CCBB\" stroke-width=\"2\" stroke-dasharray=\"8 13\"/><path d=\"M385 589H1035\" fill=\"none\" stroke=\"#C1CCBB\" stroke-width=\"2\" stroke-dasharray=\"8 13\"/><text x=\"142\" y=\"594\" font-size=\"11\" letter-spacing=\"2\" fill=\"#788674\">LOADING AISLE</text><path d=\"M140 286H170M140 286V310M548 286H518M548 286V310M650 286H680M650 286V310M1058 286H1028M1058 286V310M140 617H170M140 617V641M548 617H518M548 617V641M650 617H680M650 617V641M1058 617H1028M1058 617V641\" fill=\"none\" stroke=\"#A9BAA6\" stroke-width=\"2\"/><g transform=\"translate(1073 558) rotate(-12)\"><path d=\"M2 4H15V40H45\" fill=\"none\" stroke=\"#52695A\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"13\" width=\"24\" height=\"25\" rx=\"2\" fill=\"#C7AE83\" stroke=\"#8F7C5B\" stroke-width=\"1.5\"/><path d=\"M32 13V38M20 24H44\" stroke=\"#E7D8B9\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"43\" r=\"7\" fill=\"#52695A\"/><circle cx=\"16\" cy=\"43\" r=\"3\" fill=\"#EAF0E7\"/></g><g transform=\"translate(1020 164)\"><path d=\"M0 27L28 9H116V57H0Z\" fill=\"#E5E7DB\" stroke=\"#71836E\" stroke-width=\"1.5\"/><path d=\"M28 9V57M44 28H99V57M53 28V57M62 28V57M71 28V57M80 28V57M89 28V57\" fill=\"none\" stroke=\"#A7B59F\" stroke-width=\"1.5\"/><path d=\"M-6 27L27 5H122\" fill=\"none\" stroke=\"#52695A\" stroke-width=\"3\"/></g><text x=\"130\" y=\"900\" font-size=\"10\" letter-spacing=\"1.2\" fill=\"#65795F\">PLACEMENT FOLLOWS READING ORDER, NOT GEOGRAPHY OR RANK</text><rect x=\"1220\" y=\"235\" width=\"280\" height=\"680\" rx=\"8\" fill=\"#EEE7D8\"/><path d=\"M1220 235V915\" stroke=\"#C4B99F\" stroke-width=\"2\"/><text x=\"1243\" y=\"274\" font-size=\"16\" font-weight=\"700\" letter-spacing=\"1.3\" fill=\"#344F40\">READ THE YARD</text><text x=\"1243\" y=\"310\" font-size=\"14\" fill=\"#4F5C4F\"><tspan x=\"1243\" dy=\"0\">Each pallet is a region.</tspan><tspan x=\"1243\" dy=\"24\">Copper cells show stock.</tspan><tspan x=\"1243\" dy=\"24\">Faint cells retain the scale.</tspan></text><text x=\"1243\" y=\"398\" font-size=\"14\" fill=\"#4F5C4F\"><tspan x=\"1243\" dy=\"0\">Read left to right,</tspan><tspan x=\"1243\" dy=\"22\">then bottom to top.</tspan><tspan x=\"1243\" dy=\"32\">The reference is a plotting</tspan><tspan x=\"1243\" dy=\"22\">scale, not storage capacity.</tspan></text><path d=\"M1243 492H1476\" stroke=\"#CFC5AE\"/><text x=\"1243\" y=\"520\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1.5\" fill=\"#6A705D\">REGIONAL READOUT</text><path d=\"M1243 848H1476\" stroke=\"#CFC5AE\"/><text x=\"1243\" y=\"876\" font-size=\"12\" fill=\"#727763\">Synthetic development data</text><text x=\"1243\" y=\"896\" font-size=\"11\" fill=\"#727763\">Identical footprints. Shared scale.</text></g>",
+    "layers": [
+      {
+        "id": "regional_pallets",
+        "selector": "all",
+        "x": "120+(i%2)*510",
+        "y": "300+(i//2)*320",
+        "template_svg": "<g font-family=\"sans-serif\"><defs><clipPath id=\"stock_grid_clip\"><rect x=\"90\" y=\"80\" width=\"98\" height=\"98\"/></clipPath></defs><text x=\"60\" y=\"27\" font-size=\"27\" font-weight=\"700\" fill=\"#294C39\">{{id}}</text><ellipse cx=\"142\" cy=\"235\" rx=\"103\" ry=\"9\" fill=\"#BCCBB8\" opacity=\"0.45\"/><rect x=\"58\" y=\"58\" width=\"164\" height=\"140\" rx=\"7\" fill=\"#FCF8EB\" stroke=\"#B8C2AD\" stroke-width=\"1.5\"/><path d=\"M64 65H216\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"90\" y=\"80\" width=\"98\" height=\"98\" fill=\"#D8E1D3\"/><g clip-path=\"url(#stock_grid_clip)\" fill=\"#C46A36\"><rect id=\"stock_row_0\" x=\"90\" y=\"170\" width=\"0\" height=\"8\"/><rect id=\"stock_row_1\" x=\"90\" y=\"160\" width=\"0\" height=\"8\"/><rect id=\"stock_row_2\" x=\"90\" y=\"150\" width=\"0\" height=\"8\"/><rect id=\"stock_row_3\" x=\"90\" y=\"140\" width=\"0\" height=\"8\"/><rect id=\"stock_row_4\" x=\"90\" y=\"130\" width=\"0\" height=\"8\"/><rect id=\"stock_row_5\" x=\"90\" y=\"120\" width=\"0\" height=\"8\"/><rect id=\"stock_row_6\" x=\"90\" y=\"110\" width=\"0\" height=\"8\"/><rect id=\"stock_row_7\" x=\"90\" y=\"100\" width=\"0\" height=\"8\"/><rect id=\"stock_row_8\" x=\"90\" y=\"90\" width=\"0\" height=\"8\"/><rect id=\"stock_row_9\" x=\"90\" y=\"80\" width=\"0\" height=\"8\"/></g><path d=\"M99 80V178M109 80V178M119 80V178M129 80V178M139 80V178M149 80V178M159 80V178M169 80V178M179 80V178M90 89H188M90 99H188M90 109H188M90 119H188M90 129H188M90 139H188M90 149H188M90 159H188M90 169H188\" fill=\"none\" stroke=\"#FCF8EB\" stroke-width=\"2\"/><rect x=\"89\" y=\"79\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"#A6B59E\" stroke-width=\"0.7\"/><path d=\"M83 80H88M83 90H88M83 100H88M83 110H88M83 120H88M83 130H88M83 140H88M83 150H88M83 160H88M83 170H88\" stroke=\"#A2B098\" stroke-width=\"0.7\"/><path d=\"M83 180H194\" stroke=\"#385440\" stroke-width=\"1.5\"/><g text-anchor=\"end\" font-size=\"8.5\" fill=\"#68795F\"><text x=\"79\" y=\"83\">100</text><text x=\"79\" y=\"93\">90</text><text x=\"79\" y=\"103\">80</text><text x=\"79\" y=\"113\">70</text><text x=\"79\" y=\"123\">60</text><text x=\"79\" y=\"133\">50</text><text x=\"79\" y=\"143\">40</text><text x=\"79\" y=\"153\">30</text><text x=\"79\" y=\"163\">20</text><text x=\"79\" y=\"173\">10</text><text x=\"79\" y=\"183\" font-weight=\"700\" fill=\"#385440\">0</text></g><path d=\"M46 198L60 188H222L236 198Z\" fill=\"#E2BF88\" stroke=\"#A98754\" stroke-width=\"1\"/><rect x=\"46\" y=\"198\" width=\"190\" height=\"14\" rx=\"1\" fill=\"#C9A36E\" stroke=\"#A98754\" stroke-width=\"1\"/><path d=\"M51 203H231M68 194H216M107 199V211M174 199V211\" fill=\"none\" stroke=\"#AE8954\" stroke-width=\"1\"/><rect x=\"56\" y=\"212\" width=\"30\" height=\"21\" rx=\"1\" fill=\"#AD8956\"/><rect x=\"126\" y=\"212\" width=\"30\" height=\"21\" rx=\"1\" fill=\"#AD8956\"/><rect x=\"196\" y=\"212\" width=\"30\" height=\"21\" rx=\"1\" fill=\"#AD8956\"/><rect x=\"48\" y=\"226\" width=\"186\" height=\"7\" rx=\"1\" fill=\"#C29A62\"/><text x=\"254\" y=\"103\" font-size=\"43\" font-weight=\"700\" fill=\"#A8512A\">{{stock}}</text><text x=\"256\" y=\"130\" font-size=\"14\" fill=\"#52664D\">million barrels</text><path d=\"M256 148H408\" stroke=\"#B5C4AD\"/><text x=\"256\" y=\"170\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"0.6\" fill=\"#53694C\">REFERENCE 0–100</text><text x=\"256\" y=\"189\" font-size=\"12\" fill=\"#6F8065\">million barrels</text><text x=\"60\" y=\"258\" font-size=\"12\" fill=\"#53694C\">1 cell = 1 million barrels</text></g>",
+        "bindings": [
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_row_0",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 0,
+            "domain_max": 10,
+            "extent": 100,
+            "palette": []
+          },
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_row_1",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 10,
+            "domain_max": 20,
+            "extent": 100,
+            "palette": []
+          },
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_row_2",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 20,
+            "domain_max": 30,
+            "extent": 100,
+            "palette": []
+          },
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_row_3",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 30,
+            "domain_max": 40,
+            "extent": 100,
+            "palette": []
+          },
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_row_4",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 40,
+            "domain_max": 50,
+            "extent": 100,
+            "palette": []
+          },
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_row_5",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 50,
+            "domain_max": 60,
+            "extent": 100,
+            "palette": []
+          },
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_row_6",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 60,
+            "domain_max": 70,
+            "extent": 100,
+            "palette": []
+          },
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_row_7",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 70,
+            "domain_max": 80,
+            "extent": 100,
+            "palette": []
+          },
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_row_8",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 80,
+            "domain_max": 90,
+            "extent": 100,
+            "palette": []
+          },
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_row_9",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 90,
+            "domain_max": 100,
+            "extent": 100,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      },
+      {
+        "id": "inventory_readout",
+        "selector": "all",
+        "x": "1243",
+        "y": "553+i*74",
+        "template_svg": "<g font-family=\"sans-serif\"><text x=\"0\" y=\"0\" font-size=\"15\" font-weight=\"700\" fill=\"#344F40\">{{id}}</text><text x=\"0\" y=\"28\" font-size=\"24\" font-weight=\"700\" fill=\"#A8512A\">{{stock}}</text><text x=\"84\" y=\"27\" font-size=\"11\" fill=\"#68715C\">million barrels</text><path d=\"M0 43H232\" stroke=\"#D8CFBB\" stroke-width=\"1\"/></g>",
+        "bindings": [],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Ten successive width domains assemble one cumulative 0–100 scale on every pallet. They are grid-row thresholds, not separate metrics.",
+      "Grid gaps produce identical 8 px squares on a 10 px pitch. Whole-unit stocks fill left to right, then bottom to top.",
+      "Pallet size and position encode no quantity. The reference denotes a plotting scale, not measured storage capacity.",
+      "Synthetic development data."
+    ]
+  },
+  "checks": {
+    "rendered": false,
+    "execution_pass": false,
+    "errors": [
+      "ValueError: Unsupported SVG attribute letter-spacing"
+    ],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+  },
+  "review": {
+    "observed_mechanism": "No image was rendered; no visual mechanism is observable.",
+    "matched_mechanism_ids": [],
+    "readability": "poor",
+    "aesthetics": "weak",
+    "task_fit": "poor",
+    "mechanism_visible": "absent",
+    "problems": [
+      "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+      "Labels, quantitative marks, scale, hierarchy and thematic integration cannot be inspected."
+    ],
+    "repair_route": "render",
+    "instructions": [
+      "Remove or replace unsupported letter-spacing attributes in the candidate SVG and rerun rendering.",
+      "Verify North 24, East 58, South 79 and West 43 on the same declared zero-based scale in million barrels, then reassess the rendered image."
+    ],
+    "verdict": "reject"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    }
+  ],
+  "folder": "jobs/P01_B_fixed_r1_d12"
+}

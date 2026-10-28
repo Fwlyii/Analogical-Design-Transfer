@@ -1,0 +1,120 @@
+{
+  "id": "P01_A_adaptive_r1_d11",
+  "option": {
+    "source_id": "S01",
+    "mechanism_id": "M2",
+    "decision": "transfer",
+    "carrier": "Inventory inspection workshop",
+    "family": "Aligned horizontal measurement gallery",
+    "composition": "One continuous workshop frame contains four equally spaced peer rows: North, East, South, West. Fixed-size illustrated barrel seals identify rows at left; stock bars share an aligned zero and calibration grid. Place the title above, scale legend below, and 'Synthetic development data' in the footer.",
+    "mapping": [
+      "Connected structure → shared comparison frame and calibration grid; connections express common context.",
+      "Distinctive image landmarks → barrel seals bearing large N, E, S, or W glyphs.",
+      "Landmark-to-context association → each seal sits beside exactly one regional measurement row.",
+      "Adjacent labels → full region name and exact stock value."
+    ],
+    "encoding_plan": [
+      "Declare one linear scale: 0–100 million barrels. The upper bound is a plotting limit, not storage capacity.",
+      "Use a 400 px plotting width: bar length = stock × 4 px, with every bar starting at the same zero.",
+      "Lengths: North 96 px; East 232 px; South 316 px; West 172 px.",
+      "Use ticks every 10 million barrels and equal bar heights. Color and seal size carry no quantity.",
+      "Direct labels: North 24.0, East 58.0, South 79.0, West 43.0 million barrels."
+    ],
+    "rationale": "Transfers sparse landmark anchoring into a shared flat comparison scene. The explicit linear scale supplies quantitative precision absent from M2.",
+    "conflicts": []
+  },
+  "scene": {
+    "title": "Regional oil on the inspection bench",
+    "subtitle": "Stock in million barrels · Shared linear scale: 0–100 · Plotting limit, not storage capacity",
+    "carrier": "Inventory inspection workshop",
+    "family": "Aligned horizontal measurement gallery",
+    "description": "Four barrel seals anchor regional readings within one continuous inspection bench. Equal-height bars share a visible zero and a fixed linear scale of four pixels per million barrels.",
+    "background": "#F3F0E8",
+    "art_svg": "<g font-family=\"sans-serif\"><text x=\"112\" y=\"169\" fill=\"#687671\" font-size=\"11\" letter-spacing=\"2.5\">INVENTORY INSPECTION WORKSHOP</text><path d=\"M454 165H1215\" stroke=\"#CECFC4\" stroke-width=\"1\"/><g fill=\"none\" stroke=\"#687671\" stroke-width=\"2\"><path d=\"M1260 155V176H1395V155M1274 155V168H1381V155\"/><path d=\"M1304 155V182M1351 155V182\"/></g><rect x=\"86\" y=\"198\" width=\"1414\" height=\"704\" rx=\"22\" fill=\"#DEDCD0\"/><rect x=\"80\" y=\"188\" width=\"1414\" height=\"704\" rx=\"22\" fill=\"#E7E4D9\" stroke=\"#BCC2B8\" stroke-width=\"2\"/><rect x=\"108\" y=\"216\" width=\"1358\" height=\"650\" rx=\"12\" fill=\"#FCFAF4\" stroke=\"#D4D7CC\"/><path d=\"M108 278H1466\" stroke=\"#D4D7CC\" stroke-width=\"1.5\"/><rect x=\"108\" y=\"216\" width=\"1358\" height=\"8\" rx=\"4\" fill=\"#304E50\"/><rect x=\"130\" y=\"237\" width=\"7\" height=\"23\" rx=\"2\" fill=\"#BC7248\"/><text x=\"150\" y=\"253\" fill=\"#64736E\" font-size=\"11\" letter-spacing=\"1.7\">BARREL SEAL</text><text x=\"295\" y=\"253\" fill=\"#64736E\" font-size=\"11\" letter-spacing=\"1.7\">REGION</text><text x=\"700\" y=\"253\" fill=\"#304E50\" font-size=\"11\" letter-spacing=\"1.7\">COMMON MEASUREMENT RAIL</text><text x=\"1170\" y=\"253\" fill=\"#64736E\" font-size=\"11\" letter-spacing=\"1.7\">INSPECTION READING</text><g fill=\"#D1D1C5\" stroke=\"#99A59C\" stroke-width=\"1.4\"><circle cx=\"94\" cy=\"202\" r=\"4\"/><circle cx=\"1480\" cy=\"202\" r=\"4\"/><circle cx=\"94\" cy=\"878\" r=\"4\"/><circle cx=\"1480\" cy=\"878\" r=\"4\"/></g><g stroke=\"#99A59C\" stroke-width=\"1\"><path d=\"M91 202H97M1477 202H1483M91 878H97M1477 878H1483\"/></g><path d=\"M132 894V916H219V894M1355 894V916H1442V894\" fill=\"#C8CCBF\" stroke=\"#AEB8AA\" stroke-width=\"1.5\"/><path d=\"M260 914H1310\" stroke=\"#D8D8CC\" stroke-width=\"2\"/><text x=\"112\" y=\"947\" fill=\"#687671\" font-size=\"12\">Synthetic development data</text><text x=\"1464\" y=\"947\" text-anchor=\"end\" fill=\"#687671\" font-size=\"12\">Constant seal size and color · Stock is measured by bar length</text></g>",
+    "layers": [
+      {
+        "id": "regional_inspection_rows",
+        "selector": "all",
+        "x": "150",
+        "y": "325+i*138",
+        "template_svg": "<g font-family=\"sans-serif\"><defs><clipPath id=\"seal_initial_window\"><rect x=\"31\" y=\"29\" width=\"47\" height=\"36\"/></clipPath></defs><path d=\"M-20 107H1280\" stroke=\"#E2E4DA\" stroke-width=\"1\"/><g stroke=\"#E2E7DF\" stroke-width=\"1\"><path d=\"M590 -31V107M630 -31V107M670 -31V107M710 -31V107M750 -31V107M790 -31V107M830 -31V107M870 -31V107M910 -31V107M950 -31V107\"/></g><circle cx=\"54\" cy=\"43\" r=\"51\" fill=\"#F0E8D8\" stroke=\"#C7B799\" stroke-width=\"1.2\"/><circle cx=\"54\" cy=\"43\" r=\"44\" fill=\"none\" stroke=\"#DBCCB1\" stroke-width=\"1\"/><path d=\"M23 15V72C23 85 85 85 85 72V15\" fill=\"#BC7248\" stroke=\"#785139\" stroke-width=\"1.7\"/><ellipse cx=\"54\" cy=\"15\" rx=\"31\" ry=\"10\" fill=\"#D69C6F\" stroke=\"#785139\" stroke-width=\"1.7\"/><ellipse cx=\"54\" cy=\"15\" rx=\"23\" ry=\"6\" fill=\"none\" stroke=\"#A76F49\" stroke-width=\"1\"/><ellipse cx=\"65\" cy=\"13\" rx=\"5\" ry=\"2.5\" fill=\"#785139\"/><path d=\"M24 26C39 33 69 33 84 26M24 66C39 73 69 73 84 66\" fill=\"none\" stroke=\"#785139\" stroke-width=\"3\"/><path d=\"M31 35V60M77 35V60\" stroke=\"#DDA47D\" stroke-width=\"2\"/><rect x=\"25\" y=\"30\" width=\"58\" height=\"34\" rx=\"3\" fill=\"#F8F1DF\"/><text x=\"33\" y=\"59\" clip-path=\"url(#seal_initial_window)\" font-size=\"36\" font-weight=\"700\" letter-spacing=\"120\" fill=\"#4A4135\">{{id}}</text><path d=\"M108 43H128\" stroke=\"#B6BDB1\" stroke-width=\"1.5\"/><circle cx=\"128\" cy=\"43\" r=\"3\" fill=\"#B6BDB1\"/><text x=\"145\" y=\"43\" fill=\"#253F42\" font-size=\"26\" font-weight=\"700\">{{id}}</text><text x=\"145\" y=\"65\" fill=\"#78817A\" font-size=\"11\" letter-spacing=\"1.5\">REGIONAL OIL STOCK</text><path d=\"M358 43H529\" stroke=\"#D1D8CD\" stroke-width=\"1.3\"/><circle cx=\"529\" cy=\"43\" r=\"3\" fill=\"#D1D8CD\"/><rect id=\"stock_measure\" x=\"550\" y=\"25\" width=\"0\" height=\"30\" fill=\"#326A69\"/><line x1=\"550\" y1=\"-31\" x2=\"550\" y2=\"107\" stroke=\"#304E50\" stroke-width=\"2\"/><path d=\"M550 67H950M550 63V74M590 67V72M630 63V74M670 67V72M710 63V74M750 67V72M790 63V74M830 67V72M870 63V74M910 67V72M950 63V74\" fill=\"none\" stroke=\"#80948B\" stroke-width=\"1\"/><g fill=\"#6D7D74\" font-size=\"10\" text-anchor=\"middle\"><text x=\"550\" y=\"91\">0</text><text x=\"630\" y=\"91\">20</text><text x=\"710\" y=\"91\">40</text><text x=\"790\" y=\"91\">60</text><text x=\"870\" y=\"91\">80</text><text x=\"950\" y=\"91\">100</text></g><text x=\"1020\" y=\"47\" fill=\"#253F42\" font-size=\"32\" font-weight=\"700\">{{stock}}</text><text x=\"1020\" y=\"69\" fill=\"#6D7D74\" font-size=\"12\">million barrels</text></g>",
+        "bindings": [
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_measure",
+            "channel": "width",
+            "domain_mode": "fixed",
+            "domain_min": 0,
+            "domain_max": 100,
+            "extent": 400,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Every regional stock uses the same zero-based 0–100 million-barrel scale across a 400 px plotting width. Minor ticks mark increments of 10.",
+      "The scale maximum is a plotting limit, not storage capacity. Barrel seals and connecting guides convey identification and shared context."
+    ]
+  },
+  "checks": {
+    "rendered": false,
+    "execution_pass": false,
+    "errors": [
+      "ValueError: Unsupported SVG attribute letter-spacing"
+    ],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+  },
+  "review": {
+    "observed_mechanism": "None observable; no candidate image was rendered.",
+    "matched_mechanism_ids": [],
+    "readability": "poor",
+    "aesthetics": "weak",
+    "task_fit": "poor",
+    "mechanism_visible": "absent",
+    "problems": [
+      "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+      "Missing image prevents inspection of labels, quantitative marks, scale, hierarchy, and thematic integration."
+    ],
+    "repair_route": "render",
+    "instructions": [
+      "Remove or replace letter-spacing in the SVG text styling and rerun rendering.",
+      "Verify the rendered image compares North 24, East 58, South 79, and West 43 million barrels on one declared zero-based scale."
+    ],
+    "verdict": "reject"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    }
+  ],
+  "folder": "jobs/P01_A_adaptive_r1_d11"
+}

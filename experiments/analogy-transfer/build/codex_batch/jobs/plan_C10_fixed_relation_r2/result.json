@@ -1,0 +1,43 @@
+{
+  "decision": "reject",
+  "target_relation": "interval",
+  "vehicle": "",
+  "visual_parts": [],
+  "retained_relationships": [
+    "One entity is represented by a composite glyph combining categorical and quantitative attributes.",
+    "Vote volume and evaluation score occupy independent quantitative dimensions."
+  ],
+  "released_elements": [
+    "Literal flowers and petal contours.",
+    "Pastel glows, thin dark outlines, and serif typography.",
+    "Centered layout and exact legend arrangement.",
+    "Film-specific categories and legend endpoints."
+  ],
+  "conflicts": [
+    "Construction intervals require paired, ordered temporal endpoints and comparable spans.",
+    "Independent glyph attributes do not preserve the temporal relationships needed to compare duration and overlap.",
+    "Adding a shared timeline would introduce a relational structure absent from the extracted source invariant."
+  ],
+  "field_channel_bindings": [],
+  "data_bindings": [
+    {"label": "P1", "value": 45},
+    {"label": "P2", "value": 120},
+    {"label": "P3", "value": 80},
+    {"label": "P4", "value": 150},
+    {"label": "P5", "value": 65},
+    {"label": "P6", "value": 100}
+  ],
+  "topology": [],
+  "intervals": [
+    {"label": "P1", "start": 2020, "end": 2022},
+    {"label": "P2", "start": 2021, "end": 2024},
+    {"label": "P3", "start": 2022, "end": 2023},
+    {"label": "P4", "start": 2020, "end": 2025},
+    {"label": "P5", "start": 2023, "end": 2025},
+    {"label": "P6", "start": 2022, "end": 2026}
+  ],
+  "design_summary": "风电项目建设区间 contains six synthetic project capacities measured in MW and their construction-year intervals. No visualization is proposed under the invariant-preservation constraint. Reference attribution: Film Flowers, Shirley Wu, https://sxywu.com/filmflowers/.",
+  "necessary_reconstruction": "Representing the target would require introducing an interval relation through paired endpoints on a shared temporal scale. This reconstruction is disallowed by the condition.",
+  "rejection_reason": "The extracted invariant combines independent attributes within glyphs; it does not encode temporal spans. Changing the carrier alone cannot express the target interval task while preserving that invariant.",
+  "image_prompt": ""
+}

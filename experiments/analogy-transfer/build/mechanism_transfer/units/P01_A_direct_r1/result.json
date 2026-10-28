@@ -1,0 +1,821 @@
+{
+  "id": "P01_A_direct_r1",
+  "case": "P01",
+  "condition": "A_direct",
+  "repeat": 1,
+  "dataset": "oil_stock",
+  "source": "S01",
+  "retrieval_pool": [
+    {
+      "source_id": "S01",
+      "mechanism": {
+        "id": "M1",
+        "name": "Repeated branching turns subdivision into an expanding scene",
+        "abstraction": "specific_operation",
+        "roles": [
+          "Base: encompassing entry point.",
+          "Branch junctions: visible subdivisions.",
+          "Fine terminal clusters: local differentiation.",
+          "Central opening: space separating the sweeping arms."
+        ],
+        "relations": [
+          "Smaller branching structures attach to larger connected structures.",
+          "Broad interior paths connect separated peripheral clusters."
+        ],
+        "operation": "Expand a connected branching structure into thick curved arms, repeat smaller branching motifs toward its ends, and distribute these clusters around an open center.",
+        "purpose": "Support a visual progression from one encompassing base toward many differentiated groups while retaining their connection within one scene.",
+        "invariants": [
+          "Preserve nested branch connectivity.",
+          "Keep the major structure readable alongside repeated local detail."
+        ],
+        "freedoms": [
+          "Orientation, curvature, spacing, color, and terminal glyphs may change.",
+          "Botanical styling and biological labels can be replaced with other forms and subject matter."
+        ],
+        "conditions": [
+          "The represented relationships must support nested subdivision.",
+          "Local detail must remain visually subordinate enough for the overall structure to be followed."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": true,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "Repeated motifs suggest continuity of subdivision but do not establish exact self-similarity.",
+          "Branch thickness has no clearly readable quantitative encoding."
+        ]
+      },
+      "conflicts": [
+        "Required hierarchy absent"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "mechanism": {
+        "id": "M2",
+        "name": "Concrete image landmarks anchor an abstract connected landscape",
+        "abstraction": "generalized_operation",
+        "roles": [
+          "Connected structure: relational context.",
+          "Photographic insets: distinctive visual landmarks.",
+          "Adjacent labels: semantic anchors."
+        ],
+        "relations": [
+          "Each inset is spatially associated with a local branch region.",
+          "Separated landmarks share the same continuous visual setting."
+        ],
+        "operation": "Place a sparse set of concrete, visually distinctive images at labeled locations within a dense abstract structure, creating alternating views of overall relationships and local examples.",
+        "purpose": "Help viewers recognize and revisit regions, and read the whole scene as connected biological variety.",
+        "invariants": [
+          "Maintain clear association between each landmark and its local context.",
+          "Keep landmarks visually distinguishable from the surrounding structure."
+        ],
+        "freedoms": [
+          "Photographs may become illustrations, symbols, or other recognizable examples.",
+          "Image subjects, circular crops, colors, placements, and the underlying structural geometry may change."
+        ],
+        "conditions": [
+          "Images must have a meaningful association with their labeled regions.",
+          "Landmarks must remain sparse enough to preserve the connecting structure."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": false,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "The images appear to exemplify nearby groups, but their precise representational scope is unspecified.",
+          "The static image does not establish interactive navigation or zoom behavior."
+        ]
+      },
+      "conflicts": []
+    }
+  ],
+  "plans": [
+    {
+      "options": [
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "partial",
+          "carrier": "Harbor storage locks",
+          "family": "Aligned horizontal bars",
+          "composition": "Four equal reservoir lanes run horizontally across a white harbor board, ordered North, East, South, West. Equal circular region badges anchor the left margin. Curved gray embankments echo the reference’s sweeping branches. All reservoir bars share one left baseline and one horizontal axis.",
+          "mapping": [
+            "Reference curved bough contours → rounded reservoir embankments.",
+            "Reference circular terminal images → equal-sized region badges.",
+            "Four regions → four independent, equally weighted lanes.",
+            "Stock → filled horizontal length; branching depth has no counterpart."
+          ],
+          "encoding_plan": [
+            "Declare a shared zero-based domain of 0–100 million barrels, with ticks every 20.",
+            "Use 300 px for the full domain: North 72 px, East 174 px, South 237 px, West 129 px.",
+            "Use identical bar heights and one fill color. Print 24, 58, 79, and 43 million barrels beside their respective endpoints.",
+            "Keep badges and curved embankments constant in size and stroke weight; they encode no quantities.",
+            "Title: Regional oil stock. Footer: Synthetic development data."
+          ],
+          "rationale": "Transfers the reference’s curved silhouette and circular labeling into a flat comparison with a common baseline. Length provides precise regional comparison.",
+          "conflicts": [
+            "The reference’s nested ancestry conflicts with flat regional records; omit recursive branching.",
+            "Variable trunk widths and terminal areas could imply additional quantities; keep these decorative dimensions constant."
+          ]
+        },
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "partial",
+          "carrier": "Orbital fuel depot",
+          "family": "Radial peer layout with repeated vertical gauges",
+          "composition": "An open docking ring occupies the center, surrounded by four equal circular depot plaques: North above, East right, South below, West left. Equal curved docking arms connect the plaques to the ring. Each plaque contains an upright stock gauge. The center carries the title and shared scale declaration.",
+          "mapping": [
+            "Reference sweeping limbs → equal curved docking arms.",
+            "Reference circular organism windows → equal depot plaques.",
+            "Regions → four peer stations at one radius.",
+            "Stock → vertical gauge fill; the central ring represents the collection of regions and carries no total."
+          ],
+          "encoding_plan": [
+            "Give every gauge the identical zero-based domain of 0–100 million barrels, with labeled ticks every 20.",
+            "Use 200 px for every gauge’s full height: North 48 px, East 116 px, South 158 px, West 86 px.",
+            "Fill upward from each gauge’s visible zero baseline. Keep all gauges upright, equally wide, and identically colored.",
+            "Print each region name and exact stock value beside its gauge. Plaque area, docking-arm width, radius, and angle encode no magnitude.",
+            "Title: Regional oil stock. Footer: Synthetic development data."
+          ],
+          "rationale": "Transfers curved connections and terminal focal circles into a radial arrangement of equal peers. Identical local linear scales preserve comparability while changing the scene’s organization.",
+          "conflicts": [
+            "A central hub could imply ancestry or stock flow; use undirected arms and omit intermediate nodes.",
+            "Separated baselines make close comparisons harder than aligned bars; repeat complete axes and exact values.",
+            "Circular plaques must remain equal-sized to avoid suggesting area encodes stock."
+          ]
+        }
+      ],
+      "selection_explanation": "Both branches retain recognizable curved contours and circular focal elements from the reference while removing its hierarchy. The harbor layout prioritizes direct comparison; the orbital layout offers a distinct radial composition with identical zero-based gauges."
+    },
+    {
+      "options": [
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "partial",
+          "carrier": "Field survey instrument cabinet",
+          "family": "Aligned horizontal measurement lanes",
+          "composition": "An 840 × 560 white cabinet contains four horizontal lanes ordered North, East, South, West. Equal circular identification windows sit at the left. Broad gray curved brackets echo the reference’s sweeping limbs and frame each independent lane. Stock bars share a left baseline and a bottom axis.",
+          "mapping": [
+            "Reference circular organism windows → equal region identification windows.",
+            "Reference curved gray limbs → fixed-width cabinet brackets.",
+            "Four regions → four equally spaced, independent lanes.",
+            "Stock → horizontal bar length; recursive ancestry has no counterpart."
+          ],
+          "encoding_plan": [
+            "Declare one linear domain: 0–100 million barrels, with labeled ticks every 20.",
+            "Place zero at x=260 and 100 at x=660. Bar length = 4 × stock pixels: North 96, East 232, South 316, West 172.",
+            "Use lane centers y=140, 230, 320, 410, identical 20 px bar heights, and one dark teal fill. Print each exact value just beyond its endpoint.",
+            "Keep identification windows, brackets, spacing, and stroke widths constant; none encodes stock.",
+            "Include title Regional oil stock and footer Synthetic development data.",
+            "Repair rendering with supported SVG primitives and explicitly positioned text; omit letter-spacing attributes and styles.",
+            "After renderer repair, rerun original, value-change, and cardinality probes. Bind lengths and labels to record IDs and generate lanes from the record list. Keep the declared domain fixed for in-range values; redeclare one shared zero-based domain if necessary."
+          ],
+          "rationale": "Retains the prior aligned baseline and explicit scale while introducing a new instrument-cabinet carrier. The reference contributes curved framing and circular focal points. Alignment directly supports regional comparison.",
+          "conflicts": [
+            "Tree hierarchy would contradict flat regional records; brackets must remain independent and have no parent nodes.",
+            "Curved frame dimensions must not suggest quantity.",
+            "Previous rendering failed before visual inspection; this layout has no demonstrated perceptual success."
+          ]
+        },
+        {
+          "source_id": "none",
+          "mechanism_id": "none",
+          "decision": "partial",
+          "carrier": "Floating survey buoy array",
+          "family": "Radial peer arrangement with repeated linear gauges",
+          "composition": "A 1000 × 1000 scene places four equal circular buoy panels around an open central ring. Panel centers are North (500,190), East (810,500), South (500,810), and West (190,500). Each contains an upright gauge. Equal sweeping gray mooring curves connect panel rims to the ring without crossing gauges. The center holds the title and shared scale declaration.",
+          "mapping": [
+            "Reference circular image windows → equal buoy instrument panels.",
+            "Reference sweeping boughs → constant-width decorative mooring curves.",
+            "Regions → four peers at equal distance from the center.",
+            "Stock → upward gauge fill; the central ring encodes neither a total nor a parent."
+          ],
+          "encoding_plan": [
+            "Declare the same linear domain of 0–100 million barrels on every gauge, with labeled ticks every 20.",
+            "Use 200 px full-height gauges: fill heights are North 48, East 116, South 158, and West 86 px.",
+            "For each panel centered at (cx,cy), place gauge zero at y=cy+100 and 100 at y=cy−100. Fill upward with identical 22 px widths and dark teal color.",
+            "Use equal 140 px panel radii. Place region names above gauges and exact stock values below them. Position, angle, panel area, and mooring width encode no quantity.",
+            "Include title Regional oil stock, central units million barrels, and footer Synthetic development data.",
+            "Apply the same renderer repair: supported SVG primitives, explicit text positions, and no letter-spacing.",
+            "After repair, rerun original, value-change, and cardinality probes. Update fills and labels from records; redistribute added or removed panels evenly and enlarge the canvas when needed. Preserve upright gauges and a single declared zero-based domain."
+          ],
+          "rationale": "Preserves the prior radial peer organization with a new buoy carrier. Circular focal panels and curved connections visibly reference the source while repeated linear gauges retain quantitative comparability.",
+          "conflicts": [
+            "Separated baselines require more visual effort than aligned lanes; repeat complete scales and exact values.",
+            "Mooring curves could imply flow or hierarchy; use no arrows, junctions, or intermediate nodes.",
+            "Cardinal placement is a schematic arrangement, not geographic distance.",
+            "No previous image was rendered, so gauge readability and panel spacing remain unverified."
+          ]
+        }
+      ],
+      "selection_explanation": "Prefer the cabinet branch for direct comparison; the buoy branch offers a distinct radial organization. Both previous renders and all supplied value/cardinality probes stopped at the same unsupported letter-spacing error. Independent visual reviews observed no candidate image. Repair therefore targets rendering first, preserving sound but unverified scale choices without claiming visual or robustness success."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "P01_A_direct_r1_d11",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "partial",
+        "carrier": "Harbor storage locks",
+        "family": "Aligned horizontal bars",
+        "composition": "Four equal reservoir lanes run horizontally across a white harbor board, ordered North, East, South, West. Equal circular region badges anchor the left margin. Curved gray embankments echo the reference’s sweeping branches. All reservoir bars share one left baseline and one horizontal axis.",
+        "mapping": [
+          "Reference curved bough contours → rounded reservoir embankments.",
+          "Reference circular terminal images → equal-sized region badges.",
+          "Four regions → four independent, equally weighted lanes.",
+          "Stock → filled horizontal length; branching depth has no counterpart."
+        ],
+        "encoding_plan": [
+          "Declare a shared zero-based domain of 0–100 million barrels, with ticks every 20.",
+          "Use 300 px for the full domain: North 72 px, East 174 px, South 237 px, West 129 px.",
+          "Use identical bar heights and one fill color. Print 24, 58, 79, and 43 million barrels beside their respective endpoints.",
+          "Keep badges and curved embankments constant in size and stroke weight; they encode no quantities.",
+          "Title: Regional oil stock. Footer: Synthetic development data."
+        ],
+        "rationale": "Transfers the reference’s curved silhouette and circular labeling into a flat comparison with a common baseline. Length provides precise regional comparison.",
+        "conflicts": [
+          "The reference’s nested ancestry conflicts with flat regional records; omit recursive branching.",
+          "Variable trunk widths and terminal areas could imply additional quantities; keep these decorative dimensions constant."
+        ]
+      },
+      "scene": {
+        "title": "Regional oil stock",
+        "subtitle": "Regional inventories compared on one shared, zero-based scale",
+        "carrier": "Harbor storage locks",
+        "family": "Aligned horizontal bars",
+        "description": "Four equal harbor lanes compare stock through teal bar length. Circular region badges and sweeping gray embankments provide a unified coastal setting.",
+        "background": "#F2F5F3",
+        "art_svg": "<g><rect x=\"80\" y=\"165\" width=\"1420\" height=\"780\" rx=\"28\" fill=\"#FFFFFF\" stroke=\"#DCE3DF\"/><path d=\"M1240 245 C1300 200 1430 236 1475 285 L1475 840 Q1475 890 1425 890 L1220 890 C1265 800 1205 735 1245 650 C1280 570 1205 490 1240 405 C1260 350 1215 300 1240 245Z\" fill=\"#E9F2F0\"/><path d=\"M226 265 C158 365 207 445 172 535 C140 620 197 695 161 788 C135 857 231 881 310 881 L1170 881\" fill=\"none\" stroke=\"#D5DCD8\" stroke-width=\"22\" stroke-linecap=\"round\"/><path d=\"M226 265 C158 365 207 445 172 535 C140 620 197 695 161 788 C135 857 231 881 310 881 L1170 881\" fill=\"none\" stroke=\"#F0F3F1\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"130\" y=\"216\" fill=\"#304B48\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\" letter-spacing=\"3\">HARBOR STOCK REGISTER</text><text x=\"370\" y=\"254\" text-anchor=\"middle\" fill=\"#6B7C76\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"2\">REGION</text><text x=\"560\" y=\"254\" fill=\"#6B7C76\" font-family=\"sans-serif\" font-size=\"12\" letter-spacing=\"2\">STOCK / MILLION BARRELS</text><text x=\"1348\" y=\"219\" text-anchor=\"middle\" fill=\"#6B8780\" font-family=\"sans-serif\" font-size=\"11\" letter-spacing=\"2\">OPEN WATER</text><g fill=\"none\" stroke=\"#CBDEDA\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M1305 292 Q1322 284 1339 292 T1373 292\"/><path d=\"M1370 361 Q1387 353 1404 361 T1438 361\"/><path d=\"M1310 520 Q1327 512 1344 520 T1378 520\"/><path d=\"M1360 687 Q1377 679 1394 687 T1428 687\"/><path d=\"M1298 824 Q1315 816 1332 824 T1366 824\"/></g><g fill=\"#FFFFFF\" stroke=\"#A8BCB5\" stroke-width=\"2\"><path d=\"M1384 433 Q1401 446 1384 482 Q1367 446 1384 433Z\"/><rect x=\"1378\" y=\"447\" width=\"12\" height=\"17\" rx=\"3\"/><path d=\"M1376 747 Q1393 760 1376 796 Q1359 760 1376 747Z\"/><rect x=\"1370\" y=\"761\" width=\"12\" height=\"17\" rx=\"3\"/></g><text x=\"130\" y=\"920\" fill=\"#708079\" font-family=\"sans-serif\" font-size=\"13\">Synthetic development data</text><text x=\"1450\" y=\"920\" text-anchor=\"end\" fill=\"#708079\" font-family=\"sans-serif\" font-size=\"13\">Equal lanes · shared comparison scale</text></g>",
+        "layers": [
+          {
+            "id": "regional_locks",
+            "selector": "all",
+            "x": "560",
+            "y": "310+i*450/max(1,n-1)",
+            "template_svg": "<g><path d=\"M-20 -39 H550 Q590 -39 614 0 Q590 39 550 39 H-20Z\" fill=\"#F0F5F3\"/><path d=\"M-100 -45 C-58 -45 -40 -39 -20 -39 H550 Q590 -39 614 0\" fill=\"none\" stroke=\"#C2CCC6\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M-100 45 C-58 45 -40 39 -20 39 H550 Q590 39 614 0\" fill=\"none\" stroke=\"#C2CCC6\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M614 0 H675\" fill=\"none\" stroke=\"#D6E6E0\" stroke-width=\"22\"/><line x1=\"-146\" y1=\"0\" x2=\"-82\" y2=\"0\" stroke=\"#B4C1B9\" stroke-width=\"3\"/><circle cx=\"-190\" cy=\"0\" r=\"40\" fill=\"#FFFFFF\" stroke=\"#A7B7AE\" stroke-width=\"3\"/><circle cx=\"-190\" cy=\"0\" r=\"33\" fill=\"#F1F5F2\"/><text x=\"-190\" y=\"5\" text-anchor=\"middle\" fill=\"#304B43\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"700\">{{id}}</text><g stroke=\"#DCE6E1\" stroke-width=\"1\"><line x1=\"60\" y1=\"-29\" x2=\"60\" y2=\"29\"/><line x1=\"120\" y1=\"-29\" x2=\"120\" y2=\"29\"/><line x1=\"180\" y1=\"-29\" x2=\"180\" y2=\"29\"/><line x1=\"240\" y1=\"-29\" x2=\"240\" y2=\"29\"/><line x1=\"300\" y1=\"-29\" x2=\"300\" y2=\"29\"/></g><rect id=\"stock_bar\" x=\"0\" y=\"-22\" width=\"0\" height=\"44\" fill=\"#157D87\"/><line x1=\"0\" y1=\"-29\" x2=\"0\" y2=\"29\" stroke=\"#304B43\" stroke-width=\"2\"/></g>",
+            "bindings": [
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_bar",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 300,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "endpoint_values",
+            "selector": "all",
+            "x": "578+stock*300/100",
+            "y": "310+i*450/max(1,n-1)",
+            "template_svg": "<g><text x=\"0\" y=\"1\" fill=\"#153F43\" font-family=\"sans-serif\" font-size=\"26\" font-weight=\"700\">{{stock}}</text><text x=\"0\" y=\"20\" fill=\"#63766F\" font-family=\"sans-serif\" font-size=\"12\">million barrels</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "shared_scale",
+            "selector": "all",
+            "x": "560",
+            "y": "834",
+            "template_svg": "<g><line x1=\"0\" y1=\"-563\" x2=\"0\" y2=\"0\" stroke=\"#8A9C92\" stroke-width=\"1\"/><line x1=\"0\" y1=\"0\" x2=\"300\" y2=\"0\" stroke=\"#72867A\" stroke-width=\"1.5\"/><path d=\"M0 0 V7 M60 0 V7 M120 0 V7 M180 0 V7 M240 0 V7 M300 0 V7\" fill=\"none\" stroke=\"#72867A\" stroke-width=\"1.5\"/><g fill=\"#546B5D\" font-family=\"sans-serif\" font-size=\"12\" text-anchor=\"middle\"><text x=\"0\" y=\"24\">0</text><text x=\"60\" y=\"24\">20</text><text x=\"120\" y=\"24\">40</text><text x=\"180\" y=\"24\">60</text><text x=\"240\" y=\"24\">80</text><text x=\"300\" y=\"24\">100</text></g><text x=\"330\" y=\"5\" fill=\"#63766F\" font-family=\"sans-serif\" font-size=\"12\">million barrels</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "All stock bars use the fixed domain 0–100 million barrels over 300 pixels.",
+          "Badges, embankments, and lane dimensions are constant decoration; they do not encode capacity.",
+          "The shared axis is identically overlaid by all records at one position.",
+          "Synthetic development data."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "None observable; no candidate image was rendered.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError for unsupported SVG attribute letter-spacing.",
+          "No image is available to assess labels, quantitative marks, scale, hierarchy or thematic integration."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace letter-spacing in the generated SVG and rerun rendering.",
+          "Verify the rendered chart uses one declared zero-based scale in million barrels, with North 24, East 58, South 79 and West 43."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P01_A_direct_r1_d11"
+    },
+    {
+      "id": "P01_A_direct_r1_d12",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "partial",
+        "carrier": "Orbital fuel depot",
+        "family": "Radial peer layout with repeated vertical gauges",
+        "composition": "An open docking ring occupies the center, surrounded by four equal circular depot plaques: North above, East right, South below, West left. Equal curved docking arms connect the plaques to the ring. Each plaque contains an upright stock gauge. The center carries the title and shared scale declaration.",
+        "mapping": [
+          "Reference sweeping limbs → equal curved docking arms.",
+          "Reference circular organism windows → equal depot plaques.",
+          "Regions → four peer stations at one radius.",
+          "Stock → vertical gauge fill; the central ring represents the collection of regions and carries no total."
+        ],
+        "encoding_plan": [
+          "Give every gauge the identical zero-based domain of 0–100 million barrels, with labeled ticks every 20.",
+          "Use 200 px for every gauge’s full height: North 48 px, East 116 px, South 158 px, West 86 px.",
+          "Fill upward from each gauge’s visible zero baseline. Keep all gauges upright, equally wide, and identically colored.",
+          "Print each region name and exact stock value beside its gauge. Plaque area, docking-arm width, radius, and angle encode no magnitude.",
+          "Title: Regional oil stock. Footer: Synthetic development data."
+        ],
+        "rationale": "Transfers curved connections and terminal focal circles into a radial arrangement of equal peers. Identical local linear scales preserve comparability while changing the scene’s organization.",
+        "conflicts": [
+          "A central hub could imply ancestry or stock flow; use undirected arms and omit intermediate nodes.",
+          "Separated baselines make close comparisons harder than aligned bars; repeat complete axes and exact values.",
+          "Circular plaques must remain equal-sized to avoid suggesting area encodes stock."
+        ]
+      },
+      "scene": {
+        "title": "Regional oil stock",
+        "subtitle": "Orbital fuel depot · Shared scale: 0–100 million barrels",
+        "carrier": "Orbital fuel depot",
+        "family": "Radial peer layout with repeated vertical gauges",
+        "description": "Four equal depot plaques surround an open docking ring. Upright teal gauges compare regional oil stocks on identical zero-based scales.",
+        "background": "#F5F2E9",
+        "art_svg": "<g><ellipse cx=\"800\" cy=\"550\" rx=\"610\" ry=\"230\" transform=\"rotate(-15 800 550)\" fill=\"none\" stroke=\"#D6DED5\" stroke-width=\"1.5\"/><ellipse cx=\"800\" cy=\"550\" rx=\"580\" ry=\"210\" transform=\"rotate(-15 800 550)\" fill=\"none\" stroke=\"#E1E5DC\" stroke-width=\"1\" stroke-dasharray=\"3 10\"/><g fill=\"#738D8C\"><circle cx=\"236\" cy=\"698\" r=\"4\"/><circle cx=\"1358\" cy=\"402\" r=\"4\"/></g><g stroke=\"#A9BAB2\" stroke-width=\"1.5\"><path d=\"M318 239 H330 M324 233 V245\"/><path d=\"M1234 266 H1246 M1240 260 V272\"/><path d=\"M1304 819 H1316 M1310 813 V825\"/><path d=\"M346 877 H358 M352 871 V883\"/></g><g fill=\"none\" stroke-linecap=\"round\"><path d=\"M890 505 C936 470 942 430 900 389\" stroke=\"#234955\" stroke-width=\"20\"/><path d=\"M890 505 C936 470 942 430 900 389\" stroke=\"#B8C9C2\" stroke-width=\"12\"/><path d=\"M845 640 C880 686 920 692 961 650\" stroke=\"#234955\" stroke-width=\"20\"/><path d=\"M845 640 C880 686 920 692 961 650\" stroke=\"#B8C9C2\" stroke-width=\"12\"/><path d=\"M710 595 C664 630 658 670 700 711\" stroke=\"#234955\" stroke-width=\"20\"/><path d=\"M710 595 C664 630 658 670 700 711\" stroke=\"#B8C9C2\" stroke-width=\"12\"/><path d=\"M755 460 C720 414 680 408 639 450\" stroke=\"#234955\" stroke-width=\"20\"/><path d=\"M755 460 C720 414 680 408 639 450\" stroke=\"#B8C9C2\" stroke-width=\"12\"/></g><circle cx=\"800\" cy=\"550\" r=\"105\" fill=\"#E0E7DE\" stroke=\"#234955\" stroke-width=\"10\"/><circle cx=\"800\" cy=\"550\" r=\"84\" fill=\"#F5F2E9\" stroke=\"#B8C9C2\" stroke-width=\"1.5\"/><g fill=\"#B8753B\"><circle cx=\"800\" cy=\"450\" r=\"4\"/><circle cx=\"900\" cy=\"550\" r=\"4\"/><circle cx=\"800\" cy=\"650\" r=\"4\"/><circle cx=\"700\" cy=\"550\" r=\"4\"/></g><g font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#173949\"><text x=\"800\" y=\"525\" font-size=\"18\" font-weight=\"700\" letter-spacing=\"1\">REGIONAL</text><text x=\"800\" y=\"550\" font-size=\"21\" font-weight=\"700\">OIL STOCK</text><text x=\"800\" y=\"575\" font-size=\"8.5\" letter-spacing=\"0.7\">SHARED ZERO-BASED SCALE</text><text x=\"800\" y=\"592\" font-size=\"10\" fill=\"#5B7474\">million barrels</text></g><g font-family=\"sans-serif\"><path d=\"M80 175 H118\" stroke=\"#B8753B\" stroke-width=\"4\"/><text x=\"80\" y=\"204\" fill=\"#173949\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"2\">ORBITAL FUEL DEPOT</text><text x=\"80\" y=\"230\" fill=\"#5B7474\" font-size=\"12\">A regional reserve atlas</text><text x=\"1260\" y=\"501\" fill=\"#173949\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1\">READ FROM ZERO</text><text x=\"1260\" y=\"524\" fill=\"#5B7474\" font-size=\"12\">Equal gauge heights</text><text x=\"1260\" y=\"544\" fill=\"#5B7474\" font-size=\"12\">Identical units and ticks</text><path d=\"M1243 508 H1217 L1196 527\" fill=\"none\" stroke=\"#9CB1AA\" stroke-width=\"1.2\"/><text x=\"96\" y=\"784\" fill=\"#173949\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1\">CONNECTED PEERS</text><text x=\"96\" y=\"807\" fill=\"#5B7474\" font-size=\"12\">Equal-sized depot plaques</text><text x=\"96\" y=\"827\" fill=\"#5B7474\" font-size=\"12\">around a shared docking ring</text><path d=\"M80 912 H310\" stroke=\"#CFD8CF\" stroke-width=\"1\"/><text x=\"80\" y=\"937\" fill=\"#5B7474\" font-size=\"11\">Synthetic development data</text></g></g>",
+        "layers": [
+          {
+            "id": "regional_depots",
+            "selector": "all",
+            "x": "660+255*sin(2*pi*i/n)",
+            "y": "410-255*cos(2*pi*i/n)",
+            "template_svg": "<g><circle cx=\"140\" cy=\"140\" r=\"137\" fill=\"#FCFBF5\" stroke=\"#234955\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"140\" r=\"129\" fill=\"none\" stroke=\"#D8E1D7\" stroke-width=\"1\"/><g fill=\"#B8C9C2\"><circle cx=\"140\" cy=\"16\" r=\"3\"/><circle cx=\"264\" cy=\"140\" r=\"3\"/><circle cx=\"140\" cy=\"264\" r=\"3\"/><circle cx=\"16\" cy=\"140\" r=\"3\"/></g><rect x=\"86\" y=\"40\" width=\"32\" height=\"200\" fill=\"#E2E9E1\"/><rect id=\"stock_fill\" x=\"86\" y=\"40\" width=\"32\" height=\"200\" fill=\"#197B79\"/><path d=\"M86 80 H118 M86 120 H118 M86 160 H118 M86 200 H118\" fill=\"none\" stroke=\"#FCFBF5\" stroke-opacity=\"0.55\" stroke-width=\"1\"/><rect x=\"86\" y=\"40\" width=\"32\" height=\"200\" fill=\"none\" stroke=\"#416865\" stroke-width=\"1.2\"/><path d=\"M78 40 V240 M72 40 H82 M72 80 H82 M72 120 H82 M72 160 H82 M72 200 H82\" fill=\"none\" stroke=\"#718A83\" stroke-width=\"1\"/><line x1=\"72\" y1=\"240\" x2=\"125\" y2=\"240\" stroke=\"#173949\" stroke-width=\"2\"/><g font-family=\"sans-serif\" font-size=\"10\" text-anchor=\"end\" fill=\"#5B7474\"><text x=\"69\" y=\"44\">100</text><text x=\"69\" y=\"84\">80</text><text x=\"69\" y=\"124\">60</text><text x=\"69\" y=\"164\">40</text><text x=\"69\" y=\"204\">20</text><text x=\"69\" y=\"244\" fill=\"#173949\" font-weight=\"700\">0</text></g><g font-family=\"sans-serif\"><text x=\"140\" y=\"64\" fill=\"#718A83\" font-size=\"8\" letter-spacing=\"1.5\">REGION</text><text x=\"140\" y=\"89\" fill=\"#173949\" font-size=\"20\" font-weight=\"700\">{{id}}</text><text x=\"140\" y=\"130\" fill=\"#197B79\" font-size=\"29\" font-weight=\"700\">{{stock}}</text><text x=\"140\" y=\"151\" fill=\"#5B7474\" font-size=\"11\">million</text><text x=\"140\" y=\"167\" fill=\"#5B7474\" font-size=\"11\">barrels</text><path d=\"M140 187 H222\" stroke=\"#D8E1D7\" stroke-width=\"1\"/><text x=\"140\" y=\"207\" fill=\"#718A83\" font-size=\"8\" letter-spacing=\"1\">STORED OIL</text></g></g>",
+            "bindings": [
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_fill",
+                "channel": "fill_height",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 200,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Every gauge fills upward from its visible zero baseline on the same fixed 0–100 million barrels scale.",
+          "Plaque size, orbital position, and undirected docking arms encode no magnitude. The central ring carries no total.",
+          "Each region displays its exact stock value; all axes repeat ticks every 20 million barrels."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "No image was rendered; no visual mechanism is observable.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "No image is available to assess labels, quantitative marks, scale, hierarchy or thematic integration."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace the unsupported letter-spacing attribute in the SVG source, then rerender.",
+          "Verify North 24, East 58, South 79 and West 43 on one declared zero-based scale labeled million barrels."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P01_A_direct_r1_d12"
+    },
+    {
+      "id": "P01_A_direct_r1_d21",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "partial",
+        "carrier": "Field survey instrument cabinet",
+        "family": "Aligned horizontal measurement lanes",
+        "composition": "An 840 × 560 white cabinet contains four horizontal lanes ordered North, East, South, West. Equal circular identification windows sit at the left. Broad gray curved brackets echo the reference’s sweeping limbs and frame each independent lane. Stock bars share a left baseline and a bottom axis.",
+        "mapping": [
+          "Reference circular organism windows → equal region identification windows.",
+          "Reference curved gray limbs → fixed-width cabinet brackets.",
+          "Four regions → four equally spaced, independent lanes.",
+          "Stock → horizontal bar length; recursive ancestry has no counterpart."
+        ],
+        "encoding_plan": [
+          "Declare one linear domain: 0–100 million barrels, with labeled ticks every 20.",
+          "Place zero at x=260 and 100 at x=660. Bar length = 4 × stock pixels: North 96, East 232, South 316, West 172.",
+          "Use lane centers y=140, 230, 320, 410, identical 20 px bar heights, and one dark teal fill. Print each exact value just beyond its endpoint.",
+          "Keep identification windows, brackets, spacing, and stroke widths constant; none encodes stock.",
+          "Include title Regional oil stock and footer Synthetic development data.",
+          "Repair rendering with supported SVG primitives and explicitly positioned text; omit letter-spacing attributes and styles.",
+          "After renderer repair, rerun original, value-change, and cardinality probes. Bind lengths and labels to record IDs and generate lanes from the record list. Keep the declared domain fixed for in-range values; redeclare one shared zero-based domain if necessary."
+        ],
+        "rationale": "Retains the prior aligned baseline and explicit scale while introducing a new instrument-cabinet carrier. The reference contributes curved framing and circular focal points. Alignment directly supports regional comparison.",
+        "conflicts": [
+          "Tree hierarchy would contradict flat regional records; brackets must remain independent and have no parent nodes.",
+          "Curved frame dimensions must not suggest quantity.",
+          "Previous rendering failed before visual inspection; this layout has no demonstrated perceptual success."
+        ]
+      },
+      "scene": {
+        "title": "Regional oil stock",
+        "subtitle": "Regional inventory readings on one shared zero-based scale.",
+        "carrier": "Field survey instrument cabinet",
+        "family": "Aligned horizontal measurement lanes",
+        "description": "A sage-gray survey cabinet frames independent regional readings with circular identification windows, curved brackets, aligned teal bars, and one shared ruler.",
+        "background": "#F4F1E9",
+        "art_svg": "<g><path d=\"M75 944 H1500\" fill=\"none\" stroke=\"#D5D8CF\" stroke-width=\"2\"/><rect x=\"157\" y=\"913\" width=\"123\" height=\"30\" rx=\"8\" fill=\"#64746C\"/><rect x=\"1290\" y=\"913\" width=\"123\" height=\"30\" rx=\"8\" fill=\"#64746C\"/><rect x=\"65\" y=\"440\" width=\"57\" height=\"174\" rx=\"19\" fill=\"#AAB6AE\"/><rect x=\"77\" y=\"460\" width=\"27\" height=\"134\" rx=\"11\" fill=\"#F4F1E9\"/><rect x=\"1450\" y=\"440\" width=\"49\" height=\"174\" rx=\"18\" fill=\"#AAB6AE\"/><rect x=\"1465\" y=\"460\" width=\"20\" height=\"134\" rx=\"9\" fill=\"#F4F1E9\"/><rect x=\"100\" y=\"180\" width=\"1380\" height=\"755\" rx=\"33\" fill=\"#D7DED7\" stroke=\"#83948A\" stroke-width=\"2\"/><rect x=\"114\" y=\"194\" width=\"1352\" height=\"727\" rx=\"25\" fill=\"none\" stroke=\"#EDF0E8\" stroke-width=\"2\"/><rect x=\"145\" y=\"270\" width=\"1290\" height=\"620\" rx=\"15\" fill=\"#FFFFFF\" stroke=\"#BBC8BF\" stroke-width=\"2\"/><rect x=\"145\" y=\"210\" width=\"7\" height=\"38\" rx=\"3\" fill=\"#C98147\"/><text x=\"170\" y=\"235\" font-family=\"sans-serif\" font-size=\"21\" font-weight=\"700\" fill=\"#314B3E\">FIELD SURVEY CABINET</text><text x=\"1015\" y=\"234\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#536C5E\">REGIONAL INVENTORY</text><circle cx=\"1380\" cy=\"225\" r=\"15\" fill=\"#EFF1E9\" stroke=\"#83948A\" stroke-width=\"2\"/><path d=\"M1372 225 H1388 M1380 217 V233\" fill=\"none\" stroke=\"#83948A\" stroke-width=\"2\"/><text x=\"184\" y=\"302\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#708176\">REGION</text><text x=\"450\" y=\"302\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#708176\">STOCK · million barrels</text><text x=\"1217\" y=\"302\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#708176\">LINEAR SCALE</text><circle cx=\"128\" cy=\"211\" r=\"4\" fill=\"#7D8F83\"/><circle cx=\"1452\" cy=\"211\" r=\"4\" fill=\"#7D8F83\"/><circle cx=\"128\" cy=\"904\" r=\"4\" fill=\"#7D8F83\"/><circle cx=\"1452\" cy=\"904\" r=\"4\" fill=\"#7D8F83\"/><text x=\"170\" y=\"917\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#536C5E\">Synthetic development data</text><text x=\"1180\" y=\"917\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#536C5E\">BAR LENGTH = STOCK</text></g>",
+        "layers": [
+          {
+            "id": "shared_ruler",
+            "selector": "all",
+            "x": "450",
+            "y": "850",
+            "template_svg": "<g><path d=\"M144 -525 V0 M288 -525 V0 M432 -525 V0 M576 -525 V0 M720 -525 V0\" fill=\"none\" stroke=\"#E3EAE5\" stroke-width=\"2\"/><path d=\"M0 -525 V10\" fill=\"none\" stroke=\"#405F50\" stroke-width=\"3\"/><path d=\"M0 0 H720 M144 0 V10 M288 0 V10 M432 0 V10 M576 0 V10 M720 0 V10\" fill=\"none\" stroke=\"#7C9184\" stroke-width=\"2\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#536C5E\"><text x=\"0\" y=\"31\">0</text><text x=\"144\" y=\"31\">20</text><text x=\"288\" y=\"31\">40</text><text x=\"432\" y=\"31\">60</text><text x=\"576\" y=\"31\">80</text><text x=\"720\" y=\"31\">100</text></g></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "regional_measurements",
+            "selector": "all",
+            "x": "180",
+            "y": "300+(i+0.5)*520/max(1,n)",
+            "template_svg": "<g><path d=\"M215 -17 C161 -17 168 48 108 48\" fill=\"none\" stroke=\"#A4AEA7\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M216 -17 C239 -17 249 -5 249 15 C249 35 239 48 216 48\" fill=\"none\" stroke=\"#A4AEA7\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"65\" cy=\"14\" r=\"36\" fill=\"#E9EEE8\" stroke=\"#82968A\" stroke-width=\"3\"/><circle cx=\"65\" cy=\"14\" r=\"30\" fill=\"#FFFFFF\" stroke=\"#D5DED6\" stroke-width=\"1\"/><text x=\"65\" y=\"20\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#314B3E\">{{id}}</text><rect id=\"stock_bar\" x=\"270\" y=\"0\" width=\"0\" height=\"28\" rx=\"3\" fill=\"#176256\"/></g>",
+            "bindings": [
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_bar",
+                "channel": "width",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 720,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "exact_stock_labels",
+            "selector": "all",
+            "x": "466+7.2*stock",
+            "y": "300+(i+0.5)*520/max(1,n)",
+            "template_svg": "<g><rect x=\"-5\" y=\"-8\" width=\"147\" height=\"57\" rx=\"4\" fill=\"#FFFFFF\"/><text x=\"0\" y=\"22\" font-family=\"sans-serif\" font-size=\"27\" font-weight=\"700\" fill=\"#174B3F\">{{stock}}</text><text x=\"0\" y=\"43\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#687E70\">million barrels</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Bar length uses one fixed linear domain of 0–100 million barrels. Windows and brackets have constant dimensions.",
+          "Shared ruler instances coincide exactly; row spacing recomputes with record count.",
+          "Values outside the declared domain require updating the binding domain, ruler, and label-position scale together.",
+          "No rendering or probe execution was performed."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Four equal-height horizontal bars encode stocks of 24, 58, 79 and 43 by length on a shared zero-based 0–100 scale. Region badges and endpoint labels support comparison. The cabinet frame and repeated curved hoses provide decoration without encoding additional relationships.",
+        "matched_mechanism_ids": [],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "absent",
+        "problems": [],
+        "repair_route": "none",
+        "instructions": [],
+        "verdict": "keep"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P01_A_direct_r1_d21"
+    },
+    {
+      "id": "P01_A_direct_r1_d22",
+      "option": {
+        "source_id": "none",
+        "mechanism_id": "none",
+        "decision": "partial",
+        "carrier": "Floating survey buoy array",
+        "family": "Radial peer arrangement with repeated linear gauges",
+        "composition": "A 1000 × 1000 scene places four equal circular buoy panels around an open central ring. Panel centers are North (500,190), East (810,500), South (500,810), and West (190,500). Each contains an upright gauge. Equal sweeping gray mooring curves connect panel rims to the ring without crossing gauges. The center holds the title and shared scale declaration.",
+        "mapping": [
+          "Reference circular image windows → equal buoy instrument panels.",
+          "Reference sweeping boughs → constant-width decorative mooring curves.",
+          "Regions → four peers at equal distance from the center.",
+          "Stock → upward gauge fill; the central ring encodes neither a total nor a parent."
+        ],
+        "encoding_plan": [
+          "Declare the same linear domain of 0–100 million barrels on every gauge, with labeled ticks every 20.",
+          "Use 200 px full-height gauges: fill heights are North 48, East 116, South 158, and West 86 px.",
+          "For each panel centered at (cx,cy), place gauge zero at y=cy+100 and 100 at y=cy−100. Fill upward with identical 22 px widths and dark teal color.",
+          "Use equal 140 px panel radii. Place region names above gauges and exact stock values below them. Position, angle, panel area, and mooring width encode no quantity.",
+          "Include title Regional oil stock, central units million barrels, and footer Synthetic development data.",
+          "Apply the same renderer repair: supported SVG primitives, explicit text positions, and no letter-spacing.",
+          "After repair, rerun original, value-change, and cardinality probes. Update fills and labels from records; redistribute added or removed panels evenly and enlarge the canvas when needed. Preserve upright gauges and a single declared zero-based domain."
+        ],
+        "rationale": "Preserves the prior radial peer organization with a new buoy carrier. Circular focal panels and curved connections visibly reference the source while repeated linear gauges retain quantitative comparability.",
+        "conflicts": [
+          "Separated baselines require more visual effort than aligned lanes; repeat complete scales and exact values.",
+          "Mooring curves could imply flow or hierarchy; use no arrows, junctions, or intermediate nodes.",
+          "Cardinal placement is a schematic arrangement, not geographic distance.",
+          "No previous image was rendered, so gauge readability and panel spacing remain unverified."
+        ]
+      },
+      "scene": {
+        "title": "Regional oil stock",
+        "subtitle": "Floating survey array · Every gauge shares a zero-based scale of 0–100 million barrels.",
+        "carrier": "Floating survey buoy array",
+        "family": "Radial peer arrangement with repeated linear gauges",
+        "description": "Equal buoy instruments surround an open survey ring. Upright teal fills encode regional stock on identical linear scales, with repeated ticks and exact values.",
+        "background": "#F7F6F0",
+        "art_svg": "<g><rect x=\"70\" y=\"157\" width=\"1430\" height=\"793\" rx=\"36\" fill=\"#E8F0EC\" stroke=\"#D1DEDA\" stroke-width=\"1.5\"/><path d=\"M90 350 C280 260 360 370 520 295 S850 185 1050 260 S1320 355 1480 290\" fill=\"none\" stroke=\"#D7E4DE\" stroke-width=\"2\"/><path d=\"M90 372 C280 282 360 392 520 317 S850 207 1050 282 S1320 377 1480 312\" fill=\"none\" stroke=\"#DCE7E1\" stroke-width=\"1.5\"/><path d=\"M90 760 C270 680 380 780 550 740 S850 680 1040 755 S1330 835 1480 730\" fill=\"none\" stroke=\"#D3E1DB\" stroke-width=\"2\"/><path d=\"M90 783 C270 703 380 803 550 763 S850 703 1040 778 S1330 858 1480 753\" fill=\"none\" stroke=\"#DCE7E1\" stroke-width=\"1.5\"/><path d=\"M160 580 Q190 568 220 580 T280 580 M1260 380 Q1290 368 1320 380 T1380 380 M1240 810 Q1270 798 1300 810 T1360 810\" fill=\"none\" stroke=\"#B8CECA\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"105\" y=\"195\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#5D7974\">REGIONAL OBSERVATION ARRAY</text><text x=\"1465\" y=\"195\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#5D7974\">SCHEMATIC POSITIONS</text><path d=\"M800 449 C733 474 696 462 710 385 M906 555 C881 488 893 451 970 465 M800 661 C867 636 904 648 890 725 M694 555 C719 622 707 659 630 645\" fill=\"none\" stroke=\"#8C9993\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M800 449 C733 474 696 462 710 385 M906 555 C881 488 893 451 970 465 M800 661 C867 636 904 648 890 725 M694 555 C719 622 707 659 630 645\" fill=\"none\" stroke=\"#BBC7BE\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"800\" cy=\"555\" r=\"106\" fill=\"#F4F6ED\" stroke=\"#7E9690\" stroke-width=\"3\"/><circle cx=\"800\" cy=\"555\" r=\"94\" fill=\"none\" stroke=\"#CEDBD1\" stroke-width=\"1.5\"/><path d=\"M788 496 Q800 488 812 496 M783 502 Q800 492 817 502\" fill=\"none\" stroke=\"#79968D\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"800\" y=\"527\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#5A746B\">SURVEY ARRAY</text><text x=\"800\" y=\"556\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#244D49\">million barrels</text><text x=\"800\" y=\"582\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#5A746B\">Shared linear scale</text><text x=\"800\" y=\"603\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#6F857D\">Independent regions</text><text x=\"130\" y=\"472\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#365E57\">READ THE FILL</text><text x=\"130\" y=\"498\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#5B7770\">Compare the upright</text><text x=\"130\" y=\"523\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#5B7770\">teal columns.</text><text x=\"1250\" y=\"615\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#365E57\">COMMON ZERO</text><text x=\"1250\" y=\"641\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#5B7770\">The same baseline</text><text x=\"1250\" y=\"666\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#5B7770\">at every station.</text><path d=\"M160 750 L251 750 L234 773 L179 773 Z\" fill=\"#78948B\"/><rect x=\"184\" y=\"731\" width=\"38\" height=\"19\" rx=\"3\" fill=\"#F6F5E9\" stroke=\"#78948B\" stroke-width=\"2\"/><rect x=\"190\" y=\"735\" width=\"11\" height=\"8\" rx=\"1\" fill=\"#B9D0C6\"/><rect x=\"205\" y=\"735\" width=\"11\" height=\"8\" rx=\"1\" fill=\"#B9D0C6\"/><path d=\"M205 731 L205 713 M205 717 L220 723 L205 723\" fill=\"none\" stroke=\"#78948B\" stroke-width=\"2\"/><path d=\"M151 786 Q176 778 201 786 T251 786\" fill=\"none\" stroke=\"#B5CCC2\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"105\" y=\"922\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#60796F\">Synthetic development data</text><text x=\"1465\" y=\"922\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#60796F\">Equal housings · stock shown by fill height</text></g>",
+        "layers": [
+          {
+            "id": "regional_buoys",
+            "selector": "all",
+            "x": "668+260*sin(2*pi*i/n)",
+            "y": "423-260*cos(2*pi*i/n)",
+            "template_svg": "<g><circle cx=\"132\" cy=\"132\" r=\"132\" fill=\"none\" stroke=\"#B7CDC4\" stroke-width=\"1.5\"/><circle cx=\"132\" cy=\"136\" r=\"128\" fill=\"#BCCFC6\"/><circle cx=\"132\" cy=\"132\" r=\"128\" fill=\"#FAF8EE\" stroke=\"#617B72\" stroke-width=\"2\"/><circle cx=\"132\" cy=\"132\" r=\"116\" fill=\"#F0F2E8\" stroke=\"#D7DFD2\" stroke-width=\"1\"/><rect x=\"7\" y=\"116\" width=\"10\" height=\"32\" rx=\"3\" fill=\"#D8A64D\"/><rect x=\"247\" y=\"116\" width=\"10\" height=\"32\" rx=\"3\" fill=\"#D8A64D\"/><circle cx=\"47\" cy=\"56\" r=\"3\" fill=\"#9EAEA3\"/><circle cx=\"217\" cy=\"56\" r=\"3\" fill=\"#9EAEA3\"/><circle cx=\"47\" cy=\"208\" r=\"3\" fill=\"#9EAEA3\"/><circle cx=\"217\" cy=\"208\" r=\"3\" fill=\"#9EAEA3\"/><text x=\"132\" y=\"23\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#294D45\">{{id}}</text><rect x=\"94\" y=\"27\" width=\"38\" height=\"210\" rx=\"7\" fill=\"#DDE7DC\" stroke=\"#758C80\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"32\" width=\"26\" height=\"200\" fill=\"#CAD9CF\"/><rect id=\"stock_fill\" x=\"100\" y=\"32\" width=\"26\" height=\"200\" fill=\"#08666B\"/><line x1=\"146\" y1=\"32\" x2=\"146\" y2=\"232\" stroke=\"#688074\" stroke-width=\"1.5\"/><path d=\"M141 32 H154 M141 72 H154 M141 112 H154 M141 152 H154 M141 192 H154 M141 232 H154\" fill=\"none\" stroke=\"#688074\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"232\" x2=\"154\" y2=\"232\" stroke=\"#294D45\" stroke-width=\"2.5\"/><text x=\"163\" y=\"36\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4F695E\">100</text><text x=\"163\" y=\"76\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4F695E\">80</text><text x=\"163\" y=\"116\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4F695E\">60</text><text x=\"163\" y=\"156\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4F695E\">40</text><text x=\"163\" y=\"196\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4F695E\">20</text><text x=\"163\" y=\"236\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#294D45\">0</text><rect x=\"30\" y=\"240\" width=\"204\" height=\"27\" rx=\"13\" fill=\"#FAF8EE\" stroke=\"#CDD9CC\" stroke-width=\"1\"/><text x=\"132\" y=\"259\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#234F48\">{{stock}} million barrels</text></g>",
+            "bindings": [
+              {
+                "field": "stock",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "stock_fill",
+                "channel": "fill_height",
+                "domain_mode": "fixed",
+                "domain_min": 0,
+                "domain_max": 100,
+                "extent": 200,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "The declared scale is a comparison range, not storage capacity.",
+          "Buoy dimensions, mooring widths and central ring encode no quantity or hierarchy.",
+          "Record positions redistribute evenly around the ring when cardinality changes; gauges remain upright."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Four equal buoy-like gauges encode regional stock with teal fill heights on identical zero-based 0–100 scales. Values and region labels are correct. Side notes explain fill and baseline within a coherent marine scene.",
+        "matched_mechanism_ids": [
+          "S02.M2"
+        ],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "partial",
+        "problems": [
+          "The spatial lesson provides instructions and complete examples, but lacks an isolated component demonstration.",
+          "Staggered zero baselines make direct height comparison less immediate."
+        ],
+        "repair_route": "layout",
+        "instructions": [
+          "Add a small annotated gauge beside 'READ THE FILL', identifying fill height, zero and the shared scale.",
+          "Align the four gauge baselines horizontally to improve comparison while preserving values and equal scales."
+        ],
+        "verdict": "revise"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P01_A_direct_r1_d22"
+    }
+  ],
+  "archive_ids": [
+    "P01_A_direct_r1_d21",
+    "P01_A_direct_r1_d22"
+  ],
+  "selected_id": "P01_A_direct_r1_d21",
+  "selected_folder": "jobs/P01_A_direct_r1_d21",
+  "final_source": "S01",
+  "source_audit": {
+    "inheritance": "absent",
+    "expression_reuse": "some_overlap",
+    "source_specific_details": [
+      "Both images combine circular labels with thick, rounded gray curves.",
+      "The candidate repeats isolated curls; the source uses a connected, recursively branching trunk with nested nodes and photographic tips."
+    ],
+    "new_expression": [
+      "A field-survey cabinet frame replaces the source’s expansive tree silhouette.",
+      "Four teal horizontal bars use a shared zero-based 0–100 scale and correctly display 24, 58, 79, and 43 million barrels.",
+      "Aligned region badges, numeric labels, and gridlines create a tabular comparison."
+    ],
+    "problems": [
+      "Gray curls have no visible data role; their resemblance preserves decoration rather than the source’s branching mechanism."
+    ],
+    "judgment_limits": "Based on visible images. Execution metadata supports declared encoding checks, not complete perceptual correctness. No conclusion about provenance, copyright legality, or originality."
+  },
+  "heldout_probes": [
+    {
+      "kind": "heldout_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": false,
+        "errors": [
+          "Domain clips stock",
+          "Domain clips stock"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "heldout_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 7,
+        "edge_count": 0
+      }
+    }
+  ],
+  "completed_at": "2026-10-27T17:14:17+08:00",
+  "status": "completed",
+  "scope": "same-model-screened development evidence"
+}

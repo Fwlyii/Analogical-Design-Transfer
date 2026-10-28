@@ -1,0 +1,136 @@
+{
+  "id": "P01_A_fixed_r1_d12",
+  "option": {
+    "source_id": "S01",
+    "mechanism_id": "M1",
+    "decision": "reject",
+    "carrier": "Suspended exhibition lighting rig",
+    "family": "Bilateral branching arcade",
+    "composition": "Rejected M1 proposal: an overhead base splits into two sweeping connected arms framing a central opening; smaller nested supports terminate in light clusters along both sides. DATA-FIRST FALLBACK (does not retain M1): four vertical lollipops on one shared bottom baseline.",
+    "mapping": [
+      "Base → dataset container, without implying a measured total.",
+      "Two primary arms → no supported grouping of the four regions.",
+      "Branch junctions → unavailable subdivisions beneath those groups.",
+      "Fine terminal clusters → unavailable regional members; individual lights cannot represent invented stock units.",
+      "Central opening → clear comparison space."
+    ],
+    "encoding_plan": [
+      "Do not render the proposed arcade: both intermediate groups and terminal subdivisions lack data support.",
+      "Fallback: use one linear vertical axis from 0 to 80 million barrels, with ticks every 20.",
+      "Place North, East, South and West at equally spaced horizontal positions.",
+      "At 4 pixels per million barrels, endpoint heights above zero are 96, 232, 316 and 172 px respectively.",
+      "Draw equal-width stems from zero and equal-size endpoint circles; label values 24.0, 58.0, 79.0 and 43.0.",
+      "Use one neutral color and caption the chart Synthetic development data."
+    ],
+    "rationale": "The bilateral arcade differs structurally from the radial hub while retaining M1's nested connectivity and open center. Its grouping requirements conflict with the supplied flat relation.",
+    "conflicts": [
+      "Required hierarchy absent.",
+      "Splitting regions between two connected parent arms would introduce unsupported group membership.",
+      "The explicitly labeled fallback satisfies the comparison task only by waiving M1."
+    ]
+  },
+  "scene": {
+    "title": "The reserve quay",
+    "subtitle": "Regional oil stock compared on one shared zero-based scale",
+    "carrier": "Coastal survey quay",
+    "family": "Aligned vertical lollipops",
+    "description": "Regional readings rise from a continuous datum along an illustrated harbor quay. Stem length encodes stock; identical endpoint markers identify each reading.",
+    "background": "#F5F1E7",
+    "art_svg": "<g><path d=\"M70 362 C250 344 372 383 567 365 S899 344 1105 365 S1370 343 1500 365 L1500 808 L70 808 Z\" fill=\"#E6EEEA\"/><path d=\"M70 366 C282 350 381 385 565 368 S896 347 1107 368 S1373 349 1500 369\" fill=\"none\" stroke=\"#A7BAB4\" stroke-width=\"2\"/><path d=\"M80 811 L1490 811 L1490 890 L80 890 Z\" fill=\"#E5DDCB\"/><path d=\"M80 890 L1490 890 L1464 914 L105 914 Z\" fill=\"#CFC4AD\"/><path d=\"M105 914 L1464 914\" fill=\"none\" stroke=\"#9C947F\" stroke-width=\"2\"/><path d=\"M120 869 L1450 869\" fill=\"none\" stroke=\"#C3B79F\" stroke-width=\"1\"/><path d=\"M227 890 L205 913 M545 890 L523 913 M863 890 L841 913 M1181 890 L1159 913\" fill=\"none\" stroke=\"#B4A88F\" stroke-width=\"1\"/><text x=\"80\" y=\"202\" fill=\"#47635D\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" letter-spacing=\"3\">COASTAL STOCK REGISTER</text><text x=\"80\" y=\"248\" fill=\"#223E39\" font-family=\"sans-serif\" font-size=\"27\">Every region meets</text><text x=\"80\" y=\"284\" fill=\"#223E39\" font-family=\"sans-serif\" font-size=\"27\">the same zero line.</text><path d=\"M80 309 L348 309\" stroke=\"#B48C54\" stroke-width=\"3\"/><text x=\"80\" y=\"424\" fill=\"#47635D\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"2\">STOCK / MILLION BARRELS</text><path d=\"M1190 350 Q1280 321 1370 342 Q1430 324 1500 345 L1500 363 L1190 363 Z\" fill=\"#B5C4B9\"/><path d=\"M1332 337 L1348 225 L1374 225 L1390 337 Z\" fill=\"#FFFDF6\" stroke=\"#657F75\" stroke-width=\"2\"/><path d=\"M1342 267 L1380 267 L1385 300 L1337 300 Z\" fill=\"#B68B58\"/><rect x=\"1346\" y=\"204\" width=\"30\" height=\"22\" rx=\"2\" fill=\"#E8CF93\" stroke=\"#47635D\" stroke-width=\"2\"/><path d=\"M1341 203 L1361 188 L1381 203 Z\" fill=\"#47635D\"/><line x1=\"1361\" y1=\"188\" x2=\"1361\" y2=\"177\" stroke=\"#47635D\" stroke-width=\"2\"/><path d=\"M1355 337 L1355 316 Q1361 306 1367 316 L1367 337 Z\" fill=\"#47635D\"/><path d=\"M1325 338 L1397 338\" stroke=\"#657F75\" stroke-width=\"3\"/><path d=\"M1013 251 Q1026 238 1039 251 Q1052 238 1065 251 M1129 220 Q1139 210 1149 220 Q1159 210 1169 220\" fill=\"none\" stroke=\"#7C9187\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M667 322 Q704 316 741 322 M841 342 Q875 336 909 342 M1100 388 Q1135 382 1170 388\" fill=\"none\" stroke=\"#B5C7BE\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"80\" y=\"947\" fill=\"#657169\" font-family=\"sans-serif\" font-size=\"14\">Synthetic development data</text><text x=\"1490\" y=\"947\" text-anchor=\"end\" fill=\"#657169\" font-family=\"sans-serif\" font-size=\"14\">Equal-size markers · length carries the quantity</text></g>",
+    "layers": [
+      {
+        "id": "shared_datum_and_rulers",
+        "selector": "all",
+        "x": "155+i*320",
+        "y": "475",
+        "template_svg": "<g><path d=\"M44 0 L44 320\" fill=\"none\" stroke=\"#9DB2A8\" stroke-width=\"1\"/><path d=\"M44 0 L294 0 M44 80 L294 80 M44 160 L294 160 M44 240 L294 240\" fill=\"none\" stroke=\"#C7D5CE\" stroke-width=\"1\" stroke-dasharray=\"3 6\"/><path d=\"M38 0 L51 0 M38 80 L51 80 M38 160 L51 160 M38 240 L51 240\" fill=\"none\" stroke=\"#81998D\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"320\" x2=\"320\" y2=\"320\" stroke=\"#47635D\" stroke-width=\"2\"/><line x1=\"170\" y1=\"320\" x2=\"170\" y2=\"329\" stroke=\"#47635D\" stroke-width=\"2\"/><text x=\"28\" y=\"5\" text-anchor=\"end\" fill=\"#657B70\" font-family=\"sans-serif\" font-size=\"12\">80</text><text x=\"28\" y=\"85\" text-anchor=\"end\" fill=\"#657B70\" font-family=\"sans-serif\" font-size=\"12\">60</text><text x=\"28\" y=\"165\" text-anchor=\"end\" fill=\"#657B70\" font-family=\"sans-serif\" font-size=\"12\">40</text><text x=\"28\" y=\"245\" text-anchor=\"end\" fill=\"#657B70\" font-family=\"sans-serif\" font-size=\"12\">20</text><text x=\"28\" y=\"325\" text-anchor=\"end\" fill=\"#223E39\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\">0</text><text x=\"170\" y=\"374\" text-anchor=\"middle\" fill=\"#223E39\" font-family=\"sans-serif\" font-size=\"23\" font-weight=\"700\">{{id}}</text></g>",
+        "bindings": [],
+        "connect_parent": false
+      },
+      {
+        "id": "stock_readings",
+        "selector": "all",
+        "x": "155+i*320",
+        "y": "795-stock*4",
+        "template_svg": "<g><rect id=\"stock_stem\" x=\"166\" y=\"0\" width=\"8\" height=\"1\" fill=\"#285C50\"/><circle cx=\"170\" cy=\"0\" r=\"10\" fill=\"#285C50\" stroke=\"#F5F1E7\" stroke-width=\"3\"/><text x=\"170\" y=\"-25\" text-anchor=\"middle\" fill=\"#223E39\" font-family=\"sans-serif\" font-size=\"29\" font-weight=\"700\">{{stock}}</text></g>",
+        "bindings": [
+          {
+            "field": "stock",
+            "second_field": "",
+            "unit": "million barrels",
+            "element_id": "stock_stem",
+            "channel": "height",
+            "domain_mode": "fixed",
+            "domain_min": 0,
+            "domain_max": 80,
+            "extent": 320,
+            "palette": []
+          }
+        ],
+        "connect_parent": false
+      }
+    ],
+    "notes": [
+      "Shared linear domain: 0–80 million barrels, with ticks every 20 and 4 pixels per million barrels.",
+      "All stems terminate at the same visible zero baseline. Endpoint size is constant.",
+      "M1 is rejected because the flat records do not support nested subdivisions; the coastal scene introduces no grouping."
+    ]
+  },
+  "checks": {
+    "rendered": false,
+    "execution_pass": false,
+    "errors": [
+      "ValueError: Unsupported SVG attribute letter-spacing"
+    ],
+    "warnings": [],
+    "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+    "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+  },
+  "review": {
+    "observed_mechanism": "None observable; no candidate image rendered.",
+    "matched_mechanism_ids": [],
+    "readability": "poor",
+    "aesthetics": "weak",
+    "task_fit": "poor",
+    "mechanism_visible": "absent",
+    "problems": [
+      "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+      "Without an image, labels, quantitative marks, scale, hierarchy, and thematic integration cannot be assessed."
+    ],
+    "repair_route": "render",
+    "instructions": [
+      "Remove or replace letter-spacing in the SVG text styling and rerun rendering.",
+      "Verify North 24, East 58, South 79, and West 43 million barrels against one shared, explicitly zero-based scale."
+    ],
+    "verdict": "reject"
+  },
+  "probes": [
+    {
+      "kind": "internal_values",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    },
+    {
+      "kind": "internal_cardinality",
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      }
+    }
+  ],
+  "folder": "jobs/P01_A_fixed_r1_d12"
+}

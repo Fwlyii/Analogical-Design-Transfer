@@ -1,0 +1,835 @@
+{
+  "id": "P02_A_adaptive_r1",
+  "case": "P02",
+  "condition": "A_adaptive",
+  "repeat": 1,
+  "dataset": "signed_changes",
+  "source": "S01",
+  "retrieval_pool": [
+    {
+      "source_id": "S01",
+      "mechanism": {
+        "id": "M1",
+        "name": "Repeated branching turns subdivision into an expanding scene",
+        "abstraction": "specific_operation",
+        "roles": [
+          "Base: encompassing entry point.",
+          "Branch junctions: visible subdivisions.",
+          "Fine terminal clusters: local differentiation.",
+          "Central opening: space separating the sweeping arms."
+        ],
+        "relations": [
+          "Smaller branching structures attach to larger connected structures.",
+          "Broad interior paths connect separated peripheral clusters."
+        ],
+        "operation": "Expand a connected branching structure into thick curved arms, repeat smaller branching motifs toward its ends, and distribute these clusters around an open center.",
+        "purpose": "Support a visual progression from one encompassing base toward many differentiated groups while retaining their connection within one scene.",
+        "invariants": [
+          "Preserve nested branch connectivity.",
+          "Keep the major structure readable alongside repeated local detail."
+        ],
+        "freedoms": [
+          "Orientation, curvature, spacing, color, and terminal glyphs may change.",
+          "Botanical styling and biological labels can be replaced with other forms and subject matter."
+        ],
+        "conditions": [
+          "The represented relationships must support nested subdivision.",
+          "Local detail must remain visually subordinate enough for the overall structure to be followed."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": true,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "Repeated motifs suggest continuity of subdivision but do not establish exact self-similarity.",
+          "Branch thickness has no clearly readable quantitative encoding."
+        ]
+      },
+      "conflicts": [
+        "Required hierarchy absent"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "mechanism": {
+        "id": "M2",
+        "name": "Concrete image landmarks anchor an abstract connected landscape",
+        "abstraction": "generalized_operation",
+        "roles": [
+          "Connected structure: relational context.",
+          "Photographic insets: distinctive visual landmarks.",
+          "Adjacent labels: semantic anchors."
+        ],
+        "relations": [
+          "Each inset is spatially associated with a local branch region.",
+          "Separated landmarks share the same continuous visual setting."
+        ],
+        "operation": "Place a sparse set of concrete, visually distinctive images at labeled locations within a dense abstract structure, creating alternating views of overall relationships and local examples.",
+        "purpose": "Help viewers recognize and revisit regions, and read the whole scene as connected biological variety.",
+        "invariants": [
+          "Maintain clear association between each landmark and its local context.",
+          "Keep landmarks visually distinguishable from the surrounding structure."
+        ],
+        "freedoms": [
+          "Photographs may become illustrations, symbols, or other recognizable examples.",
+          "Image subjects, circular crops, colors, placements, and the underlying structural geometry may change."
+        ],
+        "conditions": [
+          "Images must have a meaningful association with their labeled regions.",
+          "Landmarks must remain sparse enough to preserve the connecting structure."
+        ],
+        "requirements": {
+          "capacity": false,
+          "time": false,
+          "hierarchy": false,
+          "nonnegative": false,
+          "additive": false
+        },
+        "uncertainties": [
+          "The images appear to exemplify nearby groups, but their precise representational scope is unspecified.",
+          "The static image does not establish interactive navigation or zoom behavior."
+        ]
+      },
+      "conflicts": []
+    }
+  ],
+  "plans": [
+    {
+      "options": [
+        {
+          "source_id": "S01",
+          "mechanism_id": "M2",
+          "decision": "transfer",
+          "carrier": "Survey-beacon calibration gantry",
+          "family": "Aligned horizontal signed comparison",
+          "composition": "Four horizontal measurement lanes share a prominent vertical zero rail. Each lane begins beside an illustrated compass beacon labeled North, East, South, or West. Fine guides connect the landmarks to one continuous comparison scaffold. Signed measurement strokes extend left or right from zero.",
+          "mapping": [
+            "Connected structure → shared zero rail and measurement guides, expressing a common comparison scale without implying regional flows.",
+            "Concrete landmarks → four equal-size compass beacons bearing distinctive N, E, S, and W direction symbols.",
+            "Adjacent labels → region names beside their beacons and signed values beside measurement endpoints.",
+            "Landmark-to-local-context association → each beacon belongs exclusively to its horizontal lane."
+          ],
+          "encoding_plan": [
+            "Use an 840 × 560 canvas. Place North, East, South, and West at y = 120, 220, 320, and 420 pixels.",
+            "Set zero at x = 460 pixels and use x = 460 + 8 × change. Show a shared domain of −25 to +25 million barrels, with ticks every 5.",
+            "Draw constant-width strokes from zero to endpoints: North x = 604, East x = 364, South x = 516, West x = 276.",
+            "Stroke lengths encode absolute change: 144, 96, 56, and 184 pixels respectively. Right of zero means positive; left means negative.",
+            "Label endpoints +18, −12, +7, and −23. Use orange solid strokes for positive changes and blue dashed strokes for negative changes; position and labels independently establish sign.",
+            "Keep beacon sizes constant. Encode no quantity through illustration size, container fill, or liquid volume.",
+            "Title the scale 'Net change (million barrels)' and caption the scene 'Synthetic development data'."
+          ],
+          "rationale": "M2 transfers through sparse recognizable landmarks attached to a shared abstract measurement structure. The aligned lanes support direct comparisons of signed positions and magnitudes.",
+          "conflicts": []
+        },
+        {
+          "source_id": "S01",
+          "mechanism_id": "M2",
+          "decision": "transfer",
+          "carrier": "Orbital navigation console",
+          "family": "Radial signed displacement around a zero ring",
+          "composition": "A circular console contains four cardinal measurement spokes joined by a bold zero ring. Illustrated navigation-port emblems sit outside the scale at their named directions. Each region’s measurement segment begins on the zero ring and extends outward for a gain or inward for a loss. Faint concentric guides connect the four local reading areas.",
+          "mapping": [
+            "Connected structure → zero ring, concentric guides, and four measurement spokes.",
+            "Concrete landmarks → equal-size navigation-port emblems marked N, E, S, and W.",
+            "Adjacent labels → full region names beside outer emblems and signed values beside segment endpoints.",
+            "Landmark-to-local-context association → each emblem identifies exactly one spoke; compass placement identifies the category without asserting geographic distances."
+          ],
+          "encoding_plan": [
+            "Use an 840 × 840 canvas centered at (420, 420). Place North upward, East rightward, South downward, and West leftward.",
+            "Set the zero ring radius to 180 pixels. Map change to endpoint radius using r = 180 + 6 × change.",
+            "Use a domain of −25 to +25 million barrels, corresponding to radii 30 through 330 pixels. Place landmark emblems at radius 360.",
+            "Endpoint radii are North 288, East 108, South 222, and West 42 pixels. Draw constant-width radial segments from radius 180 to these endpoints.",
+            "Segment lengths encode absolute change: 108, 72, 42, and 138 pixels respectively. Outward displacement means positive; inward displacement means negative.",
+            "Label the zero ring '0'; label guide rings −25, −20, −10, +10, +20, and +25 between spokes. Add 'outward + / inward −' beside the scale.",
+            "Label endpoints +18, −12, +7, and −23. Use orange solid positive segments and blue dashed negative segments. Leave sectors unfilled; neither enclosed area nor distance from the center directly encodes change.",
+            "Include 'Net change (million barrels)' and 'Synthetic development data'."
+          ],
+          "rationale": "M2 transfers through recognizable regional landmarks associated with local parts of a continuous circular scaffold. Signed displacement from an explicit zero ring handles negative values without negative physical volume. Differing spoke orientations make magnitude comparison less direct than in the aligned branch.",
+          "conflicts": []
+        }
+      ],
+      "selection_explanation": "Both branches select S01/M2 because the records support labeled local contexts within a shared comparison structure. S01/M1 requires an absent hierarchy. No previous trials were supplied, so selection is based on requirements rather than measured performance. The branches differ in organization: aligned lanes share a straight zero rail, while cardinal spokes share a circular zero boundary."
+    },
+    {
+      "options": [
+        {
+          "source_id": "S01",
+          "mechanism_id": "M2",
+          "decision": "transfer",
+          "carrier": "Regional post-office sorting board",
+          "family": "Aligned horizontal signed comparison",
+          "composition": "Four horizontal rows connect illustrated regional postboxes to one shared measurement scaffold. A prominent vertical zero rail separates decreases on the left from increases on the right. Postboxes occupy a separate label gutter; quantitative strokes occupy the main board.",
+          "mapping": [
+            "Connected structure → common zero rail, signed axis and row guides establishing a shared comparison scale.",
+            "Concrete landmarks → four equal-size postbox illustrations with distinct directional pennants identifying North, East, South and West.",
+            "Adjacent labels → full region names beside postboxes and signed values beside measurement endpoints.",
+            "Local association → each postbox connects exclusively to its region’s row; illustrations are category identifiers, not additional regional data."
+          ],
+          "encoding_plan": [
+            "Use an 880 × 580 canvas. Set row centers to y = 140, 240, 340 and 440 in record order. Place postbox centers at x = 70 and region labels at x = 110.",
+            "Place zero at x = 480. Use x = 480 + 8 × change, with a shared domain of −25 to +25 million barrels spanning x = 280 through 680. Label ticks every 5, including an emphasized 0.",
+            "Draw constant-width horizontal strokes from zero to endpoints: North 624, East 384, South 536 and West 296 pixels. Their lengths are 144, 96, 56 and 184 pixels.",
+            "Rightward displacement encodes positive change; leftward displacement encodes negative change. Label endpoints +18, −12, +7 and −23. Place positive labels 10 pixels right of endpoints and negative labels 10 pixels left, aligned away from the strokes.",
+            "Use orange solid positive strokes and blue dashed negative strokes as redundant sign cues. Keep landmark and endpoint-marker sizes constant; encode no quantity through container fill or liquid volume.",
+            "Title the axis 'Net change (million barrels)' and include 'Synthetic development data'. Remove letter-spacing from all generated SVG attributes and styles, including shared text templates.",
+            "Bind endpoints and signed labels to records. After the rendering repair, rerun the previously failed value and cardinality probes. For changed values, use D = max(25, 5 × ceil(max(abs(change))/5)) and x = 480 + (200/D) × change. For changed cardinality, generate one row per record and increase canvas height."
+          ],
+          "rationale": "This proposed transfer preserves M2’s landmark-to-context association and the prior aligned organization. The shared baseline supports direct signed comparisons. The new postal carrier changes the thematic imagery; the observed failure requires repairing SVG text generation. Rendering and perceptual quality remain unverified.",
+          "conflicts": []
+        },
+        {
+          "source_id": "S01",
+          "mechanism_id": "M2",
+          "decision": "transfer",
+          "carrier": "Museum rotunda wayfinding dial",
+          "family": "Radial signed displacement from a zero ring",
+          "composition": "Four illustrated entrance signs surround a circular measurement dial. Each sign anchors one spoke, while a bold zero ring and faint concentric guides connect the local reading areas. Measurement strokes extend outward for increases and inward for decreases; all sectors remain unfilled.",
+          "mapping": [
+            "Connected structure → zero ring, concentric guides and measurement spokes forming one continuous reference scaffold.",
+            "Concrete landmarks → equal-size illustrated entrance signs with distinct directional arrows for the four named regions.",
+            "Adjacent labels → region names beside entrance signs and signed values beside spoke endpoints.",
+            "Local association → each entrance sign identifies exactly one spoke. Cardinal placement organizes categories without asserting geographic distances or flows."
+          ],
+          "encoding_plan": [
+            "Use a 960 × 960 canvas centered at (480, 480). Place North above, East right, South below and West left. Position landmark centers at radius 400.",
+            "Set the zero ring radius to 180 pixels. Map values using r = 180 + 6 × change. The shared domain −25 to +25 million barrels spans radii 30 through 330.",
+            "Draw constant-width strokes from the zero ring to endpoint radii North 288, East 108, South 222 and West 42. Endpoint coordinates are (480, 192), (588, 480), (480, 702) and (438, 480).",
+            "Stroke lengths encode absolute change: 108, 72, 42 and 138 pixels. Outward from the zero ring means positive; inward means negative. Radius is an offset coordinate, not a direct magnitude measured from the center.",
+            "Emphasize the ring labeled '0'. Label guide rings −25, −20, −10, +10, +20 and +25 along the northeast diagonal. Add the instruction 'Outward + / inward −'.",
+            "Place endpoint labels +18 at (495, 192), −12 at (588, 504), +7 at (495, 702) and −23 at (438, 504). Use orange solid positive strokes and blue dashed negative strokes. Keep icons constant-size and encode nothing through filled area or liquid volume.",
+            "Include 'Net change (million barrels)' and 'Synthetic development data'. Remove letter-spacing from every SVG text template and style before rendering.",
+            "Rerun the failed value and cardinality probes after rendering succeeds. For changed values, use D = max(25, 5 × ceil(max(abs(change))/5)) and r = 180 + (150/D) × change. For changed cardinality, generate one labeled spoke per record, distribute spokes evenly and check landmark and label separation."
+          ],
+          "rationale": "This proposed transfer preserves M2 and the prior circular organization while introducing a new museum carrier. Its ring-and-spoke arrangement differs structurally from aligned rows, although differing orientations make magnitude comparison less direct. The prior evidence establishes a renderer defect, not a demonstrated radial-layout failure.",
+          "conflicts": []
+        }
+      ],
+      "selection_explanation": "Choose the aligned branch for easier comparison; retain the radial branch as a distinct organizational alternative. Both prior renders and all supplied internal probes failed on unsupported SVG letter-spacing. The independent visual reviews observed no image, so neither layout has demonstrated visual success or failure. Repair shared text generation first, then inspect zero, values, landmark associations and probe behavior. M2 fits the supplied flat signed data; M1 requires an absent hierarchy. Both entries are design proposals, not validated transfers."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "P02_A_adaptive_r1_d11",
+      "option": {
+        "source_id": "S01",
+        "mechanism_id": "M2",
+        "decision": "transfer",
+        "carrier": "Survey-beacon calibration gantry",
+        "family": "Aligned horizontal signed comparison",
+        "composition": "Four horizontal measurement lanes share a prominent vertical zero rail. Each lane begins beside an illustrated compass beacon labeled North, East, South, or West. Fine guides connect the landmarks to one continuous comparison scaffold. Signed measurement strokes extend left or right from zero.",
+        "mapping": [
+          "Connected structure → shared zero rail and measurement guides, expressing a common comparison scale without implying regional flows.",
+          "Concrete landmarks → four equal-size compass beacons bearing distinctive N, E, S, and W direction symbols.",
+          "Adjacent labels → region names beside their beacons and signed values beside measurement endpoints.",
+          "Landmark-to-local-context association → each beacon belongs exclusively to its horizontal lane."
+        ],
+        "encoding_plan": [
+          "Use an 840 × 560 canvas. Place North, East, South, and West at y = 120, 220, 320, and 420 pixels.",
+          "Set zero at x = 460 pixels and use x = 460 + 8 × change. Show a shared domain of −25 to +25 million barrels, with ticks every 5.",
+          "Draw constant-width strokes from zero to endpoints: North x = 604, East x = 364, South x = 516, West x = 276.",
+          "Stroke lengths encode absolute change: 144, 96, 56, and 184 pixels respectively. Right of zero means positive; left means negative.",
+          "Label endpoints +18, −12, +7, and −23. Use orange solid strokes for positive changes and blue dashed strokes for negative changes; position and labels independently establish sign.",
+          "Keep beacon sizes constant. Encode no quantity through illustration size, container fill, or liquid volume.",
+          "Title the scale 'Net change (million barrels)' and caption the scene 'Synthetic development data'."
+        ],
+        "rationale": "M2 transfers through sparse recognizable landmarks attached to a shared abstract measurement structure. The aligned lanes support direct comparisons of signed positions and magnitudes.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "Regional change, a common bearing",
+        "subtitle": "Signed net change · million barrels · Synthetic development data",
+        "carrier": "Survey-beacon calibration gantry",
+        "family": "Aligned horizontal signed comparison",
+        "description": "Compass beacons identify four measurement lanes connected by a continuous zero rail. Blue strokes extend toward decreases; copper strokes extend toward increases.",
+        "background": "#F4F1E8",
+        "art_svg": "<g><defs><linearGradient id=\"direction-ink\" gradientUnits=\"userSpaceOnUse\" x1=\"-350\" y1=\"0\" x2=\"350\" y2=\"0\"><stop offset=\"0\" stop-color=\"#307F91\"/><stop offset=\"0.5\" stop-color=\"#307F91\"/><stop offset=\"0.5\" stop-color=\"#C36F33\"/><stop offset=\"1\" stop-color=\"#C36F33\"/></linearGradient></defs><rect x=\"70\" y=\"170\" width=\"1430\" height=\"760\" rx=\"24\" fill=\"#FFFCF5\" stroke=\"#D8DDD5\" stroke-width=\"2\"/><path d=\"M95 246H1475\" stroke=\"#D8DDD5\"/><text x=\"110\" y=\"216\" fill=\"#526966\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"2\">SURVEY ARRAY</text><text x=\"560\" y=\"216\" fill=\"#526966\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"2\">NET CHANGE / MILLION BARRELS</text><rect x=\"100\" y=\"289\" width=\"350\" height=\"579\" rx=\"18\" fill=\"#EAF0E9\"/><path d=\"M122 309H145M122 309V332M428 309H405M428 309V332M122 847H145M122 847V824M428 847H405M428 847V824\" fill=\"none\" stroke=\"#BBCAC0\" stroke-width=\"2\"/><text x=\"710\" y=\"285\" text-anchor=\"middle\" fill=\"#307F91\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"2\">← DECREASE</text><text x=\"1150\" y=\"285\" text-anchor=\"middle\" fill=\"#B4632E\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" letter-spacing=\"2\">INCREASE →</text><text x=\"930\" y=\"280\" text-anchor=\"middle\" fill=\"#294A48\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"2\">ZERO</text><path d=\"M930 309V860\" stroke=\"#294A48\" stroke-width=\"3\"/><rect x=\"916\" y=\"297\" width=\"28\" height=\"13\" rx=\"3\" fill=\"#294A48\"/><rect x=\"916\" y=\"859\" width=\"28\" height=\"13\" rx=\"3\" fill=\"#294A48\"/><path d=\"M1408 310V849M1397 310H1419M1397 849H1419\" fill=\"none\" stroke=\"#D0DAD1\" stroke-width=\"2\"/><path d=\"M1443 333V826\" stroke=\"#E3E7DE\"/><path d=\"M110 889H1460\" stroke=\"#E0E4DA\"/><text x=\"110\" y=\"914\" fill=\"#61716B\" font-family=\"sans-serif\" font-size=\"13\">A shared origin connects every region.</text><text x=\"1460\" y=\"914\" text-anchor=\"end\" fill=\"#61716B\" font-family=\"sans-serif\" font-size=\"13\">Read direction, then distance.</text></g>",
+        "layers": [
+          {
+            "id": "beacons-and-measurements",
+            "selector": "all",
+            "x": "930",
+            "y": "360+i*450/max(1,n-1)",
+            "template_svg": "<g><ellipse cx=\"-735\" cy=\"52\" rx=\"42\" ry=\"6\" fill=\"#D6DFD4\"/><path d=\"M-735 20V43M-748 53L-735 28L-722 53\" fill=\"none\" stroke=\"#56716A\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"-744\" y=\"25\" width=\"18\" height=\"8\" rx=\"2\" fill=\"#56716A\"/><circle cx=\"-735\" cy=\"-5\" r=\"35\" fill=\"#FFFCF5\" stroke=\"#42645F\" stroke-width=\"3\"/><circle cx=\"-735\" cy=\"-5\" r=\"28\" fill=\"#EDF1E7\" stroke=\"#BDCBBE\"/><path d=\"M-735-26L-728-5L-735 2L-742-5Z\" fill=\"#C36F33\"/><path d=\"M-735 16L-742-5L-735-12L-728-5Z\" fill=\"#42645F\"/><circle cx=\"-735\" cy=\"-5\" r=\"4\" fill=\"#FFFCF5\" stroke=\"#42645F\"/><text x=\"-735\" y=\"-31\" text-anchor=\"middle\" fill=\"#42645F\" font-family=\"sans-serif\" font-size=\"8\" font-weight=\"700\">N</text><text x=\"-709\" y=\"-2\" text-anchor=\"middle\" fill=\"#42645F\" font-family=\"sans-serif\" font-size=\"8\">E</text><text x=\"-735\" y=\"24\" text-anchor=\"middle\" fill=\"#42645F\" font-family=\"sans-serif\" font-size=\"8\">S</text><text x=\"-761\" y=\"-2\" text-anchor=\"middle\" fill=\"#42645F\" font-family=\"sans-serif\" font-size=\"8\">W</text><text x=\"-665\" y=\"-5\" fill=\"#243F3C\" font-family=\"sans-serif\" font-size=\"27\" font-weight=\"700\">{{id}}</text><text x=\"-665\" y=\"18\" fill=\"#687D73\" font-family=\"sans-serif\" font-size=\"10\" letter-spacing=\"1.5\">REGIONAL BEACON</text><path d=\"M-500 0H-380\" stroke=\"#B5C5B9\" stroke-width=\"1.5\" stroke-dasharray=\"4 6\"/><circle cx=\"-500\" cy=\"0\" r=\"3\" fill=\"#8DA497\"/><line x1=\"-350\" y1=\"0\" x2=\"350\" y2=\"0\" stroke=\"#DFE5DB\" stroke-width=\"2\"/><rect id=\"net-change-stroke\" x=\"0\" y=\"-10\" width=\"0\" height=\"20\" rx=\"3\" fill=\"url(#direction-ink)\"/><line x1=\"0\" y1=\"-24\" x2=\"0\" y2=\"24\" stroke=\"#294A48\" stroke-width=\"3\"/></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "net-change-stroke",
+                "channel": "signed_width",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 350,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "endpoint-labels",
+            "selector": "all",
+            "x": "930+350*change/max(abs(min_change),abs(max_change),0.0000001)",
+            "y": "360+i*450/max(1,n-1)",
+            "template_svg": "<g><line x1=\"0\" y1=\"-21\" x2=\"0\" y2=\"-13\" stroke=\"#6C7C72\" stroke-width=\"1\"/><circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"#FFFCF5\" stroke=\"#294A48\" stroke-width=\"2\"/><text x=\"0\" y=\"-31\" text-anchor=\"middle\" fill=\"#243F3C\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"700\">{{change}}<tspan font-size=\"11\" font-weight=\"400\"> million barrels</tspan></text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "All strokes share an automatically scaled, symmetric zero baseline. Endpoint labels follow the same maximum-absolute-value scale.",
+          "Beacon sizes are constant. Stroke length encodes magnitude; direction and exact labels establish sign."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "No image was rendered; no visual mechanism is observable.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "Missing image prevents assessment of labels, quantitative marks, zero reference, hierarchy, and thematic integration."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove the unsupported letter-spacing attribute from the SVG text styling and rerender.",
+          "Verify an explicit common zero and values North +18, East -12, South +7, West -23 million barrels. Represent negative changes through direction relative to zero, never negative liquid volume.",
+          "Reassess the rendered image before accepting it."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P02_A_adaptive_r1_d11"
+    },
+    {
+      "id": "P02_A_adaptive_r1_d12",
+      "option": {
+        "source_id": "S01",
+        "mechanism_id": "M2",
+        "decision": "transfer",
+        "carrier": "Orbital navigation console",
+        "family": "Radial signed displacement around a zero ring",
+        "composition": "A circular console contains four cardinal measurement spokes joined by a bold zero ring. Illustrated navigation-port emblems sit outside the scale at their named directions. Each region’s measurement segment begins on the zero ring and extends outward for a gain or inward for a loss. Faint concentric guides connect the four local reading areas.",
+        "mapping": [
+          "Connected structure → zero ring, concentric guides, and four measurement spokes.",
+          "Concrete landmarks → equal-size navigation-port emblems marked N, E, S, and W.",
+          "Adjacent labels → full region names beside outer emblems and signed values beside segment endpoints.",
+          "Landmark-to-local-context association → each emblem identifies exactly one spoke; compass placement identifies the category without asserting geographic distances."
+        ],
+        "encoding_plan": [
+          "Use an 840 × 840 canvas centered at (420, 420). Place North upward, East rightward, South downward, and West leftward.",
+          "Set the zero ring radius to 180 pixels. Map change to endpoint radius using r = 180 + 6 × change.",
+          "Use a domain of −25 to +25 million barrels, corresponding to radii 30 through 330 pixels. Place landmark emblems at radius 360.",
+          "Endpoint radii are North 288, East 108, South 222, and West 42 pixels. Draw constant-width radial segments from radius 180 to these endpoints.",
+          "Segment lengths encode absolute change: 108, 72, 42, and 138 pixels respectively. Outward displacement means positive; inward displacement means negative.",
+          "Label the zero ring '0'; label guide rings −25, −20, −10, +10, +20, and +25 between spokes. Add 'outward + / inward −' beside the scale.",
+          "Label endpoints +18, −12, +7, and −23. Use orange solid positive segments and blue dashed negative segments. Leave sectors unfilled; neither enclosed area nor distance from the center directly encodes change.",
+          "Include 'Net change (million barrels)' and 'Synthetic development data'."
+        ],
+        "rationale": "M2 transfers through recognizable regional landmarks associated with local parts of a continuous circular scaffold. Signed displacement from an explicit zero ring handles negative values without negative physical volume. Differing spoke orientations make magnitude comparison less direct than in the aligned branch.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "Regional balance in orbit",
+        "subtitle": "Signed net changes · million barrels",
+        "carrier": "Orbital navigation console",
+        "family": "Aligned signed displacement on a shared zero orbit",
+        "description": "Four illustrated navigation ports anchor a continuous reference orbit. Each gauge starts at an explicit zero: left indicates decrease, right indicates increase, and length compares magnitude on one shared scale.",
+        "background": "#F4F1E9",
+        "art_svg": "<g font-family=\"sans-serif\"><circle cx=\"800\" cy=\"550\" r=\"262\" fill=\"#EAF0E8\" stroke=\"#D8E1D7\" stroke-width=\"1\"/><circle cx=\"800\" cy=\"550\" r=\"250\" fill=\"none\" stroke=\"#8EAFA2\" stroke-width=\"6\"/><circle cx=\"800\" cy=\"550\" r=\"238\" fill=\"none\" stroke=\"#CDDCD0\" stroke-width=\"1\"/><path d=\"M800 217V244 M800 856V883 M262 550H360 M1240 550H1338\" fill=\"none\" stroke=\"#8EAFA2\" stroke-width=\"3\"/><g fill=\"#FFFCF5\" stroke=\"#284951\" stroke-width=\"2\"><circle cx=\"800\" cy=\"185\" r=\"32\"/><circle cx=\"1370\" cy=\"550\" r=\"32\"/><circle cx=\"800\" cy=\"915\" r=\"32\"/><circle cx=\"230\" cy=\"550\" r=\"32\"/></g><g stroke=\"#284951\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"792\" y=\"173\" width=\"16\" height=\"24\" rx=\"3\" fill=\"#DB895B\"/><path d=\"M776 177H788V193H776Z M812 177H824V193H812Z\" fill=\"#AACAC1\"/><path d=\"M782 177V193 M818 177V193 M776 185H788 M812 185H824 M800 173V165\" fill=\"none\"/><circle cx=\"800\" cy=\"164\" r=\"2\" fill=\"#284951\"/><path d=\"M1353 536Q1358 560 1381 558Z\" fill=\"#AACAC1\"/><path d=\"M1365 548L1381 532 M1371 556L1366 570 M1356 571H1379\" fill=\"none\"/><circle cx=\"1382\" cy=\"531\" r=\"3\" fill=\"#DB895B\"/><path d=\"M789 913L795 899H805L812 913Z\" fill=\"#DB895B\"/><rect x=\"788\" y=\"913\" width=\"24\" height=\"10\" rx=\"2\" fill=\"#AACAC1\"/><path d=\"M791 923L784 932H778 M809 923L816 932H822 M796 905H804\" fill=\"none\"/><path d=\"M210 554Q210 535 230 533Q250 535 250 554Z\" fill=\"#AACAC1\"/><rect x=\"209\" y=\"554\" width=\"42\" height=\"11\" rx=\"3\" fill=\"#FFFCF5\"/><path d=\"M230 534V554 M218 538Q221 546 220 554 M242 538Q239 546 240 554 M217 559H221 M228 559H232 M239 559H243\" fill=\"none\"/></g><g fill=\"#536D71\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"2\"><text x=\"800\" y=\"232\" text-anchor=\"middle\">N</text><text x=\"1420\" y=\"554\">E</text><text x=\"800\" y=\"873\" text-anchor=\"middle\">S</text><text x=\"182\" y=\"554\" text-anchor=\"end\">W</text></g><g><circle cx=\"800\" cy=\"519\" r=\"44\" fill=\"#254A54\"/><path d=\"M772 487Q800 506 829 490 M759 518Q800 537 841 518 M773 549Q800 531 829 549 M800 475Q776 519 800 563 M800 475Q824 519 800 563\" fill=\"none\" stroke=\"#759E9D\" stroke-width=\"1.2\"/><path d=\"M718 552C737 575 894 505 882 483C875 471 849 476 837 480 M718 552C714 543 731 530 753 518\" fill=\"none\" stroke=\"#C57650\" stroke-width=\"2\"/><path d=\"M874 480L888 482L878 492Z\" fill=\"#C57650\"/><text x=\"800\" y=\"606\" text-anchor=\"middle\" fill=\"#284951\" font-size=\"18\" font-weight=\"700\" letter-spacing=\"2\">ZERO ORBIT</text><text x=\"800\" y=\"633\" text-anchor=\"middle\" fill=\"#536D71\" font-size=\"14\">A common reference for every port</text><text x=\"800\" y=\"659\" text-anchor=\"middle\" fill=\"#284951\" font-size=\"14\">← Decrease · Increase →</text></g><g fill=\"#536D71\"><text x=\"90\" y=\"194\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"2\">REGIONAL TELEMETRY</text><path d=\"M90 209H330\" stroke=\"#B8C9BF\" stroke-width=\"1\"/><text x=\"90\" y=\"790\" font-size=\"18\" font-weight=\"700\" fill=\"#284951\">Read from zero.</text><text x=\"90\" y=\"817\" font-size=\"14\">Direction shows the sign.</text><text x=\"90\" y=\"841\" font-size=\"14\">Length shows the magnitude.</text><text x=\"1245\" y=\"790\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"1\">ONE SHARED SCALE</text><text x=\"1245\" y=\"817\" font-size=\"14\">Equal lengths mean</text><text x=\"1245\" y=\"841\" font-size=\"14\">equal absolute changes.</text><text x=\"90\" y=\"937\" font-size=\"12\">Synthetic development data</text></g><g fill=\"#B2C5BA\"><circle cx=\"465\" cy=\"334\" r=\"3\"/><circle cx=\"1135\" cy=\"334\" r=\"3\"/><circle cx=\"458\" cy=\"748\" r=\"2\"/><circle cx=\"1142\" cy=\"748\" r=\"2\"/><path d=\"M1190 260H1202 M1196 254V266 M400 900H412 M406 894V906\" stroke=\"#B2C5BA\" stroke-width=\"1.5\"/></g></g>",
+        "layers": [
+          {
+            "id": "regional_port_gauges",
+            "selector": "all",
+            "x": "800+250*sin(2*pi*i/max(n,1))",
+            "y": "550-250*cos(2*pi*i/max(n,1))",
+            "template_svg": "<g font-family=\"sans-serif\"><rect x=\"-187\" y=\"-52\" width=\"380\" height=\"112\" rx=\"15\" fill=\"#DCE3D9\"/><rect x=\"-190\" y=\"-56\" width=\"380\" height=\"112\" rx=\"15\" fill=\"#FFFCF5\" stroke=\"#BACCC0\" stroke-width=\"1.2\"/><text x=\"0\" y=\"-35\" text-anchor=\"middle\" fill=\"#254A54\" font-size=\"19\" font-weight=\"700\">{{id}}</text><line x1=\"-160\" y1=\"0\" x2=\"160\" y2=\"0\" stroke=\"#CEDBD1\" stroke-width=\"2\"/><rect id=\"net_change_segment\" x=\"0\" y=\"-7\" width=\"0\" height=\"14\" rx=\"2\" fill=\"#247F7A\"/><line x1=\"0\" y1=\"-17\" x2=\"0\" y2=\"18\" stroke=\"#213E48\" stroke-width=\"2.5\"/><text x=\"0\" y=\"-21\" text-anchor=\"middle\" fill=\"#213E48\" font-size=\"11\" font-weight=\"700\">0</text><text x=\"-167\" y=\"23\" text-anchor=\"middle\" fill=\"#68817C\" font-size=\"14\">−</text><text x=\"167\" y=\"23\" text-anchor=\"middle\" fill=\"#68817C\" font-size=\"14\">+</text><text x=\"0\" y=\"42\" text-anchor=\"middle\" fill=\"#254A54\" font-size=\"15\" font-weight=\"600\">{{change}} million barrels</text></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "net_change_segment",
+                "channel": "signed_width",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 156,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "The radial proposal is adapted to horizontal port gauges compatible with untransformed signed bindings. The connected orbit and distinctive landmarks retain the shared spatial context.",
+          "Orbit radius and emblem size are decorative; only signed bar displacement encodes magnitude."
+        ]
+      },
+      "checks": {
+        "rendered": false,
+        "execution_pass": false,
+        "errors": [
+          "ValueError: Unsupported SVG attribute letter-spacing"
+        ],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+      },
+      "review": {
+        "observed_mechanism": "No image was rendered; no visual mechanism is observable.",
+        "matched_mechanism_ids": [],
+        "readability": "poor",
+        "aesthetics": "weak",
+        "task_fit": "poor",
+        "mechanism_visible": "absent",
+        "problems": [
+          "Rendering failed: ValueError: Unsupported SVG attribute letter-spacing.",
+          "No candidate image is available to inspect labels, quantitative marks, zero reference, hierarchy, or thematic integration."
+        ],
+        "repair_route": "render",
+        "instructions": [
+          "Remove or replace unsupported letter-spacing in the SVG text styling, then rerender.",
+          "Verify an explicit zero and signed changes: North +18, East -12, South +7, West -23 million barrels. Encode negatives by direction relative to zero, never as negative liquid volume."
+        ],
+        "verdict": "reject"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": false,
+            "execution_pass": false,
+            "errors": [
+              "ValueError: Unsupported SVG attribute letter-spacing"
+            ],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness"
+          }
+        }
+      ],
+      "folder": "jobs/P02_A_adaptive_r1_d12"
+    },
+    {
+      "id": "P02_A_adaptive_r1_d21",
+      "option": {
+        "source_id": "S01",
+        "mechanism_id": "M2",
+        "decision": "transfer",
+        "carrier": "Regional post-office sorting board",
+        "family": "Aligned horizontal signed comparison",
+        "composition": "Four horizontal rows connect illustrated regional postboxes to one shared measurement scaffold. A prominent vertical zero rail separates decreases on the left from increases on the right. Postboxes occupy a separate label gutter; quantitative strokes occupy the main board.",
+        "mapping": [
+          "Connected structure → common zero rail, signed axis and row guides establishing a shared comparison scale.",
+          "Concrete landmarks → four equal-size postbox illustrations with distinct directional pennants identifying North, East, South and West.",
+          "Adjacent labels → full region names beside postboxes and signed values beside measurement endpoints.",
+          "Local association → each postbox connects exclusively to its region’s row; illustrations are category identifiers, not additional regional data."
+        ],
+        "encoding_plan": [
+          "Use an 880 × 580 canvas. Set row centers to y = 140, 240, 340 and 440 in record order. Place postbox centers at x = 70 and region labels at x = 110.",
+          "Place zero at x = 480. Use x = 480 + 8 × change, with a shared domain of −25 to +25 million barrels spanning x = 280 through 680. Label ticks every 5, including an emphasized 0.",
+          "Draw constant-width horizontal strokes from zero to endpoints: North 624, East 384, South 536 and West 296 pixels. Their lengths are 144, 96, 56 and 184 pixels.",
+          "Rightward displacement encodes positive change; leftward displacement encodes negative change. Label endpoints +18, −12, +7 and −23. Place positive labels 10 pixels right of endpoints and negative labels 10 pixels left, aligned away from the strokes.",
+          "Use orange solid positive strokes and blue dashed negative strokes as redundant sign cues. Keep landmark and endpoint-marker sizes constant; encode no quantity through container fill or liquid volume.",
+          "Title the axis 'Net change (million barrels)' and include 'Synthetic development data'. Remove letter-spacing from all generated SVG attributes and styles, including shared text templates.",
+          "Bind endpoints and signed labels to records. After the rendering repair, rerun the previously failed value and cardinality probes. For changed values, use D = max(25, 5 × ceil(max(abs(change))/5)) and x = 480 + (200/D) × change. For changed cardinality, generate one row per record and increase canvas height."
+        ],
+        "rationale": "This proposed transfer preserves M2’s landmark-to-context association and the prior aligned organization. The shared baseline supports direct signed comparisons. The new postal carrier changes the thematic imagery; the observed failure requires repairing SVG text generation. Rendering and perceptual quality remain unverified.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "Regional changes, sorted",
+        "subtitle": "Net change · million barrels · Synthetic development data",
+        "carrier": "Regional post-office sorting board",
+        "family": "Aligned horizontal signed comparison",
+        "description": "Regional postboxes identify aligned comparison lanes. Bars extend from one shared zero rail: blue leftward for decreases and orange rightward for increases. Exact values sit beyond their endpoints.",
+        "background": "#EAEDE5",
+        "art_svg": "<g><defs><linearGradient id=\"postalSignedInk\" gradientUnits=\"userSpaceOnUse\" x1=\"490\" y1=\"0\" x2=\"1190\" y2=\"0\"><stop offset=\"0\" stop-color=\"#34758A\"/><stop offset=\"0.5\" stop-color=\"#34758A\"/><stop offset=\"0.5\" stop-color=\"#C3633D\"/><stop offset=\"1\" stop-color=\"#C3633D\"/></linearGradient></defs><rect x=\"79\" y=\"184\" width=\"1411\" height=\"755\" rx=\"22\" fill=\"#CCD3C9\"/><rect x=\"70\" y=\"170\" width=\"1420\" height=\"755\" rx=\"22\" fill=\"#FBF8EE\" stroke=\"#A9B7AA\" stroke-width=\"2\"/><path d=\"M92 170 H1468 Q1490 170 1490 192 V260 H70 V192 Q70 170 92 170Z\" fill=\"#284D47\"/><rect x=\"108\" y=\"195\" width=\"52\" height=\"37\" rx=\"4\" fill=\"#F3E8CB\"/><path d=\"M110 198 L134 216 L158 198 M110 230 L126 214 M158 230 L142 214\" fill=\"none\" stroke=\"#B46B43\" stroke-width=\"2\"/><text x=\"184\" y=\"214\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"700\" fill=\"#FFF9E9\">REGIONAL POST</text><text x=\"185\" y=\"239\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#CBD9CB\">The net-change sorting room</text><text x=\"950\" y=\"221\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FFF9E9\">Net change · million barrels</text><path d=\"M1340 204 Q1353 196 1366 204 T1392 204 T1418 204 M1340 216 Q1353 208 1366 216 T1392 216 T1418 216 M1340 228 Q1353 220 1366 228 T1392 228 T1418 228\" fill=\"none\" stroke=\"#9BB5A4\" stroke-width=\"2\"/><rect x=\"96\" y=\"330\" width=\"360\" height=\"540\" rx=\"14\" fill=\"#EFEBDD\"/><rect x=\"480\" y=\"330\" width=\"955\" height=\"540\" rx=\"14\" fill=\"#F2F4EC\"/><line x1=\"467\" y1=\"281\" x2=\"467\" y2=\"870\" stroke=\"#D3D8CA\" stroke-width=\"1\"/><text x=\"220\" y=\"297\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#54675A\">REGIONAL DESK</text><text x=\"688\" y=\"297\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#34758A\">← DECREASE</text><text x=\"950\" y=\"297\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#284D47\">ZERO</text><text x=\"1210\" y=\"297\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#C3633D\">INCREASE →</text><rect x=\"943\" y=\"330\" width=\"14\" height=\"540\" fill=\"#E0E7DB\"/><line x1=\"950\" y1=\"330\" x2=\"950\" y2=\"870\" stroke=\"#476257\" stroke-width=\"3\"/><circle cx=\"87\" cy=\"281\" r=\"4\" fill=\"#B5A274\"/><circle cx=\"1473\" cy=\"281\" r=\"4\" fill=\"#B5A274\"/><circle cx=\"87\" cy=\"892\" r=\"4\" fill=\"#B5A274\"/><circle cx=\"1473\" cy=\"892\" r=\"4\" fill=\"#B5A274\"/><line x1=\"110\" y1=\"889\" x2=\"1450\" y2=\"889\" stroke=\"#D3D8CA\"/><text x=\"111\" y=\"913\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#596D5F\">Read from the shared zero rail. Direction gives sign; length gives magnitude.</text><text x=\"1448\" y=\"913\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#708071\">Equal-size postboxes identify regions</text></g>",
+        "layers": [
+          {
+            "id": "regional_sorting_lanes",
+            "selector": "all",
+            "x": "110",
+            "y": "350+(i+0.5)*520/max(1,n)",
+            "template_svg": "<g><line x1=\"340\" y1=\"0\" x2=\"1320\" y2=\"0\" stroke=\"#CAD4C7\" stroke-width=\"1.5\"/><circle cx=\"340\" cy=\"0\" r=\"4\" fill=\"#FBF8EE\" stroke=\"#9CAD9C\" stroke-width=\"1.5\"/><path d=\"M12 -16 Q12 -31 38 -31 Q64 -31 64 -16Z\" fill=\"#A34E35\"/><rect x=\"12\" y=\"-17\" width=\"52\" height=\"43\" rx=\"4\" fill=\"#C56C48\" stroke=\"#974A34\" stroke-width=\"1.5\"/><line x1=\"17\" y1=\"-12\" x2=\"17\" y2=\"21\" stroke=\"#E5A17A\" stroke-width=\"2\"/><rect x=\"21\" y=\"-13\" width=\"34\" height=\"6\" rx=\"2\" fill=\"#3B443B\"/><rect x=\"25\" y=\"1\" width=\"26\" height=\"16\" rx=\"2\" fill=\"#FBF0D7\"/><path d=\"M26 2 L38 10 L50 2\" fill=\"none\" stroke=\"#BC9771\" stroke-width=\"1.2\"/><rect x=\"9\" y=\"26\" width=\"58\" height=\"6\" rx=\"2\" fill=\"#686D5C\"/><line x1=\"77\" y1=\"-32\" x2=\"77\" y2=\"32\" stroke=\"#718071\" stroke-width=\"2\"/><path d=\"M78 -29 H245 L233 -10 L245 9 H78Z\" fill=\"#DCE5DA\" stroke=\"#B9C7B5\"/><text x=\"90\" y=\"-3\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"700\" fill=\"#284D47\">{{id}}</text><text x=\"90\" y=\"28\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#687A68\">REGIONAL DESK</text><rect id=\"net_change_bar\" x=\"840\" y=\"-9\" width=\"0\" height=\"18\" rx=\"3\" fill=\"url(#postalSignedInk)\"/><line x1=\"840\" y1=\"-14\" x2=\"840\" y2=\"14\" stroke=\"#284D47\" stroke-width=\"3\"/><text x=\"840\" y=\"-23\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#476257\">0</text></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "net_change_bar",
+                "channel": "signed_width",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 350,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "change_endpoints",
+            "selector": "all",
+            "x": "950+350*change/max(0.000000001,max(abs(min_change),abs(max_change)))",
+            "y": "350+(i+0.5)*520/max(1,n)",
+            "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"4.5\" fill=\"#FFF9EA\" stroke=\"#36574D\" stroke-width=\"2\"/></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "exact_change_labels",
+            "selector": "all",
+            "x": "950+350*change/max(0.000000001,max(abs(min_change),abs(max_change)))+64*(1-2*max(0,-change)/max(0.000000001,abs(change)))",
+            "y": "350+(i+0.5)*520/max(1,n)",
+            "template_svg": "<g><rect x=\"-52\" y=\"-21\" width=\"104\" height=\"42\" rx=\"7\" fill=\"#FFFCF3\" stroke=\"#D1D8C9\"/><text x=\"0\" y=\"8\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#284D47\">{{change}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "All records share an automatically scaled symmetric signed axis. Endpoint positions use the largest absolute change.",
+          "Postboxes and endpoint markers remain equal in size. Blue indicates negative change; orange indicates positive change.",
+          "Rows redistribute with record count. No letter-spacing attribute is used. Rendering and perturbation probes were not executed."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "Equal-size postboxes identify regions. Endpoint circles encode signed change by horizontal position around a shared zero rail; numeric labels give exact values. Postal decoration does not encode magnitude.",
+        "matched_mechanism_ids": [],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "absent",
+        "problems": [
+          "None of the listed mechanisms is clearly instantiated.",
+          "The title says 'sorted', but values are not ordered.",
+          "The footer claims width/length encoding, yet only endpoint positions and full-row guides are visible."
+        ],
+        "repair_route": "mechanism",
+        "instructions": [
+          "In the plotting area, add distinct zero-to-value segments, or change the decoding text to describe distance from zero.",
+          "Order rows North, South, East, West, or remove 'sorted' from the title.",
+          "If mechanism transfer is required, visibly implement a listed operation through the marks or decoding structure; postal styling alone is insufficient."
+        ],
+        "verdict": "revise"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P02_A_adaptive_r1_d21"
+    },
+    {
+      "id": "P02_A_adaptive_r1_d22",
+      "option": {
+        "source_id": "S01",
+        "mechanism_id": "M2",
+        "decision": "transfer",
+        "carrier": "Museum rotunda wayfinding dial",
+        "family": "Radial signed displacement from a zero ring",
+        "composition": "Four illustrated entrance signs surround a circular measurement dial. Each sign anchors one spoke, while a bold zero ring and faint concentric guides connect the local reading areas. Measurement strokes extend outward for increases and inward for decreases; all sectors remain unfilled.",
+        "mapping": [
+          "Connected structure → zero ring, concentric guides and measurement spokes forming one continuous reference scaffold.",
+          "Concrete landmarks → equal-size illustrated entrance signs with distinct directional arrows for the four named regions.",
+          "Adjacent labels → region names beside entrance signs and signed values beside spoke endpoints.",
+          "Local association → each entrance sign identifies exactly one spoke. Cardinal placement organizes categories without asserting geographic distances or flows."
+        ],
+        "encoding_plan": [
+          "Use a 960 × 960 canvas centered at (480, 480). Place North above, East right, South below and West left. Position landmark centers at radius 400.",
+          "Set the zero ring radius to 180 pixels. Map values using r = 180 + 6 × change. The shared domain −25 to +25 million barrels spans radii 30 through 330.",
+          "Draw constant-width strokes from the zero ring to endpoint radii North 288, East 108, South 222 and West 42. Endpoint coordinates are (480, 192), (588, 480), (480, 702) and (438, 480).",
+          "Stroke lengths encode absolute change: 108, 72, 42 and 138 pixels. Outward from the zero ring means positive; inward means negative. Radius is an offset coordinate, not a direct magnitude measured from the center.",
+          "Emphasize the ring labeled '0'. Label guide rings −25, −20, −10, +10, +20 and +25 along the northeast diagonal. Add the instruction 'Outward + / inward −'.",
+          "Place endpoint labels +18 at (495, 192), −12 at (588, 504), +7 at (495, 702) and −23 at (438, 504). Use orange solid positive strokes and blue dashed negative strokes. Keep icons constant-size and encode nothing through filled area or liquid volume.",
+          "Include 'Net change (million barrels)' and 'Synthetic development data'. Remove letter-spacing from every SVG text template and style before rendering.",
+          "Rerun the failed value and cardinality probes after rendering succeeds. For changed values, use D = max(25, 5 × ceil(max(abs(change))/5)) and r = 180 + (150/D) × change. For changed cardinality, generate one labeled spoke per record, distribute spokes evenly and check landmark and label separation."
+        ],
+        "rationale": "This proposed transfer preserves M2 and the prior circular organization while introducing a new museum carrier. Its ring-and-spoke arrangement differs structurally from aligned rows, although differing orientations make magnitude comparison less direct. The prior evidence establishes a renderer defect, not a demonstrated radial-layout failure.",
+        "conflicts": []
+      },
+      "scene": {
+        "title": "The rotunda of change",
+        "subtitle": "Net change in million barrels · outward means increase, inward means decrease",
+        "carrier": "Museum rotunda wayfinding dial",
+        "family": "Radial signed displacement with entrance readouts",
+        "description": "Illustrated museum entrances surround a shared zero ring. Each region has a zero anchor, a midpoint bead, and a labeled endpoint whose radial displacement encodes change. Entrance signs repeat the measurement on compact horizontal signed scales.",
+        "background": "#F5F1E8",
+        "art_svg": "<g font-family=\"sans-serif\"><path d=\"M620 150H980V280L1070 420H1450V680H1070L980 820V950H620V820L530 680H150V420H530L620 280Z\" fill=\"#EAE4D7\" stroke=\"#CFC6B5\" stroke-width=\"2\"/><path d=\"M645 166H955V290L1052 440H1430V660H1052L955 810V932H645V810L548 660H170V440H548L645 290Z\" fill=\"#FBF8F1\" stroke=\"#DDD5C7\" stroke-width=\"1.5\"/><path d=\"M650 278L710 260H890L950 278M1068 450L1090 490V610L1068 650M950 822L890 840H710L650 822M532 650L510 610V490L532 450\" fill=\"none\" stroke=\"#D4CABB\" stroke-width=\"2\"/><path d=\"M648 263L800 155L952 263M657 265H943\" fill=\"none\" stroke=\"#A89880\" stroke-width=\"3\"/><rect x=\"628\" y=\"177\" width=\"17\" height=\"78\" rx=\"3\" fill=\"#D6C8B2\"/><rect x=\"955\" y=\"177\" width=\"17\" height=\"78\" rx=\"3\" fill=\"#D6C8B2\"/><path d=\"M623 177H650M623 255H650M950 177H977M950 255H977\" stroke=\"#A89880\" stroke-width=\"3\"/><path d=\"M1394 594V512C1394 481 1432 481 1432 512V594\" fill=\"none\" stroke=\"#B5A58D\" stroke-width=\"3\"/><path d=\"M1399 594H1427M1407 578H1419L1423 549Q1413 538 1403 549ZM1402 545H1424M1410 538H1416\" fill=\"#C0AD92\" stroke=\"#A08D72\" stroke-width=\"1.5\"/><path d=\"M179 599H215V582H185V565H215V548H191V531H215V514H197V497H215\" fill=\"none\" stroke=\"#B2A086\" stroke-width=\"3\"/><path d=\"M177 489L215 466V606M177 489V606\" fill=\"none\" stroke=\"#D0C2AC\" stroke-width=\"2\"/><rect x=\"649\" y=\"920\" width=\"30\" height=\"9\" fill=\"#A6957E\"/><path d=\"M655 918L663 880L675 905Z\" fill=\"#B76642\"/><ellipse cx=\"666\" cy=\"872\" rx=\"10\" ry=\"13\" fill=\"none\" stroke=\"#B76642\" stroke-width=\"4\"/><rect x=\"924\" y=\"920\" width=\"29\" height=\"9\" fill=\"#A6957E\"/><path d=\"M930 917V878Q950 865 946 894Q943 906 930 917Z\" fill=\"none\" stroke=\"#758A82\" stroke-width=\"5\"/><text x=\"80\" y=\"190\" font-size=\"15\" font-weight=\"700\" fill=\"#7D6952\">MUSEUM OF CHANGE</text><text x=\"80\" y=\"226\" font-size=\"25\" font-weight=\"600\" fill=\"#243E40\">One shared reference.</text><text x=\"80\" y=\"257\" font-size=\"17\" fill=\"#64716A\">Four entrances to the same dial.</text><path d=\"M80 280H340\" stroke=\"#C7BCAB\" stroke-width=\"1.5\"/><text x=\"1190\" y=\"187\" font-size=\"14\" font-weight=\"700\" fill=\"#7D6952\">READ THE ROTUNDA</text><text x=\"1190\" y=\"222\" font-size=\"20\" fill=\"#243E40\">Outward + increase</text><text x=\"1190\" y=\"254\" font-size=\"20\" fill=\"#243E40\">Inward − decrease</text><text x=\"1190\" y=\"287\" font-size=\"15\" fill=\"#64716A\">Measure from the zero ring.</text><text x=\"80\" y=\"849\" font-size=\"22\" font-weight=\"600\" fill=\"#243E40\">Net change</text><text x=\"80\" y=\"879\" font-size=\"18\" fill=\"#64716A\">million barrels</text><text x=\"80\" y=\"925\" font-size=\"14\" fill=\"#7D6952\">Synthetic development data</text><text x=\"1190\" y=\"849\" font-size=\"14\" font-weight=\"700\" fill=\"#7D6952\">ENTRANCE READOUTS</text><text x=\"1190\" y=\"881\" font-size=\"18\" fill=\"#243E40\">Left − / zero / right +</text><text x=\"1190\" y=\"910\" font-size=\"15\" fill=\"#64716A\">Same values, same shared scale.</text></g>",
+        "layers": [
+          {
+            "id": "rotunda_reference",
+            "selector": "all",
+            "x": "800",
+            "y": "550",
+            "template_svg": "<g font-family=\"sans-serif\"><circle cx=\"0\" cy=\"0\" r=\"270\" fill=\"none\" stroke=\"#DDD5C7\" stroke-width=\"1.5\"/><circle cx=\"0\" cy=\"0\" r=\"220\" fill=\"none\" stroke=\"#E5DED2\" stroke-width=\"1\"/><circle cx=\"0\" cy=\"0\" r=\"120\" fill=\"none\" stroke=\"#E5DED2\" stroke-width=\"1\"/><circle cx=\"0\" cy=\"0\" r=\"70\" fill=\"none\" stroke=\"#DDD5C7\" stroke-width=\"1.5\"/><circle cx=\"0\" cy=\"0\" r=\"170\" fill=\"none\" stroke=\"#284B4E\" stroke-width=\"3\"/><rect x=\"126\" y=\"-126\" width=\"29\" height=\"29\" rx=\"6\" fill=\"#FBF8F1\"/><text x=\"140\" y=\"-104\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"700\" fill=\"#284B4E\">0</text><text x=\"168\" y=\"-108\" font-size=\"13\" font-weight=\"700\" fill=\"#284B4E\">ZERO RING</text><circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"#C5BAA8\"/><path d=\"M-10 0H-6M6 0H10M0-10V-6M0 6V10\" stroke=\"#C5BAA8\" stroke-width=\"1.5\"/></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "entrance_signs",
+            "selector": "all",
+            "x": "800+450*sin(2*pi*i/n)-130",
+            "y": "550-350*cos(2*pi*i/n)-43",
+            "template_svg": "<g font-family=\"sans-serif\"><rect x=\"0\" y=\"0\" width=\"260\" height=\"86\" rx=\"9\" fill=\"#FFFDF8\" stroke=\"#B9AD99\" stroke-width=\"1.5\"/><path d=\"M13 36H247\" stroke=\"#E8E1D5\" stroke-width=\"1\"/><text x=\"18\" y=\"26\" font-size=\"20\" font-weight=\"700\" fill=\"#243E40\">{{id}}</text><text x=\"242\" y=\"26\" text-anchor=\"end\" font-size=\"20\" font-weight=\"700\" fill=\"#A65434\">{{change}}</text><line x1=\"30\" y1=\"58\" x2=\"230\" y2=\"58\" stroke=\"#DED6C9\" stroke-width=\"2\"/><rect id=\"entrance_change\" x=\"130\" y=\"54\" width=\"0\" height=\"8\" rx=\"2\" fill=\"#B76642\"/><line x1=\"130\" y1=\"44\" x2=\"130\" y2=\"70\" stroke=\"#284B4E\" stroke-width=\"2\"/><text x=\"16\" y=\"63\" text-anchor=\"middle\" font-size=\"17\" fill=\"#64716A\">−</text><text x=\"244\" y=\"63\" text-anchor=\"middle\" font-size=\"17\" fill=\"#64716A\">+</text><text x=\"130\" y=\"81\" text-anchor=\"middle\" font-size=\"11\" fill=\"#284B4E\">0</text></g>",
+            "bindings": [
+              {
+                "field": "change",
+                "second_field": "",
+                "unit": "million barrels",
+                "element_id": "entrance_change",
+                "channel": "signed_width",
+                "domain_mode": "auto",
+                "domain_min": 0,
+                "domain_max": 1,
+                "extent": 100,
+                "palette": []
+              }
+            ],
+            "connect_parent": false
+          },
+          {
+            "id": "spoke_origins",
+            "selector": "all",
+            "x": "800+170*sin(2*pi*i/n)",
+            "y": "550-170*cos(2*pi*i/n)",
+            "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"6\" fill=\"#FBF8F1\" stroke=\"#284B4E\" stroke-width=\"2.5\"/></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "displacement_midpoints",
+            "selector": "all",
+            "x": "800+(170+50*change/max(1,max(abs(min_change),abs(max_change))))*sin(2*pi*i/n)",
+            "y": "550-(170+50*change/max(1,max(abs(min_change),abs(max_change))))*cos(2*pi*i/n)",
+            "template_svg": "<g><circle cx=\"0\" cy=\"0\" r=\"2.5\" fill=\"#B76642\"/></g>",
+            "bindings": [],
+            "connect_parent": false
+          },
+          {
+            "id": "radial_endpoints",
+            "selector": "all",
+            "x": "800+(170+100*change/max(1,max(abs(min_change),abs(max_change))))*sin(2*pi*i/n)",
+            "y": "550-(170+100*change/max(1,max(abs(min_change),abs(max_change))))*cos(2*pi*i/n)",
+            "template_svg": "<g font-family=\"sans-serif\"><circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#B76642\" stroke=\"#FFFDF8\" stroke-width=\"2\"/><text x=\"16\" y=\"-13\" font-size=\"17\" font-weight=\"600\" fill=\"#243E40\">{{id}} · {{change}}</text></g>",
+            "bindings": [],
+            "connect_parent": false
+          }
+        ],
+        "notes": [
+          "Radial positions use a shared symmetric scale: radius = 170 + 100 × change / max(1, maximum absolute change). Negative values move inward without crossing the center.",
+          "Unrotated signed-width bindings provide an executable measurement for every record. Radial displacement uses endpoint and midpoint positions instead of rotated bound rectangles.",
+          "Reference rings and illustrated architecture remain constant-size. Cardinal placement organizes categories without implying geographic distance or flow.",
+          "Record positions redistribute evenly when cardinality changes; dense collections may crowd entrance labels. Rendering and probes were not executed."
+        ]
+      },
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      },
+      "review": {
+        "observed_mechanism": "A museum rotunda supplies a shared zero ring. Positive values extend outward and negative values inward, with radial distance encoding magnitude. Four entrance cards repeat the values as horizontal signed bars, while surrounding captions teach both readings.",
+        "matched_mechanism_ids": [
+          "S02.M2"
+        ],
+        "readability": "clear",
+        "aesthetics": "coherent",
+        "task_fit": "appropriate",
+        "mechanism_visible": "clear",
+        "problems": [
+          "Tiny intermediate dots are unexplained and resemble additional observations.",
+          "Pale radial guide rings have no numeric labels, limiting independent magnitude reading.",
+          "Bottom encoding and review-status text adds production clutter."
+        ],
+        "repair_route": "layout",
+        "instructions": [
+          "Remove the tiny intermediate dots from the central dial.",
+          "Use labeled, regular signed increments for radial guides around the zero ring.",
+          "Remove technical footers while retaining the units and synthetic-data note."
+        ],
+        "verdict": "revise"
+      },
+      "probes": [
+        {
+          "kind": "internal_values",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 4,
+            "edge_count": 0
+          }
+        },
+        {
+          "kind": "internal_cardinality",
+          "checks": {
+            "rendered": true,
+            "execution_pass": true,
+            "errors": [],
+            "warnings": [],
+            "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+            "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+            "encoded_cells": 5,
+            "edge_count": 0
+          }
+        }
+      ],
+      "folder": "jobs/P02_A_adaptive_r1_d22"
+    }
+  ],
+  "archive_ids": [
+    "P02_A_adaptive_r1_d21",
+    "P02_A_adaptive_r1_d22"
+  ],
+  "selected_id": "P02_A_adaptive_r1_d21",
+  "selected_folder": "jobs/P02_A_adaptive_r1_d21",
+  "final_source": "S01",
+  "source_audit": {
+    "inheritance": "absent",
+    "expression_reuse": "low_visible_overlap",
+    "source_specific_details": [
+      "The source uses a thick, curling tree trunk with recursive branches and leaf-shaped tips; the candidate has no branching hierarchy.",
+      "The source's circular organism photographs and node annotations are absent.",
+      "No distinctive silhouette or spatial arrangement visibly carries over."
+    ],
+    "new_expression": [
+      "Postal sorting-board setting with equal-size mailboxes and regional name flags.",
+      "Four aligned rows with endpoints positioned proportionally around an explicit shared zero.",
+      "Negative changes appear left of zero and positive changes right, avoiding negative-volume imagery."
+    ],
+    "problems": [
+      "The title says 'sorted', but the rows are ordered by neither signed change nor magnitude.",
+      "Full-width horizontal rules lack distinct zero-to-endpoint segments, weakening the footer's claim that length conveys magnitude."
+    ],
+    "judgment_limits": "Assessment covers the visible images only. The execution pass does not establish perceptual clarity. Interactive source behavior cannot be assessed, and no copyright or originality determination is made."
+  },
+  "heldout_probes": [
+    {
+      "kind": "heldout_values",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 4,
+        "edge_count": 0
+      }
+    },
+    {
+      "kind": "heldout_cardinality",
+      "checks": {
+        "rendered": true,
+        "execution_pass": true,
+        "errors": [],
+        "warnings": [],
+        "compiler_sha256": "320b3f0a1dba907c48f53ffa482c0d2b3a1f446aa5a730a8ff8967d4455dd3a9",
+        "scope": "Bindings, coverage, domains and declared topology; not complete perceptual correctness",
+        "encoded_cells": 7,
+        "edge_count": 0
+      }
+    }
+  ],
+  "completed_at": "2026-10-27T20:26:36+08:00",
+  "status": "completed",
+  "scope": "same-model-screened development evidence"
+}
