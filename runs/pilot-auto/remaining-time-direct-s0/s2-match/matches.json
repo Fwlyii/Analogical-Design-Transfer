@@ -1,0 +1,66 @@
+{
+  "required_relations": [
+    {
+      "relation_type": "monotonic_decreasing",
+      "weight": 1.0,
+      "because": "剩余时间越多通常画的单元越多，这符合数值随时间减少的特性"
+    },
+    {
+      "relation_type": "irreversible_depletion",
+      "weight": 0.5,
+      "because": "剩余时间减少是不可逆的，且有时间上的上限"
+    }
+  ],
+  "ranked": [
+    {
+      "structure": {
+        "structure_id": "structure-timeleft",
+        "abstract_description": "描述剩余时间的关系结构。",
+        "relations": [
+          {
+            "role": "object1总量",
+            "relation_type": "conserved_transfer",
+            "channel": "count"
+          },
+          {
+            "role": "下半部分的对象1量",
+            "relation_type": "monotonic_decreasing",
+            "channel": "count"
+          },
+          {
+            "role": "对象3对象1流动方向",
+            "relation_type": "part_whole",
+            "channel": "position"
+          }
+        ],
+        "fits_attributes": [
+          "总量恒定",
+          "变化可逆",
+          "两组单元",
+          "位置关系",
+          "两组单元",
+          "总量恒定"
+        ],
+        "source_exemplars": [
+          "ex-hourglass-countdown"
+        ],
+        "excluded_domains": [
+          "weather"
+        ],
+        "leak_check": {
+          "lexical_hits": [],
+          "reverse_guesses": [
+            "hourglass",
+            "stopwatch",
+            "calendar",
+            "alarm_clock",
+            "timer"
+          ],
+          "passed": true
+        },
+        "reverse_guess_warning": []
+      },
+      "coverage": 0.6666666666666666
+    }
+  ]
+}

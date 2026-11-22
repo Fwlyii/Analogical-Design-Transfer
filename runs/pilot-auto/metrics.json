@@ -1,0 +1,91 @@
+{
+  "metrics": {
+    "direct": {
+      "requested": 4,
+      "generated": 2,
+      "valid": 0,
+      "decoded": 2,
+      "blind_primary_any_hit": 0,
+      "blind_primary_rate": 0.0,
+      "blind_primary_wilson95": [
+        0,
+        0.6576280471103807
+      ],
+      "primary_judge_hits": 2,
+      "primary_lexical_guard_disagreements": 2,
+      "decode_attempts": 2,
+      "decode_hits": 0,
+      "decode_trial_accuracy": 0.0,
+      "decoder_metric_as_element_errors": 2,
+      "mean_relation_recovery": 1.0,
+      "numeric_render_pass": 2,
+      "glyph_fallbacks": 1,
+      "accepted": 0,
+      "accepted_per_requested": 0.0,
+      "mean_surface_distance": 1.0,
+      "model_calls": 8
+    },
+    "transfer": {
+      "requested": 4,
+      "generated": 2,
+      "valid": 2,
+      "decoded": 2,
+      "blind_primary_any_hit": 0,
+      "blind_primary_rate": 0.0,
+      "blind_primary_wilson95": [
+        0,
+        0.6576280471103807
+      ],
+      "primary_judge_hits": 0,
+      "primary_lexical_guard_disagreements": 0,
+      "decode_attempts": 2,
+      "decode_hits": 0,
+      "decode_trial_accuracy": 0.0,
+      "decoder_metric_as_element_errors": 0,
+      "mean_relation_recovery": 0.0,
+      "numeric_render_pass": 1,
+      "glyph_fallbacks": 0,
+      "accepted": 0,
+      "accepted_per_requested": 0.0,
+      "mean_surface_distance": 1.0,
+      "model_calls": 8
+    },
+    "reference": {
+      "requested": 4,
+      "generated": 2,
+      "valid": 2,
+      "decoded": 2,
+      "blind_primary_any_hit": 1,
+      "blind_primary_rate": 0.5,
+      "blind_primary_wilson95": [
+        0.09452865480086614,
+        0.9054713451991339
+      ],
+      "primary_judge_hits": 2,
+      "primary_lexical_guard_disagreements": 1,
+      "decode_attempts": 2,
+      "decode_hits": 1,
+      "decode_trial_accuracy": 0.5,
+      "decoder_metric_as_element_errors": 1,
+      "mean_relation_recovery": 1.0,
+      "numeric_render_pass": 2,
+      "glyph_fallbacks": 1,
+      "accepted": 0,
+      "accepted_per_requested": 0.0,
+      "mean_surface_distance": 1.0,
+      "model_calls": 8
+    }
+  },
+  "conditions_completed": 6,
+  "all_search_verdicts": "not_checked",
+  "requested_model": "local-qwen",
+  "inference_backend": "http",
+  "limitations": [
+    "Small single-model pilot; the same requested model generates, decodes and judges in separate contexts.",
+    "Character n-gram distance is a lexical proxy, not a semantic originality score.",
+    "No online image collection, public novelty search, human study, or visual metaphor decoding in this run.",
+    "Relation recovery compares different self-declared mappings; primary-element decoding is more comparable across methods.",
+    "Automatic decoder, judge and lexical guard can disagree; these scores require calibration against human labels.",
+    "Accepted fractions include selection and method-specific structure constraints; they do not prove transfer causes improvement."
+  ]
+}

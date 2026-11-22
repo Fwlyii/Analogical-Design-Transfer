@@ -1,0 +1,83 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "枯萎的花朵",
+    "domain": "plant.flower",
+    "visual_description": "一朵枯萎的花朵，花瓣干枯、卷曲，颜色从鲜艳的紫色逐渐变为暗沉的深紫。",
+    "mapping": [
+      {
+        "element": "枯萎的花朵",
+        "role": "剩余时间",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "剩余时间越少，花朵数量越少",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "枯萎的花朵",
+      "channel": "count",
+      "direction": "more_means_smaller",
+      "unit_glyph_hint": "小枯萎花朵"
+    },
+    "rationale": "枯萎花朵直接表示剩余时间减少，避免直接使用受限元素，且简洁明确。"
+  },
+  "round": 1,
+  "structure_id": "structure-timeleft",
+  "structure": {
+    "structure_id": "structure-timeleft",
+    "abstract_description": "描述剩余时间的关系结构。",
+    "relations": [
+      {
+        "role": "object1总量",
+        "relation_type": "conserved_transfer",
+        "channel": "count"
+      },
+      {
+        "role": "下半部分的对象1量",
+        "relation_type": "monotonic_decreasing",
+        "channel": "count"
+      },
+      {
+        "role": "对象3对象1流动方向",
+        "relation_type": "part_whole",
+        "channel": "position"
+      }
+    ],
+    "fits_attributes": [
+      "总量恒定",
+      "变化可逆",
+      "两组单元",
+      "位置关系",
+      "两组单元",
+      "总量恒定"
+    ],
+    "source_exemplars": [
+      "ex-hourglass-countdown"
+    ],
+    "excluded_domains": [
+      "weather"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "hourglass",
+        "stopwatch",
+        "calendar",
+        "alarm_clock",
+        "timer"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": []
+  },
+  "validation_errors": [],
+  "method": "reference",
+  "source_refs": [
+    {
+      "url": "convention:hourglass-countdown",
+      "author": "通用设计惯例",
+      "title": "沙漏表示倒计时"
+    }
+  ]
+}

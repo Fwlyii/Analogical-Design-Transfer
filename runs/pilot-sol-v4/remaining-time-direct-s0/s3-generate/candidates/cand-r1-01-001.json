@@ -1,0 +1,122 @@
+{
+  "candidate_id": "cand-r1-01-001",
+  "candidate": {
+    "imagery": "暖阳下逐块融化的冰块",
+    "domain": "weather.snow_ice",
+    "visual_description": "圆角浅盘内疏落放着三块棱角清楚的冰块，冰块底部各有小水滴形缺口；右上角露出带短光芒的太阳。冰块逐块缩小消失，浅盘留下空白。",
+    "mapping": [
+      {
+        "element": "尚未融化的冰块",
+        "role": "剩余等待阶段",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "每块冰块对应12分钟；0至5块依次对应0、12、24、36、48、60分钟。随等待推进，冰块逐块融尽，不再补回。",
+        "omitted": false
+      },
+      {
+        "element": "太阳",
+        "role": "持续消耗的外力",
+        "relation_type": "external_cause",
+        "channel": "other",
+        "meaning": "太阳的热使冰块持续融化，提示等待阶段不断减少。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "尚未融化的冰块",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "container_units",
+      "parts": [
+        {
+          "slot": "unit",
+          "hint": "单块圆角方冰，顶边有短斜切面，底边带水滴形小缺口。"
+        },
+        {
+          "slot": "container",
+          "hint": "圆角方形浅盘，边框位于画布外缘，完整围住中央x=20..80、y=20..80的空白区域。"
+        },
+        {
+          "slot": "agent",
+          "hint": "小圆太阳，外缘带短直光芒，置于右上角。"
+        }
+      ]
+    },
+    "numeric_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 12.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 24.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 36.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 48.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 60.0,
+        "visual_amount": 5
+      }
+    ],
+    "rationale": "借用暖阳融冰的单向消耗过程，让等待越短、冰块越少；块状轮廓便于小尺寸计数，温暖日照带来逐渐舒展的感受。"
+  },
+  "round": 1,
+  "structure_id": "structure-externally-driven-depletion",
+  "structure": {
+    "structure_id": "structure-externally-driven-depletion",
+    "abstract_description": "整体内的单元在外部作用下逐个脱离原位置并向远处运动，脱离后不再返回，使整体内的剩余单元数持续减少。该减少不可逆，运动由整体之外的作用驱动，体现变化不受整体自身控制。",
+    "relations": [
+      {
+        "role": "整体内逐个脱离且不再返回的剩余单元",
+        "relation_type": "irreversible_depletion",
+        "channel": "count"
+      },
+      {
+        "role": "驱动单元脱离整体并向远处运动的外部作用",
+        "relation_type": "external_cause",
+        "channel": "motion"
+      }
+    ],
+    "fits_attributes": [
+      "不可逆性",
+      "剩余数量递减",
+      "外部驱动性",
+      "不受自身控制"
+    ],
+    "source_exemplars": [
+      "ex-dandelion-time"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "蒲公英",
+        "落叶树",
+        "沙堆",
+        "花朵",
+        "芦苇穗"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "蒲公英"
+    ]
+  },
+  "validation_errors": [],
+  "method": "direct",
+  "source_refs": []
+}

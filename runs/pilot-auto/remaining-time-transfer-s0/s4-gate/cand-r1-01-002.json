@@ -1,0 +1,65 @@
+{
+  "results": {
+    "G1": {
+      "passed": true,
+      "matches": []
+    },
+    "G2": {
+      "passed": true,
+      "surface_distance": 1.0,
+      "domain_distance": 2,
+      "embedding": "character_ngrams_not_semantic"
+    },
+    "G3": {
+      "passed": false,
+      "recovery": 0.0,
+      "primary_hits": 0,
+      "samples": [
+        {
+          "reading": {
+            "element": "小数字",
+            "direction": "more_means_larger",
+            "readings": [
+              {
+                "element": "小数字",
+                "relation_type": "monotonic_increasing",
+                "meaning": "剩余时间增加"
+              }
+            ],
+            "confidence": 0.95
+          },
+          "judgment": {
+            "items": [
+              {
+                "role": "object1总量",
+                "recovered": false,
+                "why": "reading中未明确提及花数量不变，仅说明了剩余时间增加"
+              },
+              {
+                "role": "下半部分的对象1量",
+                "recovered": false,
+                "why": "reading中未明确提及花数量逐渐减少"
+              },
+              {
+                "role": "对象3对象1流动方向",
+                "recovered": false,
+                "why": "reading中未明确提及小数字在花上"
+              }
+            ],
+            "primary_recovered": false
+          },
+          "recovery": 0.0,
+          "primary_recovered": false
+        }
+      ],
+      "limitation": "Same-model text interpretation, not a human or vision evaluation."
+    },
+    "G4": {
+      "passed": null,
+      "verdict": "not_checked",
+      "reason": "No public prior-art search configured in this pilot."
+    }
+  },
+  "local_passed": false,
+  "prior_art_verdict": "not_checked"
+}

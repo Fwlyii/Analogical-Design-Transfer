@@ -1,0 +1,120 @@
+{
+  "candidates": [
+    {
+      "imagery": "盘中逐个吃完的小饼干",
+      "domain": "food.snack",
+      "visual_description": "圆角方盘内放着三块圆形饼干，饼干上各有醒目的十字压纹，彼此留有空隙；饼干逐块消失，盘沿保持不动。",
+      "mapping": [
+        {
+          "element": "盘内剩余饼干",
+          "role": "逐个完成且不再恢复的剩余等待时间单元",
+          "relation_type": "irreversible_depletion",
+          "channel": "count",
+          "meaning": "每块饼干对应12分钟剩余等待，最多5块对应60分钟；每完成12分钟吃完一块且不补回，空盘对应0分钟。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "盘内剩余饼干",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "container_units",
+        "parts": [
+          {
+            "slot": "unit",
+            "hint": "一块厚圆饼干，外缘略有波纹，正面带粗十字压纹。"
+          },
+          {
+            "slot": "container",
+            "hint": "俯视的圆角方盘，细盘沿包住中央空白矩形区域，内部无花纹。"
+          }
+        ]
+      },
+      "numeric_states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 12.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 24.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 36.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 48.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 60.0,
+          "visual_amount": 5
+        }
+      ],
+      "rationale": "吃完不补回的饼干提供熟悉的消耗过程；保留的盘沿让空态仍有清晰终点，圆润轮廓带来轻松期待。"
+    },
+    {
+      "imagery": "逐个融尽的残雪团",
+      "domain": "weather.snow_ice",
+      "visual_description": "三团低矮的白色残雪分散在画面中央，深色轮廓勾出圆钝起伏的顶部和扁平底边；雪团逐个消失，空位保持留白。",
+      "mapping": [
+        {
+          "element": "尚未融尽的雪团",
+          "role": "逐个完成且不再恢复的剩余等待时间单元",
+          "relation_type": "irreversible_depletion",
+          "channel": "count",
+          "meaning": "每团残雪对应12分钟剩余等待，最多5团对应60分钟；每完成12分钟融尽一团且不再形成，全部消失对应0分钟。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "尚未融尽的雪团",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "unit_grid",
+        "parts": [
+          {
+            "slot": "unit",
+            "hint": "一团低矮残雪，顶部圆钝起伏，底边平坦，白色内部配深色粗轮廓。"
+          }
+        ]
+      },
+      "numeric_states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 12.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 24.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 36.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 48.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 60.0,
+          "visual_amount": 5
+        }
+      ],
+      "rationale": "借残雪融尽传达等待逐步结束；采用整团消失的离散阶段，保留雪团外形一致，缩小后仍能直接清点。"
+    }
+  ]
+}

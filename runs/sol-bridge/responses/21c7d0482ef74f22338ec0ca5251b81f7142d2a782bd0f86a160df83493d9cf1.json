@@ -1,0 +1,88 @@
+{
+  "candidates": [
+    {
+      "imagery": "逐层叠高的松饼",
+      "domain": "food.snack",
+      "visual_description": "一个浅椭圆盘上叠着三片厚圆松饼，边缘分隔清晰；从空盘开始，每次在顶部增加一片，最多五片，下面各片保留。",
+      "mapping": [
+        {
+          "element": "逐片新增并保留的松饼层",
+          "role": "按成长值门槛逐次解锁的等级层级",
+          "relation_type": "layered_accumulation",
+          "channel": "count",
+          "meaning": "盘子是零级起点；每达一个成长值门槛，新增一片松饼，原有各片保留。",
+          "omitted": false
+        },
+        {
+          "element": "盘上已叠放的松饼片数",
+          "role": "随累计成长值阶梯式递增的已达成等级数",
+          "relation_type": "monotonic_increasing",
+          "channel": "count",
+          "meaning": "零至五片分别对应零至五级；两个门槛之间片数不变，片数越多等级越高。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "盘上已叠放的松饼片数",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "stacked_layers",
+        "parts": [
+          {
+            "slot": "layer",
+            "hint": "厚圆角扁椭圆松饼，自下向上叠零至五片，相邻片之间留一条清晰暗缝。"
+          },
+          {
+            "slot": "core",
+            "hint": "底部一个宽而浅的椭圆餐盘，轮廓线简洁。"
+          }
+        ]
+      },
+      "rationale": "松饼逐片叠加保留已有成果，整片新增形成离散升级；零至五片可直接计数，厚轮廓和层间缝适合小图标。"
+    },
+    {
+      "imagery": "逐层加建的小楼",
+      "domain": "architecture.building",
+      "visual_description": "一条厚基座上竖着三层等宽方形楼层，每层中央有一扇方窗，层间留白；从空基座起向上逐层增加，最多五层。",
+      "mapping": [
+        {
+          "element": "逐层新增并保留的楼层",
+          "role": "按成长值门槛逐次解锁的等级层级",
+          "relation_type": "layered_accumulation",
+          "channel": "count",
+          "meaning": "基座是零级起点；每达到下一成长门槛便加建一层，已有楼层持续保留。",
+          "omitted": false
+        },
+        {
+          "element": "基座上已建成的楼层数",
+          "role": "随累计成长值阶梯式递增的已达成等级数",
+          "relation_type": "monotonic_increasing",
+          "channel": "count",
+          "meaning": "建成零至五层对应零至五级；成长值未达下一门槛时层数不变，层数增加即等级提高。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "基座上已建成的楼层数",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "stacked_layers",
+        "parts": [
+          {
+            "slot": "layer",
+            "hint": "等宽矩形楼层中央各留一扇方窗，自下向上叠零至五层，层间有窄白缝。"
+          },
+          {
+            "slot": "core",
+            "hint": "底部一条略宽于楼身的厚矩形基座。"
+          }
+        ]
+      },
+      "rationale": "加建楼层把成长转为逐层向上的成就，整层增加且旧层保留；单窗与横缝帮助在48px下分清层数。"
+    }
+  ]
+}

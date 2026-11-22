@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DesignBrief",
+  "description": "S1 设计简报：要表达的指标、使用场景和禁用清单",
+  "type": "object",
+  "required": ["brief_id", "metric", "attributes", "context"],
+  "properties": {
+    "brief_id": {"type": "string"},
+    "metric": {"type": "string", "description": "要表达的指标名称"},
+    "value_range": {
+      "type": "object",
+      "properties": {
+        "min": {"type": "number"},
+        "max": {"type": "number"},
+        "unit": {"type": "string"},
+        "levels": {"type": "integer", "minimum": 2, "description": "需要区分的档位数"}
+      }
+    },
+    "attributes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string"},
+      "description": "指标的语义属性，例如递减、有界、不可逆"
+    },
+    "affect": {"type": "array", "items": {"type": "string"}, "description": "希望传达的情绪"},
+    "context": {
+      "type": "object",
+      "required": ["medium", "audience"],
+      "properties": {
+        "medium": {"type": "string", "description": "展示媒介与尺寸"},
+        "audience": {"type": "string", "description": "目标人群及文化背景"}
+      }
+    },
+    "forbidden": {"type": "array", "items": {"type": "string"}, "description": "禁用的意象或领域"}
+  }
+}

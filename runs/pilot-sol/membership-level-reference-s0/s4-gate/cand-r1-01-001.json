@@ -1,0 +1,70 @@
+{
+  "results": {
+    "G1": {
+      "passed": true,
+      "matches": []
+    },
+    "G2": {
+      "passed": false,
+      "surface_distance": 0.6464466094067263,
+      "domain_distance": 0,
+      "embedding": "character_ngrams_not_semantic"
+    },
+    "G3": {
+      "passed": false,
+      "recovery": 0.3333333333333333,
+      "primary_hits": 1,
+      "samples": [
+        {
+          "reading": {
+            "element": "中央圆点外的完整同心圆圈数",
+            "direction": "more_means_larger",
+            "readings": [
+              {
+                "element": "向外逐圈增加的同心圆",
+                "relation_type": "layered_accumulation",
+                "meaning": "新圈加在旧圈外且旧圈保留，表示会员成长逐层积累。"
+              },
+              {
+                "element": "完整同心圆的圈数",
+                "relation_type": "monotonic_increasing",
+                "meaning": "圈数越多，会员成长等级越高；零圈对应最低的起始状态。"
+              }
+            ],
+            "confidence": 0.97
+          },
+          "judgment": {
+            "items": [
+              {
+                "role": "累计取得的等级",
+                "recovered": true,
+                "why": "明确读出新圈加在旧圈外且旧圈保留，圈数越多会员成长等级越高。"
+              },
+              {
+                "role": "成长起点",
+                "recovered": false,
+                "why": "虽提到中央圆点外计圈及零圈为起始状态，但未明确将中央圆点解读为成长起点。"
+              },
+              {
+                "role": "成长主体",
+                "recovered": false,
+                "why": "未提到树皮边缘，也未读出其标识树干横截面及成长主体的作用。"
+              }
+            ],
+            "primary_recovered": true
+          },
+          "recovery": 0.3333333333333333,
+          "primary_recovered": true
+        }
+      ],
+      "limitation": "Same-model text interpretation, not a human or vision evaluation."
+    },
+    "G4": {
+      "passed": null,
+      "verdict": "not_checked",
+      "reason": "No public prior-art search configured in this pilot."
+    }
+  },
+  "local_passed": false,
+  "prior_art_verdict": "not_checked"
+}

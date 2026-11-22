@@ -1,0 +1,95 @@
+{
+  "candidate_id": "cand-r1-01-001",
+  "candidate": {
+    "imagery": "花凋谢",
+    "domain": "flower",
+    "visual_description": "一朵盛开的花逐渐凋谢，花瓣脱落，露出一朵即将枯萎的花蕾。",
+    "mapping": [
+      {
+        "element": "花蕾",
+        "role": "剩余等待时间",
+        "relation_type": "monotonic_decreasing",
+        "channel": "position",
+        "meaning": "花蕾表示剩余时间，位置表示时间递减",
+        "omitted": false
+      },
+      {
+        "element": "花蕊",
+        "role": "剩余等待时间",
+        "relation_type": "monotonic_decreasing",
+        "channel": "position",
+        "meaning": "花蕊表示剩余时间，位置表示时间递减",
+        "omitted": false
+      },
+      {
+        "element": "花茎",
+        "role": "剩余等待时间",
+        "relation_type": "monotonic_decreasing",
+        "channel": "length",
+        "meaning": "花茎表示剩余时间，长度表示时间递减",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "花茎",
+      "channel": "length",
+      "direction": "more_means_smaller",
+      "unit_glyph_hint": "细长"
+    },
+    "rationale": "通过描绘花茎逐渐缩短，代表剩余时间的减少。避免使用具体的数字或文字，简洁直观。"
+  },
+  "round": 1,
+  "structure_id": "structure-timeleft",
+  "structure": {
+    "structure_id": "structure-timeleft",
+    "abstract_description": "描述剩余时间的关系结构。",
+    "relations": [
+      {
+        "role": "object1总量",
+        "relation_type": "conserved_transfer",
+        "channel": "count"
+      },
+      {
+        "role": "下半部分的对象1量",
+        "relation_type": "monotonic_decreasing",
+        "channel": "count"
+      },
+      {
+        "role": "对象3对象1流动方向",
+        "relation_type": "part_whole",
+        "channel": "position"
+      }
+    ],
+    "fits_attributes": [
+      "总量恒定",
+      "变化可逆",
+      "两组单元",
+      "位置关系",
+      "两组单元",
+      "总量恒定"
+    ],
+    "source_exemplars": [
+      "ex-hourglass-countdown"
+    ],
+    "excluded_domains": [
+      "weather"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "hourglass",
+        "stopwatch",
+        "calendar",
+        "alarm_clock",
+        "timer"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": []
+  },
+  "validation_errors": [
+    "invalid_domain"
+  ],
+  "method": "direct",
+  "source_refs": []
+}

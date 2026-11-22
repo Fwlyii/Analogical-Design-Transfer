@@ -1,0 +1,91 @@
+{
+  "candidate_id": "cand-r1-01-001",
+  "candidate": {
+    "imagery": "枯萎的花蕾",
+    "domain": "plant.flower",
+    "visual_description": "一个花蕾，花茎干枯，花蕾干瘪，颜色从鲜亮的粉色逐渐变为暗淡的棕色。",
+    "mapping": [
+      {
+        "element": "花蕾",
+        "role": "剩余时间",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "剩余时间越少，花蕾数量越少",
+        "omitted": false
+      },
+      {
+        "element": "干枯的花茎",
+        "role": "剩余时间",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "剩余时间越少，花茎数量越少",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "花蕾",
+      "channel": "count",
+      "direction": "more_means_smaller",
+      "unit_glyph_hint": "小花蕾"
+    },
+    "rationale": "枯萎的花蕾直观地表示剩余时间减少，干枯的花茎也通过数量的变化间接暗示时间减少，避免直接使用沙漏等受限元素。"
+  },
+  "round": 1,
+  "structure_id": "structure-timeleft",
+  "structure": {
+    "structure_id": "structure-timeleft",
+    "abstract_description": "描述剩余时间的关系结构。",
+    "relations": [
+      {
+        "role": "object1总量",
+        "relation_type": "conserved_transfer",
+        "channel": "count"
+      },
+      {
+        "role": "下半部分的对象1量",
+        "relation_type": "monotonic_decreasing",
+        "channel": "count"
+      },
+      {
+        "role": "对象3对象1流动方向",
+        "relation_type": "part_whole",
+        "channel": "position"
+      }
+    ],
+    "fits_attributes": [
+      "总量恒定",
+      "变化可逆",
+      "两组单元",
+      "位置关系",
+      "两组单元",
+      "总量恒定"
+    ],
+    "source_exemplars": [
+      "ex-hourglass-countdown"
+    ],
+    "excluded_domains": [
+      "weather"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "hourglass",
+        "stopwatch",
+        "calendar",
+        "alarm_clock",
+        "timer"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": []
+  },
+  "validation_errors": [],
+  "method": "reference",
+  "source_refs": [
+    {
+      "url": "convention:hourglass-countdown",
+      "author": "通用设计惯例",
+      "title": "沙漏表示倒计时"
+    }
+  ]
+}

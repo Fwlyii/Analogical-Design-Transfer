@@ -1,0 +1,104 @@
+{
+  "candidates": [
+    {
+      "imagery": "逐层叠高的松饼",
+      "domain": "food.snack",
+      "visual_description": "浅盘中央叠着三片宽扁松饼，边缘圆润，片间留有清楚的细缝。新松饼从顶端加入，下方松饼保持原位；白底深色轮廓，无文字。",
+      "mapping": [
+        {
+          "element": "松饼层",
+          "role": "按成长值门槛逐次解锁的等级层级",
+          "relation_type": "layered_accumulation",
+          "channel": "count",
+          "meaning": "每达到下一成长门槛就在顶端增加一片松饼，已有层保留；门槛之间画面保持不变。",
+          "omitted": false
+        },
+        {
+          "element": "松饼片数",
+          "role": "随累计成长值阶梯式递增的已达成等级数",
+          "relation_type": "monotonic_increasing",
+          "channel": "count",
+          "meaning": "0至5级依次使用0至5片松饼，每片为1级；0级仅留固定浅盘，浅盘不计数。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "松饼片数",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "stacked_layers",
+        "parts": [
+          {
+            "slot": "layer",
+            "hint": "一片宽而低的松饼，圆角扁椭圆轮廓，侧边有细窄饼沿。"
+          },
+          {
+            "slot": "core",
+            "hint": "一只宽扁浅盘，椭圆盘沿配短而平的盘底。"
+          }
+        ]
+      },
+      "numeric_states": [
+        {"value": 0, "visual_amount": 0},
+        {"value": 1, "visual_amount": 1},
+        {"value": 2, "visual_amount": 2},
+        {"value": 3, "visual_amount": 3},
+        {"value": 4, "visual_amount": 4},
+        {"value": 5, "visual_amount": 5}
+      ],
+      "rationale": "松饼逐片添上，已有成果持续保留；清楚的饼沿让离散升级可直接数出，叠高的丰盛感带来积累后的满足。"
+    },
+    {
+      "imagery": "逐块垒起的山径石堆",
+      "domain": "landscape.mountain",
+      "visual_description": "短地面线上垒着三块宽扁石头，外缘有钝角，石块之间留白，中央重心对齐。新石块落在顶端，下方石块不动；黑白轮廓简洁。",
+      "mapping": [
+        {
+          "element": "垒石层",
+          "role": "按成长值门槛逐次解锁的等级层级",
+          "relation_type": "layered_accumulation",
+          "channel": "count",
+          "meaning": "每达到下一成长门槛便垒上一个石层，保留下方已垒石层；门槛之间不增加石块。",
+          "omitted": false
+        },
+        {
+          "element": "石块数量",
+          "role": "随累计成长值阶梯式递增的已达成等级数",
+          "relation_type": "monotonic_increasing",
+          "channel": "count",
+          "meaning": "0至5级依次使用0至5块石头，每块为1级；0级仅留固定地面线，地面线不计数。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "石块数量",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "stacked_layers",
+        "parts": [
+          {
+            "slot": "layer",
+            "hint": "一块宽而低的扁石，钝角不规则多边形轮廓，上下表面近乎水平。"
+          },
+          {
+            "slot": "core",
+            "hint": "一条短而平的地面线，端部圆钝。"
+          }
+        ]
+      },
+      "numeric_states": [
+        {"value": 0, "visual_amount": 0},
+        {"value": 1, "visual_amount": 1},
+        {"value": 2, "visual_amount": 2},
+        {"value": 3, "visual_amount": 3},
+        {"value": 4, "visual_amount": 4},
+        {"value": 5, "visual_amount": 5}
+      ],
+      "rationale": "垒石把连续投入凝结为逐层保留的成果，向上增高产生达成感；扁石间的留白便于小尺寸辨认，无需文字或颜色。"
+    }
+  ]
+}

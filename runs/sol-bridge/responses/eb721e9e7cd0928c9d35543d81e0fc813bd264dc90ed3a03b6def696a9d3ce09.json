@@ -1,0 +1,28 @@
+{
+  "target": "成长等级",
+  "source_surface": ["楼梯", "台阶"],
+  "source_domain": "architecture.interior",
+  "relations": [
+    {
+      "source_property": "从下往上逐级亮起，每次增加一级台阶",
+      "target_attribute": "成长等级逐级提升",
+      "relation_type": "layered_accumulation",
+      "channel": "count"
+    },
+    {
+      "source_property": "亮起的台阶数占固定五级台阶总数的比例",
+      "target_attribute": "当前等级占五级等级范围的比例",
+      "relation_type": "part_whole",
+      "channel": "count"
+    },
+    {
+      "source_property": "最高亮起台阶的位置随亮起数量增加而上移",
+      "target_attribute": "成长等级的高低",
+      "relation_type": "monotonic_increasing",
+      "channel": "position"
+    }
+  ],
+  "why_it_works": "以每次增加一个离散单元对应一次升级，固定总数提供等级上限参照，向上延伸的位置进一步表达等级提高。",
+  "affect": ["成就感", "期待"],
+  "cultural_assumptions": ["将向上理解为进步和等级提高", "将亮起理解为已经达到的状态"]
+}

@@ -1,0 +1,148 @@
+{
+  "candidates": [
+    {
+      "imagery": "暖阳下逐块融化的冰块",
+      "domain": "weather.snow_ice",
+      "visual_description": "圆角浅盘内疏落放着三块棱角清楚的冰块，冰块底部各有小水滴形缺口；右上角露出带短光芒的太阳。冰块逐块缩小消失，浅盘留下空白。",
+      "mapping": [
+        {
+          "element": "尚未融化的冰块",
+          "role": "剩余等待阶段",
+          "relation_type": "irreversible_depletion",
+          "channel": "count",
+          "meaning": "每块冰块对应12分钟；0至5块依次对应0、12、24、36、48、60分钟。随等待推进，冰块逐块融尽，不再补回。",
+          "omitted": false
+        },
+        {
+          "element": "太阳",
+          "role": "持续消耗的外力",
+          "relation_type": "external_cause",
+          "channel": "other",
+          "meaning": "太阳的热使冰块持续融化，提示等待阶段不断减少。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "尚未融化的冰块",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "container_units",
+        "parts": [
+          {
+            "slot": "unit",
+            "hint": "单块圆角方冰，顶边有短斜切面，底边带水滴形小缺口。"
+          },
+          {
+            "slot": "container",
+            "hint": "圆角方形浅盘，边框位于画布外缘，完整围住中央x=20..80、y=20..80的空白区域。"
+          },
+          {
+            "slot": "agent",
+            "hint": "小圆太阳，外缘带短直光芒，置于右上角。"
+          }
+        ]
+      },
+      "numeric_states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 12.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 24.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 36.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 48.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 60.0,
+          "visual_amount": 5
+        }
+      ],
+      "rationale": "借用暖阳融冰的单向消耗过程，让等待越短、冰块越少；块状轮廓便于小尺寸计数，温暖日照带来逐渐舒展的感受。"
+    },
+    {
+      "imagery": "逐块吃完的花边饼干",
+      "domain": "food.snack",
+      "visual_description": "圆盘中央错落放着三块花边圆饼干，饼干之间留有明显空隙；左上角有捏取姿势的小手。饼干逐块离开盘子并消失，盘面逐渐露空。",
+      "mapping": [
+        {
+          "element": "盘中尚未吃掉的饼干",
+          "role": "剩余等待阶段",
+          "relation_type": "irreversible_depletion",
+          "channel": "count",
+          "meaning": "每块饼干对应12分钟；0至5块依次对应0、12、24、36、48、60分钟。每完成一个等待阶段便吃掉一块，不再放回。",
+          "omitted": false
+        },
+        {
+          "element": "捏取饼干的手",
+          "role": "持续消耗的外力",
+          "relation_type": "external_cause",
+          "channel": "motion",
+          "meaning": "手逐块取走饼干供食用，使盘中剩余阶段持续减少。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "盘中尚未吃掉的饼干",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "container_units",
+        "parts": [
+          {
+            "slot": "unit",
+            "hint": "单块扁圆饼干，外缘呈清楚的圆瓣花边，中央留一个浅圆凹点。"
+          },
+          {
+            "slot": "container",
+            "hint": "外缘近乎贴边的大圆盘，轮廓包住中央x=20..80、y=20..80的空白区域，盘内无纹样。"
+          },
+          {
+            "slot": "agent",
+            "hint": "拇指与食指弯成捏取姿势的简化小手，置于左上角。"
+          }
+        ]
+      },
+      "numeric_states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 12.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 24.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 36.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 48.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 60.0,
+          "visual_amount": 5
+        }
+      ],
+      "rationale": "以吃点心时逐块减少的过程承载等待，食用后的消失具有不可逆性；花边外形与盘面留白便于辨数，也带来轻松、亲近的期待感。"
+    }
+  ]
+}

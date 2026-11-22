@@ -1,0 +1,92 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "茶杯里逐块溶解的方糖",
+    "domain": "food.drink",
+    "visual_description": "俯视一只右侧带圆柄的圆茶杯，杯内四块黑边白心方糖彼此分开，按两行两列排列。方糖逐块缩小直至消失，完整方糖依次剩四、三、二、一、零块，杯沿和杯柄保持不变。",
+    "mapping": [
+      {
+        "element": "杯内尚未溶解的方糖",
+        "role": "剩余等待阶段",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "四至零块完整方糖依次对应60、45、30、15、0分钟；溶解后不再恢复为糖块。",
+        "omitted": false
+      },
+      {
+        "element": "固定的圆茶杯",
+        "role": "一次完整的等待范围",
+        "relation_type": "part_whole",
+        "channel": "shape",
+        "meaning": "杯子限定同一次等待的整体，内部最多四个阶段；方糖全部溶解时，完整茶杯继续保留。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "杯内尚未溶解的方糖",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "container_units",
+      "parts": [
+        {
+          "slot": "unit",
+          "hint": "黑边白心的小方糖，最多四块，在杯内分成两行两列并留出明显空隙。"
+        },
+        {
+          "slot": "container",
+          "hint": "俯视的圆形茶杯，粗圆杯沿，右侧接小圆柄，杯内底色均匀且不遮挡方糖。"
+        }
+      ]
+    },
+    "rationale": "方糖溶解把等待转成饮品逐渐调好的期待；数量离散且有上限，杯形让零档仍可辨认，黑白轮廓适合小尺寸。"
+  },
+  "round": 1,
+  "structure_id": "structure-externally-driven-depletion",
+  "structure": {
+    "structure_id": "structure-externally-driven-depletion",
+    "abstract_description": "整体内的单元在外部作用下逐个脱离原位置并向远处运动，脱离后不再返回，使整体内的剩余单元数持续减少。该减少不可逆，运动由整体之外的作用驱动，体现变化不受整体自身控制。",
+    "relations": [
+      {
+        "role": "整体内逐个脱离且不再返回的剩余单元",
+        "relation_type": "irreversible_depletion",
+        "channel": "count"
+      },
+      {
+        "role": "驱动单元脱离整体并向远处运动的外部作用",
+        "relation_type": "external_cause",
+        "channel": "motion"
+      }
+    ],
+    "fits_attributes": [
+      "不可逆性",
+      "剩余数量递减",
+      "外部驱动性",
+      "不受自身控制"
+    ],
+    "source_exemplars": [
+      "ex-dandelion-time"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "蒲公英",
+        "落叶树",
+        "沙堆",
+        "花朵",
+        "芦苇穗"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "蒲公英"
+    ]
+  },
+  "validation_errors": [],
+  "method": "direct",
+  "source_refs": []
+}

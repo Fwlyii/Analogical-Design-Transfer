@@ -1,0 +1,436 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "逐层建高的楼宇",
+    "domain": "architecture.building",
+    "visual_description": "扁平基座上叠着三层等宽楼层，每层呈宽而低的矩形，中央开有横向窗洞，层间留细缝；新楼层从顶部叠加，楼身逐渐增高。",
+    "mapping": [
+      {
+        "element": "楼层",
+        "role": "成长层级",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "每增加一个楼层提升1级；0至5级依次叠加0至5个楼层，已建楼层保留在下方。",
+        "omitted": false
+      },
+      {
+        "element": "基座",
+        "role": "成长起点",
+        "relation_type": "other",
+        "channel": "other",
+        "meaning": "固定基座作为建设起点，不计入等级；0级仅保留基座。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "楼层",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "stacked_layers",
+      "parts": [
+        {
+          "slot": "layer",
+          "hint": "宽而低的矩形楼层，中央有横向矩形窗洞，外轮廓清晰。"
+        },
+        {
+          "slot": "core",
+          "hint": "略宽于楼层的扁平长方形基座。"
+        }
+      ]
+    },
+    "numeric_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 1.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 2.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 3.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 4.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 5.0,
+        "visual_amount": 5
+      }
+    ],
+    "rationale": "楼宇逐层建高让升级具有明确的向上趋势，已建部分持续累积；楼层间隙帮助小尺寸下计数，窗洞强化建筑辨识。"
+  },
+  "round": 1,
+  "structure_id": "structure-outward-layer-accumulation",
+  "structure": {
+    "structure_id": "structure-outward-layer-accumulation",
+    "abstract_description": "整体由内向外逐层叠加，每经过一个等长时间单位便新增一层，已有层保留。层数随经历的时间单位数单调增加，层数越多，表示累计经历越丰富；整体的层数随积累增长，并非固定总量。",
+    "relations": [
+      {
+        "role": "由内向外逐次增加且各对应一个时间单位的层",
+        "relation_type": "layered_accumulation",
+        "channel": "count"
+      },
+      {
+        "role": "随累计经历增加而单调增长的层数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count"
+      }
+    ],
+    "fits_attributes": [
+      "逐期积累",
+      "离散计数",
+      "等时间单位对应",
+      "单调增长",
+      "累计程度"
+    ],
+    "source_exemplars": [
+      "ex-tree-rings-history"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "树干年轮",
+        "珍珠",
+        "贝壳",
+        "鱼鳞",
+        "动物角"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "年轮"
+    ]
+  },
+  "validation_errors": [],
+  "method": "direct",
+  "source_refs": [],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": true,
+        "surface_distance": 1.0,
+        "domain_distance": 2,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "input": "image",
+        "recovery": 1.0,
+        "narrative_recovery": 1.0,
+        "count_exact_hits": 1,
+        "count_trials": 1,
+        "object_hits": 0,
+        "object_trials": 1,
+        "object_required": true,
+        "primary_hits": 1,
+        "lexical_agreements": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "底座上方的红色空心横条",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "红色空心横条",
+                  "relation_type": "layered_accumulation",
+                  "meaning": "从左到右，底座上方横条逐层增加，堆叠高度随之增加。"
+                }
+              ],
+              "confidence": 0.99,
+              "visual_amounts": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "object_name": "黑色底座上的红色空心横条",
+              "object_confidence": 0.99
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "成长层级",
+                  "recovered": true,
+                  "why": "明确读出底座上方横条逐层增加、堆叠高度增加，层数0至5与数值方向一致。"
+                },
+                {
+                  "role": "成长起点",
+                  "recovered": true,
+                  "why": "读出底座及其上方的横条，视觉数量从0开始只计横条，底座作为堆叠起点。"
+                }
+              ],
+              "primary_recovered": true,
+              "object_recovered": false,
+              "object_reason": "物件名称为黑色底座上的红色空心横条，未明确识别楼宇；堆叠横条不足以证明楼宇身份。"
+            },
+            "recovery": 1.0,
+            "narrative_recovery": 1.0,
+            "direction_matches": true,
+            "primary_recovered": true,
+            "count_matches_contract": true,
+            "object_recovered": false,
+            "lexical_agrees": false
+          }
+        ],
+        "limitation": "Same-model reading of the rendered frames, not a human study."
+      },
+      "G5": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "earlier_layers_kept",
+            "passed": true,
+            "max_violation": 0.0
+          }
+        ],
+        "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.03515625,
+          0.0703125,
+          0.09895833333333333,
+          0.12760416666666666,
+          0.15625
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.03515625,
+          0.03515625,
+          0.028645833333333332,
+          0.028645833333333332,
+          0.028645833333333332
+        ]
+      },
+      {
+        "size": 96,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.03515625,
+          0.03515625,
+          0.028645833333333332,
+          0.028645833333333332,
+          0.028645833333333332
+        ]
+      },
+      {
+        "size": 96,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.041666666666666664,
+          0.07552083333333333,
+          0.109375,
+          0.14322916666666666,
+          0.17708333333333334
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.041666666666666664,
+          0.033854166666666664,
+          0.033854166666666664,
+          0.033854166666666664,
+          0.033854166666666664
+        ]
+      },
+      {
+        "size": 48,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.041666666666666664,
+          0.033854166666666664,
+          0.033854166666666664,
+          0.033854166666666664,
+          0.033854166666666664
+        ]
+      },
+      {
+        "size": 48,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 48,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "temporal_checks": [
+      {
+        "size": 96,
+        "name": "temporal_layers_added",
+        "passed": true,
+        "areas_in_time_order": [
+          0,
+          324,
+          648,
+          912,
+          1176,
+          1440
+        ],
+        "max_new_or_lost_fraction": 0.0
+      },
+      {
+        "size": 48,
+        "name": "temporal_layers_added",
+        "passed": true,
+        "areas_in_time_order": [
+          0,
+          96,
+          174,
+          252,
+          330,
+          408
+        ],
+        "max_new_or_lost_fraction": 0.0
+      }
+    ],
+    "limitation": "Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.",
+    "glyph_fallback": false,
+    "fallback_slots": [],
+    "layout": "stacked_layers",
+    "template": "count",
+    "implementation_version": 4,
+    "preview": "preview.png",
+    "preview_48": "preview-48.png",
+    "numeric_contract": {
+      "intervals": 5,
+      "frame_count": 6,
+      "maximum_visual_amount": 5,
+      "unit": "级",
+      "value_step": 1.0,
+      "states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 1.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 2.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 3.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 4.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 5.0,
+          "visual_amount": 5
+        }
+      ]
+    },
+    "temporal_preview": "temporal-preview.png",
+    "temporal_direction": "increasing",
+    "temporal_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 1.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 2.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 3.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 4.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 5.0,
+        "visual_amount": 5
+      }
+    ],
+    "frame_order": "left_to_right_metric_min_to_max",
+    "template_preserves": "layout roles: core, layer"
+  },
+  "eligible": false
+}

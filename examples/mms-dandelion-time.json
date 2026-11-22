@@ -1,0 +1,45 @@
+{
+  "exemplar_id": "ex-dandelion-time",
+  "source_ref": {
+    "url": "convention:dandelion-time",
+    "author": "通用设计惯例",
+    "title": "蒲公英表示时间流逝"
+  },
+  "target": "时间流逝",
+  "source_surface": [
+    "蒲公英",
+    "种子",
+    "绒毛",
+    "风"
+  ],
+  "source_domain": "plant.flower",
+  "relations": [
+    {
+      "source_property": "种子逐个飞散",
+      "target_attribute": "已流逝时间",
+      "relation_type": "irreversible_depletion",
+      "channel": "count"
+    },
+    {
+      "source_property": "剩余种子数",
+      "target_attribute": "剩余时间",
+      "relation_type": "monotonic_decreasing",
+      "channel": "count"
+    },
+    {
+      "source_property": "外力吹散",
+      "target_attribute": "流逝不受控制",
+      "relation_type": "external_cause",
+      "channel": "motion"
+    }
+  ],
+  "affect": [
+    "轻盈",
+    "淡淡的不舍"
+  ],
+  "why_it_works": "离散、可数、不可逆的单元天然对应倒计时",
+  "cultural_assumptions": [
+    "普遍认识蒲公英"
+  ],
+  "extraction_consistency": 0.86
+}

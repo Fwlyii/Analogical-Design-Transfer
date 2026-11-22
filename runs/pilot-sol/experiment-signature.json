@@ -1,0 +1,124 @@
+{
+  "briefs": [
+    {
+      "brief_id": "remaining-time",
+      "metric": "剩余等待时间",
+      "value_range": {
+        "min": 0,
+        "max": 60,
+        "unit": "分钟",
+        "levels": 5
+      },
+      "attributes": [
+        "递减",
+        "有界",
+        "不可逆",
+        "离散阶段"
+      ],
+      "affect": [
+        "安心",
+        "期待"
+      ],
+      "context": {
+        "medium": "手机图标48–96px",
+        "audience": "中文用户"
+      },
+      "forbidden": [
+        "沙漏",
+        "时钟",
+        "进度条"
+      ]
+    },
+    {
+      "brief_id": "membership-level",
+      "metric": "会员成长等级",
+      "value_range": {
+        "min": 0,
+        "max": 5,
+        "unit": "级",
+        "levels": 5
+      },
+      "attributes": [
+        "累积",
+        "离散升级",
+        "层次",
+        "递增"
+      ],
+      "affect": [
+        "成就感"
+      ],
+      "context": {
+        "medium": "手机图标48–96px",
+        "audience": "中文用户"
+      },
+      "forbidden": [
+        "皇冠",
+        "奖牌",
+        "星星"
+      ]
+    }
+  ],
+  "repeats": 1,
+  "count": 2,
+  "config": {
+    "llm": {
+      "backend": "session",
+      "session_dir": "/home/wenli/science/Analogy-Based/runs/sol-bridge",
+      "base_url": "session://model-tool",
+      "model": "codex/gpt-6.1-sol",
+      "api_key_env": "",
+      "temperature": 0.8,
+      "timeout_s": 180,
+      "max_tokens": 2048,
+      "json_schema": true,
+      "max_calls": 120,
+      "max_retries": 2,
+      "concurrency": 2,
+      "seed": 20261116
+    },
+    "library": {
+      "samples": 3,
+      "consensus_min_votes": 2,
+      "consistency_min": 0.6,
+      "abstract_attempts": 2
+    },
+    "generation": {
+      "batch_size": 2,
+      "rounds": 2,
+      "target_cards": 2,
+      "top_k": 2,
+      "min_coverage": 0.5,
+      "dedupe_cos": 0.85,
+      "surface_distance_min": 0.2,
+      "decode_samples": 1,
+      "recovery_min": 0.67,
+      "primary_hits_min": 1
+    },
+    "render": {
+      "sizes": [
+        96,
+        48
+      ],
+      "min_adjacent_diff": 0.006,
+      "palette": [
+        "#B52338",
+        "#2E282A",
+        "#F4F1EA"
+      ]
+    },
+    "search": {
+      "provider": "none",
+      "top_k": 5
+    },
+    "experiment": {
+      "methods": [
+        "direct",
+        "reference",
+        "transfer"
+      ],
+      "repeats": 1,
+      "candidates_per_task": 2,
+      "rounds": 1
+    }
+  }
+}

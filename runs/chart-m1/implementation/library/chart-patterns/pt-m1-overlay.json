@@ -1,0 +1,14 @@
+{
+  "pattern_id": "pt-m1-overlay",
+  "provenance": "handwritten-m1",
+  "note": "M-1 手写的抽象模式卡，不对应任何具体作品，只用于打通链路",
+  "strategy": "overlay",
+  "abstract_rule": "把标准图表放在一幅与信息相关的情境画面的平静区域上，情境画面负责传达数据背后的后果或处境，图表本身保持标准形式以保证可读",
+  "slots": [
+    {"slot": "scene", "constraint": "画面下半部分是能让人联想到数据含义（后果、处境或原因）的情境；情境本身不需要表达数值"},
+    {"slot": "calm_zone", "constraint": "画面上半部分是平静、低细节、几乎没有物体的区域（例如天空、水面、墙面），用来放图表"}
+  ],
+  "data_binding": [{"channel": "标准折线或柱子的位置和长度", "precision": "exact"}],
+  "craft_moves": ["情境画面整体降低饱和度，让数据层成为视觉焦点", "图表墨色从画面主色中取一个深色或浅色"],
+  "failure_modes": ["情境画面太繁忙，图表看不清", "情境和数据含义无关，变成装饰"]
+}

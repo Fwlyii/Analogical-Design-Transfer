@@ -1,0 +1,97 @@
+{
+  "candidate_id": "cand-r1-01-001",
+  "candidate": {
+    "imagery": "树桩截面逐圈长出年轮",
+    "domain": "plant.tree",
+    "visual_description": "中央一个小圆木心，外围有零至五条闭合年轮，逐圈向外增加。年轮略有起伏，彼此留白，最外侧是一条固定的粗树皮边框；右下方伸出一小段树桩侧面。",
+    "mapping": [
+      {
+        "element": "闭合年轮",
+        "role": "累积的等级层数",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "每增加一条完整年轮升一级，零至五条分别对应零至五级，已有年轮保留。",
+        "omitted": false
+      },
+      {
+        "element": "木心与树皮边框",
+        "role": "持续成长的主体",
+        "relation_type": "part_whole",
+        "channel": "shape",
+        "meaning": "木心和树皮共同确定树桩截面，均为固定轮廓，不计入等级层数。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "闭合年轮",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "concentric_layers",
+      "parts": [
+        {
+          "slot": "core",
+          "hint": "居中的小圆木心外添零至五条留白分隔的起伏圆环，固定粗树皮边框右下接短侧面。"
+        }
+      ]
+    },
+    "rationale": "沿用范例的树干截面，将每年一圈改为每级一圈；完整圈数使离散升级可数，保留旧圈体现累积。"
+  },
+  "round": 1,
+  "structure_id": "structure-outward-layer-accumulation",
+  "structure": {
+    "structure_id": "structure-outward-layer-accumulation",
+    "abstract_description": "整体由内向外逐层叠加，每经过一个等长时间单位便新增一层，已有层保留。层数随经历的时间单位数单调增加，层数越多，表示累计经历越丰富；整体的层数随积累增长，并非固定总量。",
+    "relations": [
+      {
+        "role": "由内向外逐次增加且各对应一个时间单位的层",
+        "relation_type": "layered_accumulation",
+        "channel": "count"
+      },
+      {
+        "role": "随累计经历增加而单调增长的层数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count"
+      }
+    ],
+    "fits_attributes": [
+      "逐期积累",
+      "离散计数",
+      "等时间单位对应",
+      "单调增长",
+      "累计程度"
+    ],
+    "source_exemplars": [
+      "ex-tree-rings-history"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "树干年轮",
+        "珍珠",
+        "贝壳",
+        "鱼鳞",
+        "动物角"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "年轮"
+    ]
+  },
+  "validation_errors": [
+    "layout_cannot_render:part_whole"
+  ],
+  "method": "reference",
+  "source_refs": [
+    {
+      "url": "convention:tree-rings-history",
+      "author": "通用设计惯例",
+      "title": "年轮表示历史积累"
+    }
+  ]
+}

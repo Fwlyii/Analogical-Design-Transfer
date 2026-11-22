@@ -1,0 +1,46 @@
+[llm]
+base_url = "http://127.0.0.1:18088/v1"
+model = "local-qwen"
+api_key_env = "ANALOGY_API_KEY"
+temperature = 0.8
+timeout_s = 180
+max_tokens = 2048
+json_schema = true
+max_calls = 100
+max_retries = 2
+concurrency = 2
+seed = 20261116
+
+[library]
+samples = 3
+consensus_min_votes = 2
+consistency_min = 0.6
+abstract_attempts = 2
+
+[generation]
+batch_size = 2
+rounds = 2
+target_cards = 2
+top_k = 2
+min_coverage = 0.5
+dedupe_cos = 0.85
+surface_distance_min = 0.2
+decode_samples = 1
+recovery_min = 0.67
+primary_hits_min = 1
+
+[render]
+sizes = [96, 48]
+min_adjacent_diff = 0.006
+count_exact_min_size = 96
+palette = ["#B52338", "#2E282A", "#F4F1EA"]
+
+[search]
+provider = "none"
+top_k = 5
+
+[experiment]
+methods = ["direct", "reference", "transfer"]
+repeats = 1
+candidates_per_task = 2
+rounds = 1

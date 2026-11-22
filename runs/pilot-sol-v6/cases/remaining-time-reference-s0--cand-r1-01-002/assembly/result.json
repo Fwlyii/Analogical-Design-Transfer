@@ -1,0 +1,637 @@
+{
+  "imagery": "张开乳草荚中的绒毛种子",
+  "candidate": {
+    "imagery": "张开乳草荚中的绒毛种子",
+    "domain": "plant.seed",
+    "visual_description": "竖直张开的尖椭圆果荚内留有三颗绒毛种子，种粒实心，绒束朝上。果荚中央开阔，边缘粗细清楚。右上角弯曲风线掠过，种子逐颗离开荚口并消失。",
+    "mapping": [
+      {
+        "element": "荚内绒毛种子",
+        "role": "尚未释放的等待阶段",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "荚内每颗为12分钟；0至5颗依次对应0、12、24、36、48、60分钟。种子随等待推进逐颗离荚且不返回，空荚为等待结束。",
+        "omitted": false
+      },
+      {
+        "element": "角落风线",
+        "role": "推动种子离荚的力量",
+        "relation_type": "external_cause",
+        "channel": "motion",
+        "meaning": "风持续带走荚内种子，延续范例中不可逆的消散过程。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "荚内绒毛种子",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "container_units",
+      "parts": [
+        {
+          "slot": "unit",
+          "hint": "一颗乳草种子，实心水滴形种粒顶端长出向上张开的短绒束。"
+        },
+        {
+          "slot": "container",
+          "hint": "张开的尖椭圆乳草荚，荚缘位于画布外围并包住中央x20至80、y20至80的全空矩形。"
+        },
+        {
+          "slot": "agent",
+          "hint": "一缕向右上方弯曲的细风线。"
+        }
+      ]
+    },
+    "numeric_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 12.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 24.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 36.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 48.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 60.0,
+        "visual_amount": 5
+      }
+    ],
+    "rationale": "将蒲公英随风散种的画面改编为乳草果荚释放绒毛种子。荚缘提供稳定的视觉边界，空荚终态清晰，种子的轻柔离开保留安心与期待感。"
+  },
+  "brief": {
+    "brief_id": "remaining-time",
+    "metric": "剩余等待时间",
+    "value_range": {
+      "min": 0.0,
+      "max": 60.0,
+      "unit": "分钟",
+      "levels": 5
+    },
+    "attributes": [
+      "递减",
+      "有界",
+      "不可逆",
+      "离散阶段"
+    ],
+    "affect": [
+      "安心",
+      "期待"
+    ],
+    "context": {
+      "medium": "手机图标48–96px",
+      "audience": "中文用户"
+    },
+    "forbidden": [
+      "沙漏",
+      "时钟",
+      "进度条"
+    ]
+  },
+  "source_method": "reference",
+  "validation_errors": [],
+  "eligible": false,
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.0224609375,
+          0.042426215277777776,
+          0.06293402777777778,
+          0.0837673611111111,
+          0.10460069444444445
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.0224609375,
+          0.019965277777777776,
+          0.0205078125,
+          0.020833333333333332,
+          0.020833333333333332
+        ]
+      },
+      {
+        "size": 96,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.0224609375,
+          0.019965277777777776,
+          0.0205078125,
+          0.018229166666666668,
+          0.017361111111111112
+        ]
+      },
+      {
+        "size": 96,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 96,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.026475694444444444,
+          0.051215277777777776,
+          0.07725694444444445,
+          0.10286458333333333,
+          0.1284722222222222
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.026475694444444444,
+          0.024739583333333332,
+          0.026041666666666668,
+          0.025607638888888888,
+          0.025607638888888888
+        ]
+      },
+      {
+        "size": 48,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.026475694444444444,
+          0.024739583333333332,
+          0.026041666666666668,
+          0.021701388888888888,
+          0.021701388888888888
+        ]
+      },
+      {
+        "size": 48,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 48,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "instance_visibility",
+        "size": 96,
+        "passed": true,
+        "minimum_fraction": 0.75,
+        "states": [
+          {
+            "visual_amount": 0,
+            "visible_fractions": [],
+            "visible_pixel_counts": []
+          },
+          {
+            "visual_amount": 1,
+            "visible_fractions": [
+              1.0
+            ],
+            "visible_pixel_counts": [
+              143
+            ]
+          },
+          {
+            "visual_amount": 2,
+            "visible_fractions": [
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              143,
+              153
+            ]
+          },
+          {
+            "visual_amount": 3,
+            "visible_fractions": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              143,
+              153,
+              156
+            ]
+          },
+          {
+            "visual_amount": 4,
+            "visible_fractions": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              143,
+              153,
+              156,
+              148
+            ]
+          },
+          {
+            "visual_amount": 5,
+            "visible_fractions": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              143,
+              153,
+              156,
+              148,
+              147
+            ]
+          }
+        ],
+        "limitation": "Measures declared unit instances, not semantic object count; independent blind counting is still required."
+      },
+      {
+        "name": "instance_visibility",
+        "size": 48,
+        "passed": true,
+        "minimum_fraction": 0.75,
+        "states": [
+          {
+            "visual_amount": 0,
+            "visible_fractions": [],
+            "visible_pixel_counts": []
+          },
+          {
+            "visual_amount": 1,
+            "visible_fractions": [
+              1.0
+            ],
+            "visible_pixel_counts": [
+              28
+            ]
+          },
+          {
+            "visual_amount": 2,
+            "visible_fractions": [
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              28,
+              34
+            ]
+          },
+          {
+            "visual_amount": 3,
+            "visible_fractions": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              28,
+              34,
+              31
+            ]
+          },
+          {
+            "visual_amount": 4,
+            "visible_fractions": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              28,
+              34,
+              31,
+              32
+            ]
+          },
+          {
+            "visual_amount": 5,
+            "visible_fractions": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              28,
+              34,
+              31,
+              32,
+              33
+            ]
+          }
+        ],
+        "limitation": "Measures declared unit instances, not semantic object count; independent blind counting is still required."
+      }
+    ],
+    "temporal_checks": [
+      {
+        "size": 96,
+        "name": "temporal_units_leave",
+        "passed": true,
+        "areas_in_time_order": [
+          964,
+          772,
+          580,
+          391,
+          207,
+          0
+        ],
+        "max_new_or_lost_fraction": 0.0
+      },
+      {
+        "size": 48,
+        "name": "temporal_units_leave",
+        "passed": true,
+        "areas_in_time_order": [
+          296,
+          237,
+          178,
+          118,
+          61,
+          0
+        ],
+        "max_new_or_lost_fraction": 0.0
+      }
+    ],
+    "limitation": "Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.",
+    "implementation_version": 6,
+    "renderer": "assembly",
+    "glyph_fallback": false,
+    "numeric_contract": {
+      "intervals": 5,
+      "frame_count": 6,
+      "maximum_visual_amount": 5,
+      "unit": "分钟",
+      "value_step": 12.0,
+      "states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 12.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 24.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 36.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 48.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 60.0,
+          "visual_amount": 5
+        }
+      ]
+    },
+    "preview": "preview.png",
+    "preview_48": "preview-48.png",
+    "temporal_preview": "temporal-preview.png",
+    "temporal_direction": "decreasing",
+    "temporal_states": [
+      {
+        "value": 60.0,
+        "visual_amount": 5
+      },
+      {
+        "value": 48.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 36.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 24.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 12.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      }
+    ],
+    "recognition_cues": [
+      "左右外翻的尖椭圆乳草荚壳和底端短果柄",
+      "每颗实心水滴形种粒顶端向上放射的绒丝",
+      "荚口右上方弯曲掠过的细风线"
+    ],
+    "count_policy": "declared_instance_visibility_plus_blind_count",
+    "mode": "free",
+    "legacy_component_diagnostics": true
+  },
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": false,
+        "surface_distance": 0.4522774424948338,
+        "domain_distance": 0,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "input": "image",
+        "recovery": 1.0,
+        "narrative_recovery": 0.0,
+        "expected_value_task": [
+          {
+            "element": "荚内绒毛种子",
+            "role": "value-1",
+            "relation_type": "monotonic_increasing",
+            "channel": "count",
+            "meaning": "只判断视觉量和指标数值的对应方向；时间消耗和不可逆性由独立过程检查评估。",
+            "scope": "value",
+            "source_relation_type": "irreversible_depletion"
+          },
+          {
+            "element": "角落风线",
+            "role": "推动种子离荚的力量",
+            "relation_type": "external_cause",
+            "channel": "motion",
+            "meaning": "风持续带走荚内种子，延续范例中不可逆的消散过程。",
+            "scope": "narrative"
+          }
+        ],
+        "role_provenance": {
+          "value-1": "尚未释放的等待阶段"
+        },
+        "unverified_claims": "Trigger mechanisms, real-time irreversibility and fixed-time periods are not measured by this static value task.",
+        "count_exact_hits": 1,
+        "count_trials": 1,
+        "object_hits": 0,
+        "object_trials": 1,
+        "object_required": true,
+        "primary_hits": 1,
+        "lexical_agreements": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "带放射状黑线的红色小点",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "带放射状黑线的红色小点",
+                  "relation_type": "monotonic_increasing",
+                  "meaning": "椭圆框内的小图形从零个开始逐帧增加，每帧增加一个。"
+                }
+              ],
+              "confidence": 0.99,
+              "visual_amounts": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "object_name": "椭圆框内带放射状黑线的红色小点",
+              "object_confidence": 0.96
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "value-1",
+                  "recovered": true,
+                  "why": "明确读出框内小图形数量逐帧递增，且数量越多表示数值越大。"
+                },
+                {
+                  "role": "推动种子离荚的力量",
+                  "recovered": false,
+                  "why": "未提及风线、外力或种子被持续带离荚的关系。"
+                }
+              ],
+              "primary_recovered": true,
+              "object_recovered": false,
+              "object_reason": "只识别为椭圆框内带放射状黑线的红色小点，未认出乳草荚或绒毛种子。"
+            },
+            "recovery": 1.0,
+            "narrative_recovery": 0.0,
+            "direction_matches": true,
+            "primary_recovered": true,
+            "count_matches_contract": true,
+            "object_recovered": false,
+            "lexical_agrees": false
+          }
+        ],
+        "limitation": "Same-model reading of the rendered frames, not a human study."
+      },
+      "G5": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "units_leave_without_relocation",
+            "passed": true,
+            "temporal_checks": [
+              {
+                "size": 96,
+                "name": "temporal_units_leave",
+                "passed": true,
+                "areas_in_time_order": [
+                  964,
+                  772,
+                  580,
+                  391,
+                  207,
+                  0
+                ],
+                "max_new_or_lost_fraction": 0.0
+              },
+              {
+                "size": 48,
+                "name": "temporal_units_leave",
+                "passed": true,
+                "areas_in_time_order": [
+                  296,
+                  237,
+                  178,
+                  118,
+                  61,
+                  0
+                ],
+                "max_new_or_lost_fraction": 0.0
+              }
+            ]
+          }
+        ],
+        "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "target": "剩余时间",
+  "source_surface": [
+    "沙漏",
+    "细颈"
+  ],
+  "source_domain": "weather.cloud_rain",
+  "relations": [
+    {
+      "source_property": "下半部分的沙子量",
+      "target_attribute": "剩余时间",
+      "relation_type": "monotonic_decreasing",
+      "channel": "count"
+    },
+    {
+      "source_property": "细颈沙子流动方向",
+      "target_attribute": "剩余时间",
+      "relation_type": "part_whole",
+      "channel": "position"
+    },
+    {
+      "source_property": "上半部分沙子量",
+      "target_attribute": "剩余时间",
+      "relation_type": "monotonic_decreasing",
+      "channel": "count"
+    }
+  ],
+  "why_it_works": "画面中上半部分的沙子通过细颈流入下半部分，沙子总量不变，表示剩余时间越少，通过数量减少体现时间流逝。",
+  "affect": [
+    "安心"
+  ],
+  "cultural_assumptions": [
+    "时间流逝",
+    "沙漏计时"
+  ]
+}

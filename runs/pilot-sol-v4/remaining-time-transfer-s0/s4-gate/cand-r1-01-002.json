@@ -1,0 +1,125 @@
+{
+  "results": {
+    "G1": {
+      "passed": true,
+      "matches": []
+    },
+    "G2": {
+      "passed": true,
+      "surface_distance": 1.0,
+      "domain_distance": 2,
+      "embedding": "character_ngrams_not_semantic"
+    },
+    "G3": {
+      "passed": false,
+      "input": "image",
+      "recovery": 1.0,
+      "narrative_recovery": null,
+      "count_exact_hits": 0,
+      "count_trials": 1,
+      "object_hits": 0,
+      "object_trials": 1,
+      "object_required": true,
+      "primary_hits": 1,
+      "lexical_agreements": 0,
+      "samples": [
+        {
+          "reading": {
+            "element": "拱顶平底的小轮廓",
+            "direction": "more_means_larger",
+            "readings": [
+              {
+                "element": "拱顶平底的小轮廓",
+                "relation_type": "monotonic_increasing",
+                "meaning": "从左到右数量依次为1、2、3、4、5、6。"
+              },
+              {
+                "element": "上下两排的小轮廓",
+                "relation_type": "other",
+                "meaning": "前三幅只有一排；后三幅上排各有三个，下排依次有一个、两个、三个。"
+              }
+            ],
+            "confidence": 0.99,
+            "visual_amounts": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "object_name": "拱顶平底的小轮廓",
+            "object_confidence": 0.96
+          },
+          "judgment": {
+            "items": [
+              {
+                "role": "逐个完成且不再恢复的剩余等待时间单元",
+                "recovered": true,
+                "why": "明确读出同一小轮廓数量由1增至6，符合只评数量与数值同向的要求。"
+              }
+            ],
+            "primary_recovered": true,
+            "object_recovered": false,
+            "object_reason": "只识别为拱顶平底的小轮廓，未认出残雪团。"
+          },
+          "recovery": 1.0,
+          "narrative_recovery": null,
+          "direction_matches": true,
+          "primary_recovered": true,
+          "count_matches_contract": false,
+          "object_recovered": false,
+          "lexical_agrees": false
+        }
+      ],
+      "limitation": "Same-model reading of the rendered frames, not a human study."
+    },
+    "G5": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "units_leave_without_relocation",
+          "passed": true,
+          "temporal_checks": [
+            {
+              "size": 96,
+              "name": "temporal_units_leave",
+              "passed": true,
+              "areas_in_time_order": [
+                337,
+                260,
+                180,
+                121,
+                58,
+                0
+              ],
+              "max_new_or_lost_fraction": 0.0
+            },
+            {
+              "size": 48,
+              "name": "temporal_units_leave",
+              "passed": true,
+              "areas_in_time_order": [
+                110,
+                86,
+                64,
+                43,
+                21,
+                0
+              ],
+              "max_new_or_lost_fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+    },
+    "G4": {
+      "passed": null,
+      "verdict": "not_checked",
+      "reason": "No public prior-art search configured in this pilot."
+    }
+  },
+  "local_passed": false,
+  "prior_art_verdict": "not_checked"
+}

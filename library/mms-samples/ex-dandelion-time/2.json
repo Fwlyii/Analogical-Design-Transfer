@@ -1,0 +1,37 @@
+{
+  "target": "时间流逝",
+  "source_surface": [
+    "蒲公英",
+    "种子"
+  ],
+  "source_domain": "plant.seed",
+  "relations": [
+    {
+      "source_property": "剩余种子数量",
+      "target_attribute": "时间流逝",
+      "relation_type": "monotonic_decreasing",
+      "channel": "count"
+    },
+    {
+      "source_property": "种子数量",
+      "target_attribute": "时间流逝",
+      "relation_type": "part_whole",
+      "channel": "count"
+    },
+    {
+      "source_property": "种子被风吹走",
+      "target_attribute": "时间流逝",
+      "relation_type": "conserved_transfer",
+      "channel": "count"
+    }
+  ],
+  "why_it_works": "画面中蒲公英种子被风逐颗吹走，随着种子减少，形象地表达时间流逝的概念，即过去的时间是不可逆且逐渐减少的。",
+  "affect": [
+    "安心",
+    "平静",
+    "失去"
+  ],
+  "cultural_assumptions": [
+    "时间流逝是一种自然现象，无法逆转。"
+  ]
+}

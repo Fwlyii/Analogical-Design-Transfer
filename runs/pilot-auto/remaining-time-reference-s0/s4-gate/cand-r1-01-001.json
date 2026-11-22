@@ -1,0 +1,65 @@
+{
+  "results": {
+    "G1": {
+      "passed": true,
+      "matches": []
+    },
+    "G2": {
+      "passed": true,
+      "surface_distance": 1.0,
+      "domain_distance": 2,
+      "embedding": "character_ngrams_not_semantic"
+    },
+    "G3": {
+      "passed": true,
+      "recovery": 1.0,
+      "primary_hits": 1,
+      "samples": [
+        {
+          "reading": {
+            "element": "花蕾",
+            "direction": "more_means_smaller",
+            "readings": [
+              {
+                "element": "花蕾",
+                "relation_type": "monotonic_decreasing",
+                "meaning": "剩余等待时间与花蕾的变化趋势一致，花蕾干瘪意味着剩余等待时间减少"
+              }
+            ],
+            "confidence": 0.8
+          },
+          "judgment": {
+            "items": [
+              {
+                "role": "剩余时间",
+                "recovered": true,
+                "why": "reading中的明确内容为'剩余等待时间与花蕾的变化趋势一致，花蕾干瘪意味着剩余等待时间减少'"
+              },
+              {
+                "role": "剩余时间",
+                "recovered": true,
+                "why": "reading中的明确内容为'剩余等待时间与花蕾的变化趋势一致，花蕾干瘪意味着剩余等待时间减少'"
+              },
+              {
+                "role": "堆叠",
+                "recovered": false,
+                "why": "reading没有明确提到堆叠关系"
+              }
+            ],
+            "primary_recovered": true
+          },
+          "recovery": 1.0,
+          "primary_recovered": true
+        }
+      ],
+      "limitation": "Same-model text interpretation, not a human or vision evaluation."
+    },
+    "G4": {
+      "passed": null,
+      "verdict": "not_checked",
+      "reason": "No public prior-art search configured in this pilot."
+    }
+  },
+  "local_passed": true,
+  "prior_art_verdict": "not_checked"
+}

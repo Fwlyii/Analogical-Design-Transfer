@@ -1,0 +1,38 @@
+{
+  "job_id": "food-atlas",
+  "requested_model": "gpt-image-2",
+  "returned_model": null,
+  "request_sha256": "f8a310c2ffe9871e3d56ffb305d69663c527da1a17964654a4ae70cf63301d0b",
+  "state": "generated",
+  "request": {
+    "model": "gpt-image-2",
+    "prompt": "Create a polished editorial illustration asset sheet, a strict invisible 3-column by 2-row grid, exactly six complete circular ceramic plates, one plate centered in each cell, equal scale, generous margins. Top row left to right: a recognizable seared beef steak, two small lamb chops with visible bones, a wedge of yellow cheese. Bottom row left to right: roasted chicken pieces, a neat mound of cooked white rice, several ivory tofu cubes. All are single portions on matching cream plates with a fine charcoal rim, top-down orthographic view, restrained botanical-editorial realism, tactile detail, subtle muted colors. Pure white background, no cast shadows, no cell dividers, no labels, no letters, no numbers, no watermark. Keep each plate fully inside its cell. Asset role: these plates are the subjects that receipts attach to and that shadows originate from; the program supplies exact links, shadows and numeric marks. Do not draw those extra elements on this sheet. {\"relationship_plans\": [{\"template\": \"attached_receipt\", \"reference_card_id\": \"relation-cigarettes\", \"reference_contribution\": \"layout_relation\", \"retrieval_reason\": \"参考卡支持主题物件与定量条形邻接、各条形同向延伸、类别与长度一一对应的布局关系。迁移时改为食品在上、纸条向下的六列结构，并由既有夹子与细绳明确连接；参考图只能确认邻接，不能确认插入。借鉴限于布局关系，账单式气候代价隐喻来自给定模板与自主构思，不来自香烟图，也不沿用其表面物件或原始布局。\", \"metaphor_name\": \"每千克食物附带的气候账单\", \"source_domain_mechanism\": \"账单附着于对应商品，表示该商品附带的代价。本方案借用这种归属关系，将纸条的长短转化为代价大小的可见比较；纸条长度是人为规定的数据编码，不是现实账单金额的自然尺度。\", \"target_interpretation\": \"每个食品图标代表该类别的一千克食物，所连接的纸条表示对应的温室气体排放强度。更长的纸条意味着更高的气候代价，不意味着更高售价。\", \"actor\": \"food_atlas中的牛肉、羊肉、奶酪、禽肉、大米和豆腐六个独立餐盘图标。\", \"carrier\": \"使用paper_asset外观、由mark_geometry确定真实数据长度的六张向下延伸纸条。\", \"action\": \"细绳与夹子将每个食物图标和其纸条静态连接，使排放代价明确归属于对应食品；不表现排放产生或流动。\", \"quantitative_binding\": \"六张纸条等宽，顶部位于统一零点，向下长度采用同一线性比例L=k×v，不设置最小长度补偿。v的单位为千克二氧化碳当量/每千克食物：牛肉99.48、羊肉39.72、奶酪23.88、禽肉9.87、大米4.45、豆腐3.16。若牛肉长度为Lmax，其余长度分别为0.3993、0.2400、0.0992、0.0447、0.0318倍Lmax。六项是独立强度，不归一化为组成份额。\", \"required_visible_cues\": [{\"description\": \"六个可区分的食品餐盘图标位于对应纸条上方，每个图标只对应一张纸条。\", \"realized_by\": \"food_atlas\"}, {\"description\": \"每组食物与纸条之间实际可见细绳和夹子，形成明确的归属连接，而非仅靠位置接近。\", \"realized_by\": \"relation_layout\"}, {\"description\": \"纸条呈无文字的热敏纸外观，使其可被读作账单载体，而非普通实心柱条。\", \"realized_by\": \"paper_asset\"}, {\"description\": \"六张纸条从同一高度向下延伸，长度严格按数据变化；牛肉显著最长，豆腐最短，短纸条仍保留真实比例。\", \"realized_by\": \"mark_geometry\"}], \"first_read_prediction\": \"观者先看到每种食物都挂着一张代价纸条，再发现牛肉纸条远长于其余食品；进一步比较可读出牛肉约为羊肉的2.50倍、豆腐的31.48倍。\", \"misreading_risk\": \"纸条可能被误读为购物价格、食物数量或实际消费总排放。解释中须明确它是每千克食物的排放强度类比，不是真实货币账单；餐盘图标也不表示一盘的实际质量。夹子只表达对应关系，不表示排放从食物中流出。\", \"art_direction\": \"使用现有六个餐盘图标，统一显示尺度；采用六列食品在上、纸条在下的竖向构图，按给定降序组织比较。保留纸面与夹子的辨识度，但纸面不用货币符号、伪造账单文字或烟草纹理。选择足够大的线性长度尺度，使大米与豆腐仍能分辨，不加断轴、不抬高短条长度。所有关系由预实现的连接布局实现，不新增人物或动态效果。\"}, {\"template\": \"cast_shadow\", \"reference_card_id\": null, \"reference_contribution\": \"none\", \"retrieval_reason\": \"给定参考卡均未展示物件与其轮廓投影直接相接、以影长表达附随后果的机制。香烟图和钢铁工人图只能支持一般长短比较或主题邻接，化妆品图还是不适用的整体组成编码，因此不将它们作为本方案的隐喻来源。本方案自主构思来自给定cast_shadow模板的接触关系，以及日常影子随物件而在的经验。\", \"metaphor_name\": \"食物随身的气候影子\", \"source_domain_mechanism\": \"影子通过轮廓相似和与物件的空间接触被识别为该物件的投影，具有附随于物件的视觉意义。方案借用这一归属机制表达食物背后的气候后果，但将影子延伸长度人为绑定到排放强度。\", \"target_interpretation\": \"每千克食品都有与之对应的气候影响；影子越长，排放强度越高。它是附随后果的视觉类比，不是食品真实光学影长，也不是地理占地面积。\", \"actor\": \"food_atlas中的六个独立食品餐盘图标，每个作为所属食品类别的视觉标识。\", \"carrier\": \"由同一食品图标轮廓投影得到、以mark_geometry控制向右延伸长度的静态影子。\", \"action\": \"在关系版中，影子左端与对应食物轮廓直接相接，构成物件及其附随投影的静态关系；不使用只换素材版的28像素间隙，不表现气体扩散或运动。\", \"quantitative_binding\": \"六个食品采用统一图标尺度，各影子的接触起点使用一致的局部零点，向右最大延伸长度为L=k×v，全部共用同一比例尺。牛肉99.48、羊肉39.72、奶酪23.88、禽肉9.87、大米4.45、豆腐3.16，单位均为千克二氧化碳当量/每千克食物。只读沿延伸方向的长度，不用影子面积、深浅或轮廓复杂度编码数值；不将六项变成总排放份额。\", \"required_visible_cues\": [{\"description\": \"六个食品餐盘图标各自清楚可辨，作为六项独立排放强度的对象。\", \"realized_by\": \"food_atlas\"}, {\"description\": \"每个右侧影子保留对应食物图标的轮廓特征，使观者能识别它属于哪一种食品，而不是无来源的普通条形。\", \"realized_by\": \"mark_geometry\"}, {\"description\": \"影子与对应食物轮廓直接相接，没有28像素间隙，使随身关系在画面中实际成立。\", \"realized_by\": \"relation_layout\"}, {\"description\": \"六个影子按统一局部零点和同一比例向右延伸，牛肉最长且明显超过羊肉，豆腐最短；长度排序与原始数据一致。\", \"realized_by\": \"mark_geometry\"}], \"first_read_prediction\": \"观者先将右侧形状识别为食物附带的影子，再通过影长理解气候后果的差异；牛肉的异常长影子形成首要比较焦点。\", \"misreading_risk\": \"观者可能把长影子理解为不同照明条件、食品体积或真实占地。须明确影长是排放强度的人工比例编码，图标大小和影子深浅不承担数值意义。轮廓面积可能造成额外视觉权重，因此只依据向右延伸长度比较，不能据面积估值。\", \"art_direction\": \"使用预实现的关系版接触布局，保持食品原图与投影轮廓的来源一致。食品保留适度辨识色，影子使用统一的中性深色和透明度，避免颜色暗示温度。统一图标尺度、投影方向与长度比例，不添加光源、人物、烟雾、气体运动或温度变化。通过画布尺度保留小值影子的可见性，不人为加长豆腐或大米的影子。\"}], \"renderer_composes_relations\": true}",
+    "size": "1024x1024",
+    "n": 1
+  },
+  "started_at_unix": 1795085779.0120077,
+  "base_url": "https://api.inferera.com/v1",
+  "endpoint": "/images/generations",
+  "http_status": 200,
+  "provider_request_id": "c93a5c49-8e44-41f2-b6fc-8ac2d001d83c",
+  "usage": {
+    "input_tokens": 2242,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 2242
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 3998
+  },
+  "width": 1024,
+  "height": 1024,
+  "original_format": "PNG",
+  "original_sha256": "161988f20a738a31bf1f1c9ecbe615867918c91859343d8b681edc0111601129",
+  "png_sha256": "47832c88d7c510d4730318fa3bb0789bcefa6b4ca1f42143bb5d4c6227909d2c",
+  "dimensions_match_request": true,
+  "latency_s": 38.247
+}

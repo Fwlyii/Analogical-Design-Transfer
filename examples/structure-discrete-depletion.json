@@ -1,0 +1,43 @@
+{
+  "structure_id": "structure-discrete-depletion",
+  "abstract_description": "一个整体在外力作用下不可逆地释放出可数的独立单元；剩余单元数代表剩余量；释放过程暗示不受控制。",
+  "relations": [
+    {
+      "role": "可数单元的离开",
+      "relation_type": "irreversible_depletion",
+      "channel": "count"
+    },
+    {
+      "role": "剩余单元数",
+      "relation_type": "monotonic_decreasing",
+      "channel": "count"
+    },
+    {
+      "role": "外力",
+      "relation_type": "external_cause",
+      "channel": "motion"
+    }
+  ],
+  "fits_attributes": [
+    "递减",
+    "有界",
+    "不可逆"
+  ],
+  "source_exemplars": [
+    "ex-dandelion-time"
+  ],
+  "excluded_domains": [
+    "plant"
+  ],
+  "leak_check": {
+    "lexical_hits": [],
+    "reverse_guesses": [
+      "沙漏",
+      "倒计时器",
+      "气球",
+      "电池",
+      "蜡烛"
+    ],
+    "passed": true
+  }
+}

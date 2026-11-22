@@ -1,0 +1,814 @@
+{
+  "protocol_version": 6,
+  "date": "2026-11-16",
+  "model_requested": "codex/gpt-6.1-sol",
+  "test_result": "65 passed in 2.35s",
+  "implementation_files": 42,
+  "source_artifacts": 169,
+  "planned_records": 24,
+  "inference_context_policy": {
+    "assemble": "one fresh context per request",
+    "decode_visual": "one fresh context per request; every image opened using functions.view_image",
+    "recovery": "six separate fresh contexts; four assigned judgments each; not independent contexts within each batch"
+  },
+  "sampling_limitations": [
+    "Model tool sampling parameters and random seed cannot be enforced by the file bridge.",
+    "Generation, reading and judgments use the same model family.",
+    "No human calibration completed; no public prior-art search."
+  ],
+  "mechanical_file_corrections": [
+    {
+      "request_prefix": "7efcaa1675c8",
+      "action": "Renamed response to exact output_path; worker filename omitted df. JSON content unchanged."
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "00ccaaf9c73b2e02c5a404fe6d0dd52cc6b5b6143d90546b9d924607c529f06d",
+      "task": "recovery",
+      "sample": 20,
+      "agent_id": "01a1e51a-e404-7ad0-9985-17e73b010f1c",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/00ccaaf9c73b2e02c5a404fe6d0dd52cc6b5b6143d90546b9d924607c529f06d.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/00ccaaf9c73b2e02c5a404fe6d0dd52cc6b5b6143d90546b9d924607c529f06d.json",
+      "request_sha256": "42b5443ad0e1a89651817197c4a1fc7914ca65821045916be9c3157898a3c6d7",
+      "response_sha256": "ff45f011545846170732b45511365e795adfddaf877c324ef61b8c53765aa41a",
+      "images": []
+    },
+    {
+      "job_id": "0ae99e7e33a387c90f47b2d203cdf33738735db4db437cb11d401fc8c4f4bde4",
+      "task": "recovery",
+      "sample": 101,
+      "agent_id": "01a1e51b-8a66-76e1-b4ee-a62af1ea2ff9",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/0ae99e7e33a387c90f47b2d203cdf33738735db4db437cb11d401fc8c4f4bde4.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/0ae99e7e33a387c90f47b2d203cdf33738735db4db437cb11d401fc8c4f4bde4.json",
+      "request_sha256": "46f722761fe95b5b7defc48c1b2ec1f889dc60f4b3c9c4333e11bb8ce9439855",
+      "response_sha256": "c34bec6ee52599fb40a24f3cf430c6b90f1201ec72de29fa94bc1ae490a95625",
+      "images": []
+    },
+    {
+      "job_id": "0c6e530db68792ff51abae5b3ee503522538f377d1c1888733737bb1857ec2b8",
+      "task": "recovery",
+      "sample": 10,
+      "agent_id": "01a1e51a-e404-7ad0-9985-17e73b010f1c",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/0c6e530db68792ff51abae5b3ee503522538f377d1c1888733737bb1857ec2b8.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/0c6e530db68792ff51abae5b3ee503522538f377d1c1888733737bb1857ec2b8.json",
+      "request_sha256": "43c9300f0953e0aad488b72a6120819cd27e344554de3019d2051486bf6d7fd9",
+      "response_sha256": "74b9e6db6f8ab96087ef0e35b1e2c6a0c9e4ed3cdec5204a55b11d2a01c0b809",
+      "images": []
+    },
+    {
+      "job_id": "0f2a10ab054e8f46a87ac1114879bd42a7b990606d60580b6e233aa4af9aabc1",
+      "task": "decode_visual",
+      "sample": 81,
+      "agent_id": "01a1e517-daf2-7a73-b6bf-31a50edec640",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/0f2a10ab054e8f46a87ac1114879bd42a7b990606d60580b6e233aa4af9aabc1.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/0f2a10ab054e8f46a87ac1114879bd42a7b990606d60580b6e233aa4af9aabc1.json",
+      "request_sha256": "eda26bc8e55e349b4443fa20cb8bb4befbdf7fb5a296c5c5eddc4e22eecb29ee",
+      "response_sha256": "54ca3f46ac527cdb8dd14937be886a07aea7e838feec98793af3e658f9bc23a6",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/f210c9f31899e0c7e8985b70b9731f7e106a75b8c5d0ed506bcdcd864e11c10d.png",
+          "sha256": "f210c9f31899e0c7e8985b70b9731f7e106a75b8c5d0ed506bcdcd864e11c10d"
+        }
+      ]
+    },
+    {
+      "job_id": "100b89c3541266000364f441788394e0b602a9f315c0e917624da89f197fa6ff",
+      "task": "recovery",
+      "sample": 81,
+      "agent_id": "01a1e51b-8a66-76e1-b4ee-a62af1ea2ff9",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/100b89c3541266000364f441788394e0b602a9f315c0e917624da89f197fa6ff.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/100b89c3541266000364f441788394e0b602a9f315c0e917624da89f197fa6ff.json",
+      "request_sha256": "ce3b6371d97eaeba4a20918aeb4296378681e5d144dfa7e93c808848a52a7bd9",
+      "response_sha256": "3435969086bacbb672b248e12869bad3499b19938ab8191bb10fd8ffc1bee023",
+      "images": []
+    },
+    {
+      "job_id": "10d0646382e763b6a14f8c11d0ad1132bace770a39c24b8d0a4bed570df2fe33",
+      "task": "recovery",
+      "sample": 100,
+      "agent_id": "01a1e51a-e434-7a11-bdfa-b5e31300a872",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/10d0646382e763b6a14f8c11d0ad1132bace770a39c24b8d0a4bed570df2fe33.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/10d0646382e763b6a14f8c11d0ad1132bace770a39c24b8d0a4bed570df2fe33.json",
+      "request_sha256": "a4af1d3d1e7320cf40b2ca2ac0910b706baf5e4ff7bfd7ba3d4fd05f52eb690d",
+      "response_sha256": "5961f9045ccc19c3da6927f6ce98ab27eb8931e012b8e72a2b9e790342ff37fe",
+      "images": []
+    },
+    {
+      "job_id": "12b8b7e1eb200ad970df29e0436c0f2843d92b6ed5481581b69db3c858e648e1",
+      "task": "decode_visual",
+      "sample": 101,
+      "agent_id": "01a1e51a-218b-75f2-b677-4ccb7bf575ca",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/12b8b7e1eb200ad970df29e0436c0f2843d92b6ed5481581b69db3c858e648e1.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/12b8b7e1eb200ad970df29e0436c0f2843d92b6ed5481581b69db3c858e648e1.json",
+      "request_sha256": "721b798db3ad0d6c70f156fdd7521055bada5c2904e0dece05905d9db22da3f4",
+      "response_sha256": "8a5f1c5a5e118778875e20e2cb55851c510832495175d1ba90af46c6fd667e5c",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/96ac84c119950f1bf8dc1bb85ce913ebd2e29a3fbb145495ae99fae830df1e56.png",
+          "sha256": "96ac84c119950f1bf8dc1bb85ce913ebd2e29a3fbb145495ae99fae830df1e56"
+        }
+      ]
+    },
+    {
+      "job_id": "1446a191410c5a25aa02570a8a52cede897d573a060b496ee7c82b67bc09aea2",
+      "task": "decode_visual",
+      "sample": 20,
+      "agent_id": "01a1e514-de1c-7ba2-be0e-dd2fa6f5c7af",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/1446a191410c5a25aa02570a8a52cede897d573a060b496ee7c82b67bc09aea2.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/1446a191410c5a25aa02570a8a52cede897d573a060b496ee7c82b67bc09aea2.json",
+      "request_sha256": "b94d36907191ceb2dacd18f90c39957fd7bc9da228ea46a3bbe32bb23f3d137f",
+      "response_sha256": "b436262a451f03ed14aae73614f52b37d764564edaa6957b59d122defda19522",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/16a26c85c76c992bc470178a8cca54f780c7faa35e97141b6bc873bd5a41170e.png",
+          "sha256": "16a26c85c76c992bc470178a8cca54f780c7faa35e97141b6bc873bd5a41170e"
+        }
+      ]
+    },
+    {
+      "job_id": "1479d57effcae89c2f95196ee44a3bc4dfe826a8f977353ca99db60e8c9072e3",
+      "task": "decode_visual",
+      "sample": 11,
+      "agent_id": "01a1e517-db35-7212-a846-50ad34ff33b6",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/1479d57effcae89c2f95196ee44a3bc4dfe826a8f977353ca99db60e8c9072e3.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/1479d57effcae89c2f95196ee44a3bc4dfe826a8f977353ca99db60e8c9072e3.json",
+      "request_sha256": "fca5fe0a8427d203dd6def900791fea5d007d5a49de9ca79807b03925d61d985",
+      "response_sha256": "fa109e736f2aa51ee9948c3c9ac366824c20e22a7a801fcc4e43c80270cb6f40",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/71ce0096c3089c8704391a648c7f51907566555d25959a8761a6d143e1a57358.png",
+          "sha256": "71ce0096c3089c8704391a648c7f51907566555d25959a8761a6d143e1a57358"
+        }
+      ]
+    },
+    {
+      "job_id": "27d2c68da5ab3604b5eda0ccad66d1fcd99b02bbf545441a117e2e7a01cf53f3",
+      "task": "assemble",
+      "sample": 61,
+      "agent_id": "01a1e513-1314-7b90-a11a-dc0624db289b",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/27d2c68da5ab3604b5eda0ccad66d1fcd99b02bbf545441a117e2e7a01cf53f3.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/27d2c68da5ab3604b5eda0ccad66d1fcd99b02bbf545441a117e2e7a01cf53f3.json",
+      "request_sha256": "dedce4badfabb43af441d001be1fdac85c98652d974cb9772c575fae7db5716c",
+      "response_sha256": "d6728eab26e3c4a9719d29cc774f90702eb80afddbc0a79400be88f19e48007a",
+      "images": []
+    },
+    {
+      "job_id": "395266b219fbc47fc4c225bcd1e3c106ab5c7df12737caca1643ec8bcf419c5a",
+      "task": "recovery",
+      "sample": 40,
+      "agent_id": "01a1e51a-e41d-7ba0-ad3c-d73f927134e7",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/395266b219fbc47fc4c225bcd1e3c106ab5c7df12737caca1643ec8bcf419c5a.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/395266b219fbc47fc4c225bcd1e3c106ab5c7df12737caca1643ec8bcf419c5a.json",
+      "request_sha256": "e67e9ede31c605d875805981d1072aecc731aec7f4ad50a3ee13ff924cdffb9b",
+      "response_sha256": "7aec3797ce1f1e3a6e7d970f57d3367c0d786234497cc9807eff7a0de9984b5e",
+      "images": []
+    },
+    {
+      "job_id": "3df7d98300e2276271b92d201a19912d9a32b5fa48cd048652838df7798ab33d",
+      "task": "recovery",
+      "sample": 50,
+      "agent_id": "01a1e51a-e41d-7ba0-ad3c-d73f927134e7",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/3df7d98300e2276271b92d201a19912d9a32b5fa48cd048652838df7798ab33d.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/3df7d98300e2276271b92d201a19912d9a32b5fa48cd048652838df7798ab33d.json",
+      "request_sha256": "837f5c8e010967c5d5b489ccf2e6b7989b6753d535022d5c0b7e25e7da7beb92",
+      "response_sha256": "641a22bd04931ad251c072a38e7a44aa0f5c4d0f9f095734d69ad0331e0577c9",
+      "images": []
+    },
+    {
+      "job_id": "4219d65582b146bc65ec78dbca44b7156f4ebd2cad7392ae25db64ebdb28fb51",
+      "task": "recovery",
+      "sample": 41,
+      "agent_id": "01a1e51b-8a4e-7623-82fa-2653c3a6da27",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/4219d65582b146bc65ec78dbca44b7156f4ebd2cad7392ae25db64ebdb28fb51.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/4219d65582b146bc65ec78dbca44b7156f4ebd2cad7392ae25db64ebdb28fb51.json",
+      "request_sha256": "6321b9d7a3511002b0431214b6aca9289aeada6952e3ffe78e394ec50659ed64",
+      "response_sha256": "3e8287501216a654478c88a7e3550af6ff98d6b8e5a018a3e57facb74949133a",
+      "images": []
+    },
+    {
+      "job_id": "44ab20021ec1985df450c003848d46d5a7d0664700ab5d541a230f676d4364f2",
+      "task": "decode_visual",
+      "sample": 61,
+      "agent_id": "01a1e517-db4f-72b2-af87-bef9d5f0b16f",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/44ab20021ec1985df450c003848d46d5a7d0664700ab5d541a230f676d4364f2.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/44ab20021ec1985df450c003848d46d5a7d0664700ab5d541a230f676d4364f2.json",
+      "request_sha256": "2b789b744fb159956db0620cf60fed3411268bd82e767873638d77e919f2bbcd",
+      "response_sha256": "2ae5f091ffe672c87b8657bbaa11832dc4375fc8370ea84305d3ca6312967834",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/c4079aa11ee60a1b56936377e1490ca4cc3219fbd6bb92f7167c8a7fea786e80.png",
+          "sha256": "c4079aa11ee60a1b56936377e1490ca4cc3219fbd6bb92f7167c8a7fea786e80"
+        }
+      ]
+    },
+    {
+      "job_id": "493e181e66d73fef1ad2bfb6b2da4d7970840f90e2c0da1cd8c8d147c558e80a",
+      "task": "assemble",
+      "sample": 21,
+      "agent_id": "01a1e513-135e-7662-8dd9-e69a9ee937c9",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/493e181e66d73fef1ad2bfb6b2da4d7970840f90e2c0da1cd8c8d147c558e80a.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/493e181e66d73fef1ad2bfb6b2da4d7970840f90e2c0da1cd8c8d147c558e80a.json",
+      "request_sha256": "93a0a77a5f5d52aa265c4499637bd505408b5df2ee297f28a012901fbb6a3748",
+      "response_sha256": "e15ee9ab8e1799e73e55ec1443b6c9841c19360592c3dd2f4e1b64da51a4938b",
+      "images": []
+    },
+    {
+      "job_id": "5243e68f856e272ee6d31524a7364462ebd8e34ed3cc3949351ef0aa6f1e4837",
+      "task": "assemble",
+      "sample": 1,
+      "agent_id": "01a1e513-1378-7f30-a8a3-7ff4f12c53f7",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/5243e68f856e272ee6d31524a7364462ebd8e34ed3cc3949351ef0aa6f1e4837.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/5243e68f856e272ee6d31524a7364462ebd8e34ed3cc3949351ef0aa6f1e4837.json",
+      "request_sha256": "b5f3b135254757de8df0770b9fc4d680c1b6049193f1dfa46118864299b7320f",
+      "response_sha256": "88ab6062cd4742c50d1272e055c0188a656e8537d129691e23f74843db2471c7",
+      "images": []
+    },
+    {
+      "job_id": "5698efd19211ec3c125ac05836d3697ec5ddf2ccf901cb7c908af18bfc1bfb88",
+      "task": "assemble",
+      "sample": 91,
+      "agent_id": "01a1e513-138e-7c10-aa7a-fbf711b93066",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/5698efd19211ec3c125ac05836d3697ec5ddf2ccf901cb7c908af18bfc1bfb88.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/5698efd19211ec3c125ac05836d3697ec5ddf2ccf901cb7c908af18bfc1bfb88.json",
+      "request_sha256": "83c18a66f4903fd57e8f5ef85197db439a2c80155d825208ebf7c4a7c1a02e15",
+      "response_sha256": "8e91c5b881e91059707d5d5b5d7fc3bab5a6cb8aa50f22fbccea37e938292160",
+      "images": []
+    },
+    {
+      "job_id": "5f9f8d4eb3c730b43ef620693325597434e4f4a0913e58053b6582ee1efdf9f4",
+      "task": "recovery",
+      "sample": 30,
+      "agent_id": "01a1e51a-e404-7ad0-9985-17e73b010f1c",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/5f9f8d4eb3c730b43ef620693325597434e4f4a0913e58053b6582ee1efdf9f4.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/5f9f8d4eb3c730b43ef620693325597434e4f4a0913e58053b6582ee1efdf9f4.json",
+      "request_sha256": "e6af31875cd4baca25a3ca3b9c3c9ab600aff73ba3a868367fffa9b24cd18a81",
+      "response_sha256": "97579b072aa592987e62276e415e4c0acc10f8fed6317ad786dc42316bf13ee2",
+      "images": []
+    },
+    {
+      "job_id": "67c162c6479db61b15ef88a419367c796370e784bb69db59a615f39ed309b81d",
+      "task": "decode_visual",
+      "sample": 31,
+      "agent_id": "01a1e518-846d-70e2-b15d-05652455d67a",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/67c162c6479db61b15ef88a419367c796370e784bb69db59a615f39ed309b81d.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/67c162c6479db61b15ef88a419367c796370e784bb69db59a615f39ed309b81d.json",
+      "request_sha256": "01e26c8666d9bb670f43f4c3e88c7d35ab8c4de79caf0dd7a13073c5002679c7",
+      "response_sha256": "0f9dbd7482bafba9cef482906851518981396a5a05a01b8b5531c5a04731eaf7",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/3b4c1aee2771b002fffefd55a4939835ef002012833f08a30048bd46bec6cb74.png",
+          "sha256": "3b4c1aee2771b002fffefd55a4939835ef002012833f08a30048bd46bec6cb74"
+        }
+      ]
+    },
+    {
+      "job_id": "68c2e0ea3b02ff3547b6e6aca00c1d3d86749c06ce1257598d05d10c92468a85",
+      "task": "decode_visual",
+      "sample": 30,
+      "agent_id": "01a1e515-487e-7891-a3da-e88c72adb067",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/68c2e0ea3b02ff3547b6e6aca00c1d3d86749c06ce1257598d05d10c92468a85.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/68c2e0ea3b02ff3547b6e6aca00c1d3d86749c06ce1257598d05d10c92468a85.json",
+      "request_sha256": "d9172b6a7f22be7289719e3f09cefae6e7e78ad58ef3327469ca98872713fc87",
+      "response_sha256": "571995bcf4a6640c6d6e92e39af4c013655c39fea54e6d4defacbf7791e2e48d",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/9fa4a89faa11a0b4ecec7ffb510a85a001d10e446b8a451164f4019ba59ad871.png",
+          "sha256": "9fa4a89faa11a0b4ecec7ffb510a85a001d10e446b8a451164f4019ba59ad871"
+        }
+      ]
+    },
+    {
+      "job_id": "7efcaa1675c87241016029d68cdbdbfdfdf314e0e213a5d6208c32ce9cd43fd2",
+      "task": "assemble",
+      "sample": 101,
+      "agent_id": "01a1e513-13a7-7512-b7b4-956dc7c03661",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/7efcaa1675c87241016029d68cdbdbfdfdf314e0e213a5d6208c32ce9cd43fd2.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/7efcaa1675c87241016029d68cdbdbfdfdf314e0e213a5d6208c32ce9cd43fd2.json",
+      "request_sha256": "2d22f77a99b524b60a393bb1b94c1528bf598770457234e39c8edf0c4724df7d",
+      "response_sha256": "7816c42c2331835b6283627b178c73a4eaaee983f16f6d6f85e7c05690609206",
+      "images": []
+    },
+    {
+      "job_id": "7fae3e4758504268917aacdbea7c905e53b8814c0814bd1b425f3fe3c0b3708a",
+      "task": "decode_visual",
+      "sample": 10,
+      "agent_id": "01a1e515-890a-73a2-9dca-5db736226c72",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/7fae3e4758504268917aacdbea7c905e53b8814c0814bd1b425f3fe3c0b3708a.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/7fae3e4758504268917aacdbea7c905e53b8814c0814bd1b425f3fe3c0b3708a.json",
+      "request_sha256": "04e5b9ce2c37c89979fc6d0f20109df2ebfe89eb183b901f32f1925c47d5b31a",
+      "response_sha256": "ede2b4c4b1763d64448828abdca2946f555ad535d277459bfa07237c8da9ad7a",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/47dc6d77bf94930feb851938ac5087b5c8645dacbf63d2c9fdc9cc05c3400b05.png",
+          "sha256": "47dc6d77bf94930feb851938ac5087b5c8645dacbf63d2c9fdc9cc05c3400b05"
+        }
+      ]
+    },
+    {
+      "job_id": "82eb33acee3f30d75c01190c2b5fde0a7f271999a33fccf8d28a3e149dbd9a61",
+      "task": "recovery",
+      "sample": 111,
+      "agent_id": "01a1e51b-8a66-76e1-b4ee-a62af1ea2ff9",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/82eb33acee3f30d75c01190c2b5fde0a7f271999a33fccf8d28a3e149dbd9a61.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/82eb33acee3f30d75c01190c2b5fde0a7f271999a33fccf8d28a3e149dbd9a61.json",
+      "request_sha256": "ba540580fc91ecf6adcf10f137e0405e31f74fac22e6724b7a34dcbd1889f5ef",
+      "response_sha256": "15bd87a63d0c1ca969e3d1d181fa042d02a589e0228bc2420b7144d7c68ff875",
+      "images": []
+    },
+    {
+      "job_id": "85f82493d8128527932aa5761c1ffd96e51065340aab9849ffbd820fdb1ffa02",
+      "task": "recovery",
+      "sample": 60,
+      "agent_id": "01a1e51a-e41d-7ba0-ad3c-d73f927134e7",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/85f82493d8128527932aa5761c1ffd96e51065340aab9849ffbd820fdb1ffa02.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/85f82493d8128527932aa5761c1ffd96e51065340aab9849ffbd820fdb1ffa02.json",
+      "request_sha256": "b87f5d501305437f4fb6d019ed99f495cfb4d10ca47629b57bb66f9d19595222",
+      "response_sha256": "d6db6e226d18330a25f62f3cd83bd41816fa41031d14c722cf7ff05167bb1332",
+      "images": []
+    },
+    {
+      "job_id": "860e603d06e47645d7bea67a3a65711d98c9b371bbf27998dcc3248272ef8ff9",
+      "task": "decode_visual",
+      "sample": 50,
+      "agent_id": "01a1e515-8925-7bc1-93fa-09754a1cb1a0",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/860e603d06e47645d7bea67a3a65711d98c9b371bbf27998dcc3248272ef8ff9.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/860e603d06e47645d7bea67a3a65711d98c9b371bbf27998dcc3248272ef8ff9.json",
+      "request_sha256": "21b006e8d74aae0e56f0d5f90729137d8c0f47a4537de889cf08931e0e79e7bc",
+      "response_sha256": "93e08fd4f5878a84469187998dd39e5e3d39031ebe880401464e9cffa3998287",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/8ead3087bc0c98e3bb13ab689af16c93d8886b714342a3689c7b4c34697bd416.png",
+          "sha256": "8ead3087bc0c98e3bb13ab689af16c93d8886b714342a3689c7b4c34697bd416"
+        }
+      ]
+    },
+    {
+      "job_id": "864e5ce2b51a71a17564807c723b1a5a1bd3cee9506be24c500d99fcf171286e",
+      "task": "recovery",
+      "sample": 11,
+      "agent_id": "01a1e51b-8a31-7312-b94c-f8d41717afee",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/864e5ce2b51a71a17564807c723b1a5a1bd3cee9506be24c500d99fcf171286e.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/864e5ce2b51a71a17564807c723b1a5a1bd3cee9506be24c500d99fcf171286e.json",
+      "request_sha256": "d18ee6cd9b570e7faf9ebb47c006a882acaf4382df36d7fc41b3f37f113341c7",
+      "response_sha256": "b5b1f0b6a49b1b11a580dcb7e0a1f92d4dab058ca70ef43a8cad7f9443f0a197",
+      "images": []
+    },
+    {
+      "job_id": "8848ad64f117fb112b949398af50dd13dbdbb1a27af642f7d2b6facb8762a16d",
+      "task": "assemble",
+      "sample": 71,
+      "agent_id": "01a1e513-13c3-7842-8570-a33df68aae79",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/8848ad64f117fb112b949398af50dd13dbdbb1a27af642f7d2b6facb8762a16d.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/8848ad64f117fb112b949398af50dd13dbdbb1a27af642f7d2b6facb8762a16d.json",
+      "request_sha256": "d16705fa9f228eae42476070989cd5e3e7c5f882e102f98e73c1c0e8388901fa",
+      "response_sha256": "111e8805b54d71689012ccba4696c4f24e0db02e9bc4c291c53e6e6acad0b4ad",
+      "images": []
+    },
+    {
+      "job_id": "8adf98e675056e16a2c29bac3979a2837f97254bc17593933efcbaebedb7a845",
+      "task": "recovery",
+      "sample": 80,
+      "agent_id": "01a1e51a-e434-7a11-bdfa-b5e31300a872",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/8adf98e675056e16a2c29bac3979a2837f97254bc17593933efcbaebedb7a845.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/8adf98e675056e16a2c29bac3979a2837f97254bc17593933efcbaebedb7a845.json",
+      "request_sha256": "f810490b7a37df989948d48b2dac84c850ff0b590261bbfa3d83d46717c5953d",
+      "response_sha256": "95076b8354539fd9c53509467b71dfc268634d3f8a8bbf066a5bb0a5a2b6bef5",
+      "images": []
+    },
+    {
+      "job_id": "8c862f974bdda65e40c8a2843fa89b7d50387edbd49c9b03723e0b023ec3c5b5",
+      "task": "recovery",
+      "sample": 31,
+      "agent_id": "01a1e51b-8a31-7312-b94c-f8d41717afee",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/8c862f974bdda65e40c8a2843fa89b7d50387edbd49c9b03723e0b023ec3c5b5.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/8c862f974bdda65e40c8a2843fa89b7d50387edbd49c9b03723e0b023ec3c5b5.json",
+      "request_sha256": "8bcff73905687a1e8641d557a2fd3bccc76be46cd10d1ab06555cfd9fe7fc9f5",
+      "response_sha256": "5e2c3c82a5d9dd49da56c0e0149da539c125a5c9463eb8fb9161ee6e835561b6",
+      "images": []
+    },
+    {
+      "job_id": "8f3d52f48696507d49a27aa4c4700531b86fff96625b51908eb7756bd4f0300a",
+      "task": "recovery",
+      "sample": 110,
+      "agent_id": "01a1e51a-e434-7a11-bdfa-b5e31300a872",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/8f3d52f48696507d49a27aa4c4700531b86fff96625b51908eb7756bd4f0300a.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/8f3d52f48696507d49a27aa4c4700531b86fff96625b51908eb7756bd4f0300a.json",
+      "request_sha256": "abe2d216c0cf65c3b96c86d41d472588c9a182142e88048333e6d91777e25a9f",
+      "response_sha256": "bd4f2cb1026ec5b99592bab5c80df143686490a9ad6a0202ceea719598f2c2af",
+      "images": []
+    },
+    {
+      "job_id": "9455a290f7e2ce10c6b4c5052868f1bcbc4e7fb6973797ab282b673251dd353c",
+      "task": "recovery",
+      "sample": 1,
+      "agent_id": "01a1e51b-8a31-7312-b94c-f8d41717afee",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/9455a290f7e2ce10c6b4c5052868f1bcbc4e7fb6973797ab282b673251dd353c.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/9455a290f7e2ce10c6b4c5052868f1bcbc4e7fb6973797ab282b673251dd353c.json",
+      "request_sha256": "59e32cb151302d2aaffa4729cbe738fa3508554c515bcb7ae597893778fb7e5b",
+      "response_sha256": "95335768eb01e454c02651d3fcd3eaf7ca6bb6a627256aa320c2ea9d985d4e56",
+      "images": []
+    },
+    {
+      "job_id": "96fc4e3f0641f34bf29fa099e2adefe80716df828dd640df452a1baf360f261e",
+      "task": "recovery",
+      "sample": 61,
+      "agent_id": "01a1e51b-8a4e-7623-82fa-2653c3a6da27",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/96fc4e3f0641f34bf29fa099e2adefe80716df828dd640df452a1baf360f261e.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/96fc4e3f0641f34bf29fa099e2adefe80716df828dd640df452a1baf360f261e.json",
+      "request_sha256": "68ed042fea91177850f5e02ac42df56ec90a54b95e31603561bce1b9a939cbe9",
+      "response_sha256": "0004c56192634291b47bc6c8ac279ebe9524ca08ba1101193fb48b22c7f9ade2",
+      "images": []
+    },
+    {
+      "job_id": "9b5dfb1d12a457b35ade18fae641baef366df31308f62ee9540236b7b004bfa5",
+      "task": "decode_visual",
+      "sample": 1,
+      "agent_id": "01a1e518-8486-7f82-af57-ae8c7316131d",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/9b5dfb1d12a457b35ade18fae641baef366df31308f62ee9540236b7b004bfa5.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/9b5dfb1d12a457b35ade18fae641baef366df31308f62ee9540236b7b004bfa5.json",
+      "request_sha256": "dbcaf1b423c9f9c36b840aa1e7f665c1e315bc265f68cbe2440ff8eb92bd59c2",
+      "response_sha256": "8aff03a480d3615fdaf29d571d327bb6d619b65a0b6fa9fcb1918a3354632e3c",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/5153222831930c16a957037c2a8cd60ef84cb68925f2c510cfe7c13b23ca3a2c.png",
+          "sha256": "5153222831930c16a957037c2a8cd60ef84cb68925f2c510cfe7c13b23ca3a2c"
+        }
+      ]
+    },
+    {
+      "job_id": "a2f1ddecd678dacb3a82f30d1da4b87c81f8c580ccf0d42df7340cae8d883410",
+      "task": "decode_visual",
+      "sample": 100,
+      "agent_id": "01a1e515-c542-7d63-81e4-18350c3b53eb",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/a2f1ddecd678dacb3a82f30d1da4b87c81f8c580ccf0d42df7340cae8d883410.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/a2f1ddecd678dacb3a82f30d1da4b87c81f8c580ccf0d42df7340cae8d883410.json",
+      "request_sha256": "2b342d4ea0a6ff737ba13cb510820828b329a581576074d2eee56453ba68ac02",
+      "response_sha256": "13fa2cb3a739ffa5d341491fb5e73a41781cb029d3f6bd83999d173cbb058f8a",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/b547f32d59575366e23db26f46c83605f25a4764a3e3b7cedd7ecef55525bce8.png",
+          "sha256": "b547f32d59575366e23db26f46c83605f25a4764a3e3b7cedd7ecef55525bce8"
+        }
+      ]
+    },
+    {
+      "job_id": "a43ce64f0bf61330328012091c44ff0c6d2f60a91e7d004d567ef6f36fc24d75",
+      "task": "assemble",
+      "sample": 11,
+      "agent_id": "01a1e513-eb2b-7c01-9cc0-a95b9174060d",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/a43ce64f0bf61330328012091c44ff0c6d2f60a91e7d004d567ef6f36fc24d75.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/a43ce64f0bf61330328012091c44ff0c6d2f60a91e7d004d567ef6f36fc24d75.json",
+      "request_sha256": "e28122d099a5e328b00d0da9e658e9c4ac6e66524cb6d645db7dece1415f6ade",
+      "response_sha256": "464cb1b72c773119974228f977f1713e0dd90e50afa659e4a67bd3f8034cd8b8",
+      "images": []
+    },
+    {
+      "job_id": "a45f234b18a31fb517d1971a2c1ba6a248a8d8275e2f770d0f68432bba300ca7",
+      "task": "decode_visual",
+      "sample": 70,
+      "agent_id": "01a1e515-c55f-7f00-916f-9e6bf2505075",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/a45f234b18a31fb517d1971a2c1ba6a248a8d8275e2f770d0f68432bba300ca7.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/a45f234b18a31fb517d1971a2c1ba6a248a8d8275e2f770d0f68432bba300ca7.json",
+      "request_sha256": "922c71744cf9d5fea4e9c258d331c44c27180730b7417ebbd04ed29373416147",
+      "response_sha256": "2749b0a5b20b68692b8b0664474cfeaa6942d029d37153804868253453259710",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/f29ff9ab45b7dfa57ced2aa8600352840a94d4a47e0a1d5637c58ca9895be29e.png",
+          "sha256": "f29ff9ab45b7dfa57ced2aa8600352840a94d4a47e0a1d5637c58ca9895be29e"
+        }
+      ]
+    },
+    {
+      "job_id": "aaa4f8f3a2c9fdeaa64cdc8323658d162c21353214180e8ce854110a296e85de",
+      "task": "assemble",
+      "sample": 51,
+      "agent_id": "01a1e514-43ea-75e0-9850-414748e9f6a3",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/aaa4f8f3a2c9fdeaa64cdc8323658d162c21353214180e8ce854110a296e85de.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/aaa4f8f3a2c9fdeaa64cdc8323658d162c21353214180e8ce854110a296e85de.json",
+      "request_sha256": "4bbf1e429d0989479cfe7a458dca4e5361dbed434059acdddb3eaf1f34fdb6d1",
+      "response_sha256": "99fb03e7ef19f0fdb872c3d4dbcc154a8e4ad71ad1121aa0af26ef936794c9ca",
+      "images": []
+    },
+    {
+      "job_id": "ab7c274ebdb1c3d17a2ea2b3bf060b3518c91b9cfb9f1c65bb61b5989909439e",
+      "task": "recovery",
+      "sample": 71,
+      "agent_id": "01a1e51b-8a4e-7623-82fa-2653c3a6da27",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/ab7c274ebdb1c3d17a2ea2b3bf060b3518c91b9cfb9f1c65bb61b5989909439e.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/ab7c274ebdb1c3d17a2ea2b3bf060b3518c91b9cfb9f1c65bb61b5989909439e.json",
+      "request_sha256": "ca962067ffcad8c4807d6c47afd699f4cbd93c69a719f89684722385c17c994c",
+      "response_sha256": "d6c00b61e2a2c10c248a6bfd7da29f99b3112e60d24fa88a19eedd7113882731",
+      "images": []
+    },
+    {
+      "job_id": "abff9133705302ad7e374d14a6bec15e0c206f38db861b6b9804316bec068c9c",
+      "task": "recovery",
+      "sample": 90,
+      "agent_id": "01a1e51a-e434-7a11-bdfa-b5e31300a872",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/abff9133705302ad7e374d14a6bec15e0c206f38db861b6b9804316bec068c9c.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/abff9133705302ad7e374d14a6bec15e0c206f38db861b6b9804316bec068c9c.json",
+      "request_sha256": "78ab3bcc7424b7b65bac9cb2dc1d24b66c855b0d9408ec4c880bc25bcbc015c2",
+      "response_sha256": "966d1b116cf164404663def10c03d4f2cb69d6b849cbcfaaaf4bc800f8d2d54e",
+      "images": []
+    },
+    {
+      "job_id": "acf1646440c6ea24f04d96a5f9f5b776ac0a8c6beed13341af0ff6c4e3c7f052",
+      "task": "assemble",
+      "sample": 31,
+      "agent_id": "01a1e514-4402-7ac2-a4f7-2ef0c68bdea6",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/acf1646440c6ea24f04d96a5f9f5b776ac0a8c6beed13341af0ff6c4e3c7f052.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/acf1646440c6ea24f04d96a5f9f5b776ac0a8c6beed13341af0ff6c4e3c7f052.json",
+      "request_sha256": "e643f848d5d718ca976b902beef2833c47ac1311d2421890b8507f361042eb25",
+      "response_sha256": "49028ba13bb9793ee7088671cbf9786a8adf9f4e15975166fd69b7b057be11ed",
+      "images": []
+    },
+    {
+      "job_id": "b2b1e17dd74cf7169cffc4b65e40a9c569aabaf521f8a09082c86e4d387ab814",
+      "task": "decode_visual",
+      "sample": 80,
+      "agent_id": "01a1e516-6651-7e91-a13f-0063ab7b3532",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/b2b1e17dd74cf7169cffc4b65e40a9c569aabaf521f8a09082c86e4d387ab814.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/b2b1e17dd74cf7169cffc4b65e40a9c569aabaf521f8a09082c86e4d387ab814.json",
+      "request_sha256": "50975d2484503f876cf30adf037956511f25cf5c201a14bf8ea937ac28f630d7",
+      "response_sha256": "65380c859f2f048c60b3c639ee97645bb74abde388b90b8bdcf57e14af456dc4",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/7efccf350151e7a3e8e9b6a237beb2a53726535f5ff881c788854c247cd78892.png",
+          "sha256": "7efccf350151e7a3e8e9b6a237beb2a53726535f5ff881c788854c247cd78892"
+        }
+      ]
+    },
+    {
+      "job_id": "b33d5707f24dbec17b754794e8ced24c6a64c946493d4ba5884330ce66729f8f",
+      "task": "recovery",
+      "sample": 21,
+      "agent_id": "01a1e51b-8a31-7312-b94c-f8d41717afee",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/b33d5707f24dbec17b754794e8ced24c6a64c946493d4ba5884330ce66729f8f.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/b33d5707f24dbec17b754794e8ced24c6a64c946493d4ba5884330ce66729f8f.json",
+      "request_sha256": "e4d3c86abcc73f875e32b08d37aedd964b6145baa51f264fb69f46590c3a05cc",
+      "response_sha256": "4a26b0eba36b235bf837d541ac99131bb2153e620cb8b05623d2e806dfece941",
+      "images": []
+    },
+    {
+      "job_id": "bb6a9e41ca1e4a32a6bcbb5cb0f8f464b3b02ce8477f8af16df13798682283ed",
+      "task": "decode_visual",
+      "sample": 41,
+      "agent_id": "01a1e518-8499-7381-8e02-fb496081ba02",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/bb6a9e41ca1e4a32a6bcbb5cb0f8f464b3b02ce8477f8af16df13798682283ed.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/bb6a9e41ca1e4a32a6bcbb5cb0f8f464b3b02ce8477f8af16df13798682283ed.json",
+      "request_sha256": "5aa281396efbe56d6c19a7cb47176e3a3555c466141c0ad8a907e7a0c108a54c",
+      "response_sha256": "2e26a349a9030c1dee7ef50b69de241a93220f7cbb1eece5cbe51b3d3ec64128",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/4645f3e67cd6a7d051c2aec10e1e9e6bfde644e04e0cf0e9a8ff1d56c0527706.png",
+          "sha256": "4645f3e67cd6a7d051c2aec10e1e9e6bfde644e04e0cf0e9a8ff1d56c0527706"
+        }
+      ]
+    },
+    {
+      "job_id": "bc9432a6ca0adb93e6ab768c774f211a0ed48071ae36d105bced6074da941486",
+      "task": "assemble",
+      "sample": 41,
+      "agent_id": "01a1e514-441a-7633-8967-f308e8243f4b",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/bc9432a6ca0adb93e6ab768c774f211a0ed48071ae36d105bced6074da941486.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/bc9432a6ca0adb93e6ab768c774f211a0ed48071ae36d105bced6074da941486.json",
+      "request_sha256": "52f91c1eadcac16ed42fb86fd4fe2c19d314f06a94df3b1088e4d5c700eb0e7c",
+      "response_sha256": "aa5edb76cdaf209c0107b55afc927b985d5bd9765896c94a808cd9bfe277a7c5",
+      "images": []
+    },
+    {
+      "job_id": "bf0c06aa14dbceee2fafb6167849f39256e20e3e4b0de2cd62bf249ad7ed9549",
+      "task": "decode_visual",
+      "sample": 111,
+      "agent_id": "01a1e519-23f6-7d32-80e2-f0a6aa4d85b6",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/bf0c06aa14dbceee2fafb6167849f39256e20e3e4b0de2cd62bf249ad7ed9549.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/bf0c06aa14dbceee2fafb6167849f39256e20e3e4b0de2cd62bf249ad7ed9549.json",
+      "request_sha256": "cae7940ab1dcaba25a6f574d5c9def18ee0ab2bba8d26a714f0ecca3c4f0df0a",
+      "response_sha256": "72b8687676405cff300514867547a035ecde8f79483d2c1ac508279826d24856",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/1093d2b83966828cc887babcf10e43dd709d1dddfba984999dca56261614844f.png",
+          "sha256": "1093d2b83966828cc887babcf10e43dd709d1dddfba984999dca56261614844f"
+        }
+      ]
+    },
+    {
+      "job_id": "bf343bd7ec3f9d12cf45110d2ee83146012e8bc972979c46160ef202cc438e67",
+      "task": "assemble",
+      "sample": 111,
+      "agent_id": "01a1e514-95e2-7822-8e91-79809add88b7",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/bf343bd7ec3f9d12cf45110d2ee83146012e8bc972979c46160ef202cc438e67.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/bf343bd7ec3f9d12cf45110d2ee83146012e8bc972979c46160ef202cc438e67.json",
+      "request_sha256": "666cae56b2451646b27337bb81f1fbf29a3e25896236aeb01335b23d986b3cf2",
+      "response_sha256": "6c9318f814bc6292459a6b8677998306da65b5897c38fc74986c3a641f76552b",
+      "images": []
+    },
+    {
+      "job_id": "c276522055e62aba61c652e370aa6263fe2a867c325df4a699784364e1fee1e6",
+      "task": "recovery",
+      "sample": 70,
+      "agent_id": "01a1e51a-e41d-7ba0-ad3c-d73f927134e7",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/c276522055e62aba61c652e370aa6263fe2a867c325df4a699784364e1fee1e6.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/c276522055e62aba61c652e370aa6263fe2a867c325df4a699784364e1fee1e6.json",
+      "request_sha256": "cdf20e3e962db432376db94d17b425766f2b1020f8688528a76219163b72e698",
+      "response_sha256": "a3928965350f51ca37a968c43d2de0e27bdeca49d9fcfe6527ff2cd162ab7490",
+      "images": []
+    },
+    {
+      "job_id": "c44cf72858e4925c707caf95844861caa61ce7f52a9f19ceb39999572d20429b",
+      "task": "decode_visual",
+      "sample": 60,
+      "agent_id": "01a1e516-666b-7073-afdc-e29d52a4cd4f",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/c44cf72858e4925c707caf95844861caa61ce7f52a9f19ceb39999572d20429b.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/c44cf72858e4925c707caf95844861caa61ce7f52a9f19ceb39999572d20429b.json",
+      "request_sha256": "99a7b9c4333875d2f58c907236290efa28e2efa81b9ac239b98c151866259855",
+      "response_sha256": "c2f65becb3301543a91cd514f861391fc063347dd638ebed9e8cb870aece3598",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/1940ca317b19b8b5f0cd0393b596beaa03e65c641077b74eda9b5d106b80b70d.png",
+          "sha256": "1940ca317b19b8b5f0cd0393b596beaa03e65c641077b74eda9b5d106b80b70d"
+        }
+      ]
+    },
+    {
+      "job_id": "e1589fec16e34c2cb9bc1ab3b88be2ceea1cafb2896d322e6c6cb2429a263959",
+      "task": "decode_visual",
+      "sample": 91,
+      "agent_id": "01a1e519-2410-7533-b63e-a3251e88725e",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/e1589fec16e34c2cb9bc1ab3b88be2ceea1cafb2896d322e6c6cb2429a263959.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/e1589fec16e34c2cb9bc1ab3b88be2ceea1cafb2896d322e6c6cb2429a263959.json",
+      "request_sha256": "ac0fc6e59355ae0142f585f8f20ee3350bfe67cced21491112ab64485c01b122",
+      "response_sha256": "84b85c41f943de2e4f501f74577b2a0bd8eb8ccfb78f9eadcaf5080899c5652b",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/c22ce220fc6337949972f74aee9cc8af21116567c5bfbba04bfd1c66dc616dac.png",
+          "sha256": "c22ce220fc6337949972f74aee9cc8af21116567c5bfbba04bfd1c66dc616dac"
+        }
+      ]
+    },
+    {
+      "job_id": "e2030e11f419fcbb0bee247ab6e3024a93c39b03d78f2916bc5ad18f70f2dc44",
+      "task": "recovery",
+      "sample": 51,
+      "agent_id": "01a1e51b-8a4e-7623-82fa-2653c3a6da27",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/e2030e11f419fcbb0bee247ab6e3024a93c39b03d78f2916bc5ad18f70f2dc44.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/e2030e11f419fcbb0bee247ab6e3024a93c39b03d78f2916bc5ad18f70f2dc44.json",
+      "request_sha256": "d76cae621769eea81d3b46973674ff8403c4021d20a88e245db9c7c99cb0233d",
+      "response_sha256": "fce1911c16ad50c5097cabf9172b1cdc79d44f25d305eae49e2db98c6e278e53",
+      "images": []
+    },
+    {
+      "job_id": "e54a9df38dbd0f4942d00131d361bb7d1e3d496319c7862b0be6b0453ae8d63f",
+      "task": "recovery",
+      "sample": 91,
+      "agent_id": "01a1e51b-8a66-76e1-b4ee-a62af1ea2ff9",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/e54a9df38dbd0f4942d00131d361bb7d1e3d496319c7862b0be6b0453ae8d63f.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/e54a9df38dbd0f4942d00131d361bb7d1e3d496319c7862b0be6b0453ae8d63f.json",
+      "request_sha256": "d4be21fc8c0c3ddd1acf812d69861fc6bbf8fb118c336a43fe980dc4ebc4feae",
+      "response_sha256": "6e8423ea22469f26ba88cb9d86aaf4c387bc4e9f39c756879a2ccd6a8f235bcb",
+      "images": []
+    },
+    {
+      "job_id": "e5c570c0fda1ddc6e323441afa9d9c8efb396a73d7c151a95a452740f39846db",
+      "task": "recovery",
+      "sample": 0,
+      "agent_id": "01a1e51a-e404-7ad0-9985-17e73b010f1c",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/e5c570c0fda1ddc6e323441afa9d9c8efb396a73d7c151a95a452740f39846db.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/e5c570c0fda1ddc6e323441afa9d9c8efb396a73d7c151a95a452740f39846db.json",
+      "request_sha256": "0d738e4118717a8f2464c849e9b8081e25755c324305aa8e3db9ca224c94d0c5",
+      "response_sha256": "777f115a561e7374eeeec3a6bd23e63d86ddac777937eb68511a595ccc07ba2e",
+      "images": []
+    },
+    {
+      "job_id": "e798b9083fa1de08f05c2977fc7464929c71b171f68cc4f261f745f479af1a91",
+      "task": "decode_visual",
+      "sample": 90,
+      "agent_id": "01a1e516-6682-71d2-9c90-c9fe4ebfd349",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/e798b9083fa1de08f05c2977fc7464929c71b171f68cc4f261f745f479af1a91.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/e798b9083fa1de08f05c2977fc7464929c71b171f68cc4f261f745f479af1a91.json",
+      "request_sha256": "1014062183d8f2e42d92846517959206cbfebf6bb5976cd46e7b2176af9d1986",
+      "response_sha256": "bfa558d7df04db322a521fd85a8dee161d42710e950b717a5c0d76763cc06350",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/5878cf05e0f4c2e72e1bbd1f9cc0f5dac9deb40902a8be3139994317da397c03.png",
+          "sha256": "5878cf05e0f4c2e72e1bbd1f9cc0f5dac9deb40902a8be3139994317da397c03"
+        }
+      ]
+    },
+    {
+      "job_id": "e8933fd2f72bb7c1098e4c4b2e8da9fc6535c2b3b5b19525d5657e6cf582d7a1",
+      "task": "decode_visual",
+      "sample": 40,
+      "agent_id": "01a1e517-48ef-7692-938a-4ba1196a817f",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/e8933fd2f72bb7c1098e4c4b2e8da9fc6535c2b3b5b19525d5657e6cf582d7a1.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/e8933fd2f72bb7c1098e4c4b2e8da9fc6535c2b3b5b19525d5657e6cf582d7a1.json",
+      "request_sha256": "605fe22bd928d09739a5902378ab912f673825fb0a0c399a8a9228d196a440f8",
+      "response_sha256": "eef29cae2f43e4b7150e3ee2186eb1ec83d5097516b890c0f9c0494aeef67eb8",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/52a835c277fb161efdb26f6597c0f6ac4960dbd5d68e8b2659010ed8f5d8e3de.png",
+          "sha256": "52a835c277fb161efdb26f6597c0f6ac4960dbd5d68e8b2659010ed8f5d8e3de"
+        }
+      ]
+    },
+    {
+      "job_id": "eb887ad5d366f8983c04ce752e6b11d5481d4ff64d564a2d436e85e37107ac99",
+      "task": "assemble",
+      "sample": 81,
+      "agent_id": "01a1e514-9625-7841-970a-09f33b7d7f75",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/eb887ad5d366f8983c04ce752e6b11d5481d4ff64d564a2d436e85e37107ac99.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/eb887ad5d366f8983c04ce752e6b11d5481d4ff64d564a2d436e85e37107ac99.json",
+      "request_sha256": "a057702e4c88b37d4ee95b414811ef97418924001a702c058f65436cc3dad508",
+      "response_sha256": "dc451e9996ab12dcc5a47be4e05596700ea5894d09263efd70825d21c4b49aa2",
+      "images": []
+    },
+    {
+      "job_id": "ee85ba60678cff226ccfc8e08dc70f8c9e7ac65d7bd232e12b2b4e1bfcebe0cb",
+      "task": "decode_visual",
+      "sample": 71,
+      "agent_id": "01a1e519-2425-71e0-935c-0f423a2f4e7f",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/ee85ba60678cff226ccfc8e08dc70f8c9e7ac65d7bd232e12b2b4e1bfcebe0cb.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/ee85ba60678cff226ccfc8e08dc70f8c9e7ac65d7bd232e12b2b4e1bfcebe0cb.json",
+      "request_sha256": "0c6aed029abbed324906980fd144979e7c4b9c6dec6bf08924952ef11a027d9c",
+      "response_sha256": "d1f6d637985d1dca702603ded3ca7bac11767b9a5f8269c96222fecccfb93404",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/d44f58e0dea04354c0ee29577d040734ef02d3fa4240da236f01d5057d28fc17.png",
+          "sha256": "d44f58e0dea04354c0ee29577d040734ef02d3fa4240da236f01d5057d28fc17"
+        }
+      ]
+    },
+    {
+      "job_id": "efd030670b86738ec74e6fbeb3947da7895e6bd51c8ec7e453c21b018fa29cb8",
+      "task": "decode_visual",
+      "sample": 110,
+      "agent_id": "01a1e517-490a-74f1-8fbc-659342e12e09",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/efd030670b86738ec74e6fbeb3947da7895e6bd51c8ec7e453c21b018fa29cb8.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/efd030670b86738ec74e6fbeb3947da7895e6bd51c8ec7e453c21b018fa29cb8.json",
+      "request_sha256": "019c3da9be3309eef9b61a3fa0b451931a245f784f11c0af490e01d8bee77303",
+      "response_sha256": "fd487f8537e0e878a26e778e12f3ba20a4f56778e50e2d838bbba63fe8b2f7fb",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/438f2eff867a389e804c1d3bdcc81015a180916b450236d6aa3cb5ded73f26e0.png",
+          "sha256": "438f2eff867a389e804c1d3bdcc81015a180916b450236d6aa3cb5ded73f26e0"
+        }
+      ]
+    },
+    {
+      "job_id": "f01c7384204db4b3a7f1cd73cab3883421c9512785bdb079378d3f6f7e8831d3",
+      "task": "decode_visual",
+      "sample": 21,
+      "agent_id": "01a1e519-f5c2-7773-8efd-37a9512cd764",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/f01c7384204db4b3a7f1cd73cab3883421c9512785bdb079378d3f6f7e8831d3.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/f01c7384204db4b3a7f1cd73cab3883421c9512785bdb079378d3f6f7e8831d3.json",
+      "request_sha256": "dc082a7b0c4a9b78ab8d75c0366db6666e6e84ea279d3379baed94ccdaf830aa",
+      "response_sha256": "52de45e2ed0ccf702c73421cf9e6f2ae6ee892005b44a8a9a3ed0fd91fb60d60",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/efc9b1d49c7947ddd79268255837b401b380593f56df4df2cbff4ad290213401.png",
+          "sha256": "efc9b1d49c7947ddd79268255837b401b380593f56df4df2cbff4ad290213401"
+        }
+      ]
+    },
+    {
+      "job_id": "fa4c3cd80408def94a15fc228f4be6dd798cb1872a1edd800fd9771038c09bd2",
+      "task": "decode_visual",
+      "sample": 0,
+      "agent_id": "01a1e517-4920-7e63-b284-a1d2e2906585",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/fa4c3cd80408def94a15fc228f4be6dd798cb1872a1edd800fd9771038c09bd2.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/fa4c3cd80408def94a15fc228f4be6dd798cb1872a1edd800fd9771038c09bd2.json",
+      "request_sha256": "fbf853d4322b808aa619252b75cd54dcb742e2eaba481514fc20e8eacb28a1b1",
+      "response_sha256": "b858cfb16a25ed5b937d7de8e3d159201f629197b38dfbe43d859336e1f4d3ef",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/99df78f56ced0f541622291fa6dda4b44ed8541b5701c61210e9e0412daf1961.png",
+          "sha256": "99df78f56ced0f541622291fa6dda4b44ed8541b5701c61210e9e0412daf1961"
+        }
+      ]
+    },
+    {
+      "job_id": "fbc380033499b8dd28d04a6fc7aa4a667f05dc3817aa95dccc9f21c62b5d7fe0",
+      "task": "decode_visual",
+      "sample": 51,
+      "agent_id": "01a1e519-f5da-72e2-999b-636f97846b51",
+      "request": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/requests/fbc380033499b8dd28d04a6fc7aa4a667f05dc3817aa95dccc9f21c62b5d7fe0.json",
+      "response": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/responses/fbc380033499b8dd28d04a6fc7aa4a667f05dc3817aa95dccc9f21c62b5d7fe0.json",
+      "request_sha256": "04a069abe1ec27e58ed15e6f651178cb65d290860eccd1598dde2d13e335789d",
+      "response_sha256": "381e80a905e0c0cdcf8f2d18730f6f9b213e3fcaa0961bdd2421a87284fa343c",
+      "images": [
+        {
+          "path": "/home/wenli/science/Analogy-Based/runs/sol-v6-bridge/images/e2de84f96cdee25ee1b450a0fe7e8aa4ed1f0f14ec2643ca498cd036a82346e9.png",
+          "sha256": "e2de84f96cdee25ee1b450a0fe7e8aa4ed1f0f14ec2643ca498cd036a82346e9"
+        }
+      ]
+    }
+  ],
+  "total_requests": 60,
+  "task_counts": {
+    "recovery": 24,
+    "decode_visual": 24,
+    "assemble": 12
+  },
+  "fresh_contexts": 42
+}

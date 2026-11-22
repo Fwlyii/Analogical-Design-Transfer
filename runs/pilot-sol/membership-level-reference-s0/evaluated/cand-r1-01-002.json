@@ -1,0 +1,253 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "扇形木切片的层层年轮",
+    "domain": "plant.tree",
+    "visual_description": "一块直角扇形木切片，尖角朝左下，弧边朝右上。尖角外依次增加宽阔的同心弧带，最多五层，各层之间留白。新增弧带只出现在外侧；最外弧边带两个短缺口。零层时仅留尖角小木芯。",
+    "mapping": [
+      {
+        "element": "同心弧带",
+        "role": "逐层累积的等级",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "把树干年轮截成扇形，每层弧带是一级；已有层不消失，最多累积五级。",
+        "omitted": false
+      },
+      {
+        "element": "尖角小木芯",
+        "role": "等级零点",
+        "relation_type": "other",
+        "channel": "position",
+        "meaning": "固定的内侧起点对应零级，弧带从这里逐层向外增长。",
+        "omitted": false
+      },
+      {
+        "element": "带短缺口的最外弧边",
+        "role": "当前成长边界",
+        "relation_type": "monotonic_increasing",
+        "channel": "position",
+        "meaning": "树皮边界随新增年轮向外推进，辅助呈现等级提升后的扩展。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "同心弧带",
+      "channel": "count",
+      "direction": "more_means_larger",
+      "unit_glyph_hint": "一条两端平齐的四分之一圆环形宽带。"
+    },
+    "rationale": "把范例的完整树干截面裁成扇形，保留向外叠加的年轮。宽弧带增加层间辨识度，逐层扩展让升级具有可见的获得感。"
+  },
+  "round": 1,
+  "structure_id": "structure-outward-layer-accumulation",
+  "structure": {
+    "structure_id": "structure-outward-layer-accumulation",
+    "abstract_description": "整体由内向外逐层叠加，每经过一个等长时间单位便新增一层，已有层保留。层数随经历的时间单位数单调增加，层数越多，表示累计经历越丰富；整体的层数随积累增长，并非固定总量。",
+    "relations": [
+      {
+        "role": "由内向外逐次增加且各对应一个时间单位的层",
+        "relation_type": "layered_accumulation",
+        "channel": "count"
+      },
+      {
+        "role": "随累计经历增加而单调增长的层数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count"
+      }
+    ],
+    "fits_attributes": [
+      "逐期积累",
+      "离散计数",
+      "等时间单位对应",
+      "单调增长",
+      "累计程度"
+    ],
+    "source_exemplars": [
+      "ex-tree-rings-history"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "树干年轮",
+        "珍珠",
+        "贝壳",
+        "鱼鳞",
+        "动物角"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "年轮"
+    ]
+  },
+  "validation_errors": [],
+  "method": "reference",
+  "source_refs": [
+    {
+      "url": "convention:tree-rings-history",
+      "author": "通用设计惯例",
+      "title": "年轮表示历史积累"
+    }
+  ],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": false,
+        "surface_distance": 0.6783662395486616,
+        "domain_distance": 0,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "recovery": 0.6666666666666666,
+        "primary_hits": 1,
+        "samples": [
+          {
+            "reading": {
+              "element": "木切片同心弧带的层数",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "同心弧带",
+                  "relation_type": "layered_accumulation",
+                  "meaning": "新增弧带逐层出现在外侧，表示会员成长等级逐层增加。"
+                },
+                {
+                  "element": "尖角小木芯",
+                  "relation_type": "other",
+                  "meaning": "没有弧带时只保留木芯，表示成长等级的起始状态。"
+                }
+              ],
+              "confidence": 0.97
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "逐层累积的等级",
+                  "recovered": true,
+                  "why": "明确读出新增同心弧带逐层出现在外侧，表示会员成长等级逐层增加。"
+                },
+                {
+                  "role": "等级零点",
+                  "recovered": true,
+                  "why": "明确读出没有弧带时只保留木芯，表示成长等级的起始状态。"
+                },
+                {
+                  "role": "当前成长边界",
+                  "recovered": false,
+                  "why": "未提到带缺口的最外弧边，未明确读出树皮边界随等级提升向外推进。"
+                }
+              ],
+              "primary_recovered": true
+            },
+            "recovery": 0.6666666666666666,
+            "primary_recovered": true
+          }
+        ],
+        "limitation": "Same-model text interpretation, not a human or vision evaluation."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.015082465277777778,
+          0.030598958333333332,
+          0.04568142361111111,
+          0.06043836805555555,
+          0.07573784722222222
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.015082465277777778,
+          0.015516493055555556,
+          0.015082465277777778,
+          0.014756944444444444,
+          0.015299479166666666
+        ]
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.016493055555555556,
+          0.03298611111111111,
+          0.050347222222222224,
+          0.06640625,
+          0.08159722222222222
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.016493055555555556,
+          0.016493055555555556,
+          0.017361111111111112,
+          0.016059027777777776,
+          0.015190972222222222
+        ]
+      },
+      {
+        "size": 48,
+        "name": "count_exact",
+        "passed": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "limitation": "Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.",
+    "glyph_fallback": false,
+    "template": "count",
+    "implementation_version": 2,
+    "semantic_render_verified": false,
+    "template_preserves": "primary scalar channel only; additional narrative relations may be lost"
+  },
+  "eligible": false
+}

@@ -1,0 +1,483 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "逐块垒起的山径石堆",
+    "domain": "landscape.mountain",
+    "visual_description": "短地面线上垒着三块宽扁石头，外缘有钝角，石块之间留白，中央重心对齐。新石块落在顶端，下方石块不动；黑白轮廓简洁。",
+    "mapping": [
+      {
+        "element": "垒石层",
+        "role": "按成长值门槛逐次解锁的等级层级",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "每达到下一成长门槛便垒上一个石层，保留下方已垒石层；门槛之间不增加石块。",
+        "omitted": false
+      },
+      {
+        "element": "石块数量",
+        "role": "随累计成长值阶梯式递增的已达成等级数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count",
+        "meaning": "0至5级依次使用0至5块石头，每块为1级；0级仅留固定地面线，地面线不计数。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "石块数量",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "stacked_layers",
+      "parts": [
+        {
+          "slot": "layer",
+          "hint": "一块宽而低的扁石，钝角不规则多边形轮廓，上下表面近乎水平。"
+        },
+        {
+          "slot": "core",
+          "hint": "一条短而平的地面线，端部圆钝。"
+        }
+      ]
+    },
+    "numeric_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 1.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 2.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 3.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 4.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 5.0,
+        "visual_amount": 5
+      }
+    ],
+    "rationale": "垒石把连续投入凝结为逐层保留的成果，向上增高产生达成感；扁石间的留白便于小尺寸辨认，无需文字或颜色。"
+  },
+  "round": 1,
+  "structure_id": "structure-outward-layer-accumulation",
+  "structure": {
+    "structure_id": "structure-outward-layer-accumulation",
+    "abstract_description": "会员成长值持续累积，每达到下一等级门槛便新增一个已达成等级，保留已有等级成果。已达成等级数承载成长等级数值，随成长值累积呈阶梯式递增；门槛之间等级保持不变，等级越高表示累计成长越丰富，逐级达成强化成就感。",
+    "relations": [
+      {
+        "role": "按成长值门槛逐次解锁的等级层级",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "source_role": "由内向外逐次增加且各对应一个时间单位的层",
+        "dropped_detail": "由内向外的空间方向，以及每个新增层对应一个等长时间单位"
+      },
+      {
+        "role": "随累计成长值阶梯式递增的已达成等级数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count",
+        "source_role": "随累计经历增加而单调增长的层数",
+        "dropped_detail": "以经历的时间单位数作为累计量"
+      }
+    ],
+    "fits_attributes": [
+      "逐期积累",
+      "离散计数",
+      "等时间单位对应",
+      "单调增长",
+      "累计程度"
+    ],
+    "source_exemplars": [
+      "ex-tree-rings-history"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "树干年轮",
+        "珍珠",
+        "贝壳",
+        "鱼鳞",
+        "动物角"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "年轮"
+    ],
+    "adaptation": {
+      "target_description": "会员成长值持续累积，每达到下一等级门槛便新增一个已达成等级，保留已有等级成果。已达成等级数承载成长等级数值，随成长值累积呈阶梯式递增；门槛之间等级保持不变，等级越高表示累计成长越丰富，逐级达成强化成就感。",
+      "relations": [
+        {
+          "role": "由内向外逐次增加且各对应一个时间单位的层",
+          "keep": true,
+          "target_role": "按成长值门槛逐次解锁的等级层级",
+          "dropped_detail": "由内向外的空间方向，以及每个新增层对应一个等长时间单位",
+          "because": "逐层新增且保留成果适合离散升级；新增条件改为成长值达标，不要求等时或等额。"
+        },
+        {
+          "role": "随累计经历增加而单调增长的层数",
+          "keep": true,
+          "target_role": "随累计成长值阶梯式递增的已达成等级数",
+          "dropped_detail": "以经历的时间单位数作为累计量",
+          "because": "等级数承载数值，随成长累积只增不减，达标时跳升，符合累积、层次和递增。"
+        }
+      ]
+    },
+    "adaptation_errors": [],
+    "source_relations": [
+      {
+        "role": "由内向外逐次增加且各对应一个时间单位的层",
+        "relation_type": "layered_accumulation",
+        "channel": "count"
+      },
+      {
+        "role": "随累计经历增加而单调增长的层数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count"
+      }
+    ]
+  },
+  "validation_errors": [],
+  "method": "transfer",
+  "source_refs": [
+    {
+      "url": "convention:tree-rings-history",
+      "author": "通用设计惯例",
+      "title": "年轮表示历史积累"
+    }
+  ],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": true,
+        "surface_distance": 1.0,
+        "domain_distance": 1,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "input": "image",
+        "recovery": 0.5,
+        "narrative_recovery": null,
+        "count_exact_hits": 1,
+        "count_trials": 1,
+        "object_hits": 0,
+        "object_trials": 1,
+        "object_required": true,
+        "primary_hits": 1,
+        "lexical_agreements": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "底部粗横条上方的空心扁椭圆",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "空心扁椭圆",
+                  "relation_type": "monotonic_increasing",
+                  "meaning": "从左到右数量依次为0、1、2、3、4、5。"
+                },
+                {
+                  "element": "空心扁椭圆堆叠",
+                  "relation_type": "layered_accumulation",
+                  "meaning": "椭圆在粗横条上方竖直分层排列，数量越多，堆叠越高。"
+                }
+              ],
+              "confidence": 0.99,
+              "visual_amounts": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "object_name": "空心扁椭圆和粗横条",
+              "object_confidence": 0.99
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "按成长值门槛逐次解锁的等级层级",
+                  "recovered": false,
+                  "why": "读出分层堆叠及高度随数量增加，未读出成长门槛解锁或门槛之间不增加。"
+                },
+                {
+                  "role": "随累计成长值阶梯式递增的已达成等级数",
+                  "recovered": true,
+                  "why": "明确读出粗横条上方椭圆数量依次为0至5，恢复逐个计数递增关系。"
+                }
+              ],
+              "primary_recovered": true,
+              "object_recovered": false,
+              "object_reason": "只识别为空心扁椭圆和粗横条，未认出山径石堆。"
+            },
+            "recovery": 0.5,
+            "narrative_recovery": null,
+            "direction_matches": true,
+            "primary_recovered": true,
+            "count_matches_contract": true,
+            "object_recovered": false,
+            "lexical_agrees": false
+          }
+        ],
+        "limitation": "Same-model reading of the rendered frames, not a human study."
+      },
+      "G5": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "earlier_layers_kept",
+            "passed": true,
+            "max_violation": 0.0
+          }
+        ],
+        "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.017686631944444444,
+          0.034613715277777776,
+          0.050455729166666664,
+          0.06608072916666667,
+          0.0818142361111111
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.017686631944444444,
+          0.016927083333333332,
+          0.015842013888888888,
+          0.015625,
+          0.015733506944444444
+        ]
+      },
+      {
+        "size": 96,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.017686631944444444,
+          0.016927083333333332,
+          0.015842013888888888,
+          0.015625,
+          0.015733506944444444
+        ]
+      },
+      {
+        "size": 96,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.016927083333333332,
+          0.03428819444444445,
+          0.050347222222222224,
+          0.06684027777777778,
+          0.08289930555555555
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.016927083333333332,
+          0.017361111111111112,
+          0.016059027777777776,
+          0.016493055555555556,
+          0.016059027777777776
+        ]
+      },
+      {
+        "size": 48,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.016927083333333332,
+          0.017361111111111112,
+          0.016059027777777776,
+          0.016493055555555556,
+          0.016059027777777776
+        ]
+      },
+      {
+        "size": 48,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 48,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "temporal_checks": [
+      {
+        "size": 96,
+        "name": "temporal_layers_added",
+        "passed": true,
+        "areas_in_time_order": [
+          0,
+          163,
+          319,
+          465,
+          609,
+          754
+        ],
+        "max_new_or_lost_fraction": 0.0
+      },
+      {
+        "size": 48,
+        "name": "temporal_layers_added",
+        "passed": true,
+        "areas_in_time_order": [
+          0,
+          39,
+          79,
+          116,
+          154,
+          191
+        ],
+        "max_new_or_lost_fraction": 0.0
+      }
+    ],
+    "limitation": "Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.",
+    "glyph_fallback": false,
+    "fallback_slots": [],
+    "layout": "stacked_layers",
+    "template": "count",
+    "implementation_version": 4,
+    "preview": "preview.png",
+    "preview_48": "preview-48.png",
+    "numeric_contract": {
+      "intervals": 5,
+      "frame_count": 6,
+      "maximum_visual_amount": 5,
+      "unit": "级",
+      "value_step": 1.0,
+      "states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 1.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 2.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 3.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 4.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 5.0,
+          "visual_amount": 5
+        }
+      ]
+    },
+    "temporal_preview": "temporal-preview.png",
+    "temporal_direction": "increasing",
+    "temporal_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 1.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 2.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 3.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 4.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 5.0,
+        "visual_amount": 5
+      }
+    ],
+    "frame_order": "left_to_right_metric_min_to_max",
+    "template_preserves": "layout roles: core, layer"
+  },
+  "eligible": false
+}

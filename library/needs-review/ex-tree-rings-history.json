@@ -1,0 +1,115 @@
+{
+  "samples": [
+    {
+      "target": "经历的年份",
+      "source_surface": [
+        "树干横截面",
+        "年轮"
+      ],
+      "source_domain": "plant.tree",
+      "relations": [
+        {
+          "source_property": "亮着的年轮圈数",
+          "target_attribute": "经历的年份",
+          "relation_type": "monotonic_increasing",
+          "channel": "count"
+        },
+        {
+          "source_property": "树干横截面",
+          "target_attribute": "经历的年份",
+          "relation_type": "part_whole",
+          "channel": "count"
+        },
+        {
+          "source_property": "年轮的圈数",
+          "target_attribute": "经历的年份",
+          "relation_type": "monotonic_increasing",
+          "channel": "count"
+        }
+      ],
+      "why_it_works": "画面中年轮一圈一圈地向外增加，代表树干内部经历的年份逐渐增多，因此圈数越多表示经历的年份越多，这体现了单调增加的视觉映射效果。",
+      "affect": [
+        "安心",
+        "时间流逝",
+        "历史积累"
+      ],
+      "cultural_assumptions": [
+        "树的年轮象征时间的流逝和生命的积累"
+      ]
+    },
+    {
+      "target": "历史积累",
+      "source_surface": [
+        "树干横截面",
+        "年轮"
+      ],
+      "source_domain": "plant.tree",
+      "relations": [
+        {
+          "source_property": "亮着的年轮圈数",
+          "target_attribute": "经历的年份",
+          "relation_type": "monotonic_increasing",
+          "channel": "count"
+        },
+        {
+          "source_property": "年轮圈数",
+          "target_attribute": "积累的年份",
+          "relation_type": "layered_accumulation",
+          "channel": "count"
+        },
+        {
+          "source_property": "年轮圈数",
+          "target_attribute": "历史积累",
+          "relation_type": "part_whole",
+          "channel": "count"
+        }
+      ],
+      "why_it_works": "画面显示树干横截面上一圈圈的年轮，每一圈代表一年。随着圈数增加，展示的时间跨度和历史积累也相应增加。",
+      "affect": [
+        "安心",
+        "时间流逝",
+        "记录"
+      ],
+      "cultural_assumptions": [
+        "时间以年为单位的计量方法"
+      ]
+    },
+    {
+      "target": "历史积累",
+      "source_surface": [
+        "树干横截面",
+        "年轮"
+      ],
+      "source_domain": "plant.tree",
+      "relations": [
+        {
+          "source_property": "圈数",
+          "target_attribute": "历史积累",
+          "relation_type": "layered_accumulation",
+          "channel": "count"
+        },
+        {
+          "source_property": "圈数",
+          "target_attribute": "历史积累",
+          "relation_type": "part_whole",
+          "channel": "area"
+        },
+        {
+          "source_property": "圈数",
+          "target_attribute": "历史积累",
+          "relation_type": "external_cause",
+          "channel": "other"
+        }
+      ],
+      "why_it_works": "画面中的年轮一圈一圈地从内向外增加，代表了树木在不同年份中的生长痕迹，圈数越多表示经历的年份越多、积累的年轮越多。",
+      "affect": [
+        "安心",
+        "时光流逝"
+      ],
+      "cultural_assumptions": [
+        "年轮表示树木的年龄和生长历史"
+      ]
+    }
+  ],
+  "consistency": 0.27777777777777773
+}

@@ -1,0 +1,91 @@
+{
+  "results": {
+    "G1": {
+      "passed": true,
+      "matches": []
+    },
+    "G2": {
+      "passed": true,
+      "surface_distance": 0.683772233983162,
+      "domain_distance": 1,
+      "embedding": "character_ngrams_not_semantic"
+    },
+    "G3": {
+      "passed": false,
+      "input": "image",
+      "recovery": 1.0,
+      "narrative_recovery": null,
+      "count_exact_hits": 1,
+      "count_trials": 1,
+      "object_hits": 0,
+      "object_trials": 1,
+      "object_required": true,
+      "primary_hits": 1,
+      "lexical_agreements": 0,
+      "samples": [
+        {
+          "reading": {
+            "element": "红色同心圆环",
+            "direction": "more_means_larger",
+            "readings": [
+              {
+                "element": "红色同心圆环",
+                "relation_type": "layered_accumulation",
+                "meaning": "中心红点外的圆环逐帧增加，圆环组的外径也逐帧增大。"
+              }
+            ],
+            "confidence": 0.99,
+            "visual_amounts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "object_name": "中心红点与同心圆环",
+            "object_confidence": 0.99
+          },
+          "judgment": {
+            "items": [
+              {
+                "role": "成长积累",
+                "recovered": true,
+                "why": "明确读出中心外圆环逐层增加，数量为0至5，层数增加对应数值增大。"
+              }
+            ],
+            "primary_recovered": true,
+            "object_recovered": false,
+            "object_reason": "读者仅识别中心红点与同心圆环，未认出年轮蛋糕切面或烘烤层。"
+          },
+          "recovery": 1.0,
+          "narrative_recovery": null,
+          "direction_matches": true,
+          "primary_recovered": true,
+          "count_matches_contract": true,
+          "object_recovered": false,
+          "lexical_agrees": false
+        }
+      ],
+      "limitation": "Same-model reading of the rendered frames, not a human study."
+    },
+    "G5": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "earlier_layers_kept",
+          "passed": true,
+          "max_violation": 0.0
+        }
+      ],
+      "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+    },
+    "G4": {
+      "passed": null,
+      "verdict": "not_checked",
+      "reason": "No public prior-art search configured in this pilot."
+    }
+  },
+  "local_passed": false,
+  "prior_art_verdict": "not_checked"
+}

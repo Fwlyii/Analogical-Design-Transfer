@@ -1,0 +1,477 @@
+{
+  "imagery": "随风渐散的蒲公英伞种",
+  "candidate": {
+    "imagery": "随风渐散的蒲公英伞种",
+    "domain": "plant.flower",
+    "visual_description": "三颗蒲公英伞种疏落分布在画面中央，每颗有扇状绒冠、细梗和深色种粒。右上角有弯曲风线。伞种逐颗向右移出画面，留下空白。",
+    "mapping": [
+      {
+        "element": "画面内的蒲公英伞种",
+        "role": "尚未流逝的等待阶段",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "每颗为12分钟；0至5颗依次对应0、12、24、36、48、60分钟。随等待推进逐颗移出且不返回，清空时等待结束。",
+        "omitted": false
+      },
+      {
+        "element": "角落风线",
+        "role": "持续推动消散的力量",
+        "relation_type": "external_cause",
+        "channel": "motion",
+        "meaning": "风把伞种持续带出画面，强调时间单向流逝。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "画面内的蒲公英伞种",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "unit_grid",
+      "parts": [
+        {
+          "slot": "unit",
+          "hint": "一颗蒲公英伞种，扇状绒冠由短辐射线组成，细梗末端连着实心椭圆种粒。"
+        },
+        {
+          "slot": "agent",
+          "hint": "一缕向右弯曲、末端渐细的风线。"
+        }
+      ]
+    },
+    "numeric_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 12.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 24.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 36.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 48.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 60.0,
+        "visual_amount": 5
+      }
+    ],
+    "rationale": "保留范例中蒲公英种子被风逐颗带走的具体动作，改用疏落的大轮廓伞种提高小尺寸辨识度。轻盈消散让等待接近结束的过程显得舒缓。"
+  },
+  "brief": {
+    "brief_id": "remaining-time",
+    "metric": "剩余等待时间",
+    "value_range": {
+      "min": 0.0,
+      "max": 60.0,
+      "unit": "分钟",
+      "levels": 5
+    },
+    "attributes": [
+      "递减",
+      "有界",
+      "不可逆",
+      "离散阶段"
+    ],
+    "affect": [
+      "安心",
+      "期待"
+    ],
+    "context": {
+      "medium": "手机图标48–96px",
+      "audience": "中文用户"
+    },
+    "forbidden": [
+      "沙漏",
+      "时钟",
+      "进度条"
+    ]
+  },
+  "source_method": "reference",
+  "validation_errors": [],
+  "eligible": false,
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.025824652777777776,
+          0.05262586805555555,
+          0.07758246527777778,
+          0.10405815972222222,
+          0.130859375
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.025824652777777776,
+          0.026801215277777776,
+          0.024956597222222224,
+          0.026475694444444444,
+          0.026801215277777776
+        ]
+      },
+      {
+        "size": 96,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.025824652777777776,
+          0.026801215277777776,
+          0.024956597222222224,
+          0.026475694444444444,
+          0.026801215277777776
+        ]
+      },
+      {
+        "size": 96,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.030815972222222224,
+          0.06293402777777778,
+          0.09418402777777778,
+          0.12586805555555555,
+          0.16015625
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.030815972222222224,
+          0.03211805555555555,
+          0.03125,
+          0.031684027777777776,
+          0.03428819444444445
+        ]
+      },
+      {
+        "size": 48,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.030815972222222224,
+          0.03211805555555555,
+          0.03125,
+          0.031684027777777776,
+          0.03428819444444445
+        ]
+      },
+      {
+        "size": 48,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 48,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "temporal_checks": [
+      {
+        "size": 96,
+        "name": "temporal_units_leave",
+        "passed": true,
+        "areas_in_time_order": [
+          1206,
+          959,
+          715,
+          485,
+          238,
+          0
+        ],
+        "max_new_or_lost_fraction": 0.0
+      },
+      {
+        "size": 48,
+        "name": "temporal_units_leave",
+        "passed": true,
+        "areas_in_time_order": [
+          369,
+          290,
+          217,
+          145,
+          71,
+          0
+        ],
+        "max_new_or_lost_fraction": 0.0
+      }
+    ],
+    "limitation": "Only count layouts are covered. Context identity and semantic consistency need separate visual audit.",
+    "implementation_version": 5,
+    "renderer": "composition",
+    "glyph_fallback": false,
+    "numeric_contract": {
+      "intervals": 5,
+      "frame_count": 6,
+      "maximum_visual_amount": 5,
+      "unit": "分钟",
+      "value_step": 12.0,
+      "states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 12.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 24.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 36.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 48.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 60.0,
+          "visual_amount": 5
+        }
+      ]
+    },
+    "preview": "preview.png",
+    "preview_48": "preview-48.png",
+    "temporal_preview": "temporal-preview.png",
+    "temporal_direction": "decreasing",
+    "temporal_states": [
+      {
+        "value": 60.0,
+        "visual_amount": 5
+      },
+      {
+        "value": 48.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 36.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 24.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 12.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      }
+    ],
+    "recognition_cues": [
+      "扇状放射绒冠，绒丝末端有短分叉",
+      "细长弯梗连接深红色椭圆种粒",
+      "右上方卷曲风线与疏落漂浮的伞种"
+    ]
+  },
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": false,
+        "surface_distance": 0.5285954792089683,
+        "domain_distance": 0,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": true,
+        "input": "image",
+        "recovery": 1.0,
+        "narrative_recovery": 0.0,
+        "expected_value_task": [
+          {
+            "element": "画面内的蒲公英伞种",
+            "role": "value-1",
+            "relation_type": "monotonic_increasing",
+            "channel": "count",
+            "meaning": "只判断视觉量和指标数值的对应方向；时间消耗和不可逆性由独立过程检查评估。",
+            "scope": "value",
+            "source_relation_type": "irreversible_depletion"
+          },
+          {
+            "element": "角落风线",
+            "role": "持续推动消散的力量",
+            "relation_type": "external_cause",
+            "channel": "motion",
+            "meaning": "风把伞种持续带出画面，强调时间单向流逝。",
+            "scope": "narrative"
+          }
+        ],
+        "role_provenance": {
+          "value-1": "尚未流逝的等待阶段"
+        },
+        "unverified_claims": "Trigger mechanisms, real-time irreversibility and fixed-time periods are not measured by this static value task.",
+        "count_exact_hits": 1,
+        "count_trials": 1,
+        "object_hits": 1,
+        "object_trials": 1,
+        "object_required": true,
+        "primary_hits": 1,
+        "lexical_agreements": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "带伞状细丝的种子",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "带伞状细丝的种子",
+                  "relation_type": "monotonic_increasing",
+                  "meaning": "六帧中种子数量从零逐个增加至五个，分散在框内。"
+                },
+                {
+                  "element": "右上方的弯曲线条",
+                  "relation_type": "other",
+                  "meaning": "各帧右上方都有相同的弯曲线条，种子数量变化时它保持不变。"
+                }
+              ],
+              "confidence": 0.99,
+              "visual_amounts": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "object_name": "蒲公英种子",
+              "object_confidence": 0.92
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "value-1",
+                  "recovered": true,
+                  "why": "明确读出框内伞状种子数量从零增至五及越多越大的方向，符合投影后的数值关系。"
+                },
+                {
+                  "role": "持续推动消散的力量",
+                  "recovered": false,
+                  "why": "仅将角落线条读作保持不变的弯曲线条，未读出风推动种子离开或时间单向流逝。"
+                }
+              ],
+              "primary_recovered": true,
+              "object_recovered": true,
+              "object_reason": "明确命名为蒲公英种子，并识别其伞状细丝，物件身份已恢复。"
+            },
+            "recovery": 1.0,
+            "narrative_recovery": 0.0,
+            "direction_matches": true,
+            "primary_recovered": true,
+            "count_matches_contract": true,
+            "object_recovered": true,
+            "lexical_agrees": false
+          }
+        ],
+        "limitation": "Same-model reading of the rendered frames, not a human study."
+      },
+      "G5": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "units_leave_without_relocation",
+            "passed": true,
+            "temporal_checks": [
+              {
+                "size": 96,
+                "name": "temporal_units_leave",
+                "passed": true,
+                "areas_in_time_order": [
+                  1206,
+                  959,
+                  715,
+                  485,
+                  238,
+                  0
+                ],
+                "max_new_or_lost_fraction": 0.0
+              },
+              {
+                "size": 48,
+                "name": "temporal_units_leave",
+                "passed": true,
+                "areas_in_time_order": [
+                  369,
+                  290,
+                  217,
+                  145,
+                  71,
+                  0
+                ],
+                "max_new_or_lost_fraction": 0.0
+              }
+            ]
+          }
+        ],
+        "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "candidates": [
+    {
+      "imagery": "树心外逐圈生长的年轮",
+      "domain": "plant.tree",
+      "visual_description": "浅色背景中央是一枚小圆树心，外侧围着三道粗细一致的正圆年轮，轮间留白清楚；外围有一道带短裂纹的固定树皮边框。新增圆轮从内向外展开。",
+      "mapping": [
+        {
+          "element": "年轮",
+          "role": "成长积累",
+          "relation_type": "layered_accumulation",
+          "channel": "count",
+          "meaning": "年轮数量等于会员等级；0级无年轮，每升1级增加1圈，5级共5圈。树心与树皮不计数。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "年轮",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "concentric_layers",
+        "parts": [
+          {"slot": "core", "hint": "一枚占中央小范围的实心圆形树心。"},
+          {"slot": "shell", "hint": "一道圆形树皮外框，外缘有短裂纹，内部留白。"}
+        ]
+      },
+      "numeric_states": [
+        {"value": 0, "visual_amount": 0},
+        {"value": 1, "visual_amount": 1},
+        {"value": 2, "visual_amount": 2},
+        {"value": 3, "visual_amount": 3},
+        {"value": 4, "visual_amount": 4},
+        {"value": 5, "visual_amount": 5}
+      ],
+      "rationale": "直接改编树干截面范例，将经历年数改为成长等级；清晰的圆轮逐圈保留，让累积与升级无需文字也能辨认。"
+    },
+    {
+      "imagery": "逐层烘成的年轮蛋糕切面",
+      "domain": "food.snack",
+      "visual_description": "中央是一枚小圆蛋糕芯，外侧包着三道等宽的正圆烘烤层，层间有清晰细白缝，整体平视为圆形切面。新烘烤层贴着外缘增加，原有内层保持完整。",
+      "mapping": [
+        {
+          "element": "环形烘烤层",
+          "role": "成长积累",
+          "relation_type": "layered_accumulation",
+          "channel": "count",
+          "meaning": "烘烤层数量等于会员等级；0级仅留蛋糕芯，每升1级增加1层，5级共5层。蛋糕芯不计数。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "环形烘烤层",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "concentric_layers",
+        "parts": [
+          {"slot": "core", "hint": "一枚小圆蛋糕芯，表面带一个细小气孔。"}
+        ]
+      },
+      "numeric_states": [
+        {"value": 0, "visual_amount": 0},
+        {"value": 1, "visual_amount": 1},
+        {"value": 2, "visual_amount": 2},
+        {"value": 3, "visual_amount": 3},
+        {"value": 4, "visual_amount": 4},
+        {"value": 5, "visual_amount": 5}
+      ],
+      "rationale": "把范例的同心年轮改编成年轮蛋糕的烘烤层，保留向外累积的具体画面；成品逐渐丰厚，带来可见的成长与收获感。"
+    }
+  ]
+}

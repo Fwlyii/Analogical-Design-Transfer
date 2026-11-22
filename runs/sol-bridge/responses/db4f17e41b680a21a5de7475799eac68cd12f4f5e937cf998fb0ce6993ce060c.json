@@ -1,0 +1,22 @@
+{
+  "target": "历史积累",
+  "source_surface": ["树干横截面", "年轮"],
+  "source_domain": "plant.tree",
+  "relations": [
+    {
+      "source_property": "由内向外逐圈叠加的年轮，每圈代表一年",
+      "target_attribute": "经历年份的逐年积累",
+      "relation_type": "layered_accumulation",
+      "channel": "count"
+    },
+    {
+      "source_property": "可见年轮的圈数越多",
+      "target_attribute": "经历年份越多、历史积累越深厚",
+      "relation_type": "monotonic_increasing",
+      "channel": "count"
+    }
+  ],
+  "why_it_works": "每层与一个年份对应，层层保留形成可数的时间记录；层数增加同时表达经历变长与积累加深。",
+  "affect": [],
+  "cultural_assumptions": ["理解年轮可用于辨识树龄", "将经历年份的增加与历史积淀相联系"]
+}

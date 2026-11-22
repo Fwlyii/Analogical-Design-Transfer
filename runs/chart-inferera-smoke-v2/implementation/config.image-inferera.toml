@@ -1,0 +1,13 @@
+[image]
+base_url = "https://api.inferera.com/v1"
+endpoint = "/images/generations"
+model = "codex/gpt-image-2"
+api_key_env = "INFERERA_API_KEY"
+api_key_file = ".secrets/inferera-api-key"
+size = "1024x1024"
+timeout_s = 240
+
+[experiment]
+source_run = "runs/chart-m1-runtime-fix"
+output_run = "runs/chart-inferera-smoke"
+jobs = ["b-plastic-overlay-s1", "b-plastic-replacement-s1", "b-plastic-fusion-s1"]

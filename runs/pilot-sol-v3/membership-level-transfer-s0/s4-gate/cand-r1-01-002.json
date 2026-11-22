@@ -1,0 +1,82 @@
+{
+  "results": {
+    "G1": {
+      "passed": true,
+      "matches": []
+    },
+    "G2": {
+      "passed": true,
+      "surface_distance": 1.0,
+      "domain_distance": 2,
+      "embedding": "character_ngrams_not_semantic"
+    },
+    "G3": {
+      "passed": true,
+      "input": "image",
+      "recovery": 1.0,
+      "narrative_recovery": null,
+      "primary_hits": 1,
+      "lexical_agreements": 0,
+      "samples": [
+        {
+          "reading": {
+            "element": "中间带白色短横的红色横条",
+            "direction": "more_means_larger",
+            "readings": [
+              {
+                "element": "红色横条",
+                "relation_type": "monotonic_increasing",
+                "meaning": "从左到右红色横条数量依次为0、1、2、3、4、5。"
+              },
+              {
+                "element": "红色横条堆叠",
+                "relation_type": "layered_accumulation",
+                "meaning": "横条从底部向上逐层增加，已有下层保持原位，整体高度随之增加。"
+              }
+            ],
+            "confidence": 0.99
+          },
+          "judgment": {
+            "items": [
+              {
+                "role": "按成长值门槛逐次解锁的等级层级",
+                "recovered": true,
+                "why": "明确读出从底部逐层新增且已有下层保留，恢复了层级累积关系。"
+              },
+              {
+                "role": "随累计成长值阶梯式递增的已达成等级数",
+                "recovered": true,
+                "why": "明确读出横条数量从零至五逐一增加，恢复了层数阶梯式递增关系。"
+              }
+            ],
+            "primary_recovered": true
+          },
+          "recovery": 1.0,
+          "narrative_recovery": null,
+          "direction_matches": true,
+          "primary_recovered": true,
+          "lexical_agrees": false
+        }
+      ],
+      "limitation": "Same-model reading of the rendered frames, not a human study."
+    },
+    "G5": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "earlier_layers_kept",
+          "passed": true,
+          "max_violation": 0.0
+        }
+      ],
+      "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+    },
+    "G4": {
+      "passed": null,
+      "verdict": "not_checked",
+      "reason": "No public prior-art search configured in this pilot."
+    }
+  },
+  "local_passed": true,
+  "prior_art_verdict": "not_checked"
+}

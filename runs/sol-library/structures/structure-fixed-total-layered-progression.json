@@ -1,0 +1,42 @@
+{
+  "structure_id": "structure-fixed-total-layered-progression",
+  "abstract_description": "整体由固定五层单元组成，单元从下向上逐层激活，每次在已激活层的基础上增加一层。总层数保持为五，已激活层数表示当前级次，其与五之比表示当前状态占完整范围的比例；此递增过程未规定能否回退。",
+  "relations": [
+    {
+      "role": "从下向上每次增加一层的已激活单元",
+      "relation_type": "layered_accumulation",
+      "channel": "count"
+    },
+    {
+      "role": "已激活层数占固定五层整体的比例",
+      "relation_type": "part_whole",
+      "channel": "count"
+    }
+  ],
+  "fits_attributes": [
+    "逐级提升",
+    "离散级次",
+    "有序累加",
+    "固定总量",
+    "部分占整体比例",
+    "有界范围"
+  ],
+  "source_exemplars": [
+    "ex-staircase-level"
+  ],
+  "excluded_domains": [
+    "architecture"
+  ],
+  "leak_check": {
+    "lexical_hits": [],
+    "reverse_guesses": [
+      "五格电池电量指示器",
+      "五层信号塔",
+      "五级阶梯",
+      "五层金字塔",
+      "五段液位计"
+    ],
+    "passed": true
+  },
+  "reverse_guess_warning": []
+}

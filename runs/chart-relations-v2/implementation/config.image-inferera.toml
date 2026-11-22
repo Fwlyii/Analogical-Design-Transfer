@@ -1,0 +1,22 @@
+[image]
+base_url = "https://api.inferera.com/v1"
+endpoint = "/images/generations"
+model = "gpt-image-2"
+api_key_env = "INFERERA_API_KEY"
+api_key_file = ".secrets/inferera-api-key"
+size = "1024x1024"
+timeout_s = 240
+
+[vlm]
+base_url = "https://api.inferera.com/v1"
+endpoint = "/chat/completions"
+model = "gpt-6.1-sol"
+api_key_env = "INFERERA_API_KEY"
+api_key_file = ".secrets/inferera-api-key"
+timeout_s = 180
+max_tokens = 1024
+
+[experiment]
+source_run = "runs/chart-m1-runtime-fix"
+output_run = "runs/chart-inferera-verified"
+jobs = ["b-plastic-overlay-s1", "b-plastic-replacement-s1", "b-plastic-fusion-s1"]

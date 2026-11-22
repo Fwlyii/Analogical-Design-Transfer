@@ -1,0 +1,125 @@
+{
+  "results": {
+    "G1": {
+      "passed": true,
+      "matches": []
+    },
+    "G2": {
+      "passed": false,
+      "surface_distance": 0.4522774424948338,
+      "domain_distance": 0,
+      "embedding": "character_ngrams_not_semantic"
+    },
+    "G3": {
+      "passed": false,
+      "input": "image",
+      "recovery": 1.0,
+      "narrative_recovery": 0.0,
+      "count_exact_hits": 1,
+      "count_trials": 1,
+      "object_hits": 0,
+      "object_trials": 1,
+      "object_required": true,
+      "primary_hits": 1,
+      "lexical_agreements": 0,
+      "samples": [
+        {
+          "reading": {
+            "element": "红色十字状小标记",
+            "direction": "more_means_larger",
+            "readings": [
+              {
+                "element": "红色十字状小标记",
+                "relation_type": "monotonic_increasing",
+                "meaning": "外框内的红色小标记从无到有逐个增加，先排列上排，再增加下排。"
+              }
+            ],
+            "confidence": 0.99,
+            "visual_amounts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "object_name": "圆角外框内的红色十字状标记",
+            "object_confidence": 0.97
+          },
+          "judgment": {
+            "items": [
+              {
+                "role": "尚未释放的等待阶段",
+                "recovered": true,
+                "why": "读出框内小标记数量从0增至5，与种子计数的数值方向一致；本项仅评数值关系。"
+              },
+              {
+                "role": "推动种子离荚的力量",
+                "recovered": false,
+                "why": "未提及风线、风力或种子被带离的外部作用。"
+              }
+            ],
+            "primary_recovered": true,
+            "object_recovered": false,
+            "object_reason": "仅识别圆角外框内的红色十字状标记，未识别张开的乳草荚或绒毛种子。"
+          },
+          "recovery": 1.0,
+          "narrative_recovery": 0.0,
+          "direction_matches": true,
+          "primary_recovered": true,
+          "count_matches_contract": true,
+          "object_recovered": false,
+          "lexical_agrees": false
+        }
+      ],
+      "limitation": "Same-model reading of the rendered frames, not a human study."
+    },
+    "G5": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "units_leave_without_relocation",
+          "passed": true,
+          "temporal_checks": [
+            {
+              "size": 96,
+              "name": "temporal_units_leave",
+              "passed": true,
+              "areas_in_time_order": [
+                199,
+                159,
+                119,
+                79,
+                40,
+                0
+              ],
+              "max_new_or_lost_fraction": 0.0
+            },
+            {
+              "size": 48,
+              "name": "temporal_units_leave",
+              "passed": true,
+              "areas_in_time_order": [
+                57,
+                46,
+                33,
+                21,
+                12,
+                0
+              ],
+              "max_new_or_lost_fraction": 0.0
+            }
+          ]
+        }
+      ],
+      "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+    },
+    "G4": {
+      "passed": null,
+      "verdict": "not_checked",
+      "reason": "No public prior-art search configured in this pilot."
+    }
+  },
+  "local_passed": false,
+  "prior_art_verdict": "not_checked"
+}

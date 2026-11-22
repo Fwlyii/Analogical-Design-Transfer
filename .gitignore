@@ -1,23 +1,25 @@
-# Local tools, credentials, environments, and interpreter caches.
-**/.git/
-**/.venv/
-**/venv/
-**/node_modules/
-**/__pycache__/
-*.py[cod]
+# 本地环境、密钥与缓存（不提交）
+.venv/
+venv/
+.secrets/
 .env
 .env.*
 !.env.example
-auth.json
-credentials.json
-.DS_Store
-
-# Downloaded web/library caches and duplicate deployment archives.
-experiments/analogy-transfer/cache/
-experiments/analogy-transfer/build/showcase/
-
-# Runtime locks and incomplete atomic writes; saved results/logs stay tracked.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.cache/
+runtime/
 *.lock
 *.tmp
-# This frozen, empty lock file is referenced by the archived checksum manifest.
-!experiments/analogy-transfer/build/transfer_search/queue.lock
+.DS_Store
+
+# 生图接口返回的原始文件体积大，只保留转换后的 PNG / 预览 JPG
+runs/**/original.bin
+
+# 参考作品的大图与缩略图（第三方作品，体积大），仅保留审阅尺寸
+library/reference-screening/large/
+library/reference-screening/thumbnails/
+library/reference-screening/contact-sheets/
+library/reference-screening/raw-pages/

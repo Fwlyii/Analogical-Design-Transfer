@@ -1,0 +1,30 @@
+{
+  "target": "剩余时间",
+  "source_surface": [
+    "沙漏",
+    "沙子"
+  ],
+  "source_domain": "household.container",
+  "relations": [
+    {
+      "source_property": "沙子总量不变，上部减少的沙子转移到下部",
+      "target_attribute": "剩余时间减少与已逝时间增加的互补关系",
+      "relation_type": "conserved_transfer",
+      "channel": "area"
+    },
+    {
+      "source_property": "上半部分沙量随流动持续减少",
+      "target_attribute": "倒计时中剩余时间持续减少",
+      "relation_type": "monotonic_decreasing",
+      "channel": "area"
+    }
+  ],
+  "why_it_works": "固定总量中的此消彼长把剩余与已逝时间联系起来，一处持续减少就意味着剩余时间缩短，另一处增加提供互补参照。",
+  "affect": [
+    "紧迫感"
+  ],
+  "cultural_assumptions": [
+    "理解沙漏通过沙子流动计时",
+    "将上部沙量理解为尚未耗尽的时间"
+  ]
+}

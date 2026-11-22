@@ -1,0 +1,68 @@
+{
+  "candidates": [
+    {
+      "imagery": "盘中逐块吃完的小饼干",
+      "domain": "food.snack",
+      "visual_description": "一个浅圆盘内，四块带两个小孔的圆饼干按两行两列摆放。饼干依次整块消失，数量从四减至零，空位不补入新饼干，最后只留空盘。",
+      "mapping": [
+        {
+          "element": "盘内尚未吃掉的小饼干",
+          "role": "逐个完成且不再恢复的剩余等待时间单元",
+          "relation_type": "irreversible_depletion",
+          "channel": "count",
+          "meaning": "每块饼干对应15分钟；余下4、3、2、1、0块对应60、45、30、15、0分钟。吃完不补，空盘为终点。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "盘内尚未吃掉的小饼干",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "container_units",
+        "parts": [
+          {
+            "slot": "unit",
+            "hint": "最多四块等大的圆饼干，每块两个大孔，两行两列排列，逐块消失至零。"
+          },
+          {
+            "slot": "container",
+            "hint": "俯视浅圆盘，单线盘沿，盘内四个饼干位置间距固定，空盘仍完整可见。"
+          }
+        ]
+      },
+      "rationale": "吃完的饼干无法复原，将离散阶段与不可逆耗尽结合；四块到空盘给出五级状态，圆润轮廓亲切且易数。"
+    },
+    {
+      "imagery": "逐个融尽的小雪人",
+      "domain": "weather.snow_ice",
+      "visual_description": "四个同样大小的小雪人排成两行两列，每个由一大一小两个圆团和两点眼睛组成。小雪人逐个融去并消失，未消失者保持原样，最后只留一条弧形地面线。",
+      "mapping": [
+        {
+          "element": "尚未融尽的小雪人",
+          "role": "逐个完成且不再恢复的剩余等待时间单元",
+          "relation_type": "irreversible_depletion",
+          "channel": "count",
+          "meaning": "每个雪人对应15分钟；4、3、2、1、0个依次对应60、45、30、15、0分钟。融尽后不重建，全空为终点。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "尚未融尽的小雪人",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "unit_grid",
+        "parts": [
+          {
+            "slot": "unit",
+            "hint": "弧形地面线上最多四个两圆相接的小雪人，两行两列等距排列，仅加两点眼睛，逐个消失至零。"
+          }
+        ]
+      },
+      "rationale": "融尽且不重建让数量递减具有明确方向；以整只消失形成五级状态，保留者等大，避免依赖尺寸或颜色判断。"
+    }
+  ]
+}

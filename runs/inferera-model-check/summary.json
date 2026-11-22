@@ -1,0 +1,141 @@
+{
+  "base_url": "https://api.inferera.com/v1",
+  "results": [
+    {
+      "model": "codex/gpt-6.1-sol",
+      "task": "text",
+      "state": "rejected",
+      "endpoint": "/chat/completions",
+      "started_at": "2026-11-19T07:51:02.348482+00:00",
+      "max_tokens": 1024,
+      "http_status": 400,
+      "error": {
+        "code": "no_available_channel",
+        "type": "Aihubmix_api_error",
+        "message": "The model ID you entered is: codex/gpt-6.1-sol. This model ID is incorrect. Please check the https://aihubmix.com/models page to copy the correct request model ID. (tid: 202611190751039240361980732155)"
+      },
+      "latency_s": 1.156
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "task": "text",
+      "state": "response_received",
+      "endpoint": "/chat/completions",
+      "started_at": "2026-11-19T07:51:03.505167+00:00",
+      "max_tokens": 1024,
+      "http_status": 200,
+      "returned_model": "gpt-6.1-sol-2026-09-29",
+      "usage": {
+        "total_tokens": 17
+      },
+      "answer": "API_OK",
+      "finish_reason": "stop",
+      "text_matches": true,
+      "latency_s": 3.051
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "task": "vision",
+      "state": "response_received",
+      "endpoint": "/chat/completions",
+      "started_at": "2026-11-19T07:51:06.557269+00:00",
+      "max_tokens": 1024,
+      "http_status": 200,
+      "returned_model": "gpt-6.1-sol-2026-09-29",
+      "usage": {
+        "total_tokens": 236
+      },
+      "answer": "{\"objects\":[{\"color\":\"red\",\"shape\":\"circle\",\"position\":\"top left\"},{\"color\":\"blue\",\"shape\":\"triangle\",\"position\":\"top right\"},{\"color\":\"green\",\"shape\":\"rectangle\",\"position\":\"bottom center\"}]}",
+      "finish_reason": "stop",
+      "latency_s": 3.928
+    },
+    {
+      "task": "image_generation",
+      "job_id": "b-plastic-overlay-s1",
+      "requested_model": "codex/gpt-image-2",
+      "returned_model": null,
+      "request_sha256": "b91e3054523d5581cda9f078860368fb7afdb2da73e968fbe6daadc8bcaf211b",
+      "state": "failed",
+      "request": {
+        "model": "codex/gpt-image-2",
+        "prompt": "Lower 42 percent of a vertical composition: a close, ground-level agricultural field after harvest, one low raised soil bed with a weathered sheet of thin black plastic mulch partly lifted by a gloved hand, small torn edges remaining beside dry roots and compact soil clods. A short cross-section at the very bottom reveals the sheet lying against the soil surface; keep fragments sparse and recognizable, with no quantified layers or repeated pictograms. Muted earth brown and sage gray, precise natural-history editorial illustration, quiet overcast daylight. Keep the hand, field horizon and every plant below the chart area; no ocean, bottles, waste heaps, labels, numbers or charts.. Composition: the upper half of the image is a calm, nearly empty Upper 58 percent of the composition: a large uniform pale sage-gray overcast sky with virtually no cloud detail, no sun, birds, trees, buildings or horizon lines inside it. An evenly toned empty background with generous clear space for a deep desaturated green standard line chart overlay. with no objects and no strong texture; all main subjects stay in the lower half. Style: 自然观察式编辑插画，土地与薄膜压低饱和度，上方叠加深灰绿色折线图。. No text, letters, numbers, charts, axes, logos, labels or watermark anywhere in the image.",
+        "size": "1024x1024",
+        "n": 1
+      },
+      "started_at_unix": 1795074670.604079,
+      "base_url": "https://api.inferera.com/v1",
+      "endpoint": "/images/generations",
+      "http_status": 400,
+      "provider_request_id": null,
+      "provider_error": {
+        "code": "no_available_channel",
+        "type": "Aihubmix_api_error",
+        "message": "The model ID you entered is: codex/gpt-image-2. This model ID is incorrect. Please check the https://aihubmix.com/models page to copy the correct request model ID. (tid: 2026111907511098709685025913190)"
+      },
+      "error": "http_400",
+      "latency_s": 0.574
+    },
+    {
+      "task": "image_generation",
+      "job_id": "b-plastic-overlay-s1",
+      "requested_model": "gpt-image-2",
+      "returned_model": null,
+      "request_sha256": "bc735d2def8158d887f58ce0e1bfe5244c85e4c88fb860e4e1c6eeeff7258ff0",
+      "state": "generated",
+      "request": {
+        "model": "gpt-image-2",
+        "prompt": "Lower 42 percent of a vertical composition: a close, ground-level agricultural field after harvest, one low raised soil bed with a weathered sheet of thin black plastic mulch partly lifted by a gloved hand, small torn edges remaining beside dry roots and compact soil clods. A short cross-section at the very bottom reveals the sheet lying against the soil surface; keep fragments sparse and recognizable, with no quantified layers or repeated pictograms. Muted earth brown and sage gray, precise natural-history editorial illustration, quiet overcast daylight. Keep the hand, field horizon and every plant below the chart area; no ocean, bottles, waste heaps, labels, numbers or charts.. Composition: the upper half of the image is a calm, nearly empty Upper 58 percent of the composition: a large uniform pale sage-gray overcast sky with virtually no cloud detail, no sun, birds, trees, buildings or horizon lines inside it. An evenly toned empty background with generous clear space for a deep desaturated green standard line chart overlay. with no objects and no strong texture; all main subjects stay in the lower half. Style: 自然观察式编辑插画，土地与薄膜压低饱和度，上方叠加深灰绿色折线图。. No text, letters, numbers, charts, axes, logos, labels or watermark anywhere in the image.",
+        "size": "1024x1024",
+        "n": 1
+      },
+      "started_at_unix": 1795074671.3000476,
+      "base_url": "https://api.inferera.com/v1",
+      "endpoint": "/images/generations",
+      "http_status": 200,
+      "provider_request_id": "b6a6a073-a08a-41ca-a153-086bc240af02",
+      "usage": {
+        "input_tokens": 281,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 281
+        },
+        "output_tokens": 196,
+        "output_tokens_details": {
+          "image_tokens": 196,
+          "text_tokens": 0
+        },
+        "total_tokens": 477
+      },
+      "width": 1024,
+      "height": 1024,
+      "original_format": "PNG",
+      "original_sha256": "035f0195c61494ce3f7c1eed23c1dc4c8f7b4a448fc9149431d69350da17c19a",
+      "png_sha256": "09f1c8b79a2346f4390e1c85ab96763930fa1ead134386761ef7851ad827b069",
+      "dimensions_match_request": true,
+      "latency_s": 27.754
+    }
+  ],
+  "vision_evaluation": {
+    "method": "assistant comparison of returned answer against the local fixture",
+    "objects_correct": 3,
+    "objects_total": 3,
+    "color_shape_position_correct": true,
+    "scope": "one synthetic image; no design analysis benchmark"
+  },
+  "automatic_retries": 0,
+  "image_review": {
+    "opened_actual_image": true,
+    "observations": [
+      "farmland with a hand lifting plastic mulch",
+      "large calm area above the scene",
+      "no visible words or chart marks"
+    ],
+    "aesthetic_score": null
+  },
+  "composition": {
+    "output": "/home/wenli/science/Analogy-Based/runs/chart-inferera-verified/b-plastic-overlay-s1/display.png",
+    "opened_actual_image": true,
+    "additional_image_requests": 0,
+    "formal_visual_evaluation": "not_performed"
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "枯萎的花",
+    "domain": "plant.flower",
+    "visual_description": "一个枯萎的花盆里只有一朵快要枯萎的花，花上有一个小数字显示剩余时间。",
+    "mapping": [
+      {
+        "element": "枯萎的花",
+        "role": "object1总量",
+        "relation_type": "conserved_transfer",
+        "channel": "count",
+        "meaning": "花的数量不变",
+        "omitted": false
+      },
+      {
+        "element": "枯萎的花",
+        "role": "下半部分的对象1量",
+        "relation_type": "monotonic_decreasing",
+        "channel": "count",
+        "meaning": "花数量逐渐减少",
+        "omitted": false
+      },
+      {
+        "element": "小数字",
+        "role": "对象3对象1流动方向",
+        "relation_type": "part_whole",
+        "channel": "position",
+        "meaning": "小数字在花上",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "枯萎的花",
+      "channel": "count",
+      "direction": "more_means_smaller",
+      "unit_glyph_hint": "枯萎的绿色花朵"
+    },
+    "rationale": "枯萎的花盆和枯萎的花更直观地表现花苗数量逐渐减少的趋势，且视觉上小数字在花上更符合指标描述的不可逆和离散阶段。"
+  },
+  "round": 1,
+  "structure_id": "structure-timeleft",
+  "structure": {
+    "structure_id": "structure-timeleft",
+    "abstract_description": "描述剩余时间的关系结构。",
+    "relations": [
+      {
+        "role": "object1总量",
+        "relation_type": "conserved_transfer",
+        "channel": "count"
+      },
+      {
+        "role": "下半部分的对象1量",
+        "relation_type": "monotonic_decreasing",
+        "channel": "count"
+      },
+      {
+        "role": "对象3对象1流动方向",
+        "relation_type": "part_whole",
+        "channel": "position"
+      }
+    ],
+    "fits_attributes": [
+      "总量恒定",
+      "变化可逆",
+      "两组单元",
+      "位置关系",
+      "两组单元",
+      "总量恒定"
+    ],
+    "source_exemplars": [
+      "ex-hourglass-countdown"
+    ],
+    "excluded_domains": [
+      "weather"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "hourglass",
+        "stopwatch",
+        "calendar",
+        "alarm_clock",
+        "timer"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": []
+  },
+  "validation_errors": [],
+  "method": "transfer",
+  "source_refs": [
+    {
+      "url": "convention:hourglass-countdown",
+      "author": "通用设计惯例",
+      "title": "沙漏表示倒计时"
+    }
+  ],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": true,
+        "surface_distance": 1.0,
+        "domain_distance": 2,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "recovery": 0.0,
+        "primary_hits": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "小数字",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "小数字",
+                  "relation_type": "monotonic_increasing",
+                  "meaning": "剩余时间增加"
+                }
+              ],
+              "confidence": 0.95
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "object1总量",
+                  "recovered": false,
+                  "why": "reading中未明确提及花数量不变，仅说明了剩余时间增加"
+                },
+                {
+                  "role": "下半部分的对象1量",
+                  "recovered": false,
+                  "why": "reading中未明确提及花数量逐渐减少"
+                },
+                {
+                  "role": "对象3对象1流动方向",
+                  "recovered": false,
+                  "why": "reading中未明确提及小数字在花上"
+                }
+              ],
+              "primary_recovered": false
+            },
+            "recovery": 0.0,
+            "primary_recovered": false
+          }
+        ],
+        "limitation": "Same-model text interpretation, not a human or vision evaluation."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": false,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.016167534722222224,
+          0.032660590277777776,
+          0.048828125,
+          0.06488715277777778,
+          0.0812717013888889
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.016167534722222224,
+          0.016493055555555556,
+          0.016167534722222224,
+          0.016059027777777776,
+          0.016384548611111112
+        ]
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": false,
+        "components": [
+          0,
+          4,
+          8,
+          12,
+          15,
+          19
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.019965277777777776,
+          0.03993055555555555,
+          0.05946180555555555,
+          0.07682291666666667,
+          0.0954861111111111
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.019965277777777776,
+          0.019965277777777776,
+          0.01953125,
+          0.017361111111111112,
+          0.018663194444444444
+        ]
+      },
+      {
+        "size": 48,
+        "name": "count_exact",
+        "passed": false,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          9
+        ]
+      }
+    ],
+    "limitation": "Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.",
+    "glyph_fallback": false,
+    "template": "count",
+    "implementation_version": 2,
+    "semantic_render_verified": false,
+    "template_preserves": "primary scalar channel only; additional narrative relations may be lost"
+  },
+  "eligible": false
+}

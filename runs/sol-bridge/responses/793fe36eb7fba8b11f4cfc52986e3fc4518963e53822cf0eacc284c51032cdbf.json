@@ -1,0 +1,17 @@
+{
+  "structure_name": "outward-layer-accumulation",
+  "abstract_description": "整体由内向外逐层叠加，每经过一个等长时间单位便新增一层，已有层保留。层数随经历的时间单位数单调增加，层数越多，表示累计经历越丰富；整体的层数随积累增长，并非固定总量。",
+  "relations": [
+    {
+      "role": "由内向外逐次增加且各对应一个时间单位的层",
+      "relation_type": "layered_accumulation",
+      "channel": "count"
+    },
+    {
+      "role": "随累计经历增加而单调增长的层数",
+      "relation_type": "monotonic_increasing",
+      "channel": "count"
+    }
+  ],
+  "fits_attributes": ["逐期积累", "离散计数", "等时间单位对应", "单调增长", "累计程度"]
+}

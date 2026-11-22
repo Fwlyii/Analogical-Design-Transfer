@@ -1,0 +1,87 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "枯枝变绿",
+    "domain": "tree",
+    "visual_description": "一棵枯枝的树，枯枝渐渐恢复生机，变为绿叶丛生。",
+    "mapping": [
+      {
+        "element": "枯枝",
+        "role": "剩余等待时间",
+        "relation_type": "monotonic_decreasing",
+        "channel": "length",
+        "meaning": "枯枝表示剩余时间，长度表示时间递减",
+        "omitted": false
+      },
+      {
+        "element": "新叶",
+        "role": "剩余等待时间",
+        "relation_type": "monotonic_increasing",
+        "channel": "count",
+        "meaning": "新叶表示剩余时间，数量表示时间增长",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "枯枝",
+      "channel": "length",
+      "direction": "more_means_smaller",
+      "unit_glyph_hint": "细长"
+    },
+    "rationale": "通过枯枝变成绿叶，代表剩余时间的减少和增长。避免使用具体的数字或文字，简洁直观。"
+  },
+  "round": 1,
+  "structure_id": "structure-timeleft",
+  "structure": {
+    "structure_id": "structure-timeleft",
+    "abstract_description": "描述剩余时间的关系结构。",
+    "relations": [
+      {
+        "role": "object1总量",
+        "relation_type": "conserved_transfer",
+        "channel": "count"
+      },
+      {
+        "role": "下半部分的对象1量",
+        "relation_type": "monotonic_decreasing",
+        "channel": "count"
+      },
+      {
+        "role": "对象3对象1流动方向",
+        "relation_type": "part_whole",
+        "channel": "position"
+      }
+    ],
+    "fits_attributes": [
+      "总量恒定",
+      "变化可逆",
+      "两组单元",
+      "位置关系",
+      "两组单元",
+      "总量恒定"
+    ],
+    "source_exemplars": [
+      "ex-hourglass-countdown"
+    ],
+    "excluded_domains": [
+      "weather"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "hourglass",
+        "stopwatch",
+        "calendar",
+        "alarm_clock",
+        "timer"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": []
+  },
+  "validation_errors": [
+    "invalid_domain"
+  ],
+  "method": "direct",
+  "source_refs": []
+}

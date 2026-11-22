@@ -1,0 +1,34 @@
+{
+  "target": "剩余时间",
+  "source_surface": [
+    "沙漏"
+  ],
+  "source_domain": "weather.cloud_rain",
+  "relations": [
+    {
+      "source_property": "上面的沙子",
+      "target_attribute": "剩余时间",
+      "relation_type": "irreversible_depletion",
+      "channel": "count"
+    },
+    {
+      "source_property": "下面的沙子",
+      "target_attribute": "剩余时间",
+      "relation_type": "monotonic_increasing",
+      "channel": "count"
+    },
+    {
+      "source_property": "沙子总量",
+      "target_attribute": "剩余时间",
+      "relation_type": "conserved_transfer",
+      "channel": "count"
+    }
+  ],
+  "why_it_works": "沙子从上半部分流入下半部分，表示剩余时间在减少，沙子总量保持不变。",
+  "affect": [
+    "安心"
+  ],
+  "cultural_assumptions": [
+    "时间流逝"
+  ]
+}

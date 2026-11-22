@@ -1,0 +1,66 @@
+{
+  "attempts": [
+    {
+      "draft": {
+        "structure_name": "time-decrement",
+        "abstract_description": "表示剩余时间的细颈沙子在细颈中流动，细颈的沙子总量保持不变且随时间减少。",
+        "relations": [
+          {
+            "role": "沙子总量",
+            "relation_type": "conserved_transfer",
+            "channel": "count"
+          },
+          {
+            "role": "下半部分的沙子量",
+            "relation_type": "monotonic_decreasing",
+            "channel": "count"
+          },
+          {
+            "role": "细颈沙子流动方向",
+            "relation_type": "part_whole",
+            "channel": "position"
+          }
+        ],
+        "fits_attributes": [
+          "总量恒定",
+          "变化可逆",
+          "部分整体关系",
+          "转移保持总量不变"
+        ]
+      },
+      "feedback": "禁用词残留：['沙子', '细颈']；关系类型和通道必须与原结构保持一致。"
+    },
+    {
+      "draft": {
+        "structure_name": "timer-sand",
+        "abstract_description": "描述一个动态系统，其中沙子总量保持不变，细颈处的沙子流动表示剩余时间减少，细颈沙子流向的位置影响剩余时间。",
+        "relations": [
+          {
+            "role": "细颈沙子总量",
+            "relation_type": "conserved_transfer",
+            "channel": "count"
+          },
+          {
+            "role": "细颈沙子量",
+            "relation_type": "monotonic_decreasing",
+            "channel": "count"
+          },
+          {
+            "role": "细颈位置",
+            "relation_type": "part_whole",
+            "channel": "position"
+          }
+        ],
+        "fits_attributes": [
+          "总量恒定",
+          "减少可逆",
+          "位置关系",
+          "关系变化",
+          "动态系统",
+          "时间流逝"
+        ]
+      },
+      "feedback": "禁用词残留：['沙子', '细颈']；关系类型和通道必须与原结构保持一致。"
+    }
+  ]
+}

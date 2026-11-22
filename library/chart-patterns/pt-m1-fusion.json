@@ -1,0 +1,14 @@
+{
+  "pattern_id": "pt-m1-fusion",
+  "provenance": "handwritten-m1",
+  "note": "M-1 手写的抽象模式卡，不对应任何具体作品，只用于打通链路",
+  "strategy": "fusion",
+  "abstract_rule": "让数据形状本身由一种与信息相关的材质构成，读者看到形状读数值，看到材质读含义",
+  "slots": [
+    {"slot": "material", "constraint": "能铺满一块区域的均匀材质或表面，没有单一主体；看到这种材质就能联想到信息中的含义；裁成色块后仍然能认出是什么材质"},
+    {"slot": "background_color", "constraint": "一个十六进制颜色，作为纯色背景，与材质有足够明暗反差"}
+  ],
+  "data_binding": [{"channel": "数据形状的轮廓：时间序列为面积图，类别数据为柱子", "precision": "exact"}],
+  "craft_moves": ["背景用单一纯色，留出大量空白", "材质色块加一条细描边和轻微投影，让形状边缘清楚"],
+  "failure_modes": ["材质在小色块里认不出来", "材质与背景明暗接近，形状边缘看不清"]
+}

@@ -1,0 +1,95 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "扇形木切片的层层年轮",
+    "domain": "plant.tree",
+    "visual_description": "一块直角扇形木切片，尖角朝左下，弧边朝右上。尖角外依次增加宽阔的同心弧带，最多五层，各层之间留白。新增弧带只出现在外侧；最外弧边带两个短缺口。零层时仅留尖角小木芯。",
+    "mapping": [
+      {
+        "element": "同心弧带",
+        "role": "逐层累积的等级",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "把树干年轮截成扇形，每层弧带是一级；已有层不消失，最多累积五级。",
+        "omitted": false
+      },
+      {
+        "element": "尖角小木芯",
+        "role": "等级零点",
+        "relation_type": "other",
+        "channel": "position",
+        "meaning": "固定的内侧起点对应零级，弧带从这里逐层向外增长。",
+        "omitted": false
+      },
+      {
+        "element": "带短缺口的最外弧边",
+        "role": "当前成长边界",
+        "relation_type": "monotonic_increasing",
+        "channel": "position",
+        "meaning": "树皮边界随新增年轮向外推进，辅助呈现等级提升后的扩展。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "同心弧带",
+      "channel": "count",
+      "direction": "more_means_larger",
+      "unit_glyph_hint": "一条两端平齐的四分之一圆环形宽带。"
+    },
+    "rationale": "把范例的完整树干截面裁成扇形，保留向外叠加的年轮。宽弧带增加层间辨识度，逐层扩展让升级具有可见的获得感。"
+  },
+  "round": 1,
+  "structure_id": "structure-outward-layer-accumulation",
+  "structure": {
+    "structure_id": "structure-outward-layer-accumulation",
+    "abstract_description": "整体由内向外逐层叠加，每经过一个等长时间单位便新增一层，已有层保留。层数随经历的时间单位数单调增加，层数越多，表示累计经历越丰富；整体的层数随积累增长，并非固定总量。",
+    "relations": [
+      {
+        "role": "由内向外逐次增加且各对应一个时间单位的层",
+        "relation_type": "layered_accumulation",
+        "channel": "count"
+      },
+      {
+        "role": "随累计经历增加而单调增长的层数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count"
+      }
+    ],
+    "fits_attributes": [
+      "逐期积累",
+      "离散计数",
+      "等时间单位对应",
+      "单调增长",
+      "累计程度"
+    ],
+    "source_exemplars": [
+      "ex-tree-rings-history"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "树干年轮",
+        "珍珠",
+        "贝壳",
+        "鱼鳞",
+        "动物角"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "年轮"
+    ]
+  },
+  "validation_errors": [],
+  "method": "reference",
+  "source_refs": [
+    {
+      "url": "convention:tree-rings-history",
+      "author": "通用设计惯例",
+      "title": "年轮表示历史积累"
+    }
+  ]
+}

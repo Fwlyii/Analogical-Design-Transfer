@@ -1,0 +1,4011 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>类比迁移实验 · 全部候选</title><style>body{font:16px system-ui;background:#f3f1eb;color:#242424;margin:36px}h1{max-width:900px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}article{padding:24px;background:white;border-radius:14px}small{color:#666}img.level{width:180px;height:180px;display:block;margin:auto}input{width:100%}pre{white-space:pre-wrap;font-size:12px}.status{font-size:14px;color:#92512e}nav{margin:24px 0}button{padding:10px;margin:4px}</style><h1>类比迁移实验：全部生成结果</h1><p>滑动查看指标从小到大的状态。包含失败候选；模型盲读和像素检查不能代替真人评测。展示放大图，实际48px图片与时间过程图保存在各候选目录。</p><nav><button onclick="document.querySelectorAll('article').forEach(x=>x.hidden='all'!=='all'&&x.dataset.method!=='all')">all</button><button onclick="document.querySelectorAll('article').forEach(x=>x.hidden='direct'!=='all'&&x.dataset.method!=='direct')">direct</button><button onclick="document.querySelectorAll('article').forEach(x=>x.hidden='transfer'!=='all'&&x.dataset.method!=='transfer')">transfer</button><button onclick="document.querySelectorAll('article').forEach(x=>x.hidden='reference'!=='all'&&x.dataset.method!=='reference')">reference</button></nav><main><article data-method="direct"><small>remaining-time · direct · cand-r1-01-001</small><h2>暖阳下逐块融化的冰块</h2><p>圆角浅盘内疏落放着三块棱角清楚的冰块，冰块底部各有小水滴形缺口；右上角露出带短光芒的太阳。冰块逐块缩小消失，浅盘留下空白。</p><img class="level" src="remaining-time-direct-s0/s5-render/cand-r1-01-001/level-2.svg" data-directory="remaining-time-direct-s0/s5-render/cand-r1-01-001"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 2,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;input&quot;: &quot;image&quot;,
+        &quot;recovery&quot;: 1.0,
+        &quot;narrative_recovery&quot;: 0.0,
+        &quot;count_exact_hits&quot;: 1,
+        &quot;count_trials&quot;: 1,
+        &quot;object_hits&quot;: 0,
+        &quot;object_trials&quot;: 1,
+        &quot;object_required&quot;: true,
+        &quot;primary_hits&quot;: 1,
+        &quot;lexical_agreements&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;方框内的红色小方块&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;方框内的红色小方块&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_increasing&quot;,
+                  &quot;meaning&quot;: &quot;从左到右小方块数量增加，先在上排排列，再出现在下排。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.98,
+              &quot;visual_amounts&quot;: [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              &quot;object_name&quot;: &quot;带红色小方块的圆角方框&quot;,
+              &quot;object_confidence&quot;: 0.97
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;剩余等待阶段&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;读出框内小方块数量增加，与以冰块个数承载数值且越多越大的方向一致。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;持续消耗的外力&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;未提及太阳、热或使冰块融化的外部原因。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true,
+              &quot;object_recovered&quot;: false,
+              &quot;object_reason&quot;: &quot;仅识别带红色小方块的圆角方框，未识别冰块、太阳或融化情境。&quot;
+            },
+            &quot;recovery&quot;: 1.0,
+            &quot;narrative_recovery&quot;: 0.0,
+            &quot;direction_matches&quot;: true,
+            &quot;primary_recovered&quot;: true,
+            &quot;count_matches_contract&quot;: true,
+            &quot;object_recovered&quot;: false,
+            &quot;lexical_agrees&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model reading of the rendered frames, not a human study.&quot;
+      },
+      &quot;G5&quot;: {
+        &quot;passed&quot;: true,
+        &quot;checks&quot;: [
+          {
+            &quot;name&quot;: &quot;units_leave_without_relocation&quot;,
+            &quot;passed&quot;: true,
+            &quot;temporal_checks&quot;: [
+              {
+                &quot;size&quot;: 96,
+                &quot;name&quot;: &quot;temporal_units_leave&quot;,
+                &quot;passed&quot;: true,
+                &quot;areas_in_time_order&quot;: [
+                  475,
+                  380,
+                  285,
+                  190,
+                  95,
+                  0
+                ],
+                &quot;max_new_or_lost_fraction&quot;: 0.0
+              },
+              {
+                &quot;size&quot;: 48,
+                &quot;name&quot;: &quot;temporal_units_leave&quot;,
+                &quot;passed&quot;: true,
+                &quot;areas_in_time_order&quot;: [
+                  138,
+                  110,
+                  79,
+                  52,
+                  27,
+                  0
+                ],
+                &quot;max_new_or_lost_fraction&quot;: 0.0
+              }
+            ]
+          }
+        ],
+        &quot;limitation&quot;: &quot;Checks the rendered state sequence; irreversibility over real time also depends on the product data.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;name&quot;: &quot;container_interior_clear&quot;,
+        &quot;passed&quot;: true,
+        &quot;ink_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.010308159722222222,
+          0.020616319444444444,
+          0.030924479166666668,
+          0.04123263888888889,
+          0.05154079861111111
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.010308159722222222,
+          0.010308159722222222,
+          0.010308159722222222,
+          0.010308159722222222,
+          0.010308159722222222
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.010308159722222222,
+          0.010308159722222222,
+          0.010308159722222222,
+          0.010308159722222222,
+          0.010308159722222222
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.01171875,
+          0.022569444444444444,
+          0.03428819444444445,
+          0.04774305555555555,
+          0.059895833333333336
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.01171875,
+          0.010850694444444444,
+          0.01171875,
+          0.013454861111111112,
+          0.012152777777777778
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.01171875,
+          0.010850694444444444,
+          0.01171875,
+          0.013454861111111112,
+          0.012152777777777778
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact_diagnostic&quot;,
+        &quot;passed&quot;: null,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;temporal_checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;temporal_units_leave&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          475,
+          380,
+          285,
+          190,
+          95,
+          0
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;temporal_units_leave&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          138,
+          110,
+          79,
+          52,
+          27,
+          0
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;fallback_slots&quot;: [],
+    &quot;layout&quot;: &quot;container_units&quot;,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 4,
+    &quot;preview&quot;: &quot;preview.png&quot;,
+    &quot;preview_48&quot;: &quot;preview-48.png&quot;,
+    &quot;numeric_contract&quot;: {
+      &quot;intervals&quot;: 5,
+      &quot;frame_count&quot;: 6,
+      &quot;maximum_visual_amount&quot;: 5,
+      &quot;unit&quot;: &quot;分钟&quot;,
+      &quot;value_step&quot;: 12.0,
+      &quot;states&quot;: [
+        {
+          &quot;value&quot;: 0.0,
+          &quot;visual_amount&quot;: 0
+        },
+        {
+          &quot;value&quot;: 12.0,
+          &quot;visual_amount&quot;: 1
+        },
+        {
+          &quot;value&quot;: 24.0,
+          &quot;visual_amount&quot;: 2
+        },
+        {
+          &quot;value&quot;: 36.0,
+          &quot;visual_amount&quot;: 3
+        },
+        {
+          &quot;value&quot;: 48.0,
+          &quot;visual_amount&quot;: 4
+        },
+        {
+          &quot;value&quot;: 60.0,
+          &quot;visual_amount&quot;: 5
+        }
+      ]
+    },
+    &quot;temporal_preview&quot;: &quot;temporal-preview.png&quot;,
+    &quot;temporal_direction&quot;: &quot;decreasing&quot;,
+    &quot;temporal_states&quot;: [
+      {
+        &quot;value&quot;: 60.0,
+        &quot;visual_amount&quot;: 5
+      },
+      {
+        &quot;value&quot;: 48.0,
+        &quot;visual_amount&quot;: 4
+      },
+      {
+        &quot;value&quot;: 36.0,
+        &quot;visual_amount&quot;: 3
+      },
+      {
+        &quot;value&quot;: 24.0,
+        &quot;visual_amount&quot;: 2
+      },
+      {
+        &quot;value&quot;: 12.0,
+        &quot;visual_amount&quot;: 1
+      },
+      {
+        &quot;value&quot;: 0.0,
+        &quot;visual_amount&quot;: 0
+      }
+    ],
+    &quot;frame_order&quot;: &quot;left_to_right_metric_min_to_max&quot;,
+    &quot;template_preserves&quot;: &quot;layout roles: agent, container, unit&quot;
+  }
+}</pre></details></article><article data-method="direct"><small>remaining-time · direct · cand-r1-01-002</small><h2>逐块吃完的花边饼干</h2><p>圆盘中央错落放着三块花边圆饼干，饼干之间留有明显空隙；左上角有捏取姿势的小手。饼干逐块离开盘子并消失，盘面逐渐露空。</p><img class="level" src="remaining-time-direct-s0/s5-render/cand-r1-01-002/level-2.svg" data-directory="remaining-time-direct-s0/s5-render/cand-r1-01-002"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 1,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;input&quot;: &quot;image&quot;,
+        &quot;recovery&quot;: 1.0,
+        &quot;narrative_recovery&quot;: 0.0,
+        &quot;count_exact_hits&quot;: 1,
+        &quot;count_trials&quot;: 1,
+        &quot;object_hits&quot;: 0,
+        &quot;object_trials&quot;: 1,
+        &quot;object_required&quot;: true,
+        &quot;primary_hits&quot;: 1,
+        &quot;lexical_agreements&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;圆框内的小圆点&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;圆框内的小圆点&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_increasing&quot;,
+                  &quot;meaning&quot;: &quot;从左到右，小圆点数量依次为0、1、2、3、4、5。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.98,
+              &quot;visual_amounts&quot;: [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              &quot;object_name&quot;: &quot;圆框与框内小圆点&quot;,
+              &quot;object_confidence&quot;: 0.99
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;剩余等待阶段&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;读出圆框内小圆点从0增至5，以内部个体数量表达数值增大，符合本项数值投影。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;持续消耗的外力&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;未读出手、捏取或取走饼干造成消耗的关系。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true,
+              &quot;object_recovered&quot;: false,
+              &quot;object_reason&quot;: &quot;物件名称仅为圆框与框内小圆点，未识别花边饼干或食用情境。&quot;
+            },
+            &quot;recovery&quot;: 1.0,
+            &quot;narrative_recovery&quot;: 0.0,
+            &quot;direction_matches&quot;: true,
+            &quot;primary_recovered&quot;: true,
+            &quot;count_matches_contract&quot;: true,
+            &quot;object_recovered&quot;: false,
+            &quot;lexical_agrees&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model reading of the rendered frames, not a human study.&quot;
+      },
+      &quot;G5&quot;: {
+        &quot;passed&quot;: true,
+        &quot;checks&quot;: [
+          {
+            &quot;name&quot;: &quot;units_leave_without_relocation&quot;,
+            &quot;passed&quot;: true,
+            &quot;temporal_checks&quot;: [
+              {
+                &quot;size&quot;: 96,
+                &quot;name&quot;: &quot;temporal_units_leave&quot;,
+                &quot;passed&quot;: true,
+                &quot;areas_in_time_order&quot;: [
+                  377,
+                  302,
+                  227,
+                  151,
+                  75,
+                  0
+                ],
+                &quot;max_new_or_lost_fraction&quot;: 0.0
+              },
+              {
+                &quot;size&quot;: 48,
+                &quot;name&quot;: &quot;temporal_units_leave&quot;,
+                &quot;passed&quot;: true,
+                &quot;areas_in_time_order&quot;: [
+                  104,
+                  83,
+                  63,
+                  42,
+                  21,
+                  0
+                ],
+                &quot;max_new_or_lost_fraction&quot;: 0.0
+              }
+            ]
+          }
+        ],
+        &quot;limitation&quot;: &quot;Checks the rendered state sequence; irreversibility over real time also depends on the product data.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;name&quot;: &quot;container_interior_clear&quot;,
+        &quot;passed&quot;: true,
+        &quot;ink_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.008138020833333334,
+          0.016384548611111112,
+          0.024631076388888888,
+          0.032769097222222224,
+          0.04090711805555555
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.008138020833333334,
+          0.008246527777777778,
+          0.008246527777777778,
+          0.008138020833333334,
+          0.008138020833333334
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.008138020833333334,
+          0.008246527777777778,
+          0.008246527777777778,
+          0.008138020833333334,
+          0.008138020833333334
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.009114583333333334,
+          0.018229166666666668,
+          0.02734375,
+          0.03602430555555555,
+          0.04513888888888889
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.009114583333333334,
+          0.009114583333333334,
+          0.009114583333333334,
+          0.008680555555555556,
+          0.009114583333333334
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.009114583333333334,
+          0.009114583333333334,
+          0.009114583333333334,
+          0.008680555555555556,
+          0.009114583333333334
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact_diagnostic&quot;,
+        &quot;passed&quot;: null,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;temporal_checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;temporal_units_leave&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          377,
+          302,
+          227,
+          151,
+          75,
+          0
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;temporal_units_leave&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          104,
+          83,
+          63,
+          42,
+          21,
+          0
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;fallback_slots&quot;: [],
+    &quot;layout&quot;: &quot;container_units&quot;,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 4,
+    &quot;preview&quot;: &quot;preview.png&quot;,
+    &quot;preview_48&quot;: &quot;preview-48.png&quot;,
+    &quot;numeric_contract&quot;: {
+      &quot;intervals&quot;: 5,
+      &quot;frame_count&quot;: 6,
+      &quot;maximum_visual_amount&quot;: 5,
+      &quot;unit&quot;: &quot;分钟&quot;,
+      &quot;value_step&quot;: 12.0,
+      &quot;states&quot;: [
+        {
+          &quot;value&quot;: 0.0,
+          &quot;visual_amount&quot;: 0
+        },
+        {
+          &quot;value&quot;: 12.0,
+          &quot;visual_amount&quot;: 1
+        },
+        {
+          &quot;value&quot;: 24.0,
+          &quot;visual_amount&quot;: 2
+        },
+        {
+          &quot;value&quot;: 36.0,
+          &quot;visual_amount&quot;: 3
+        },
+        {
+          &quot;value&quot;: 48.0,
+          &quot;visual_amount&quot;: 4
+        },
+        {
+          &quot;value&quot;: 60.0,
+          &quot;visual_amount&quot;: 5
+        }
+      ]
+    },
+    &quot;temporal_preview&quot;: &quot;temporal-preview.png&quot;,
+    &quot;temporal_direction&quot;: &quot;decreasing&quot;,
+    &quot;temporal_states&quot;: [
+      {
+        &quot;value&quot;: 60.0,
+        &quot;visual_amount&quot;: 5
+      },
+      {
+        &quot;value&quot;: 48.0,
+        &quot;visual_amount&quot;: 4
+      },
+      {
+        &quot;value&quot;: 36.0,
+        &quot;visual_amount&quot;: 3
+      },
+      {
+        &quot;value&quot;: 24.0,
+        &quot;visual_amount&quot;: 2
+      },
+      {
+        &quot;value&quot;: 12.0,
+        &quot;visual_amount&quot;: 1
+      },
+      {
+        &quot;value&quot;: 0.0,
+        &quot;visual_amount&quot;: 0
+      }
+    ],
+    &quot;frame_order&quot;: &quot;left_to_right_metric_min_to_max&quot;,
+    &quot;template_preserves&quot;: &quot;layout roles: agent, container, unit&quot;
+  }
+}</pre></details></article><article data-method="transfer"><small>remaining-time · transfer · cand-r1-01-001</small><h2>盘中逐个吃完的小饼干</h2><p>圆角方盘内放着三块圆形饼干，饼干上各有醒目的十字压纹，彼此留有空隙；饼干逐块消失，盘沿保持不动。</p><img class="level" src="remaining-time-transfer-s0/s5-render/cand-r1-01-001/level-2.svg" data-directory="remaining-time-transfer-s0/s5-render/cand-r1-01-001"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 1,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;input&quot;: &quot;image&quot;,
+        &quot;recovery&quot;: 1.0,
+        &quot;narrative_recovery&quot;: null,
+        &quot;count_exact_hits&quot;: 1,
+        &quot;count_trials&quot;: 1,
+        &quot;object_hits&quot;: 0,
+        &quot;object_trials&quot;: 1,
+        &quot;object_required&quot;: true,
+        &quot;primary_hits&quot;: 1,
+        &quot;lexical_agreements&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;红色小圆点&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;红色小圆点&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_increasing&quot;,
+                  &quot;meaning&quot;: &quot;从左到右，方框内红色小圆点由零个逐次增加至五个。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;红色小圆点&quot;,
+                  &quot;relation_type&quot;: &quot;part_whole&quot;,
+                  &quot;meaning&quot;: &quot;小圆点均位于固定的圆角方框内，第一排三个后在下一排增加。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.99,
+              &quot;visual_amounts&quot;: [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              &quot;object_name&quot;: &quot;圆角方框内的红色圆点&quot;,
+              &quot;object_confidence&quot;: 0.99
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;逐个完成且不再恢复的剩余等待时间单元&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;只评数值方向；读者明确读出框内圆点从0增至5，数量越多表示数值越大。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true,
+              &quot;object_recovered&quot;: false,
+              &quot;object_reason&quot;: &quot;读者只认出圆角方框内的红色圆点，未识别为盘中饼干。&quot;
+            },
+            &quot;recovery&quot;: 1.0,
+            &quot;narrative_recovery&quot;: null,
+            &quot;direction_matches&quot;: true,
+            &quot;primary_recovered&quot;: true,
+            &quot;count_matches_contract&quot;: true,
+            &quot;object_recovered&quot;: false,
+            &quot;lexical_agrees&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model reading of the rendered frames, not a human study.&quot;
+      },
+      &quot;G5&quot;: {
+        &quot;passed&quot;: true,
+        &quot;checks&quot;: [
+          {
+            &quot;name&quot;: &quot;units_leave_without_relocation&quot;,
+            &quot;passed&quot;: true,
+            &quot;temporal_checks&quot;: [
+              {
+                &quot;size&quot;: 96,
+                &quot;name&quot;: &quot;temporal_units_leave&quot;,
+                &quot;passed&quot;: true,
+                &quot;areas_in_time_order&quot;: [
+                  485,
+                  387,
+                  289,
+                  193,
+                  96,
+                  0
+                ],
+                &quot;max_new_or_lost_fraction&quot;: 0.0
+              },
+              {
+                &quot;size&quot;: 48,
+                &quot;name&quot;: &quot;temporal_units_leave&quot;,
+                &quot;passed&quot;: true,
+                &quot;areas_in_time_order&quot;: [
+                  144,
+                  114,
+                  86,
+                  58,
+                  29,
+                  0
+                ],
+                &quot;max_new_or_lost_fraction&quot;: 0.0
+              }
+            ]
+          }
+        ],
+        &quot;limitation&quot;: &quot;Checks the rendered state sequence; irreversibility over real time also depends on the product data.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;name&quot;: &quot;container_interior_clear&quot;,
+        &quot;passed&quot;: true,
+        &quot;ink_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.010416666666666666,
+          0.020941840277777776,
+          0.03135850694444445,
+          0.0419921875,
+          0.05262586805555555
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.010416666666666666,
+          0.010525173611111112,
+          0.010416666666666666,
+          0.010633680555555556,
+          0.010633680555555556
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.010416666666666666,
+          0.010525173611111112,
+          0.010416666666666666,
+          0.010633680555555556,
+          0.010633680555555556
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.012586805555555556,
+          0.025173611111111112,
+          0.03732638888888889,
+          0.049479166666666664,
+          0.0625
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.012586805555555556,
+          0.012586805555555556,
+          0.012152777777777778,
+          0.012152777777777778,
+          0.013020833333333334
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.012586805555555556,
+          0.012586805555555556,
+          0.012152777777777778,
+          0.012152777777777778,
+          0.013020833333333334
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact_diagnostic&quot;,
+        &quot;passed&quot;: null,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;temporal_checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;temporal_units_leave&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          485,
+          387,
+          289,
+          193,
+          96,
+          0
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;temporal_units_leave&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          144,
+          114,
+          86,
+          58,
+          29,
+          0
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;fallback_slots&quot;: [],
+    &quot;layout&quot;: &quot;container_units&quot;,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 4,
+    &quot;preview&quot;: &quot;preview.png&quot;,
+    &quot;preview_48&quot;: &quot;preview-48.png&quot;,
+    &quot;numeric_contract&quot;: {
+      &quot;intervals&quot;: 5,
+      &quot;frame_count&quot;: 6,
+      &quot;maximum_visual_amount&quot;: 5,
+      &quot;unit&quot;: &quot;分钟&quot;,
+      &quot;value_step&quot;: 12.0,
+      &quot;states&quot;: [
+        {
+          &quot;value&quot;: 0.0,
+          &quot;visual_amount&quot;: 0
+        },
+        {
+          &quot;value&quot;: 12.0,
+          &quot;visual_amount&quot;: 1
+        },
+        {
+          &quot;value&quot;: 24.0,
+          &quot;visual_amount&quot;: 2
+        },
+        {
+          &quot;value&quot;: 36.0,
+          &quot;visual_amount&quot;: 3
+        },
+        {
+          &quot;value&quot;: 48.0,
+          &quot;visual_amount&quot;: 4
+        },
+        {
+          &quot;value&quot;: 60.0,
+          &quot;visual_amount&quot;: 5
+        }
+      ]
+    },
+    &quot;temporal_preview&quot;: &quot;temporal-preview.png&quot;,
+    &quot;temporal_direction&quot;: &quot;decreasing&quot;,
+    &quot;temporal_states&quot;: [
+      {
+        &quot;value&quot;: 60.0,
+        &quot;visual_amount&quot;: 5
+      },
+      {
+        &quot;value&quot;: 48.0,
+        &quot;visual_amount&quot;: 4
+      },
+      {
+        &quot;value&quot;: 36.0,
+        &quot;visual_amount&quot;: 3
+      },
+      {
+        &quot;value&quot;: 24.0,
+        &quot;visual_amount&quot;: 2
+      },
+      {
+        &quot;value&quot;: 12.0,
+        &quot;visual_amount&quot;: 1
+      },
+      {
+        &quot;value&quot;: 0.0,
+        &quot;visual_amount&quot;: 0
+      }
+    ],
+    &quot;frame_order&quot;: &quot;left_to_right_metric_min_to_max&quot;,
+    &quot;template_preserves&quot;: &quot;layout roles: container, unit&quot;
+  }
+}</pre></details></article><article data-method="transfer"><small>remaining-time · transfer · cand-r1-01-002</small><h2>逐个融尽的残雪团</h2><p>三团低矮的白色残雪分散在画面中央，深色轮廓勾出圆钝起伏的顶部和扁平底边；雪团逐个消失，空位保持留白。</p><img class="level" src="remaining-time-transfer-s0/s5-render/cand-r1-01-002/level-2.svg" data-directory="remaining-time-transfer-s0/s5-render/cand-r1-01-002"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 2,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;input&quot;: &quot;image&quot;,
+        &quot;recovery&quot;: 1.0,
+        &quot;narrative_recovery&quot;: null,
+        &quot;count_exact_hits&quot;: 0,
+        &quot;count_trials&quot;: 1,
+        &quot;object_hits&quot;: 0,
+        &quot;object_trials&quot;: 1,
+        &quot;object_required&quot;: true,
+        &quot;primary_hits&quot;: 1,
+        &quot;lexical_agreements&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;拱顶平底的小轮廓&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;拱顶平底的小轮廓&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_increasing&quot;,
+                  &quot;meaning&quot;: &quot;从左到右数量依次为1、2、3、4、5、6。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;上下两排的小轮廓&quot;,
+                  &quot;relation_type&quot;: &quot;other&quot;,
+                  &quot;meaning&quot;: &quot;前三幅只有一排；后三幅上排各有三个，下排依次有一个、两个、三个。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.99,
+              &quot;visual_amounts&quot;: [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              &quot;object_name&quot;: &quot;拱顶平底的小轮廓&quot;,
+              &quot;object_confidence&quot;: 0.96
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;逐个完成且不再恢复的剩余等待时间单元&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出同一小轮廓数量由1增至6，符合只评数量与数值同向的要求。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true,
+              &quot;object_recovered&quot;: false,
+              &quot;object_reason&quot;: &quot;只识别为拱顶平底的小轮廓，未认出残雪团。&quot;
+            },
+            &quot;recovery&quot;: 1.0,
+            &quot;narrative_recovery&quot;: null,
+            &quot;direction_matches&quot;: true,
+            &quot;primary_recovered&quot;: true,
+            &quot;count_matches_contract&quot;: false,
+            &quot;object_recovered&quot;: false,
+            &quot;lexical_agrees&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model reading of the rendered frames, not a human study.&quot;
+      },
+      &quot;G5&quot;: {
+        &quot;passed&quot;: true,
+        &quot;checks&quot;: [
+          {
+            &quot;name&quot;: &quot;units_leave_without_relocation&quot;,
+            &quot;passed&quot;: true,
+            &quot;temporal_checks&quot;: [
+              {
+                &quot;size&quot;: 96,
+                &quot;name&quot;: &quot;temporal_units_leave&quot;,
+                &quot;passed&quot;: true,
+                &quot;areas_in_time_order&quot;: [
+                  337,
+                  260,
+                  180,
+                  121,
+                  58,
+                  0
+                ],
+                &quot;max_new_or_lost_fraction&quot;: 0.0
+              },
+              {
+                &quot;size&quot;: 48,
+                &quot;name&quot;: &quot;temporal_units_leave&quot;,
+                &quot;passed&quot;: true,
+                &quot;areas_in_time_order&quot;: [
+                  110,
+                  86,
+                  64,
+                  43,
+                  21,
+                  0
+                ],
+                &quot;max_new_or_lost_fraction&quot;: 0.0
+              }
+            ]
+          }
+        ],
+        &quot;limitation&quot;: &quot;Checks the rendered state sequence; irreversibility over real time also depends on the product data.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.006293402777777778,
+          0.013129340277777778,
+          0.01953125,
+          0.028211805555555556,
+          0.036566840277777776
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.006293402777777778,
+          0.0068359375,
+          0.006401909722222222,
+          0.008680555555555556,
+          0.008355034722222222
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.006293402777777778,
+          0.0068359375,
+          0.006401909722222222,
+          0.008680555555555556,
+          0.008355034722222222
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.009114583333333334,
+          0.018663194444444444,
+          0.027777777777777776,
+          0.03732638888888889,
+          0.04774305555555555
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.009114583333333334,
+          0.009548611111111112,
+          0.009114583333333334,
+          0.009548611111111112,
+          0.010416666666666666
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.009114583333333334,
+          0.009548611111111112,
+          0.009114583333333334,
+          0.009548611111111112,
+          0.010416666666666666
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact_diagnostic&quot;,
+        &quot;passed&quot;: null,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;temporal_checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;temporal_units_leave&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          337,
+          260,
+          180,
+          121,
+          58,
+          0
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;temporal_units_leave&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          110,
+          86,
+          64,
+          43,
+          21,
+          0
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;fallback_slots&quot;: [],
+    &quot;layout&quot;: &quot;unit_grid&quot;,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 4,
+    &quot;preview&quot;: &quot;preview.png&quot;,
+    &quot;preview_48&quot;: &quot;preview-48.png&quot;,
+    &quot;numeric_contract&quot;: {
+      &quot;intervals&quot;: 5,
+      &quot;frame_count&quot;: 6,
+      &quot;maximum_visual_amount&quot;: 5,
+      &quot;unit&quot;: &quot;分钟&quot;,
+      &quot;value_step&quot;: 12.0,
+      &quot;states&quot;: [
+        {
+          &quot;value&quot;: 0.0,
+          &quot;visual_amount&quot;: 0
+        },
+        {
+          &quot;value&quot;: 12.0,
+          &quot;visual_amount&quot;: 1
+        },
+        {
+          &quot;value&quot;: 24.0,
+          &quot;visual_amount&quot;: 2
+        },
+        {
+          &quot;value&quot;: 36.0,
+          &quot;visual_amount&quot;: 3
+        },
+        {
+          &quot;value&quot;: 48.0,
+          &quot;visual_amount&quot;: 4
+        },
+        {
+          &quot;value&quot;: 60.0,
+          &quot;visual_amount&quot;: 5
+        }
+      ]
+    },
+    &quot;temporal_preview&quot;: &quot;temporal-preview.png&quot;,
+    &quot;temporal_direction&quot;: &quot;decreasing&quot;,
+    &quot;temporal_states&quot;: [
+      {
+        &quot;value&quot;: 60.0,
+        &quot;visual_amount&quot;: 5
+      },
+      {
+        &quot;value&quot;: 48.0,
+        &quot;visual_amount&quot;: 4
+      },
+      {
+        &quot;value&quot;: 36.0,
+        &quot;visual_amount&quot;: 3
+      },
+      {
+        &quot;value&quot;: 24.0,
+        &quot;visual_amount&quot;: 2
+      },
+      {
+        &quot;value&quot;: 12.0,
+        &quot;visual_amount&quot;: 1
+      },
+      {
+        &quot;value&quot;: 0.0,
+        &quot;visual_amount&quot;: 0
+      }
+    ],
+    &quot;frame_order&quot;: &quot;left_to_right_metric_min_to_max&quot;,
+    &quot;template_preserves&quot;: &quot;layout roles: unit&quot;
+  }
+}</pre></details></article><article data-method="reference"><small>membership-level · reference · cand-r1-01-001</small><h2>树心外逐圈生长的年轮</h2><p>浅色背景中央是一枚小圆树心，外侧围着三道粗细一致的正圆年轮，轮间留白清楚；外围有一道带短裂纹的固定树皮边框。新增圆轮从内向外展开。</p><img class="level" src="membership-level-reference-s0/s5-render/cand-r1-01-001/level-2.svg" data-directory="membership-level-reference-s0/s5-render/cand-r1-01-001"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: false,
+        &quot;surface_distance&quot;: 0.6666666666666667,
+        &quot;domain_distance&quot;: 0,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;input&quot;: &quot;image&quot;,
+        &quot;recovery&quot;: 1.0,
+        &quot;narrative_recovery&quot;: null,
+        &quot;count_exact_hits&quot;: 1,
+        &quot;count_trials&quot;: 1,
+        &quot;object_hits&quot;: 0,
+        &quot;object_trials&quot;: 1,
+        &quot;object_required&quot;: true,
+        &quot;primary_hits&quot;: 1,
+        &quot;lexical_agreements&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;红色同心圆环&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;红色同心圆环&quot;,
+                  &quot;relation_type&quot;: &quot;layered_accumulation&quot;,
+                  &quot;meaning&quot;: &quot;从左到右，中心红点周围的红色圆环逐层增加，外围黑色圆框保持不变。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.99,
+              &quot;visual_amounts&quot;: [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              &quot;object_name&quot;: &quot;同心圆靶形图案&quot;,
+              &quot;object_confidence&quot;: 0.97
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;成长积累&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出中心外红色圆环逐层增加，数量为0至5，外围圆框保持不变。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true,
+              &quot;object_recovered&quot;: false,
+              &quot;object_reason&quot;: &quot;读者将物件识别为同心圆靶形图案，未识别树木年轮。&quot;
+            },
+            &quot;recovery&quot;: 1.0,
+            &quot;narrative_recovery&quot;: null,
+            &quot;direction_matches&quot;: true,
+            &quot;primary_recovered&quot;: true,
+            &quot;count_matches_contract&quot;: true,
+            &quot;object_recovered&quot;: false,
+            &quot;lexical_agrees&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model reading of the rendered frames, not a human study.&quot;
+      },
+      &quot;G5&quot;: {
+        &quot;passed&quot;: true,
+        &quot;checks&quot;: [
+          {
+            &quot;name&quot;: &quot;earlier_layers_kept&quot;,
+            &quot;passed&quot;: true,
+            &quot;max_violation&quot;: 0.0
+          }
+        ],
+        &quot;limitation&quot;: &quot;Checks the rendered state sequence; irreversibility over real time also depends on the product data.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.016710069444444444,
+          0.043619791666666664,
+          0.080078125,
+          0.12434895833333333,
+          0.18055555555555555
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.016710069444444444,
+          0.026909722222222224,
+          0.036458333333333336,
+          0.044270833333333336,
+          0.056206597222222224
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.016710069444444444,
+          0.026909722222222224,
+          0.036458333333333336,
+          0.044270833333333336,
+          0.056206597222222224
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.015625,
+          0.052083333333333336,
+          0.09722222222222222,
+          0.15104166666666666,
+          0.2204861111111111
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.015625,
+          0.036458333333333336,
+          0.04513888888888889,
+          0.05381944444444445,
+          0.06944444444444445
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.015625,
+          0.036458333333333336,
+          0.04513888888888889,
+          0.05381944444444445,
+          0.06944444444444445
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact_diagnostic&quot;,
+        &quot;passed&quot;: null,
+        &quot;exact&quot;: false,
+        &quot;components&quot;: [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    &quot;temporal_checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;temporal_layers_added&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          0,
+          154,
+          402,
+          738,
+          1146,
+          1664
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;temporal_layers_added&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          0,
+          36,
+          120,
+          224,
+          348,
+          508
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;fallback_slots&quot;: [],
+    &quot;layout&quot;: &quot;concentric_layers&quot;,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 4,
+    &quot;preview&quot;: &quot;preview.png&quot;,
+    &quot;preview_48&quot;: &quot;preview-48.png&quot;,
+    &quot;numeric_contract&quot;: {
+      &quot;intervals&quot;: 5,
+      &quot;frame_count&quot;: 6,
+      &quot;maximum_visual_amount&quot;: 5,
+      &quot;unit&quot;: &quot;级&quot;,
+      &quot;value_step&quot;: 1.0,
+      &quot;states&quot;: [
+        {
+          &quot;value&quot;: 0.0,
+          &quot;visual_amount&quot;: 0
+        },
+        {
+          &quot;value&quot;: 1.0,
+          &quot;visual_amount&quot;: 1
+        },
+        {
+          &quot;value&quot;: 2.0,
+          &quot;visual_amount&quot;: 2
+        },
+        {
+          &quot;value&quot;: 3.0,
+          &quot;visual_amount&quot;: 3
+        },
+        {
+          &quot;value&quot;: 4.0,
+          &quot;visual_amount&quot;: 4
+        },
+        {
+          &quot;value&quot;: 5.0,
+          &quot;visual_amount&quot;: 5
+        }
+      ]
+    },
+    &quot;temporal_preview&quot;: &quot;temporal-preview.png&quot;,
+    &quot;temporal_direction&quot;: &quot;increasing&quot;,
+    &quot;temporal_states&quot;: [
+      {
+        &quot;value&quot;: 0.0,
+        &quot;visual_amount&quot;: 0
+      },
+      {
+        &quot;value&quot;: 1.0,
+        &quot;visual_amount&quot;: 1
+      },
+      {
+        &quot;value&quot;: 2.0,
+        &quot;visual_amount&quot;: 2
+      },
+      {
+        &quot;value&quot;: 3.0,
+        &quot;visual_amount&quot;: 3
+      },
+      {
+        &quot;value&quot;: 4.0,
+        &quot;visual_amount&quot;: 4
+      },
+      {
+        &quot;value&quot;: 5.0,
+        &quot;visual_amount&quot;: 5
+      }
+    ],
+    &quot;frame_order&quot;: &quot;left_to_right_metric_min_to_max&quot;,
+    &quot;template_preserves&quot;: &quot;layout roles: core, shell&quot;
+  }
+}</pre></details></article><article data-method="reference"><small>membership-level · reference · cand-r1-01-002</small><h2>逐层烘成的年轮蛋糕切面</h2><p>中央是一枚小圆蛋糕芯，外侧包着三道等宽的正圆烘烤层，层间有清晰细白缝，整体平视为圆形切面。新烘烤层贴着外缘增加，原有内层保持完整。</p><img class="level" src="membership-level-reference-s0/s5-render/cand-r1-01-002/level-2.svg" data-directory="membership-level-reference-s0/s5-render/cand-r1-01-002"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 0.683772233983162,
+        &quot;domain_distance&quot;: 1,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;input&quot;: &quot;image&quot;,
+        &quot;recovery&quot;: 1.0,
+        &quot;narrative_recovery&quot;: null,
+        &quot;count_exact_hits&quot;: 1,
+        &quot;count_trials&quot;: 1,
+        &quot;object_hits&quot;: 0,
+        &quot;object_trials&quot;: 1,
+        &quot;object_required&quot;: true,
+        &quot;primary_hits&quot;: 1,
+        &quot;lexical_agreements&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;红色同心圆环&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;红色同心圆环&quot;,
+                  &quot;relation_type&quot;: &quot;layered_accumulation&quot;,
+                  &quot;meaning&quot;: &quot;中心红点外的圆环逐帧增加，圆环组的外径也逐帧增大。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.99,
+              &quot;visual_amounts&quot;: [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              &quot;object_name&quot;: &quot;中心红点与同心圆环&quot;,
+              &quot;object_confidence&quot;: 0.99
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;成长积累&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出中心外圆环逐层增加，数量为0至5，层数增加对应数值增大。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true,
+              &quot;object_recovered&quot;: false,
+              &quot;object_reason&quot;: &quot;读者仅识别中心红点与同心圆环，未认出年轮蛋糕切面或烘烤层。&quot;
+            },
+            &quot;recovery&quot;: 1.0,
+            &quot;narrative_recovery&quot;: null,
+            &quot;direction_matches&quot;: true,
+            &quot;primary_recovered&quot;: true,
+            &quot;count_matches_contract&quot;: true,
+            &quot;object_recovered&quot;: false,
+            &quot;lexical_agrees&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model reading of the rendered frames, not a human study.&quot;
+      },
+      &quot;G5&quot;: {
+        &quot;passed&quot;: true,
+        &quot;checks&quot;: [
+          {
+            &quot;name&quot;: &quot;earlier_layers_kept&quot;,
+            &quot;passed&quot;: true,
+            &quot;max_violation&quot;: 0.0
+          }
+        ],
+        &quot;limitation&quot;: &quot;Checks the rendered state sequence; irreversibility over real time also depends on the product data.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.016710069444444444,
+          0.043619791666666664,
+          0.080078125,
+          0.12434895833333333,
+          0.18055555555555555
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.016710069444444444,
+          0.026909722222222224,
+          0.036458333333333336,
+          0.044270833333333336,
+          0.056206597222222224
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.016710069444444444,
+          0.026909722222222224,
+          0.036458333333333336,
+          0.044270833333333336,
+          0.056206597222222224
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.015625,
+          0.052083333333333336,
+          0.09722222222222222,
+          0.15104166666666666,
+          0.2204861111111111
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.015625,
+          0.036458333333333336,
+          0.04513888888888889,
+          0.05381944444444445,
+          0.06944444444444445
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.018663194444444444,
+          0.036458333333333336,
+          0.04513888888888889,
+          0.05381944444444445,
+          0.06944444444444445
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact_diagnostic&quot;,
+        &quot;passed&quot;: null,
+        &quot;exact&quot;: false,
+        &quot;components&quot;: [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    &quot;temporal_checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;temporal_layers_added&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          0,
+          154,
+          402,
+          738,
+          1146,
+          1664
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;temporal_layers_added&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          0,
+          36,
+          120,
+          224,
+          348,
+          508
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;fallback_slots&quot;: [],
+    &quot;layout&quot;: &quot;concentric_layers&quot;,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 4,
+    &quot;preview&quot;: &quot;preview.png&quot;,
+    &quot;preview_48&quot;: &quot;preview-48.png&quot;,
+    &quot;numeric_contract&quot;: {
+      &quot;intervals&quot;: 5,
+      &quot;frame_count&quot;: 6,
+      &quot;maximum_visual_amount&quot;: 5,
+      &quot;unit&quot;: &quot;级&quot;,
+      &quot;value_step&quot;: 1.0,
+      &quot;states&quot;: [
+        {
+          &quot;value&quot;: 0.0,
+          &quot;visual_amount&quot;: 0
+        },
+        {
+          &quot;value&quot;: 1.0,
+          &quot;visual_amount&quot;: 1
+        },
+        {
+          &quot;value&quot;: 2.0,
+          &quot;visual_amount&quot;: 2
+        },
+        {
+          &quot;value&quot;: 3.0,
+          &quot;visual_amount&quot;: 3
+        },
+        {
+          &quot;value&quot;: 4.0,
+          &quot;visual_amount&quot;: 4
+        },
+        {
+          &quot;value&quot;: 5.0,
+          &quot;visual_amount&quot;: 5
+        }
+      ]
+    },
+    &quot;temporal_preview&quot;: &quot;temporal-preview.png&quot;,
+    &quot;temporal_direction&quot;: &quot;increasing&quot;,
+    &quot;temporal_states&quot;: [
+      {
+        &quot;value&quot;: 0.0,
+        &quot;visual_amount&quot;: 0
+      },
+      {
+        &quot;value&quot;: 1.0,
+        &quot;visual_amount&quot;: 1
+      },
+      {
+        &quot;value&quot;: 2.0,
+        &quot;visual_amount&quot;: 2
+      },
+      {
+        &quot;value&quot;: 3.0,
+        &quot;visual_amount&quot;: 3
+      },
+      {
+        &quot;value&quot;: 4.0,
+        &quot;visual_amount&quot;: 4
+      },
+      {
+        &quot;value&quot;: 5.0,
+        &quot;visual_amount&quot;: 5
+      }
+    ],
+    &quot;frame_order&quot;: &quot;left_to_right_metric_min_to_max&quot;,
+    &quot;template_preserves&quot;: &quot;layout roles: core&quot;
+  }
+}</pre></details></article><article data-method="direct"><small>membership-level · direct · cand-r1-01-001</small><h2>向外生长的树木年轮</h2><p>中央是小圆形木髓，外围有三道清晰的正圆环，圆环线宽一致、间距均匀；新增圆环出现在最外侧，背景留白。</p><img class="level" src="membership-level-direct-s0/s5-render/cand-r1-01-001/level-2.svg" data-directory="membership-level-direct-s0/s5-render/cand-r1-01-001"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: false,
+        &quot;surface_distance&quot;: 0.6464466094067263,
+        &quot;domain_distance&quot;: 0,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;input&quot;: &quot;image&quot;,
+        &quot;recovery&quot;: 1.0,
+        &quot;narrative_recovery&quot;: 0.0,
+        &quot;count_exact_hits&quot;: 1,
+        &quot;count_trials&quot;: 1,
+        &quot;object_hits&quot;: 0,
+        &quot;object_trials&quot;: 1,
+        &quot;object_required&quot;: true,
+        &quot;primary_hits&quot;: 1,
+        &quot;lexical_agreements&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;红色同心圆环&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;红色同心圆环&quot;,
+                  &quot;relation_type&quot;: &quot;layered_accumulation&quot;,
+                  &quot;meaning&quot;: &quot;从左到右，固定红色圆点外围的圆环逐层增加，外径随之增大。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.99,
+              &quot;visual_amounts&quot;: [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              &quot;object_name&quot;: &quot;红色圆点和同心圆环&quot;,
+              &quot;object_confidence&quot;: 0.99
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;成长层级&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;读出固定中心外围圆环逐层增加，数量为0至5，与层数越多数值越大的方向一致。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;成长起点&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;仅说明中心红点固定，未明确读出它作为成长起点且不计入等级的含义。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true,
+              &quot;object_recovered&quot;: false,
+              &quot;object_reason&quot;: &quot;读者仅识别红色圆点和同心圆环，未认出树木年轮或中央木髓。&quot;
+            },
+            &quot;recovery&quot;: 1.0,
+            &quot;narrative_recovery&quot;: 0.0,
+            &quot;direction_matches&quot;: true,
+            &quot;primary_recovered&quot;: true,
+            &quot;count_matches_contract&quot;: true,
+            &quot;object_recovered&quot;: false,
+            &quot;lexical_agrees&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model reading of the rendered frames, not a human study.&quot;
+      },
+      &quot;G5&quot;: {
+        &quot;passed&quot;: true,
+        &quot;checks&quot;: [
+          {
+            &quot;name&quot;: &quot;earlier_layers_kept&quot;,
+            &quot;passed&quot;: true,
+            &quot;max_violation&quot;: 0.0
+          }
+        ],
+        &quot;limitation&quot;: &quot;Checks the rendered state sequence; irreversibility over real time also depends on the product data.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.016710069444444444,
+          0.043619791666666664,
+          0.080078125,
+          0.12434895833333333,
+          0.18055555555555555
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.016710069444444444,
+          0.026909722222222224,
+          0.036458333333333336,
+          0.044270833333333336,
+          0.056206597222222224
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.016710069444444444,
+          0.026909722222222224,
+          0.036458333333333336,
+          0.044270833333333336,
+          0.056206597222222224
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.015625,
+          0.052083333333333336,
+          0.09722222222222222,
+          0.15104166666666666,
+          0.2204861111111111
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.015625,
+          0.036458333333333336,
+          0.04513888888888889,
+          0.05381944444444445,
+          0.06944444444444445
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.018663194444444444,
+          0.036458333333333336,
+          0.04513888888888889,
+          0.05381944444444445,
+          0.06944444444444445
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact_diagnostic&quot;,
+        &quot;passed&quot;: null,
+        &quot;exact&quot;: false,
+        &quot;components&quot;: [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    &quot;temporal_checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;temporal_layers_added&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          0,
+          154,
+          402,
+          738,
+          1146,
+          1664
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;temporal_layers_added&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          0,
+          36,
+          120,
+          224,
+          348,
+          508
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;fallback_slots&quot;: [],
+    &quot;layout&quot;: &quot;concentric_layers&quot;,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 4,
+    &quot;preview&quot;: &quot;preview.png&quot;,
+    &quot;preview_48&quot;: &quot;preview-48.png&quot;,
+    &quot;numeric_contract&quot;: {
+      &quot;intervals&quot;: 5,
+      &quot;frame_count&quot;: 6,
+      &quot;maximum_visual_amount&quot;: 5,
+      &quot;unit&quot;: &quot;级&quot;,
+      &quot;value_step&quot;: 1.0,
+      &quot;states&quot;: [
+        {
+          &quot;value&quot;: 0.0,
+          &quot;visual_amount&quot;: 0
+        },
+        {
+          &quot;value&quot;: 1.0,
+          &quot;visual_amount&quot;: 1
+        },
+        {
+          &quot;value&quot;: 2.0,
+          &quot;visual_amount&quot;: 2
+        },
+        {
+          &quot;value&quot;: 3.0,
+          &quot;visual_amount&quot;: 3
+        },
+        {
+          &quot;value&quot;: 4.0,
+          &quot;visual_amount&quot;: 4
+        },
+        {
+          &quot;value&quot;: 5.0,
+          &quot;visual_amount&quot;: 5
+        }
+      ]
+    },
+    &quot;temporal_preview&quot;: &quot;temporal-preview.png&quot;,
+    &quot;temporal_direction&quot;: &quot;increasing&quot;,
+    &quot;temporal_states&quot;: [
+      {
+        &quot;value&quot;: 0.0,
+        &quot;visual_amount&quot;: 0
+      },
+      {
+        &quot;value&quot;: 1.0,
+        &quot;visual_amount&quot;: 1
+      },
+      {
+        &quot;value&quot;: 2.0,
+        &quot;visual_amount&quot;: 2
+      },
+      {
+        &quot;value&quot;: 3.0,
+        &quot;visual_amount&quot;: 3
+      },
+      {
+        &quot;value&quot;: 4.0,
+        &quot;visual_amount&quot;: 4
+      },
+      {
+        &quot;value&quot;: 5.0,
+        &quot;visual_amount&quot;: 5
+      }
+    ],
+    &quot;frame_order&quot;: &quot;left_to_right_metric_min_to_max&quot;,
+    &quot;template_preserves&quot;: &quot;layout roles: core&quot;
+  }
+}</pre></details></article><article data-method="direct"><small>membership-level · direct · cand-r1-01-002</small><h2>逐层建高的楼宇</h2><p>扁平基座上叠着三层等宽楼层，每层呈宽而低的矩形，中央开有横向窗洞，层间留细缝；新楼层从顶部叠加，楼身逐渐增高。</p><img class="level" src="membership-level-direct-s0/s5-render/cand-r1-01-002/level-2.svg" data-directory="membership-level-direct-s0/s5-render/cand-r1-01-002"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 2,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;input&quot;: &quot;image&quot;,
+        &quot;recovery&quot;: 1.0,
+        &quot;narrative_recovery&quot;: 1.0,
+        &quot;count_exact_hits&quot;: 1,
+        &quot;count_trials&quot;: 1,
+        &quot;object_hits&quot;: 0,
+        &quot;object_trials&quot;: 1,
+        &quot;object_required&quot;: true,
+        &quot;primary_hits&quot;: 1,
+        &quot;lexical_agreements&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;底座上方的红色空心横条&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;红色空心横条&quot;,
+                  &quot;relation_type&quot;: &quot;layered_accumulation&quot;,
+                  &quot;meaning&quot;: &quot;从左到右，底座上方横条逐层增加，堆叠高度随之增加。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.99,
+              &quot;visual_amounts&quot;: [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              &quot;object_name&quot;: &quot;黑色底座上的红色空心横条&quot;,
+              &quot;object_confidence&quot;: 0.99
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;成长层级&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出底座上方横条逐层增加、堆叠高度增加，层数0至5与数值方向一致。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;成长起点&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;读出底座及其上方的横条，视觉数量从0开始只计横条，底座作为堆叠起点。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true,
+              &quot;object_recovered&quot;: false,
+              &quot;object_reason&quot;: &quot;物件名称为黑色底座上的红色空心横条，未明确识别楼宇；堆叠横条不足以证明楼宇身份。&quot;
+            },
+            &quot;recovery&quot;: 1.0,
+            &quot;narrative_recovery&quot;: 1.0,
+            &quot;direction_matches&quot;: true,
+            &quot;primary_recovered&quot;: true,
+            &quot;count_matches_contract&quot;: true,
+            &quot;object_recovered&quot;: false,
+            &quot;lexical_agrees&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model reading of the rendered frames, not a human study.&quot;
+      },
+      &quot;G5&quot;: {
+        &quot;passed&quot;: true,
+        &quot;checks&quot;: [
+          {
+            &quot;name&quot;: &quot;earlier_layers_kept&quot;,
+            &quot;passed&quot;: true,
+            &quot;max_violation&quot;: 0.0
+          }
+        ],
+        &quot;limitation&quot;: &quot;Checks the rendered state sequence; irreversibility over real time also depends on the product data.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.03515625,
+          0.0703125,
+          0.09895833333333333,
+          0.12760416666666666,
+          0.15625
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.03515625,
+          0.03515625,
+          0.028645833333333332,
+          0.028645833333333332,
+          0.028645833333333332
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.03515625,
+          0.03515625,
+          0.028645833333333332,
+          0.028645833333333332,
+          0.028645833333333332
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.041666666666666664,
+          0.07552083333333333,
+          0.109375,
+          0.14322916666666666,
+          0.17708333333333334
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.041666666666666664,
+          0.033854166666666664,
+          0.033854166666666664,
+          0.033854166666666664,
+          0.033854166666666664
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.041666666666666664,
+          0.033854166666666664,
+          0.033854166666666664,
+          0.033854166666666664,
+          0.033854166666666664
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact_diagnostic&quot;,
+        &quot;passed&quot;: null,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;temporal_checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;temporal_layers_added&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          0,
+          324,
+          648,
+          912,
+          1176,
+          1440
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;temporal_layers_added&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          0,
+          96,
+          174,
+          252,
+          330,
+          408
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;fallback_slots&quot;: [],
+    &quot;layout&quot;: &quot;stacked_layers&quot;,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 4,
+    &quot;preview&quot;: &quot;preview.png&quot;,
+    &quot;preview_48&quot;: &quot;preview-48.png&quot;,
+    &quot;numeric_contract&quot;: {
+      &quot;intervals&quot;: 5,
+      &quot;frame_count&quot;: 6,
+      &quot;maximum_visual_amount&quot;: 5,
+      &quot;unit&quot;: &quot;级&quot;,
+      &quot;value_step&quot;: 1.0,
+      &quot;states&quot;: [
+        {
+          &quot;value&quot;: 0.0,
+          &quot;visual_amount&quot;: 0
+        },
+        {
+          &quot;value&quot;: 1.0,
+          &quot;visual_amount&quot;: 1
+        },
+        {
+          &quot;value&quot;: 2.0,
+          &quot;visual_amount&quot;: 2
+        },
+        {
+          &quot;value&quot;: 3.0,
+          &quot;visual_amount&quot;: 3
+        },
+        {
+          &quot;value&quot;: 4.0,
+          &quot;visual_amount&quot;: 4
+        },
+        {
+          &quot;value&quot;: 5.0,
+          &quot;visual_amount&quot;: 5
+        }
+      ]
+    },
+    &quot;temporal_preview&quot;: &quot;temporal-preview.png&quot;,
+    &quot;temporal_direction&quot;: &quot;increasing&quot;,
+    &quot;temporal_states&quot;: [
+      {
+        &quot;value&quot;: 0.0,
+        &quot;visual_amount&quot;: 0
+      },
+      {
+        &quot;value&quot;: 1.0,
+        &quot;visual_amount&quot;: 1
+      },
+      {
+        &quot;value&quot;: 2.0,
+        &quot;visual_amount&quot;: 2
+      },
+      {
+        &quot;value&quot;: 3.0,
+        &quot;visual_amount&quot;: 3
+      },
+      {
+        &quot;value&quot;: 4.0,
+        &quot;visual_amount&quot;: 4
+      },
+      {
+        &quot;value&quot;: 5.0,
+        &quot;visual_amount&quot;: 5
+      }
+    ],
+    &quot;frame_order&quot;: &quot;left_to_right_metric_min_to_max&quot;,
+    &quot;template_preserves&quot;: &quot;layout roles: core, layer&quot;
+  }
+}</pre></details></article><article data-method="transfer"><small>membership-level · transfer · cand-r1-01-001</small><h2>逐层叠高的松饼</h2><p>浅盘中央叠着三片宽扁松饼，边缘圆润，片间留有清楚的细缝。新松饼从顶端加入，下方松饼保持原位；白底深色轮廓，无文字。</p><img class="level" src="membership-level-transfer-s0/s5-render/cand-r1-01-001/level-2.svg" data-directory="membership-level-transfer-s0/s5-render/cand-r1-01-001"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 1,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;input&quot;: &quot;image&quot;,
+        &quot;recovery&quot;: 0.5,
+        &quot;narrative_recovery&quot;: null,
+        &quot;count_exact_hits&quot;: 0,
+        &quot;count_trials&quot;: 1,
+        &quot;object_hits&quot;: 0,
+        &quot;object_trials&quot;: 1,
+        &quot;object_required&quot;: true,
+        &quot;primary_hits&quot;: 1,
+        &quot;lexical_agreements&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;底部弧形上方的扁椭圆圈&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;扁椭圆圈&quot;,
+                  &quot;relation_type&quot;: &quot;layered_accumulation&quot;,
+                  &quot;meaning&quot;: &quot;从左到右，上方椭圆圈数量增加，竖直排列的高度随之增加；底部弧形保持不变。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.97,
+              &quot;visual_amounts&quot;: [
+                0,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              &quot;object_name&quot;: &quot;扁椭圆圈和底部弧形&quot;,
+              &quot;object_confidence&quot;: 0.97
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;按成长值门槛逐次解锁的等级层级&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;仅读出椭圆数量及堆叠高度增加，未读出成长门槛触发解锁或门槛之间不变。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;随累计成长值阶梯式递增的已达成等级数&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出底部弧形不变、上方椭圆数量递增，恢复计数递增关系；具体计数有偏差。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true,
+              &quot;object_recovered&quot;: false,
+              &quot;object_reason&quot;: &quot;只识别为扁椭圆圈和底部弧形，未认出松饼。&quot;
+            },
+            &quot;recovery&quot;: 0.5,
+            &quot;narrative_recovery&quot;: null,
+            &quot;direction_matches&quot;: true,
+            &quot;primary_recovered&quot;: true,
+            &quot;count_matches_contract&quot;: false,
+            &quot;object_recovered&quot;: false,
+            &quot;lexical_agrees&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model reading of the rendered frames, not a human study.&quot;
+      },
+      &quot;G5&quot;: {
+        &quot;passed&quot;: true,
+        &quot;checks&quot;: [
+          {
+            &quot;name&quot;: &quot;earlier_layers_kept&quot;,
+            &quot;passed&quot;: true,
+            &quot;max_violation&quot;: 0.0
+          }
+        ],
+        &quot;limitation&quot;: &quot;Checks the rendered state sequence; irreversibility over real time also depends on the product data.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.023871527777777776,
+          0.04665798611111111,
+          0.06901041666666667,
+          0.0915798611111111,
+          0.11414930555555555
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.023871527777777776,
+          0.022786458333333332,
+          0.022352430555555556,
+          0.022569444444444444,
+          0.022569444444444444
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.023871527777777776,
+          0.022786458333333332,
+          0.022352430555555556,
+          0.022569444444444444,
+          0.022569444444444444
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.026041666666666668,
+          0.05295138888888889,
+          0.07855902777777778,
+          0.10546875,
+          0.13151041666666666
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.026041666666666668,
+          0.026909722222222224,
+          0.025607638888888888,
+          0.026909722222222224,
+          0.026041666666666668
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.026041666666666668,
+          0.026909722222222224,
+          0.025607638888888888,
+          0.026909722222222224,
+          0.026041666666666668
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact_diagnostic&quot;,
+        &quot;passed&quot;: null,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;temporal_checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;temporal_layers_added&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          0,
+          220,
+          430,
+          636,
+          844,
+          1052
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;temporal_layers_added&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          0,
+          60,
+          122,
+          181,
+          243,
+          303
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;fallback_slots&quot;: [],
+    &quot;layout&quot;: &quot;stacked_layers&quot;,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 4,
+    &quot;preview&quot;: &quot;preview.png&quot;,
+    &quot;preview_48&quot;: &quot;preview-48.png&quot;,
+    &quot;numeric_contract&quot;: {
+      &quot;intervals&quot;: 5,
+      &quot;frame_count&quot;: 6,
+      &quot;maximum_visual_amount&quot;: 5,
+      &quot;unit&quot;: &quot;级&quot;,
+      &quot;value_step&quot;: 1.0,
+      &quot;states&quot;: [
+        {
+          &quot;value&quot;: 0.0,
+          &quot;visual_amount&quot;: 0
+        },
+        {
+          &quot;value&quot;: 1.0,
+          &quot;visual_amount&quot;: 1
+        },
+        {
+          &quot;value&quot;: 2.0,
+          &quot;visual_amount&quot;: 2
+        },
+        {
+          &quot;value&quot;: 3.0,
+          &quot;visual_amount&quot;: 3
+        },
+        {
+          &quot;value&quot;: 4.0,
+          &quot;visual_amount&quot;: 4
+        },
+        {
+          &quot;value&quot;: 5.0,
+          &quot;visual_amount&quot;: 5
+        }
+      ]
+    },
+    &quot;temporal_preview&quot;: &quot;temporal-preview.png&quot;,
+    &quot;temporal_direction&quot;: &quot;increasing&quot;,
+    &quot;temporal_states&quot;: [
+      {
+        &quot;value&quot;: 0.0,
+        &quot;visual_amount&quot;: 0
+      },
+      {
+        &quot;value&quot;: 1.0,
+        &quot;visual_amount&quot;: 1
+      },
+      {
+        &quot;value&quot;: 2.0,
+        &quot;visual_amount&quot;: 2
+      },
+      {
+        &quot;value&quot;: 3.0,
+        &quot;visual_amount&quot;: 3
+      },
+      {
+        &quot;value&quot;: 4.0,
+        &quot;visual_amount&quot;: 4
+      },
+      {
+        &quot;value&quot;: 5.0,
+        &quot;visual_amount&quot;: 5
+      }
+    ],
+    &quot;frame_order&quot;: &quot;left_to_right_metric_min_to_max&quot;,
+    &quot;template_preserves&quot;: &quot;layout roles: core, layer&quot;
+  }
+}</pre></details></article><article data-method="transfer"><small>membership-level · transfer · cand-r1-01-002</small><h2>逐块垒起的山径石堆</h2><p>短地面线上垒着三块宽扁石头，外缘有钝角，石块之间留白，中央重心对齐。新石块落在顶端，下方石块不动；黑白轮廓简洁。</p><img class="level" src="membership-level-transfer-s0/s5-render/cand-r1-01-002/level-2.svg" data-directory="membership-level-transfer-s0/s5-render/cand-r1-01-002"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 1,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;input&quot;: &quot;image&quot;,
+        &quot;recovery&quot;: 0.5,
+        &quot;narrative_recovery&quot;: null,
+        &quot;count_exact_hits&quot;: 1,
+        &quot;count_trials&quot;: 1,
+        &quot;object_hits&quot;: 0,
+        &quot;object_trials&quot;: 1,
+        &quot;object_required&quot;: true,
+        &quot;primary_hits&quot;: 1,
+        &quot;lexical_agreements&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;底部粗横条上方的空心扁椭圆&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;空心扁椭圆&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_increasing&quot;,
+                  &quot;meaning&quot;: &quot;从左到右数量依次为0、1、2、3、4、5。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;空心扁椭圆堆叠&quot;,
+                  &quot;relation_type&quot;: &quot;layered_accumulation&quot;,
+                  &quot;meaning&quot;: &quot;椭圆在粗横条上方竖直分层排列，数量越多，堆叠越高。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.99,
+              &quot;visual_amounts&quot;: [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              &quot;object_name&quot;: &quot;空心扁椭圆和粗横条&quot;,
+              &quot;object_confidence&quot;: 0.99
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;按成长值门槛逐次解锁的等级层级&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;读出分层堆叠及高度随数量增加，未读出成长门槛解锁或门槛之间不增加。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;随累计成长值阶梯式递增的已达成等级数&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出粗横条上方椭圆数量依次为0至5，恢复逐个计数递增关系。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true,
+              &quot;object_recovered&quot;: false,
+              &quot;object_reason&quot;: &quot;只识别为空心扁椭圆和粗横条，未认出山径石堆。&quot;
+            },
+            &quot;recovery&quot;: 0.5,
+            &quot;narrative_recovery&quot;: null,
+            &quot;direction_matches&quot;: true,
+            &quot;primary_recovered&quot;: true,
+            &quot;count_matches_contract&quot;: true,
+            &quot;object_recovered&quot;: false,
+            &quot;lexical_agrees&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model reading of the rendered frames, not a human study.&quot;
+      },
+      &quot;G5&quot;: {
+        &quot;passed&quot;: true,
+        &quot;checks&quot;: [
+          {
+            &quot;name&quot;: &quot;earlier_layers_kept&quot;,
+            &quot;passed&quot;: true,
+            &quot;max_violation&quot;: 0.0
+          }
+        ],
+        &quot;limitation&quot;: &quot;Checks the rendered state sequence; irreversibility over real time also depends on the product data.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.017686631944444444,
+          0.034613715277777776,
+          0.050455729166666664,
+          0.06608072916666667,
+          0.0818142361111111
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.017686631944444444,
+          0.016927083333333332,
+          0.015842013888888888,
+          0.015625,
+          0.015733506944444444
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.017686631944444444,
+          0.016927083333333332,
+          0.015842013888888888,
+          0.015625,
+          0.015733506944444444
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.016927083333333332,
+          0.03428819444444445,
+          0.050347222222222224,
+          0.06684027777777778,
+          0.08289930555555555
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.016927083333333332,
+          0.017361111111111112,
+          0.016059027777777776,
+          0.016493055555555556,
+          0.016059027777777776
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.016927083333333332,
+          0.017361111111111112,
+          0.016059027777777776,
+          0.016493055555555556,
+          0.016059027777777776
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact_diagnostic&quot;,
+        &quot;passed&quot;: null,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;temporal_checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;temporal_layers_added&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          0,
+          163,
+          319,
+          465,
+          609,
+          754
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;temporal_layers_added&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          0,
+          39,
+          79,
+          116,
+          154,
+          191
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;fallback_slots&quot;: [],
+    &quot;layout&quot;: &quot;stacked_layers&quot;,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 4,
+    &quot;preview&quot;: &quot;preview.png&quot;,
+    &quot;preview_48&quot;: &quot;preview-48.png&quot;,
+    &quot;numeric_contract&quot;: {
+      &quot;intervals&quot;: 5,
+      &quot;frame_count&quot;: 6,
+      &quot;maximum_visual_amount&quot;: 5,
+      &quot;unit&quot;: &quot;级&quot;,
+      &quot;value_step&quot;: 1.0,
+      &quot;states&quot;: [
+        {
+          &quot;value&quot;: 0.0,
+          &quot;visual_amount&quot;: 0
+        },
+        {
+          &quot;value&quot;: 1.0,
+          &quot;visual_amount&quot;: 1
+        },
+        {
+          &quot;value&quot;: 2.0,
+          &quot;visual_amount&quot;: 2
+        },
+        {
+          &quot;value&quot;: 3.0,
+          &quot;visual_amount&quot;: 3
+        },
+        {
+          &quot;value&quot;: 4.0,
+          &quot;visual_amount&quot;: 4
+        },
+        {
+          &quot;value&quot;: 5.0,
+          &quot;visual_amount&quot;: 5
+        }
+      ]
+    },
+    &quot;temporal_preview&quot;: &quot;temporal-preview.png&quot;,
+    &quot;temporal_direction&quot;: &quot;increasing&quot;,
+    &quot;temporal_states&quot;: [
+      {
+        &quot;value&quot;: 0.0,
+        &quot;visual_amount&quot;: 0
+      },
+      {
+        &quot;value&quot;: 1.0,
+        &quot;visual_amount&quot;: 1
+      },
+      {
+        &quot;value&quot;: 2.0,
+        &quot;visual_amount&quot;: 2
+      },
+      {
+        &quot;value&quot;: 3.0,
+        &quot;visual_amount&quot;: 3
+      },
+      {
+        &quot;value&quot;: 4.0,
+        &quot;visual_amount&quot;: 4
+      },
+      {
+        &quot;value&quot;: 5.0,
+        &quot;visual_amount&quot;: 5
+      }
+    ],
+    &quot;frame_order&quot;: &quot;left_to_right_metric_min_to_max&quot;,
+    &quot;template_preserves&quot;: &quot;layout roles: core, layer&quot;
+  }
+}</pre></details></article><article data-method="reference"><small>remaining-time · reference · cand-r1-01-001</small><h2>随风渐散的蒲公英伞种</h2><p>三颗蒲公英伞种疏落分布在画面中央，每颗有扇状绒冠、细梗和深色种粒。右上角有弯曲风线。伞种逐颗向右移出画面，留下空白。</p><img class="level" src="remaining-time-reference-s0/s5-render/cand-r1-01-001/level-2.svg" data-directory="remaining-time-reference-s0/s5-render/cand-r1-01-001"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: false,
+        &quot;surface_distance&quot;: 0.5285954792089683,
+        &quot;domain_distance&quot;: 0,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;input&quot;: &quot;image&quot;,
+        &quot;recovery&quot;: 1.0,
+        &quot;narrative_recovery&quot;: 0.0,
+        &quot;count_exact_hits&quot;: 1,
+        &quot;count_trials&quot;: 1,
+        &quot;object_hits&quot;: 0,
+        &quot;object_trials&quot;: 1,
+        &quot;object_required&quot;: true,
+        &quot;primary_hits&quot;: 1,
+        &quot;lexical_agreements&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;带细茎的伞状小花&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;带细茎的伞状小花&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_increasing&quot;,
+                  &quot;meaning&quot;: &quot;从左到右，小花数量依次为0、1、2、3、4、5。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;上方的弯曲箭头&quot;,
+                  &quot;relation_type&quot;: &quot;other&quot;,
+                  &quot;meaning&quot;: &quot;每幅上方都有一个弯曲箭头，小花数量变化时箭头仍在。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.98,
+              &quot;visual_amounts&quot;: [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              &quot;object_name&quot;: &quot;伞状小花&quot;,
+              &quot;object_confidence&quot;: 0.78
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;尚未流逝的等待阶段&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出带细茎的伞状元素数量由0增至5，符合投影后的计数同向关系。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;持续推动消散的力量&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;仅描述弯曲箭头持续存在，未读出风推动伞种离开画面的因果关系。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true,
+              &quot;object_recovered&quot;: false,
+              &quot;object_reason&quot;: &quot;识别为带细茎的伞状小花，未具体认出蒲公英伞种。&quot;
+            },
+            &quot;recovery&quot;: 1.0,
+            &quot;narrative_recovery&quot;: 0.0,
+            &quot;direction_matches&quot;: true,
+            &quot;primary_recovered&quot;: true,
+            &quot;count_matches_contract&quot;: true,
+            &quot;object_recovered&quot;: false,
+            &quot;lexical_agrees&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model reading of the rendered frames, not a human study.&quot;
+      },
+      &quot;G5&quot;: {
+        &quot;passed&quot;: true,
+        &quot;checks&quot;: [
+          {
+            &quot;name&quot;: &quot;units_leave_without_relocation&quot;,
+            &quot;passed&quot;: true,
+            &quot;temporal_checks&quot;: [
+              {
+                &quot;size&quot;: 96,
+                &quot;name&quot;: &quot;temporal_units_leave&quot;,
+                &quot;passed&quot;: true,
+                &quot;areas_in_time_order&quot;: [
+                  394,
+                  317,
+                  238,
+                  159,
+                  80,
+                  0
+                ],
+                &quot;max_new_or_lost_fraction&quot;: 0.0
+              },
+              {
+                &quot;size&quot;: 48,
+                &quot;name&quot;: &quot;temporal_units_leave&quot;,
+                &quot;passed&quot;: true,
+                &quot;areas_in_time_order&quot;: [
+                  134,
+                  108,
+                  80,
+                  53,
+                  26,
+                  0
+                ],
+                &quot;max_new_or_lost_fraction&quot;: 0.0
+              }
+            ]
+          }
+        ],
+        &quot;limitation&quot;: &quot;Checks the rendered state sequence; irreversibility over real time also depends on the product data.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.008680555555555556,
+          0.017252604166666668,
+          0.025824652777777776,
+          0.03439670138888889,
+          0.04275173611111111
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.008680555555555556,
+          0.008572048611111112,
+          0.008572048611111112,
+          0.008572048611111112,
+          0.008355034722222222
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.008680555555555556,
+          0.008572048611111112,
+          0.008572048611111112,
+          0.008572048611111112,
+          0.008355034722222222
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.011284722222222222,
+          0.023003472222222224,
+          0.034722222222222224,
+          0.046875,
+          0.058159722222222224
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.011284722222222222,
+          0.01171875,
+          0.01171875,
+          0.012152777777777778,
+          0.011284722222222222
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.011284722222222222,
+          0.01171875,
+          0.01171875,
+          0.012152777777777778,
+          0.011284722222222222
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact_diagnostic&quot;,
+        &quot;passed&quot;: null,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;temporal_checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;temporal_units_leave&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          394,
+          317,
+          238,
+          159,
+          80,
+          0
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;temporal_units_leave&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          134,
+          108,
+          80,
+          53,
+          26,
+          0
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;fallback_slots&quot;: [],
+    &quot;layout&quot;: &quot;unit_grid&quot;,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 4,
+    &quot;preview&quot;: &quot;preview.png&quot;,
+    &quot;preview_48&quot;: &quot;preview-48.png&quot;,
+    &quot;numeric_contract&quot;: {
+      &quot;intervals&quot;: 5,
+      &quot;frame_count&quot;: 6,
+      &quot;maximum_visual_amount&quot;: 5,
+      &quot;unit&quot;: &quot;分钟&quot;,
+      &quot;value_step&quot;: 12.0,
+      &quot;states&quot;: [
+        {
+          &quot;value&quot;: 0.0,
+          &quot;visual_amount&quot;: 0
+        },
+        {
+          &quot;value&quot;: 12.0,
+          &quot;visual_amount&quot;: 1
+        },
+        {
+          &quot;value&quot;: 24.0,
+          &quot;visual_amount&quot;: 2
+        },
+        {
+          &quot;value&quot;: 36.0,
+          &quot;visual_amount&quot;: 3
+        },
+        {
+          &quot;value&quot;: 48.0,
+          &quot;visual_amount&quot;: 4
+        },
+        {
+          &quot;value&quot;: 60.0,
+          &quot;visual_amount&quot;: 5
+        }
+      ]
+    },
+    &quot;temporal_preview&quot;: &quot;temporal-preview.png&quot;,
+    &quot;temporal_direction&quot;: &quot;decreasing&quot;,
+    &quot;temporal_states&quot;: [
+      {
+        &quot;value&quot;: 60.0,
+        &quot;visual_amount&quot;: 5
+      },
+      {
+        &quot;value&quot;: 48.0,
+        &quot;visual_amount&quot;: 4
+      },
+      {
+        &quot;value&quot;: 36.0,
+        &quot;visual_amount&quot;: 3
+      },
+      {
+        &quot;value&quot;: 24.0,
+        &quot;visual_amount&quot;: 2
+      },
+      {
+        &quot;value&quot;: 12.0,
+        &quot;visual_amount&quot;: 1
+      },
+      {
+        &quot;value&quot;: 0.0,
+        &quot;visual_amount&quot;: 0
+      }
+    ],
+    &quot;frame_order&quot;: &quot;left_to_right_metric_min_to_max&quot;,
+    &quot;template_preserves&quot;: &quot;layout roles: agent, unit&quot;
+  }
+}</pre></details></article><article data-method="reference"><small>remaining-time · reference · cand-r1-01-002</small><h2>张开乳草荚中的绒毛种子</h2><p>竖直张开的尖椭圆果荚内留有三颗绒毛种子，种粒实心，绒束朝上。果荚中央开阔，边缘粗细清楚。右上角弯曲风线掠过，种子逐颗离开荚口并消失。</p><img class="level" src="remaining-time-reference-s0/s5-render/cand-r1-01-002/level-2.svg" data-directory="remaining-time-reference-s0/s5-render/cand-r1-01-002"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: false,
+        &quot;surface_distance&quot;: 0.4522774424948338,
+        &quot;domain_distance&quot;: 0,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;input&quot;: &quot;image&quot;,
+        &quot;recovery&quot;: 1.0,
+        &quot;narrative_recovery&quot;: 0.0,
+        &quot;count_exact_hits&quot;: 1,
+        &quot;count_trials&quot;: 1,
+        &quot;object_hits&quot;: 0,
+        &quot;object_trials&quot;: 1,
+        &quot;object_required&quot;: true,
+        &quot;primary_hits&quot;: 1,
+        &quot;lexical_agreements&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;红色十字状小标记&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;红色十字状小标记&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_increasing&quot;,
+                  &quot;meaning&quot;: &quot;外框内的红色小标记从无到有逐个增加，先排列上排，再增加下排。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.99,
+              &quot;visual_amounts&quot;: [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              &quot;object_name&quot;: &quot;圆角外框内的红色十字状标记&quot;,
+              &quot;object_confidence&quot;: 0.97
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;尚未释放的等待阶段&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;读出框内小标记数量从0增至5，与种子计数的数值方向一致；本项仅评数值关系。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;推动种子离荚的力量&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;未提及风线、风力或种子被带离的外部作用。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true,
+              &quot;object_recovered&quot;: false,
+              &quot;object_reason&quot;: &quot;仅识别圆角外框内的红色十字状标记，未识别张开的乳草荚或绒毛种子。&quot;
+            },
+            &quot;recovery&quot;: 1.0,
+            &quot;narrative_recovery&quot;: 0.0,
+            &quot;direction_matches&quot;: true,
+            &quot;primary_recovered&quot;: true,
+            &quot;count_matches_contract&quot;: true,
+            &quot;object_recovered&quot;: false,
+            &quot;lexical_agrees&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model reading of the rendered frames, not a human study.&quot;
+      },
+      &quot;G5&quot;: {
+        &quot;passed&quot;: true,
+        &quot;checks&quot;: [
+          {
+            &quot;name&quot;: &quot;units_leave_without_relocation&quot;,
+            &quot;passed&quot;: true,
+            &quot;temporal_checks&quot;: [
+              {
+                &quot;size&quot;: 96,
+                &quot;name&quot;: &quot;temporal_units_leave&quot;,
+                &quot;passed&quot;: true,
+                &quot;areas_in_time_order&quot;: [
+                  199,
+                  159,
+                  119,
+                  79,
+                  40,
+                  0
+                ],
+                &quot;max_new_or_lost_fraction&quot;: 0.0
+              },
+              {
+                &quot;size&quot;: 48,
+                &quot;name&quot;: &quot;temporal_units_leave&quot;,
+                &quot;passed&quot;: true,
+                &quot;areas_in_time_order&quot;: [
+                  57,
+                  46,
+                  33,
+                  21,
+                  12,
+                  0
+                ],
+                &quot;max_new_or_lost_fraction&quot;: 0.0
+              }
+            ]
+          }
+        ],
+        &quot;limitation&quot;: &quot;Checks the rendered state sequence; irreversibility over real time also depends on the product data.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: false,
+    &quot;checks&quot;: [
+      {
+        &quot;name&quot;: &quot;container_interior_clear&quot;,
+        &quot;passed&quot;: true,
+        &quot;ink_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.004340277777777778,
+          0.008572048611111112,
+          0.012912326388888888,
+          0.017252604166666668,
+          0.021592881944444444
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: false,
+        &quot;differences&quot;: [
+          0.004340277777777778,
+          0.004231770833333333,
+          0.004340277777777778,
+          0.004340277777777778,
+          0.004340277777777778
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: false,
+        &quot;differences&quot;: [
+          0.004340277777777778,
+          0.004231770833333333,
+          0.004340277777777778,
+          0.004340277777777778,
+          0.004340277777777778
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.005208333333333333,
+          0.009114583333333334,
+          0.014322916666666666,
+          0.019965277777777776,
+          0.024739583333333332
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: false,
+        &quot;differences&quot;: [
+          0.005208333333333333,
+          0.00390625,
+          0.005208333333333333,
+          0.005642361111111111,
+          0.004774305555555556
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;scene_distinguishable&quot;,
+        &quot;passed&quot;: false,
+        &quot;differences&quot;: [
+          0.005208333333333333,
+          0.00390625,
+          0.005208333333333333,
+          0.005642361111111111,
+          0.004774305555555556
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;nested_states&quot;,
+        &quot;passed&quot;: null,
+        &quot;max_violation&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact_diagnostic&quot;,
+        &quot;passed&quot;: null,
+        &quot;exact&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;temporal_checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;temporal_units_leave&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          199,
+          159,
+          119,
+          79,
+          40,
+          0
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;temporal_units_leave&quot;,
+        &quot;passed&quot;: true,
+        &quot;areas_in_time_order&quot;: [
+          57,
+          46,
+          33,
+          21,
+          12,
+          0
+        ],
+        &quot;max_new_or_lost_fraction&quot;: 0.0
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;fallback_slots&quot;: [],
+    &quot;layout&quot;: &quot;container_units&quot;,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 4,
+    &quot;preview&quot;: &quot;preview.png&quot;,
+    &quot;preview_48&quot;: &quot;preview-48.png&quot;,
+    &quot;numeric_contract&quot;: {
+      &quot;intervals&quot;: 5,
+      &quot;frame_count&quot;: 6,
+      &quot;maximum_visual_amount&quot;: 5,
+      &quot;unit&quot;: &quot;分钟&quot;,
+      &quot;value_step&quot;: 12.0,
+      &quot;states&quot;: [
+        {
+          &quot;value&quot;: 0.0,
+          &quot;visual_amount&quot;: 0
+        },
+        {
+          &quot;value&quot;: 12.0,
+          &quot;visual_amount&quot;: 1
+        },
+        {
+          &quot;value&quot;: 24.0,
+          &quot;visual_amount&quot;: 2
+        },
+        {
+          &quot;value&quot;: 36.0,
+          &quot;visual_amount&quot;: 3
+        },
+        {
+          &quot;value&quot;: 48.0,
+          &quot;visual_amount&quot;: 4
+        },
+        {
+          &quot;value&quot;: 60.0,
+          &quot;visual_amount&quot;: 5
+        }
+      ]
+    },
+    &quot;temporal_preview&quot;: &quot;temporal-preview.png&quot;,
+    &quot;temporal_direction&quot;: &quot;decreasing&quot;,
+    &quot;temporal_states&quot;: [
+      {
+        &quot;value&quot;: 60.0,
+        &quot;visual_amount&quot;: 5
+      },
+      {
+        &quot;value&quot;: 48.0,
+        &quot;visual_amount&quot;: 4
+      },
+      {
+        &quot;value&quot;: 36.0,
+        &quot;visual_amount&quot;: 3
+      },
+      {
+        &quot;value&quot;: 24.0,
+        &quot;visual_amount&quot;: 2
+      },
+      {
+        &quot;value&quot;: 12.0,
+        &quot;visual_amount&quot;: 1
+      },
+      {
+        &quot;value&quot;: 0.0,
+        &quot;visual_amount&quot;: 0
+      }
+    ],
+    &quot;frame_order&quot;: &quot;left_to_right_metric_min_to_max&quot;,
+    &quot;template_preserves&quot;: &quot;layout roles: agent, container, unit&quot;
+  }
+}</pre></details></article></main></html>

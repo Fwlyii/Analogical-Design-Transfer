@@ -1,0 +1,29 @@
+{
+  "spec_id": "b-food-fusion-r2",
+  "protocol_version": 2,
+  "provenance": "VLM reference extraction plus rule retrieval and VLM transfer",
+  "reference_card": "ref-cigarettes",
+  "route": "fusion",
+  "chart_type": "bar",
+  "forced_selection": false,
+  "chosen_index": 0,
+  "fillers": {
+    "material": "羽绒保温填料的均匀近摄材质，不是普通织布或无方向的纤维毡：乳白色羽枝具有清晰的主干、两侧分叉的细羽丝和蓬松间隙，局部相互搭接；不出现完整羽毛轮廓、羽毛尖端、被褥外形或缝线。在最终像素尺度上，主要分叉结构约6—10像素，避免只有高柱才看得见的大羽毛。生成提示：Uniform all-over close-up texture of ivory down insulation filling, clearly branching feather barbs with short central stems and delicate lateral barbules, softly lofted interstices, recognizable feather microstructure rather than woven cloth or random felt fibers. Main branching details approximately 6–10 pixels across on a 1024 by 1024 image. Consistent density and detail scale everywhere, soft even lighting, restrained shallow relief. Material texture only, no complete feathers, bedding, seams, standalone objects, people, scenery, text, numerals, charts, borders or dramatic shadows.",
+    "background_color": "#24323B"
+  },
+  "encoding": "none",
+  "style": "乳白羽绒与深蓝灰背景形成清楚反差，采用克制的近摄材质摄影，不营造灾难场景。",
+  "key_action": "六根柱内部都是同样蓬松的羽绒结构，牛肉柱向上延伸最多，呈现格外大的一段保温覆盖，而豆腐只留下很短的一段。",
+  "constraint_reasons": [
+    "fillers 恰好包含 material 和 background_color；背景为合法的十六进制颜色，encoding 为 none。",
+    "只向生图模型索取一张均匀材质；六根竖直柱、共同底线、准确柱高及全部文字由程序绘制，不要求模型生成图表。",
+    "针对此前普通纤维难以辨认的问题，改用有主干、侧向分叉和蓬松间隙的羽绒结构，而不是仅把纤维毡改名。识别线索分布在整个材质中，不依靠完整羽毛或被褥环境。",
+    "主要结构以最终6—10像素为目标，使约18像素高的最短柱仍有机会保留分叉线索；这是生成要求，不是已经验证的识别结果。若实际裁切后只像棉絮，本方案不应判为通过。",
+    "六项共用同一张材质及同一细节尺度，不按类别改变颜色、蓬松度或羽枝密度，也不增加包边、端头、人物、场景或其他载体。",
+    "不使用源图题材或旧试验禁用材料；仅迁移独立条形、统一宽度、共同起点和长度比较的设计逻辑。"
+  ],
+  "binding_explanation": "数据越大，意味着生产每千克该食物对应的温室气体排放越高。借用羽绒不是因为它与食物有关，而是因为其保温功能能帮助大众联想到热量不易散失；更长的同质保温覆盖隐喻更大的增温负担。羽绒与温室气体的作用机制不同，因此不把它解释为大气中的真实保温层，也不把柱高解释成温度升幅。程序按原值线性绘制六根竖直柱，顺序为牛肉、羊肉、奶酪、禽肉、大米、豆腐；以最高柱约580像素计，其余约为232、139、58、26、18像素，均在约645像素可用高度内。羽绒纹理不编码数值，只有柱高编码排放指标；单位始终是千克二氧化碳当量/每千克食物，不转换成羽绒重量、厚度或数量。",
+  "first_read": "预期先看到牛肉的排放柱远高于其他食物；若短柱中的羽枝也能辨认，保温材质会补充“更大的留热负担”这一联想，而不是让人比较六种不同材料。",
+  "message": "每千克食物的温室气体排放：牛肉约为豆腐的31倍",
+  "prompt": "A seamless, evenly lit close-up texture of 羽绒保温填料的均匀近摄材质，不是普通织布或无方向的纤维毡：乳白色羽枝具有清晰的主干、两侧分叉的细羽丝和蓬松间隙，局部相互搭接；不出现完整羽毛轮廓、羽毛尖端、被褥外形或缝线。在最终像素尺度上，主要分叉结构约6—10像素，避免只有高柱才看得见的大羽毛。生成提示：Uniform all-over close-up texture of ivory down insulation filling, clearly branching feather barbs with short central stems and delicate lateral barbules, softly lofted interstices, recognizable feather microstructure rather than woven cloth or random felt fibers. Main branching details approximately 6–10 pixels across on a 1024 by 1024 image. Consistent density and detail scale everywhere, soft even lighting, restrained shallow relief. Material texture only, no complete feathers, bedding, seams, standalone objects, people, scenery, text, numerals, charts, borders or dramatic shadows., filling the whole frame uniformly, no single main subject, no horizon, no perspective, no border. Style: 乳白羽绒与深蓝灰背景形成清楚反差，采用克制的近摄材质摄影，不营造灾难场景。. No text, letters, numbers, charts, axes, logos, labels or watermark anywhere in the image."
+}

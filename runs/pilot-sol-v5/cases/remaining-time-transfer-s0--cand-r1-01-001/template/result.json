@@ -1,0 +1,458 @@
+{
+  "imagery": "盘中逐个吃完的小饼干",
+  "candidate": {
+    "imagery": "盘中逐个吃完的小饼干",
+    "domain": "food.snack",
+    "visual_description": "圆角方盘内放着三块圆形饼干，饼干上各有醒目的十字压纹，彼此留有空隙；饼干逐块消失，盘沿保持不动。",
+    "mapping": [
+      {
+        "element": "盘内剩余饼干",
+        "role": "逐个完成且不再恢复的剩余等待时间单元",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "每块饼干对应12分钟剩余等待，最多5块对应60分钟；每完成12分钟吃完一块且不补回，空盘对应0分钟。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "盘内剩余饼干",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "container_units",
+      "parts": [
+        {
+          "slot": "unit",
+          "hint": "一块厚圆饼干，外缘略有波纹，正面带粗十字压纹。"
+        },
+        {
+          "slot": "container",
+          "hint": "俯视的圆角方盘，细盘沿包住中央空白矩形区域，内部无花纹。"
+        }
+      ]
+    },
+    "numeric_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 12.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 24.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 36.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 48.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 60.0,
+        "visual_amount": 5
+      }
+    ],
+    "rationale": "吃完不补回的饼干提供熟悉的消耗过程；保留的盘沿让空态仍有清晰终点，圆润轮廓带来轻松期待。"
+  },
+  "brief": {
+    "brief_id": "remaining-time",
+    "metric": "剩余等待时间",
+    "value_range": {
+      "min": 0.0,
+      "max": 60.0,
+      "unit": "分钟",
+      "levels": 5
+    },
+    "attributes": [
+      "递减",
+      "有界",
+      "不可逆",
+      "离散阶段"
+    ],
+    "affect": [
+      "安心",
+      "期待"
+    ],
+    "context": {
+      "medium": "手机图标48–96px",
+      "audience": "中文用户"
+    },
+    "forbidden": [
+      "沙漏",
+      "时钟",
+      "进度条"
+    ]
+  },
+  "source_method": "transfer",
+  "validation_errors": [],
+  "eligible": false,
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "container_interior_clear",
+        "passed": true,
+        "ink_fraction": 0.0
+      },
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.010416666666666666,
+          0.020941840277777776,
+          0.03135850694444445,
+          0.0419921875,
+          0.05262586805555555
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.010416666666666666,
+          0.010525173611111112,
+          0.010416666666666666,
+          0.010633680555555556,
+          0.010633680555555556
+        ]
+      },
+      {
+        "size": 96,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.010416666666666666,
+          0.010525173611111112,
+          0.010416666666666666,
+          0.010633680555555556,
+          0.010633680555555556
+        ]
+      },
+      {
+        "size": 96,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.012586805555555556,
+          0.025173611111111112,
+          0.03732638888888889,
+          0.049479166666666664,
+          0.0625
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.012586805555555556,
+          0.012586805555555556,
+          0.012152777777777778,
+          0.012152777777777778,
+          0.013020833333333334
+        ]
+      },
+      {
+        "size": 48,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.012586805555555556,
+          0.012586805555555556,
+          0.012152777777777778,
+          0.012152777777777778,
+          0.013020833333333334
+        ]
+      },
+      {
+        "size": 48,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 48,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "temporal_checks": [
+      {
+        "size": 96,
+        "name": "temporal_units_leave",
+        "passed": true,
+        "areas_in_time_order": [
+          485,
+          387,
+          289,
+          193,
+          96,
+          0
+        ],
+        "max_new_or_lost_fraction": 0.0
+      },
+      {
+        "size": 48,
+        "name": "temporal_units_leave",
+        "passed": true,
+        "areas_in_time_order": [
+          144,
+          114,
+          86,
+          58,
+          29,
+          0
+        ],
+        "max_new_or_lost_fraction": 0.0
+      }
+    ],
+    "limitation": "Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.",
+    "glyph_fallback": false,
+    "fallback_slots": [],
+    "layout": "container_units",
+    "template": "count",
+    "implementation_version": 5,
+    "preview": "preview.png",
+    "preview_48": "preview-48.png",
+    "numeric_contract": {
+      "intervals": 5,
+      "frame_count": 6,
+      "maximum_visual_amount": 5,
+      "unit": "分钟",
+      "value_step": 12.0,
+      "states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 12.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 24.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 36.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 48.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 60.0,
+          "visual_amount": 5
+        }
+      ]
+    },
+    "temporal_preview": "temporal-preview.png",
+    "temporal_direction": "decreasing",
+    "temporal_states": [
+      {
+        "value": 60.0,
+        "visual_amount": 5
+      },
+      {
+        "value": 48.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 36.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 24.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 12.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      }
+    ],
+    "frame_order": "left_to_right_metric_min_to_max",
+    "template_preserves": "layout roles: container, unit",
+    "renderer": "template",
+    "source_render_version": 4,
+    "framing": "external_equal_frames"
+  },
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": true,
+        "surface_distance": 1.0,
+        "domain_distance": 1,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "input": "image",
+        "recovery": 1.0,
+        "narrative_recovery": null,
+        "expected_value_task": [
+          {
+            "element": "盘内剩余饼干",
+            "role": "value-1",
+            "relation_type": "monotonic_increasing",
+            "channel": "count",
+            "meaning": "只判断视觉量和指标数值的对应方向；时间消耗和不可逆性由独立过程检查评估。",
+            "scope": "value",
+            "source_relation_type": "irreversible_depletion"
+          }
+        ],
+        "role_provenance": {
+          "value-1": "逐个完成且不再恢复的剩余等待时间单元"
+        },
+        "unverified_claims": "Trigger mechanisms, real-time irreversibility and fixed-time periods are not measured by this static value task.",
+        "count_exact_hits": 1,
+        "count_trials": 1,
+        "object_hits": 0,
+        "object_trials": 1,
+        "object_required": true,
+        "primary_hits": 1,
+        "lexical_agreements": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "红色小圆点",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "红色小圆点",
+                  "relation_type": "monotonic_increasing",
+                  "meaning": "方形轮廓内的小圆点从零个逐帧增加到五个，已有圆点的位置保持不变。"
+                }
+              ],
+              "confidence": 1.0,
+              "visual_amounts": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "object_name": "圆角方框内的红色圆点",
+              "object_confidence": 1.0
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "value-1",
+                  "recovered": true,
+                  "why": "明确读出容器内可数圆点由零增至五，数量越多表示数值越大，符合投影后的数值方向。"
+                }
+              ],
+              "primary_recovered": true,
+              "object_recovered": false,
+              "object_reason": "只识别出圆角方框内的红色圆点，没有识别出盘子或饼干。"
+            },
+            "recovery": 1.0,
+            "narrative_recovery": null,
+            "direction_matches": true,
+            "primary_recovered": true,
+            "count_matches_contract": true,
+            "object_recovered": false,
+            "lexical_agrees": false
+          }
+        ],
+        "limitation": "Same-model reading of the rendered frames, not a human study."
+      },
+      "G5": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "units_leave_without_relocation",
+            "passed": true,
+            "temporal_checks": [
+              {
+                "size": 96,
+                "name": "temporal_units_leave",
+                "passed": true,
+                "areas_in_time_order": [
+                  485,
+                  387,
+                  289,
+                  193,
+                  96,
+                  0
+                ],
+                "max_new_or_lost_fraction": 0.0
+              },
+              {
+                "size": 48,
+                "name": "temporal_units_leave",
+                "passed": true,
+                "areas_in_time_order": [
+                  144,
+                  114,
+                  86,
+                  58,
+                  29,
+                  0
+                ],
+                "max_new_or_lost_fraction": 0.0
+              }
+            ]
+          }
+        ],
+        "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  }
+}

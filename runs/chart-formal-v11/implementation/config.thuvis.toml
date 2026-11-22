@@ -1,0 +1,23 @@
+# work.thuvis.org 推理接口。密钥只从环境变量 THUVIS_API_KEY 或本地文件 .secrets/thuvis-api-key 读取。
+[image]
+base_url = "https://work.thuvis.org/inference/v1"
+endpoint = "/images/generations"
+model = "codex/gpt-image-2"
+size = "1024x1536"
+timeout_s = 400
+api_key_env = "THUVIS_API_KEY"
+api_key_file = ".secrets/thuvis-api-key"
+
+[vlm]
+base_url = "https://work.thuvis.org/inference/v1"
+endpoint = "/chat/completions"
+model = "codex/gpt-6.1-sol"
+timeout_s = 240
+max_tokens = 4096
+
+[reviewers]
+sol = "codex/gpt-6.1-sol"
+deepseek = "deepseek/deepseek-flash"
+
+[safety]
+model = "deepseek/deepseek-flash"

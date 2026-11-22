@@ -1,0 +1,60 @@
+{
+  "conditions": [
+    "plain",
+    "surface",
+    "relation"
+  ],
+  "templates": [
+    "attached_receipt",
+    "cast_shadow"
+  ],
+  "facts": {
+    "kind": "category",
+    "unit": "千克二氧化碳当量/每千克食物",
+    "n": 6,
+    "labels": [
+      "牛肉",
+      "羊肉",
+      "奶酪",
+      "禽肉",
+      "大米",
+      "豆腐"
+    ],
+    "values": [
+      99.48,
+      39.72,
+      23.88,
+      9.87,
+      4.45,
+      3.16
+    ],
+    "max": {
+      "label": "牛肉",
+      "value": 99.48
+    },
+    "min": {
+      "label": "豆腐",
+      "value": 3.16
+    },
+    "max_over_min": 31.48,
+    "rank_desc": [
+      "牛肉",
+      "羊肉",
+      "奶酪",
+      "禽肉",
+      "大米",
+      "豆腐"
+    ],
+    "leader_over_second": 2.5,
+    "insight_type": "comparison_outlier"
+  },
+  "normal_metric_title_present_in_all_groups": true,
+  "assets_shared_within_concept": true,
+  "primary_manipulation": "Preserve vs disconnect visible plate-to-receipt or plate-to-shadow relationship",
+  "predeclared_mask_tolerance_pixels": 2,
+  "require_zero_actor_occlusion": true,
+  "image_requests_max": 2,
+  "no_automatic_paid_retries": true,
+  "source_corpus": "Reuse three reference images from previous experiment",
+  "retrieval_effect_control": false
+}

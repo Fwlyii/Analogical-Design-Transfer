@@ -1,0 +1,105 @@
+{
+  "brief": {
+    "brief_id": "b-food",
+    "data": "b-food.csv",
+    "kind": "category",
+    "unit": "千克二氧化碳当量/每千克食物",
+    "message": "每千克牛肉的温室气体排放远超其他食物，约为豆腐的30倍",
+    "audience": "大众",
+    "tone": "警示但不说教",
+    "precision_required": "ordinal",
+    "topic_domain": "食物与气候变化",
+    "cliches": [
+      "燃烧或融化的地球",
+      "冒烟的牛或牛排放甲烷云",
+      "插在食物上的温度计",
+      "盘子里的地球",
+      "工厂烟囱"
+    ],
+    "source": {
+      "dataset": "Our World in Data, Greenhouse gas emissions per kilogram of food product (Poore & Nemecek 2018)",
+      "url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+      "local_copy": "data/chart-sources/owid-ghg-per-kg-poore.csv",
+      "processing": "取 Beef (beef herd)、Lamb & Mutton、Cheese、Poultry Meat、Rice、Tofu 六项原值，译为中文标签"
+    },
+    "labels": [
+      "牛肉",
+      "羊肉",
+      "奶酪",
+      "禽肉",
+      "大米",
+      "豆腐"
+    ],
+    "values": [
+      99.48,
+      39.72,
+      23.88,
+      9.87,
+      4.45,
+      3.16
+    ],
+    "x": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "facts": {
+    "kind": "category",
+    "unit": "千克二氧化碳当量/每千克食物",
+    "n": 6,
+    "labels": [
+      "牛肉",
+      "羊肉",
+      "奶酪",
+      "禽肉",
+      "大米",
+      "豆腐"
+    ],
+    "values": [
+      99.48,
+      39.72,
+      23.88,
+      9.87,
+      4.45,
+      3.16
+    ],
+    "max": {
+      "label": "牛肉",
+      "value": 99.48
+    },
+    "min": {
+      "label": "豆腐",
+      "value": 3.16
+    },
+    "max_over_min": 31.48,
+    "rank_desc": [
+      "牛肉",
+      "羊肉",
+      "奶酪",
+      "禽肉",
+      "大米",
+      "豆腐"
+    ],
+    "leader_over_second": 2.5,
+    "insight_type": "comparison_outlier"
+  },
+  "report": {
+    "route": "fusion",
+    "background": [
+      36,
+      50,
+      59
+    ],
+    "mask_fraction": 0.09122467041015625,
+    "texture_background_contrast": 2.8521428213878854,
+    "ink": [
+      250,
+      250,
+      250
+    ]
+  }
+}

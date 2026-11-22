@@ -1,0 +1,321 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "裂开的乳草荚逐枚放飞绒种",
+    "domain": "plant.seed",
+    "visual_description": "中央竖放一只上端裂开的舟形种荚，荚内四枚水滴形种子各带三根短绒线，分两列错开放置。五档画面依次保留四、三、二、一、零枚；荚壳轮廓固定，左上角两道风线朝开口弯曲。",
+    "mapping": [
+      {
+        "element": "种荚内剩下的带绒种子",
+        "role": "尚未过去的等待阶段",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "每枚种子对应十五分钟，种子依次离荚且不回填；四、三、二、一、零枚对应五档剩余时间。",
+        "omitted": false
+      },
+      {
+        "element": "裂开的舟形种荚",
+        "role": "有界的等待承载体",
+        "relation_type": "part_whole",
+        "channel": "shape",
+        "meaning": "固定荚壳限定种子的容纳范围，空荚保留完整轮廓，使零等待仍有清楚可辨的画面。",
+        "omitted": false
+      },
+      {
+        "element": "左上角两道风线",
+        "role": "推动流逝的外部力量",
+        "relation_type": "external_cause",
+        "channel": "motion",
+        "meaning": "沿用范例中风带走绒毛种子的关系，把消耗过程改成种荚逐步释放。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "种荚内剩下的带绒种子",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "container_units",
+      "parts": [
+        {
+          "slot": "unit",
+          "hint": "四枚水滴形种子各带三根短绒线，在荚内分两列错排，随档位逐枚移除。"
+        },
+        {
+          "slot": "container",
+          "hint": "一只竖直舟形种荚，上端敞开，粗轮廓围住中央留白。"
+        },
+        {
+          "slot": "agent",
+          "hint": "左上角两条短弧风线朝种荚开口弯曲，与荚壳留出空隙。"
+        }
+      ]
+    },
+    "rationale": "将范例的绒种随风离开改编到开放种荚，四枚大种子适合小尺寸计数；逐次释放带来轻盈期待，空荚构成明确终点。"
+  },
+  "round": 1,
+  "structure_id": "structure-externally-driven-depletion",
+  "structure": {
+    "structure_id": "structure-externally-driven-depletion",
+    "abstract_description": "整体内的单元在外部作用下逐个脱离原位置并向远处运动，脱离后不再返回，使整体内的剩余单元数持续减少。该减少不可逆，运动由整体之外的作用驱动，体现变化不受整体自身控制。",
+    "relations": [
+      {
+        "role": "整体内逐个脱离且不再返回的剩余单元",
+        "relation_type": "irreversible_depletion",
+        "channel": "count"
+      },
+      {
+        "role": "驱动单元脱离整体并向远处运动的外部作用",
+        "relation_type": "external_cause",
+        "channel": "motion"
+      }
+    ],
+    "fits_attributes": [
+      "不可逆性",
+      "剩余数量递减",
+      "外部驱动性",
+      "不受自身控制"
+    ],
+    "source_exemplars": [
+      "ex-dandelion-time"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "蒲公英",
+        "落叶树",
+        "沙堆",
+        "花朵",
+        "芦苇穗"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "蒲公英"
+    ]
+  },
+  "validation_errors": [],
+  "method": "reference",
+  "source_refs": [
+    {
+      "url": "convention:dandelion-time",
+      "author": "通用设计惯例",
+      "title": "蒲公英表示时间流逝"
+    }
+  ],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": false,
+        "surface_distance": 0.8839482293628681,
+        "domain_distance": 0,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "input": "image",
+        "recovery": 0.5,
+        "narrative_recovery": 0.0,
+        "primary_hits": 1,
+        "lexical_agreements": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "黑色开口轮廓内的红色小点",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "黑色开口轮廓内的红色小点",
+                  "relation_type": "monotonic_increasing",
+                  "meaning": "从左到右，轮廓内红色小点由0个逐帧增加至5个，已出现的小点保留在原处。"
+                }
+              ],
+              "confidence": 0.98
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "尚未过去的等待阶段",
+                  "recovered": false,
+                  "why": "只读出小点逐帧增加并保留，未读出种子离荚且不回填的不可逆消耗。"
+                },
+                {
+                  "role": "有界的等待承载体",
+                  "recovered": true,
+                  "why": "明确读出小点位于开口轮廓内，零个小点时仍有轮廓，恢复容纳边界关系。"
+                },
+                {
+                  "role": "推动流逝的外部力量",
+                  "recovered": false,
+                  "why": "未提及风线或风推动种子离荚的外部因果关系。"
+                }
+              ],
+              "primary_recovered": true
+            },
+            "recovery": 0.5,
+            "narrative_recovery": 0.0,
+            "direction_matches": true,
+            "primary_recovered": true,
+            "lexical_agrees": false
+          }
+        ],
+        "limitation": "Same-model reading of the rendered frames, not a human study."
+      },
+      "G5": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "units_leave_without_relocation",
+            "passed": true,
+            "max_violation": 0.0
+          }
+        ],
+        "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": false,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.004123263888888889,
+          0.008355034722222222,
+          0.012803819444444444,
+          0.017035590277777776,
+          0.021050347222222224
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": false,
+        "differences": [
+          0.004123263888888889,
+          0.004231770833333333,
+          0.004448784722222222,
+          0.004231770833333333,
+          0.004014756944444444
+        ]
+      },
+      {
+        "size": 96,
+        "name": "scene_distinguishable",
+        "passed": false,
+        "differences": [
+          0.003146701388888889,
+          0.004231770833333333,
+          0.0030381944444444445,
+          0.0026041666666666665,
+          0.006727430555555556
+        ]
+      },
+      {
+        "size": 96,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.005208333333333333,
+          0.011284722222222222,
+          0.016493055555555556,
+          0.021701388888888888,
+          0.02734375
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": false,
+        "differences": [
+          0.005208333333333333,
+          0.006076388888888889,
+          0.005208333333333333,
+          0.005208333333333333,
+          0.005642361111111111
+        ]
+      },
+      {
+        "size": 48,
+        "name": "scene_distinguishable",
+        "passed": false,
+        "differences": [
+          0.00390625,
+          0.006076388888888889,
+          0.003472222222222222,
+          0.0030381944444444445,
+          0.0078125
+        ]
+      },
+      {
+        "size": 48,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 48,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "limitation": "Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.",
+    "glyph_fallback": false,
+    "fallback_slots": [],
+    "layout": "container_units",
+    "template": "count",
+    "implementation_version": 3,
+    "preview": "preview.png",
+    "frame_order": "left_to_right_metric_min_to_max",
+    "template_preserves": "layout roles: agent, container, unit"
+  },
+  "eligible": false
+}

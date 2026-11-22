@@ -1,0 +1,236 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "枯萎的花朵",
+    "domain": "plant.flower",
+    "visual_description": "一朵枯萎的花朵，花瓣干枯、卷曲，颜色从鲜艳的紫色逐渐变为暗沉的深紫。",
+    "mapping": [
+      {
+        "element": "枯萎的花朵",
+        "role": "剩余时间",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "剩余时间越少，花朵数量越少",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "枯萎的花朵",
+      "channel": "count",
+      "direction": "more_means_smaller",
+      "unit_glyph_hint": "小枯萎花朵"
+    },
+    "rationale": "枯萎花朵直接表示剩余时间减少，避免直接使用受限元素，且简洁明确。"
+  },
+  "round": 1,
+  "structure_id": "structure-timeleft",
+  "structure": {
+    "structure_id": "structure-timeleft",
+    "abstract_description": "描述剩余时间的关系结构。",
+    "relations": [
+      {
+        "role": "object1总量",
+        "relation_type": "conserved_transfer",
+        "channel": "count"
+      },
+      {
+        "role": "下半部分的对象1量",
+        "relation_type": "monotonic_decreasing",
+        "channel": "count"
+      },
+      {
+        "role": "对象3对象1流动方向",
+        "relation_type": "part_whole",
+        "channel": "position"
+      }
+    ],
+    "fits_attributes": [
+      "总量恒定",
+      "变化可逆",
+      "两组单元",
+      "位置关系",
+      "两组单元",
+      "总量恒定"
+    ],
+    "source_exemplars": [
+      "ex-hourglass-countdown"
+    ],
+    "excluded_domains": [
+      "weather"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "hourglass",
+        "stopwatch",
+        "calendar",
+        "alarm_clock",
+        "timer"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": []
+  },
+  "validation_errors": [],
+  "method": "reference",
+  "source_refs": [
+    {
+      "url": "convention:hourglass-countdown",
+      "author": "通用设计惯例",
+      "title": "沙漏表示倒计时"
+    }
+  ],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": true,
+        "surface_distance": 1.0,
+        "domain_distance": 2,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "recovery": 1.0,
+        "primary_hits": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "剩余等待时间",
+              "direction": "more_means_smaller",
+              "readings": [
+                {
+                  "element": "剩余等待时间",
+                  "relation_type": "monotonic_decreasing",
+                  "meaning": "花朵的颜色从鲜艳的紫色逐渐变为暗沉的深紫，表明剩余等待时间逐渐减少"
+                }
+              ],
+              "confidence": 0.9
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "剩余时间",
+                  "recovered": true,
+                  "why": "reading中的明确内容为剩余等待时间逐渐减少，表明花朵数量减少是由于剩余等待时间减少"
+                },
+                {
+                  "role": "花朵数量",
+                  "recovered": true,
+                  "why": "reading中的明确内容为剩余等待时间逐渐减少，表明花朵数量减少"
+                },
+                {
+                  "role": "花朵颜色",
+                  "recovered": false,
+                  "why": "reading中的内容没有明确说明花朵颜色的变化与花朵数量的关系，仅描述了花朵颜色的变化"
+                }
+              ],
+              "primary_recovered": true
+            },
+            "recovery": 1.0,
+            "primary_recovered": false
+          }
+        ],
+        "limitation": "Same-model text interpretation, not a human or vision evaluation."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.0205078125,
+          0.04079861111111111,
+          0.06130642361111111,
+          0.0818142361111111,
+          0.10210503472222222
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.0205078125,
+          0.020290798611111112,
+          0.0205078125,
+          0.0205078125,
+          0.020290798611111112
+        ]
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.023871527777777776,
+          0.04600694444444445,
+          0.06770833333333333,
+          0.0920138888888889,
+          0.11414930555555555
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.023871527777777776,
+          0.022135416666666668,
+          0.021701388888888888,
+          0.024305555555555556,
+          0.022135416666666668
+        ]
+      },
+      {
+        "size": 48,
+        "name": "count_exact",
+        "passed": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "limitation": "Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.",
+    "glyph_fallback": false,
+    "template": "count",
+    "implementation_version": 2,
+    "semantic_render_verified": false,
+    "template_preserves": "primary scalar channel only; additional narrative relations may be lost"
+  },
+  "eligible": false
+}

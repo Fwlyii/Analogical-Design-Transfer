@@ -1,0 +1,473 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "逐块吃完的花边饼干",
+    "domain": "food.snack",
+    "visual_description": "圆盘中央错落放着三块花边圆饼干，饼干之间留有明显空隙；左上角有捏取姿势的小手。饼干逐块离开盘子并消失，盘面逐渐露空。",
+    "mapping": [
+      {
+        "element": "盘中尚未吃掉的饼干",
+        "role": "剩余等待阶段",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "每块饼干对应12分钟；0至5块依次对应0、12、24、36、48、60分钟。每完成一个等待阶段便吃掉一块，不再放回。",
+        "omitted": false
+      },
+      {
+        "element": "捏取饼干的手",
+        "role": "持续消耗的外力",
+        "relation_type": "external_cause",
+        "channel": "motion",
+        "meaning": "手逐块取走饼干供食用，使盘中剩余阶段持续减少。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "盘中尚未吃掉的饼干",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "container_units",
+      "parts": [
+        {
+          "slot": "unit",
+          "hint": "单块扁圆饼干，外缘呈清楚的圆瓣花边，中央留一个浅圆凹点。"
+        },
+        {
+          "slot": "container",
+          "hint": "外缘近乎贴边的大圆盘，轮廓包住中央x=20..80、y=20..80的空白区域，盘内无纹样。"
+        },
+        {
+          "slot": "agent",
+          "hint": "拇指与食指弯成捏取姿势的简化小手，置于左上角。"
+        }
+      ]
+    },
+    "numeric_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 12.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 24.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 36.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 48.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 60.0,
+        "visual_amount": 5
+      }
+    ],
+    "rationale": "以吃点心时逐块减少的过程承载等待，食用后的消失具有不可逆性；花边外形与盘面留白便于辨数，也带来轻松、亲近的期待感。"
+  },
+  "round": 1,
+  "structure_id": "structure-externally-driven-depletion",
+  "structure": {
+    "structure_id": "structure-externally-driven-depletion",
+    "abstract_description": "整体内的单元在外部作用下逐个脱离原位置并向远处运动，脱离后不再返回，使整体内的剩余单元数持续减少。该减少不可逆，运动由整体之外的作用驱动，体现变化不受整体自身控制。",
+    "relations": [
+      {
+        "role": "整体内逐个脱离且不再返回的剩余单元",
+        "relation_type": "irreversible_depletion",
+        "channel": "count"
+      },
+      {
+        "role": "驱动单元脱离整体并向远处运动的外部作用",
+        "relation_type": "external_cause",
+        "channel": "motion"
+      }
+    ],
+    "fits_attributes": [
+      "不可逆性",
+      "剩余数量递减",
+      "外部驱动性",
+      "不受自身控制"
+    ],
+    "source_exemplars": [
+      "ex-dandelion-time"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "蒲公英",
+        "落叶树",
+        "沙堆",
+        "花朵",
+        "芦苇穗"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "蒲公英"
+    ]
+  },
+  "validation_errors": [],
+  "method": "direct",
+  "source_refs": [],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": true,
+        "surface_distance": 1.0,
+        "domain_distance": 1,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "input": "image",
+        "recovery": 1.0,
+        "narrative_recovery": 0.0,
+        "count_exact_hits": 1,
+        "count_trials": 1,
+        "object_hits": 0,
+        "object_trials": 1,
+        "object_required": true,
+        "primary_hits": 1,
+        "lexical_agreements": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "圆框内的小圆点",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "圆框内的小圆点",
+                  "relation_type": "monotonic_increasing",
+                  "meaning": "从左到右，小圆点数量依次为0、1、2、3、4、5。"
+                }
+              ],
+              "confidence": 0.98,
+              "visual_amounts": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "object_name": "圆框与框内小圆点",
+              "object_confidence": 0.99
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "剩余等待阶段",
+                  "recovered": true,
+                  "why": "读出圆框内小圆点从0增至5，以内部个体数量表达数值增大，符合本项数值投影。"
+                },
+                {
+                  "role": "持续消耗的外力",
+                  "recovered": false,
+                  "why": "未读出手、捏取或取走饼干造成消耗的关系。"
+                }
+              ],
+              "primary_recovered": true,
+              "object_recovered": false,
+              "object_reason": "物件名称仅为圆框与框内小圆点，未识别花边饼干或食用情境。"
+            },
+            "recovery": 1.0,
+            "narrative_recovery": 0.0,
+            "direction_matches": true,
+            "primary_recovered": true,
+            "count_matches_contract": true,
+            "object_recovered": false,
+            "lexical_agrees": false
+          }
+        ],
+        "limitation": "Same-model reading of the rendered frames, not a human study."
+      },
+      "G5": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "units_leave_without_relocation",
+            "passed": true,
+            "temporal_checks": [
+              {
+                "size": 96,
+                "name": "temporal_units_leave",
+                "passed": true,
+                "areas_in_time_order": [
+                  377,
+                  302,
+                  227,
+                  151,
+                  75,
+                  0
+                ],
+                "max_new_or_lost_fraction": 0.0
+              },
+              {
+                "size": 48,
+                "name": "temporal_units_leave",
+                "passed": true,
+                "areas_in_time_order": [
+                  104,
+                  83,
+                  63,
+                  42,
+                  21,
+                  0
+                ],
+                "max_new_or_lost_fraction": 0.0
+              }
+            ]
+          }
+        ],
+        "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "container_interior_clear",
+        "passed": true,
+        "ink_fraction": 0.0
+      },
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.008138020833333334,
+          0.016384548611111112,
+          0.024631076388888888,
+          0.032769097222222224,
+          0.04090711805555555
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.008138020833333334,
+          0.008246527777777778,
+          0.008246527777777778,
+          0.008138020833333334,
+          0.008138020833333334
+        ]
+      },
+      {
+        "size": 96,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.008138020833333334,
+          0.008246527777777778,
+          0.008246527777777778,
+          0.008138020833333334,
+          0.008138020833333334
+        ]
+      },
+      {
+        "size": 96,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.009114583333333334,
+          0.018229166666666668,
+          0.02734375,
+          0.03602430555555555,
+          0.04513888888888889
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.009114583333333334,
+          0.009114583333333334,
+          0.009114583333333334,
+          0.008680555555555556,
+          0.009114583333333334
+        ]
+      },
+      {
+        "size": 48,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.009114583333333334,
+          0.009114583333333334,
+          0.009114583333333334,
+          0.008680555555555556,
+          0.009114583333333334
+        ]
+      },
+      {
+        "size": 48,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 48,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "temporal_checks": [
+      {
+        "size": 96,
+        "name": "temporal_units_leave",
+        "passed": true,
+        "areas_in_time_order": [
+          377,
+          302,
+          227,
+          151,
+          75,
+          0
+        ],
+        "max_new_or_lost_fraction": 0.0
+      },
+      {
+        "size": 48,
+        "name": "temporal_units_leave",
+        "passed": true,
+        "areas_in_time_order": [
+          104,
+          83,
+          63,
+          42,
+          21,
+          0
+        ],
+        "max_new_or_lost_fraction": 0.0
+      }
+    ],
+    "limitation": "Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.",
+    "glyph_fallback": false,
+    "fallback_slots": [],
+    "layout": "container_units",
+    "template": "count",
+    "implementation_version": 4,
+    "preview": "preview.png",
+    "preview_48": "preview-48.png",
+    "numeric_contract": {
+      "intervals": 5,
+      "frame_count": 6,
+      "maximum_visual_amount": 5,
+      "unit": "分钟",
+      "value_step": 12.0,
+      "states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 12.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 24.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 36.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 48.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 60.0,
+          "visual_amount": 5
+        }
+      ]
+    },
+    "temporal_preview": "temporal-preview.png",
+    "temporal_direction": "decreasing",
+    "temporal_states": [
+      {
+        "value": 60.0,
+        "visual_amount": 5
+      },
+      {
+        "value": 48.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 36.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 24.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 12.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      }
+    ],
+    "frame_order": "left_to_right_metric_min_to_max",
+    "template_preserves": "layout roles: agent, container, unit"
+  },
+  "eligible": false
+}

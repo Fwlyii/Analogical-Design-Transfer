@@ -1,0 +1,80 @@
+{
+  "candidates": [
+    {
+      "imagery": "树桩截面逐圈长出年轮",
+      "domain": "plant.tree",
+      "visual_description": "中央一个小圆木心，外围有零至五条闭合年轮，逐圈向外增加。年轮略有起伏，彼此留白，最外侧是一条固定的粗树皮边框；右下方伸出一小段树桩侧面。",
+      "mapping": [
+        {
+          "element": "闭合年轮",
+          "role": "累积的等级层数",
+          "relation_type": "layered_accumulation",
+          "channel": "count",
+          "meaning": "每增加一条完整年轮升一级，零至五条分别对应零至五级，已有年轮保留。",
+          "omitted": false
+        },
+        {
+          "element": "木心与树皮边框",
+          "role": "持续成长的主体",
+          "relation_type": "part_whole",
+          "channel": "shape",
+          "meaning": "木心和树皮共同确定树桩截面，均为固定轮廓，不计入等级层数。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "闭合年轮",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "concentric_layers",
+        "parts": [
+          {
+            "slot": "core",
+            "hint": "居中的小圆木心外添零至五条留白分隔的起伏圆环，固定粗树皮边框右下接短侧面。"
+          }
+        ]
+      },
+      "rationale": "沿用范例的树干截面，将每年一圈改为每级一圈；完整圈数使离散升级可数，保留旧圈体现累积。"
+    },
+    {
+      "imagery": "洋葱横切面逐层包裹",
+      "domain": "plant.crop",
+      "visual_description": "一枚横切洋葱居中，中央为小椭圆芯，外侧有零至五条同心椭圆环，逐层向外增加。固定外皮顶端留两根短芽，底端留三根短根；环间留出清晰白缝。",
+      "mapping": [
+        {
+          "element": "同心椭圆鳞茎环层",
+          "role": "逐级累积的成长层",
+          "relation_type": "layered_accumulation",
+          "channel": "count",
+          "meaning": "可数环层从零层增至五层，每增加一层对应升一级，内层始终保留。",
+          "omitted": false
+        },
+        {
+          "element": "葱芯、固定外皮与短芽短根",
+          "role": "包裹层次的生长主体",
+          "relation_type": "part_whole",
+          "channel": "shape",
+          "meaning": "葱芯和外皮构成鳞茎，芽与根提供洋葱识别线索；这些固定部分不计级。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "同心椭圆鳞茎环层",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "concentric_layers",
+        "parts": [
+          {
+            "slot": "core",
+            "hint": "小椭圆葱芯外添零至五条分隔清楚的椭圆环，固定外皮上接两根短芽、下接三根短根。"
+          }
+        ]
+      },
+      "rationale": "把范例的截面同心圈改编为洋葱包裹层；逐层加环兼顾累积和升级，芽根轮廓便于小尺寸辨认。"
+    }
+  ]
+}

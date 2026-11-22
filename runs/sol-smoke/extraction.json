@@ -1,0 +1,22 @@
+{
+  "target": "时间流逝",
+  "source_surface": ["蒲公英", "绒毛种子"],
+  "source_domain": "plant.flower",
+  "relations": [
+    {
+      "source_property": "花头上剩余的种子随时间逐颗减少，离开后不再返回",
+      "target_attribute": "流逝时间的增加与不可逆性",
+      "relation_type": "irreversible_depletion",
+      "channel": "count"
+    },
+    {
+      "source_property": "风将种子吹离花头并带向远处",
+      "target_attribute": "时间流逝的不受控制感",
+      "relation_type": "external_cause",
+      "channel": "motion"
+    }
+  ],
+  "why_it_works": "剩余单元越少，表示已经流逝的时间越多；单元离开后不返回，对应过去无法挽回。外力驱动的离散运动附带传达不受控制感。",
+  "affect": ["怅惘", "无奈"],
+  "cultural_assumptions": ["能将一去不返的离散过程理解为时光流逝的隐喻"]
+}

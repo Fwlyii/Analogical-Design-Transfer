@@ -1,0 +1,225 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "container_interior_clear",
+      "passed": true,
+      "ink_fraction": 0.0
+    },
+    {
+      "size": 96,
+      "name": "monotonic",
+      "passed": true,
+      "values": [
+        0.0,
+        0.010416666666666666,
+        0.020941840277777776,
+        0.03135850694444445,
+        0.0419921875,
+        0.05262586805555555
+      ]
+    },
+    {
+      "size": 96,
+      "name": "distinguishable",
+      "passed": true,
+      "differences": [
+        0.010416666666666666,
+        0.010525173611111112,
+        0.010416666666666666,
+        0.010633680555555556,
+        0.010633680555555556
+      ]
+    },
+    {
+      "size": 96,
+      "name": "scene_distinguishable",
+      "passed": true,
+      "differences": [
+        0.010416666666666666,
+        0.010525173611111112,
+        0.010416666666666666,
+        0.010633680555555556,
+        0.010633680555555556
+      ]
+    },
+    {
+      "size": 96,
+      "name": "nested_states",
+      "passed": null,
+      "max_violation": 0.0
+    },
+    {
+      "size": 96,
+      "name": "count_exact",
+      "passed": true,
+      "exact": true,
+      "components": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "size": 48,
+      "name": "monotonic",
+      "passed": true,
+      "values": [
+        0.0,
+        0.012586805555555556,
+        0.025173611111111112,
+        0.03732638888888889,
+        0.049479166666666664,
+        0.0625
+      ]
+    },
+    {
+      "size": 48,
+      "name": "distinguishable",
+      "passed": true,
+      "differences": [
+        0.012586805555555556,
+        0.012586805555555556,
+        0.012152777777777778,
+        0.012152777777777778,
+        0.013020833333333334
+      ]
+    },
+    {
+      "size": 48,
+      "name": "scene_distinguishable",
+      "passed": true,
+      "differences": [
+        0.012586805555555556,
+        0.012586805555555556,
+        0.012152777777777778,
+        0.012152777777777778,
+        0.013020833333333334
+      ]
+    },
+    {
+      "size": 48,
+      "name": "nested_states",
+      "passed": null,
+      "max_violation": 0.0
+    },
+    {
+      "size": 48,
+      "name": "count_exact_diagnostic",
+      "passed": null,
+      "exact": true,
+      "components": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "temporal_checks": [
+    {
+      "size": 96,
+      "name": "temporal_units_leave",
+      "passed": true,
+      "areas_in_time_order": [
+        485,
+        387,
+        289,
+        193,
+        96,
+        0
+      ],
+      "max_new_or_lost_fraction": 0.0
+    },
+    {
+      "size": 48,
+      "name": "temporal_units_leave",
+      "passed": true,
+      "areas_in_time_order": [
+        144,
+        114,
+        86,
+        58,
+        29,
+        0
+      ],
+      "max_new_or_lost_fraction": 0.0
+    }
+  ],
+  "limitation": "Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.",
+  "glyph_fallback": false,
+  "fallback_slots": [],
+  "layout": "container_units",
+  "template": "count",
+  "implementation_version": 4,
+  "preview": "preview.png",
+  "preview_48": "preview-48.png",
+  "numeric_contract": {
+    "intervals": 5,
+    "frame_count": 6,
+    "maximum_visual_amount": 5,
+    "unit": "分钟",
+    "value_step": 12.0,
+    "states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 12.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 24.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 36.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 48.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 60.0,
+        "visual_amount": 5
+      }
+    ]
+  },
+  "temporal_preview": "temporal-preview.png",
+  "temporal_direction": "decreasing",
+  "temporal_states": [
+    {
+      "value": 60.0,
+      "visual_amount": 5
+    },
+    {
+      "value": 48.0,
+      "visual_amount": 4
+    },
+    {
+      "value": 36.0,
+      "visual_amount": 3
+    },
+    {
+      "value": 24.0,
+      "visual_amount": 2
+    },
+    {
+      "value": 12.0,
+      "visual_amount": 1
+    },
+    {
+      "value": 0.0,
+      "visual_amount": 0
+    }
+  ],
+  "frame_order": "left_to_right_metric_min_to_max",
+  "template_preserves": "layout roles: container, unit"
+}

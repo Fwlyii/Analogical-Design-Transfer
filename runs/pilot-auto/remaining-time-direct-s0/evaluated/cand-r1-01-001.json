@@ -1,0 +1,222 @@
+{
+  "candidate_id": "cand-r1-01-001",
+  "candidate": {
+    "imagery": "花凋谢",
+    "domain": "flower",
+    "visual_description": "一朵盛开的花逐渐凋谢，花瓣脱落，露出一朵即将枯萎的花蕾。",
+    "mapping": [
+      {
+        "element": "花蕾",
+        "role": "剩余等待时间",
+        "relation_type": "monotonic_decreasing",
+        "channel": "position",
+        "meaning": "花蕾表示剩余时间，位置表示时间递减",
+        "omitted": false
+      },
+      {
+        "element": "花蕊",
+        "role": "剩余等待时间",
+        "relation_type": "monotonic_decreasing",
+        "channel": "position",
+        "meaning": "花蕊表示剩余时间，位置表示时间递减",
+        "omitted": false
+      },
+      {
+        "element": "花茎",
+        "role": "剩余等待时间",
+        "relation_type": "monotonic_decreasing",
+        "channel": "length",
+        "meaning": "花茎表示剩余时间，长度表示时间递减",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "花茎",
+      "channel": "length",
+      "direction": "more_means_smaller",
+      "unit_glyph_hint": "细长"
+    },
+    "rationale": "通过描绘花茎逐渐缩短，代表剩余时间的减少。避免使用具体的数字或文字，简洁直观。"
+  },
+  "round": 1,
+  "structure_id": "structure-timeleft",
+  "structure": {
+    "structure_id": "structure-timeleft",
+    "abstract_description": "描述剩余时间的关系结构。",
+    "relations": [
+      {
+        "role": "object1总量",
+        "relation_type": "conserved_transfer",
+        "channel": "count"
+      },
+      {
+        "role": "下半部分的对象1量",
+        "relation_type": "monotonic_decreasing",
+        "channel": "count"
+      },
+      {
+        "role": "对象3对象1流动方向",
+        "relation_type": "part_whole",
+        "channel": "position"
+      }
+    ],
+    "fits_attributes": [
+      "总量恒定",
+      "变化可逆",
+      "两组单元",
+      "位置关系",
+      "两组单元",
+      "总量恒定"
+    ],
+    "source_exemplars": [
+      "ex-hourglass-countdown"
+    ],
+    "excluded_domains": [
+      "weather"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "hourglass",
+        "stopwatch",
+        "calendar",
+        "alarm_clock",
+        "timer"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": []
+  },
+  "validation_errors": [
+    "invalid_domain"
+  ],
+  "method": "direct",
+  "source_refs": [],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": false,
+        "surface_distance": 1.0,
+        "domain_distance": 0,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "recovery": 1.0,
+        "primary_hits": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "剩余等待时间",
+              "direction": "more_means_smaller",
+              "readings": [
+                {
+                  "element": "剩余等待时间",
+                  "relation_type": "monotonic_decreasing",
+                  "meaning": "随着花的凋谢，剩余等待时间逐渐减少"
+                }
+              ],
+              "confidence": 0.9
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "剩余等待时间",
+                  "recovered": true,
+                  "why": "reading中的明确内容"
+                },
+                {
+                  "role": "剩余等待时间",
+                  "recovered": true,
+                  "why": "reading中的明确内容"
+                },
+                {
+                  "role": "剩余等待时间",
+                  "recovered": true,
+                  "why": "reading中的明确内容"
+                }
+              ],
+              "primary_recovered": true
+            },
+            "recovery": 1.0,
+            "primary_recovered": false
+          }
+        ],
+        "limitation": "Same-model text interpretation, not a human or vision evaluation."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.008246527777777778,
+          0.017469618055555556,
+          0.026150173611111112,
+          0.03428819444444445,
+          0.04318576388888889
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.008246527777777778,
+          0.009223090277777778,
+          0.008680555555555556,
+          0.008138020833333334,
+          0.008897569444444444
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.01171875,
+          0.022135416666666668,
+          0.03125,
+          0.043402777777777776,
+          0.05381944444444445
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.01171875,
+          0.010416666666666666,
+          0.009114583333333334,
+          0.012152777777777778,
+          0.010416666666666666
+        ]
+      }
+    ],
+    "limitation": "Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.",
+    "glyph_fallback": false,
+    "template": "length",
+    "implementation_version": 2,
+    "semantic_render_verified": false,
+    "template_preserves": "primary scalar channel only; additional narrative relations may be lost"
+  },
+  "eligible": false
+}

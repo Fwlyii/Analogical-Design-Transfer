@@ -1,0 +1,442 @@
+{
+  "imagery": "逐层叠高的松饼",
+  "candidate": {
+    "imagery": "逐层叠高的松饼",
+    "domain": "food.snack",
+    "visual_description": "浅盘中央叠着三片宽扁松饼，边缘圆润，片间留有清楚的细缝。新松饼从顶端加入，下方松饼保持原位；白底深色轮廓，无文字。",
+    "mapping": [
+      {
+        "element": "松饼层",
+        "role": "按成长值门槛逐次解锁的等级层级",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "每达到下一成长门槛就在顶端增加一片松饼，已有层保留；门槛之间画面保持不变。",
+        "omitted": false
+      },
+      {
+        "element": "松饼片数",
+        "role": "随累计成长值阶梯式递增的已达成等级数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count",
+        "meaning": "0至5级依次使用0至5片松饼，每片为1级；0级仅留固定浅盘，浅盘不计数。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "松饼片数",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "stacked_layers",
+      "parts": [
+        {
+          "slot": "layer",
+          "hint": "一片宽而低的松饼，圆角扁椭圆轮廓，侧边有细窄饼沿。"
+        },
+        {
+          "slot": "core",
+          "hint": "一只宽扁浅盘，椭圆盘沿配短而平的盘底。"
+        }
+      ]
+    },
+    "numeric_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 1.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 2.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 3.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 4.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 5.0,
+        "visual_amount": 5
+      }
+    ],
+    "rationale": "松饼逐片添上，已有成果持续保留；清楚的饼沿让离散升级可直接数出，叠高的丰盛感带来积累后的满足。"
+  },
+  "brief": {
+    "brief_id": "membership-level",
+    "metric": "会员成长等级",
+    "value_range": {
+      "min": 0.0,
+      "max": 5.0,
+      "unit": "级",
+      "levels": 5
+    },
+    "attributes": [
+      "累积",
+      "离散升级",
+      "层次",
+      "递增"
+    ],
+    "affect": [
+      "成就感"
+    ],
+    "context": {
+      "medium": "手机图标48–96px",
+      "audience": "中文用户"
+    },
+    "forbidden": [
+      "皇冠",
+      "奖牌",
+      "星星"
+    ]
+  },
+  "source_method": "transfer",
+  "validation_errors": [],
+  "eligible": false,
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.06032986111111111,
+          0.12055121527777778,
+          0.1806640625,
+          0.24034288194444445,
+          0.2991536458333333
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.06032986111111111,
+          0.060221354166666664,
+          0.060112847222222224,
+          0.05967881944444445,
+          0.05881076388888889
+        ]
+      },
+      {
+        "size": 96,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.05056423611111111,
+          0.060221354166666664,
+          0.060112847222222224,
+          0.05967881944444445,
+          0.05881076388888889
+        ]
+      },
+      {
+        "size": 96,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.06684027777777778,
+          0.1388888888888889,
+          0.2113715277777778,
+          0.2825520833333333,
+          0.3502604166666667
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.06684027777777778,
+          0.0720486111111111,
+          0.0724826388888889,
+          0.07118055555555555,
+          0.06770833333333333
+        ]
+      },
+      {
+        "size": 48,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.057291666666666664,
+          0.0720486111111111,
+          0.0724826388888889,
+          0.07118055555555555,
+          0.06770833333333333
+        ]
+      },
+      {
+        "size": 48,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 48,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": false,
+        "components": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "temporal_checks": [
+      {
+        "size": 96,
+        "name": "temporal_layers_added",
+        "passed": true,
+        "areas_in_time_order": [
+          0,
+          556,
+          1111,
+          1665,
+          2215,
+          2757
+        ],
+        "max_new_or_lost_fraction": 0.0
+      },
+      {
+        "size": 48,
+        "name": "temporal_layers_added",
+        "passed": true,
+        "areas_in_time_order": [
+          0,
+          154,
+          320,
+          487,
+          651,
+          807
+        ],
+        "max_new_or_lost_fraction": 0.0
+      }
+    ],
+    "limitation": "Only count layouts are covered. Context identity and semantic consistency need separate visual audit.",
+    "implementation_version": 5,
+    "renderer": "composition",
+    "glyph_fallback": false,
+    "numeric_contract": {
+      "intervals": 5,
+      "frame_count": 6,
+      "maximum_visual_amount": 5,
+      "unit": "级",
+      "value_step": 1.0,
+      "states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 1.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 2.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 3.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 4.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 5.0,
+          "visual_amount": 5
+        }
+      ]
+    },
+    "preview": "preview.png",
+    "preview_48": "preview-48.png",
+    "temporal_preview": "temporal-preview.png",
+    "temporal_direction": "increasing",
+    "temporal_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 1.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 2.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 3.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 4.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 5.0,
+        "visual_amount": 5
+      }
+    ],
+    "recognition_cues": [
+      "宽扁椭圆饼面与红色窄饼沿构成单片松饼",
+      "松饼重心对齐逐层向上叠高，片间保留细缝",
+      "底部宽椭圆浅盘及短平盘底"
+    ]
+  },
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": true,
+        "surface_distance": 1.0,
+        "domain_distance": 1,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "input": "image",
+        "recovery": 1.0,
+        "narrative_recovery": null,
+        "expected_value_task": [
+          {
+            "element": "松饼层",
+            "role": "value-1",
+            "relation_type": "layered_accumulation",
+            "channel": "count",
+            "meaning": "只评新增可数层和已有层保留；不评成长门槛、触发条件、单位周期或时间规律。",
+            "scope": "value"
+          },
+          {
+            "element": "松饼片数",
+            "role": "value-2",
+            "relation_type": "monotonic_increasing",
+            "channel": "count",
+            "meaning": "数值越大，视觉量越多",
+            "scope": "value"
+          }
+        ],
+        "role_provenance": {
+          "value-1": "按成长值门槛逐次解锁的等级层级",
+          "value-2": "随累计成长值阶梯式递增的已达成等级数"
+        },
+        "unverified_claims": "Trigger mechanisms, real-time irreversibility and fixed-time periods are not measured by this static value task.",
+        "count_exact_hits": 1,
+        "count_trials": 1,
+        "object_hits": 0,
+        "object_trials": 1,
+        "object_required": true,
+        "primary_hits": 1,
+        "lexical_agreements": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "底部固定椭圆上方的红边椭圆环",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "红边椭圆环",
+                  "relation_type": "layered_accumulation",
+                  "meaning": "固定底部椭圆上方的椭圆环逐层增加，整组图形随之增高。"
+                }
+              ],
+              "confidence": 0.98,
+              "visual_amounts": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "object_name": "叠放的椭圆环",
+              "object_confidence": 0.95
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "value-1",
+                  "recovered": true,
+                  "why": "读出固定底部上方的椭圆环逐层叠加、整组增高，体现可数新层增加和原有层保留。"
+                },
+                {
+                  "role": "value-2",
+                  "recovered": true,
+                  "why": "读出叠放椭圆环数量从零增至五，且明确数量越多表示数值越大。"
+                }
+              ],
+              "primary_recovered": true,
+              "object_recovered": false,
+              "object_reason": "具体物件只识别为叠放的椭圆环，未认出松饼；叠层数量恢复不能替代松饼身份识别。"
+            },
+            "recovery": 1.0,
+            "narrative_recovery": null,
+            "direction_matches": true,
+            "primary_recovered": true,
+            "count_matches_contract": true,
+            "object_recovered": false,
+            "lexical_agrees": false
+          }
+        ],
+        "limitation": "Same-model reading of the rendered frames, not a human study."
+      },
+      "G5": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "earlier_layers_kept",
+            "passed": true,
+            "max_violation": 0.0
+          }
+        ],
+        "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  }
+}

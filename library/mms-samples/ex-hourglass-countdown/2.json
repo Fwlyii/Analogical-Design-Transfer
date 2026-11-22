@@ -1,0 +1,36 @@
+{
+  "target": "剩余时间",
+  "source_surface": [
+    "沙漏",
+    "沙子"
+  ],
+  "source_domain": "weather.cloud_rain",
+  "relations": [
+    {
+      "source_property": "上面沙子的数量",
+      "target_attribute": "剩余时间",
+      "relation_type": "monotonic_decreasing",
+      "channel": "count"
+    },
+    {
+      "source_property": "沙子总量",
+      "target_attribute": "剩余时间",
+      "relation_type": "conserved_transfer",
+      "channel": "count"
+    },
+    {
+      "source_property": "沙子的位置",
+      "target_attribute": "剩余时间",
+      "relation_type": "part_whole",
+      "channel": "position"
+    }
+  ],
+  "why_it_works": "沙漏中的沙子通过细颈流动，上面沙子越少，表示剩余时间越少，体现了沙子总量不变、位置代表剩余时间的变化，符合单调减少和守恒转移的关系类型。",
+  "affect": [
+    "安心",
+    "冷静"
+  ],
+  "cultural_assumptions": [
+    "时间流逝"
+  ]
+}

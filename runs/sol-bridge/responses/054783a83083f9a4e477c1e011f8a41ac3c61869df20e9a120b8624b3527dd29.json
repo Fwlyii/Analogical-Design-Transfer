@@ -1,0 +1,14 @@
+{
+  "required_relations": [
+    {
+      "relation_type": "irreversible_depletion",
+      "weight": 1.0,
+      "because": "剩余等待时间随时间不可逆地耗尽至零，可用有限单元逐阶段消失表达。"
+    },
+    {
+      "relation_type": "monotonic_increasing",
+      "weight": 0.5,
+      "because": "剩余时间越多，保留的视觉单元越多；时间递减不意味着视觉量与剩余值成反比。"
+    }
+  ]
+}

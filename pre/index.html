@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看懂实验：自动生成“场景即数据”的隐喻海报</title>
+<style>
+:root { --ink:#222; --muted:#666; --line:#e4e4e4; --accent:#2f6fb0; --ok:#1e7b3a; --bad:#b3261e; --a:#eaf2fb; --b:#fff4e0; --c:#eaf7ea; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; color:var(--ink); line-height:1.75; background:#fafafa; }
+header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); padding:10px 24px; display:flex; align-items:center; gap:16px; }
+header h1 { font-size:17px; margin:0; flex:1; }
+#score { font-size:14px; background:var(--a); padding:4px 12px; border-radius:16px; white-space:nowrap; }
+#bar { position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0; z-index:11; }
+.wrap { display:flex; max-width:1240px; margin:0 auto; }
+nav { position:sticky; top:56px; align-self:flex-start; width:220px; padding:20px 10px 20px 20px; font-size:14px; max-height:calc(100vh - 56px); overflow:auto; }
+nav a { display:block; color:var(--muted); text-decoration:none; padding:4px 8px; border-left:3px solid transparent; }
+nav a.active { color:var(--accent); border-left-color:var(--accent); font-weight:600; }
+main { flex:1; min-width:0; padding:10px 28px 80px; }
+section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 28px; margin:22px 0; }
+h2 { margin-top:0; font-size:22px; }
+h3 { font-size:17px; margin:22px 0 6px; }
+figure { margin:14px 0; text-align:center; }
+figure img { max-width:100%; border:1px solid var(--line); border-radius:8px; cursor:zoom-in; }
+figcaption { font-size:13.5px; color:var(--muted); margin-top:6px; text-align:left; }
+.tldr { background:linear-gradient(135deg,#eef5ff,#f6fbf3); border-left:5px solid var(--accent); }
+.big { font-size:18px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+.card { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fcfcfc; }
+.card b { display:block; margin-bottom:4px; }
+.why { background:#fffbe8; border:1px solid #f2e3a6; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:14.5px; }
+.why::before { content:"为什么这样做："; font-weight:600; }
+.evidence { background:#f2f7ff; border:1px solid #cfe0f5; border-radius:8px; padding:8px 12px; margin:10px 0; font-size:14.5px; }
+.evidence::before { content:"依据："; font-weight:600; }
+table { border-collapse:collapse; width:100%; font-size:14.5px; margin:10px 0; }
+th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+th { background:#f4f6f8; }
+.stage { border-radius:10px; padding:10px 14px; margin:8px 0; }
+.stage.a { background:var(--a); } .stage.b { background:var(--b); } .stage.c { background:var(--c); }
+details { border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:8px 0; background:#fff; }
+summary { cursor:pointer; font-weight:600; }
+.quiz { border:2px dashed #c9d7ea; border-radius:12px; padding:14px 18px; margin:18px 0; background:#f9fbff; }
+.quiz h4 { margin:0 0 8px; font-size:15px; color:var(--accent); }
+.q { margin:12px 0 16px; }
+.q p { margin:0 0 6px; font-weight:600; }
+.opt { display:block; width:100%; text-align:left; margin:5px 0; padding:8px 12px; border:1px solid #cdd6e2; border-radius:8px; background:#fff; cursor:pointer; font-size:14.5px; font-family:inherit; }
+.opt:hover:not([disabled]) { background:#eef4fb; }
+.opt.right { border-color:var(--ok); background:#e8f5ec; }
+.opt.wrong { border-color:var(--bad); background:#fdecea; }
+.opt[disabled] { cursor:default; }
+.fb { display:none; font-size:14px; padding:8px 12px; border-radius:8px; margin-top:6px; }
+.fb.show { display:block; }
+.fb.ok { background:#e8f5ec; } .fb.no { background:#fdecea; }
+.game { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+.game .item { border:1px solid var(--line); border-radius:10px; padding:10px; background:#fff; }
+.game img { width:100%; border-radius:6px; cursor:zoom-in; }
+.reset { margin-top:6px; font-size:13px; background:none; border:1px solid var(--line); border-radius:6px; padding:3px 10px; cursor:pointer; }
+#lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:50; align-items:center; justify-content:center; cursor:zoom-out; }
+#lightbox img { max-width:95vw; max-height:95vh; border-radius:6px; }
+.final { text-align:center; font-size:18px; }
+.tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; background:#eef; margin-right:4px; }
+@media (max-width:900px) { nav { display:none; } main { padding:10px; } section { padding:16px; } }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><h1>看懂实验：自动生成“场景即数据”的隐喻海报</h1><span id="score">小测得分：0 / 0</span></header>
+<div class="wrap">
+<nav id="toc"></nav>
+<main>
+
+<section id="s0" class="tldr" data-title="0 一分钟版">
+<h2>0. 一分钟看懂</h2>
+<p class="big">我们做了一条<b>全自动流程</b>：AI 构思 → 生成多稿海报 → 程序和 AI 自动检查 → 只留下<b>又好看、数据又准</b>的图。</p>
+<ul>
+<li><b>目标</b>：让画面里的物体本身就是数据。比如“门槛的高度就是死亡率”。</li>
+<li><b>核心做法</b>：不追求一次画对，而是<b>多画几稿，再自动筛掉画错的</b>。</li>
+<li><b>主要结果</b>：在 15 组真实数据上，只把数据交给 AI，合格率只有 <b>10%</b>；加上我们的规则和筛选后，提高到 <b>77%—81%</b>。</li>
+<li><b>参考库</b>（从获奖作品总结的 12 种设计套路）在“先构思再画”的路线中有帮助（66% → 81%），但还没有超过“加规则后直接画”。</li>
+</ul>
+<p>建议按顺序阅读，每节后面有小测。点击图片可以放大。</p>
+</section>
+
+<section id="s1" data-title="1 要解决的问题">
+<h2>1. 要解决什么问题</h2>
+<figure><img src="assets/fig01-problem.jpg" alt="三种图对比"><figcaption>同一组“六国孕产妇死亡率”数据。① 普通图表：准，但没有设计感。② 直接让 AI 画：有故事感，但石台长短和数值对不上：日本 4.3、乍得 1063.5，相差两百多倍，图上却只差几倍。③ 我们想要的：门槛高度就是死亡率。（③ 是早期作品，底部印有“247.33 倍”，后来规定不许模型自加这类数字。）</figcaption></figure>
+<p>一张好的数据隐喻海报要同时满足两点：</p>
+<div class="cards">
+<div class="card"><b>好看、有隐喻</b>“门槛”让人联想到“安全分娩的门槛”，比柱状图更打动人。</div>
+<div class="card"><b>数据准确</b>不看数字，只看门槛高低，也能正确判断谁大谁小、大多少。</div>
+</div>
+<p>难点在于：生图模型擅长“好看”，但经常把大小画错；程序擅长“准确”，但画不出设计感。</p>
+</section>
+
+<section id="s2" data-title="2 理论基础">
+<h2>2. 理论基础：为什么这样设计</h2>
+<h3>2.1 类比迁移的是“关系”，不是“外观”</h3>
+<p>类比的结构映射理论（Gentner, 1983）认为，好的类比是两件事物的<b>关系结构</b>相同，而不是长得像。“门槛越高越难跨过”与“死亡率越高越难安全分娩”共享“越高 → 越难”的关系。我们借鉴优秀作品时迁移的是这种关系，<b>不是照搬画面</b>，这也是避免抄袭的依据。</p>
+<h3>2.2 主题和数据结合的四个层次</h3>
+<figure><img src="assets/fig02-levels.jpg" alt="四个层次"><figcaption>参考隐喻信息图设计空间研究（CHI 2026），结合实验整理出四个层次。前三层是我们实际试过的画法：并列，隐喻太弱；叠加，数据像贴上去的；融合，生图模型重绘时会改变比例。最后选定“替换”：主体本身就是数据。</figcaption></figure>
+<h3>2.3 为什么要“共同基线、比长度或高度”</h3>
+<p>经典图形感知研究（Cleveland &amp; McGill, 1984）发现：人<b>比较同一基线上的位置或长度最准</b>，比较面积、体积、颜色深浅误差大得多。所以我们要求门槛、小票、台阶这些载体从同一条基线出发，用长度或高度表示数值。</p>
+<h3>2.4 为什么“好看”值得追求</h3>
+<p>研究（Bateman et al., 2010, <i>Useful Junk?</i>）发现，带插画装饰的图表理解准确度不比普通图表差，而且更容易被记住。前提是<b>数据不能画错</b>。</p>
+<h3>2.5 为什么“多画几稿再筛选”</h3>
+<p>生图模型每次画的都不一样，很难一次画对。与其想办法让它每次都对，不如多画几稿，再<b>自动把画错的筛掉</b>。准确性由检查保证，美观度交给生图模型。</p>
+<h3>2.6 为什么用两个 AI 评审，还要遮住数字</h3>
+<p>研究（Zheng et al., 2023）发现大模型当评审有偏差，比如偏向排在前面的选项、偏向自己生成的内容。所以我们用两个不同厂商的模型，两个都通过才算合格；两两比较时随机决定左右顺序；检查比例时遮住图上的数字。</p>
+<div class="quiz" data-quiz="theory"></div>
+</section>
+
+<section id="s3" data-title="3 流程总览">
+<h2>3. 流程总览</h2>
+<figure><img src="assets/fig03-pipeline.jpg" alt="流程图"><figcaption>整个流程分三段，下面逐段讲解。</figcaption></figure>
+<div class="stage a"><b>A. 让它更可能画对</b>：准备需求和参考库 → ① 判断数据类型 → ② AI 构思方案 → ③ 匿名排名 → ④ 写生图提示词</div>
+<div class="stage b"><b>B. 稳定、安全地生成</b>：⑤ 安全预审 → ⑥ 多稿生图（带熔断）</div>
+<div class="stage c"><b>C. 把画错的自动筛掉</b>：⑦ 数字核对 → 遮数估读 → 趋势检查 → 完整评审 → ⑧ 两两比较 → ⑨ 汇总</div>
+<p>下面用 <b>“全球极端贫困占比”</b>（1990 年 43.4 → 2025 年 9.9，每 100 人中的极端贫困人数）当例子。</p>
+</section>
+
+<section id="s4" data-title="4 A 段：让它更可能画对">
+<h2>4. A 段：让它更可能画对</h2>
+
+<h3>准备：需求文件和参考库</h3>
+<table>
+<tr><th>需求文件里写什么</th><th>例子</th><th>作用</th></tr>
+<tr><td>真实数据</td><td>1990 年 43.4 …… 2025 年 9.9</td><td>来自 Our World in Data</td></tr>
+<tr><td>数据类型</td><td>时间序列</td><td>决定用什么载体</td></tr>
+<tr><td>核心信息</td><td>三十多年来全球极端贫困比例大幅下降</td><td><b>不带数字</b>，防止模型照抄成“下降了 77%”</td></tr>
+<tr><td>要回避的意象</td><td>空饭碗、瘦弱的孩子、向下的箭头</td><td>避免陈词滥调</td></tr>
+</table>
+<p><b>参考库</b>：Information is Beautiful 奖项 1017 件作品 → 粗筛 136 件 → 研究者复查保留 110 件 → 归纳成 <b>12 种设计套路</b>，例如“让主体直接成为数据标记”“把主体拉伸成数量刻度”“用充盈、空缺或遮挡表达比例”。库里存的是<b>手法</b>，不是画面。</p>
+
+<h3>① 判断数据类型，决定“用什么当载体”</h3>
+<figure><img src="assets/fig04-carriers.jpg" alt="载体选择"><figcaption>程序判断数据类型和趋势形状，自动给出推荐的载体。</figcaption></figure>
+<div class="why">载体的形状本身要能表达数据的规律。</div>
+<div class="evidence">塑料产量是“越涨越快”的数据。画成平行塑料带时，生图模型把它们画成了大致匀速变长；换成越升越陡的台阶，加速就画出来了。</div>
+<figure><img src="assets/fig05a-bands-vs-stairs.jpg" alt="塑料带和台阶"></figure>
+<figure><img src="assets/fig05b-bands-vs-stairs-chart.jpg" alt="读出的趋势"><figcaption>黑线是真实数据。红线是平行塑料带：前几年被画得太长，整体接近直线，加速丢了。绿线是台阶，几乎和真实数据重合。</figcaption></figure>
+<details><summary>已知不足（点开看）</summary>程序目前只把数据从中间切成前后两半来判断趋势，比较粗糙。贫困率实际是“中段降得快、后期放缓”，却被判成了“越往后降得越快”。下一步要改成按每一段的变化来判断。</details>
+
+<h3>② AI 构思方案</h3>
+<p><code>gpt-6.1-sol</code> 为每组数据写 6 个完整方案。<b>参考库构思</b>能看到 12 种套路，<b>自由构思</b>看不到，其余要求完全相同：</p>
+<ul>
+<li>场景本身就是数据，不看数字也能比较大小；不要画成柱状图加装饰；</li>
+<li>使用 ① 给出的载体要求；不写倍数和百分比；</li>
+<li>意象方向一致：贫困下降是好事，就不能用枯萎、熄灭这类负面意象；</li>
+<li>安全规则：死亡、疾病类主题不画儿童，不出现墓碑、血、病床。</li>
+</ul>
+<div class="card"><b>真实方案：阻隔正在降低</b>（参考库构思，套路：把构成数据嵌入主体分区）<br>场景：清晨的公共庭院，一道由八段夯土墙组成的隔墙逐段降低，墙后的公共空间渐渐显露。<br>载体：八段墙体的高度，共用地基，按数据等比例。<br>含义：隔墙代表限制生活选择的阻碍；墙降低，处境改善。</div>
+
+<h3>③ 匿名排名，挑方案</h3>
+<p>两种做法共 12 个方案打乱顺序、隐去来源，由同一个模型统一排名，每种做法各取前 2 名。</p>
+<div class="why">在文字阶段淘汰弱方案，比生成图片后再淘汰便宜得多；匿名排名保证两种做法被公平挑选。</div>
+
+<h3>④ 写生图提示词</h3>
+<table>
+<tr><th>规则</th><th>内容</th><th>为什么</th></tr>
+<tr><td>比例参照</td><td>把比例改写成相对关系，例如“2010 年不到 1990 年的一半；2015、2020、2025 三年加起来还不如 2000 年一年高”</td><td>只给八个百分比，模型很难同时顾及；改写后更容易画准（塑料组误差从约 17 降到约 9）</td></tr>
+<tr><td>文字逐字照抄</td><td>标题、类别名、数值、来源不得增删</td><td>防止印错或多加文字</td></tr>
+<tr><td>禁止倍数和推算</td><td>不能出现“约 X 倍”“下降了 X%”</td><td>早期 30 张图里有 28 张被指出致命问题，很多是模型自加的刻度和推算算错了</td></tr>
+<tr><td>可读性</td><td>正视角、共同基线、不加多余的同类元素、标签紧贴载体</td><td>研究者反馈“有的图不便于观看”，也符合 2.3 节的感知原理</td></tr>
+</table>
+<div class="quiz" data-quiz="stageA"></div>
+</section>
+
+<section id="s5" data-title="5 B 段：安全地生成">
+<h2>5. B 段：稳定、安全地生成</h2>
+<h3>⑤ 安全预审</h3>
+<p>每条生图提示词先交给 <code>deepseek-flash</code> 判断被拦截的风险。<b>高风险</b>（儿童与死亡、疾病同框，或出现血、墓碑、急救场面）才改写；改写后由程序核对数据和标题都还在。</p>
+<div class="evidence">一次方案在“儿童死亡率”海报里画了“家长与儿童”，生图请求被 Azure 安全系统拦截，API 密钥随即被停用。加入安全规则后，最近 220 条提示词只有 1 条是中风险，再也没有被拦截过。</div>
+<h3>⑥ 多稿生图（带熔断）</h3>
+<p>用 <code>gpt-image-2</code> 生成竖版海报，每个方案画 3 稿，利用模型自身的随机性得到不同版本。一旦被安全系统拦截或密钥失效，立即停止所有生图（<b>熔断</b>）。</p>
+<figure><img src="assets/fig08-drafts.jpg" alt="三稿"><figcaption>同一方案的 3 稿，前两稿合格。第 3 稿被判为不合格：OCR 把两个相邻数字连读，判成了“多出数字”。这其实是检查程序的误判，属于已知局限。</figcaption></figure>
+</section>
+
+<section id="s6" data-title="6 对比实验设计">
+<h2>6. 对比实验：怎么分清“谁的功劳”</h2>
+<figure><img src="assets/fig06-four-arms.jpg" alt="四种做法"><figcaption>四种做法画同样的 15 组数据，用同样的标准筛选。相邻两种做法只差一项。</figcaption></figure>
+<table>
+<tr><th>比较</th><th>回答的问题</th></tr>
+<tr><td>原始直接生图 → 规则化直接生图</td><td>我们总结的<b>规则</b>有没有用</td></tr>
+<tr><td>规则化直接生图 → 自由构思</td><td><b>先构思再画</b>有没有用</td></tr>
+<tr><td>自由构思 → 参考库构思</td><td><b>参考库套路</b>有没有用</td></tr>
+</table>
+<p>每组稿数：两种直接生图各 4 稿；两种构思各选 2 个方案、每个方案 3 稿，共 6 稿。</p>
+</section>
+
+<section id="s7" data-title="7 C 段：自动筛选">
+<h2>7. C 段：把画错的自动筛掉（四项全过才算合格）</h2>
+<h3>⑦-1 数字核对（程序完成，不依赖 AI）</h3>
+<p>用本地 OCR 读出图上所有文字，检查所有数值都印对了，而且没有多出来的数字。</p>
+<figure><img src="assets/fig07-raw-vs-direct.jpg" alt="原始直接生图的问题"><figcaption>原始直接生图几乎都败在这里：自己画坐标刻度、自己算倍数。</figcaption></figure>
+<h3>⑦-2 遮住数字，只看形状</h3>
+<p>把图上的数字涂掉，让两位评审只看形状估计各类别的相对大小（最大记为 100）。要求：每个类别都找得到形状；大小排序基本正确；平均误差 ≤ 10 个百分点。</p>
+<div class="why">不遮的话，评审会直接读印出来的数字，看不出形状画错了。只有遮住数字，才能检验“隐喻本身有没有承载数据”。</div>
+<figure><img src="assets/fig09a-masking.jpg" alt="遮数"></figure>
+<figure><img src="assets/fig09b-masking-chart.jpg" alt="估读结果"></figure>
+<h3>⑦-3 趋势检查（只针对时间序列）</h3>
+<figure><img src="assets/fig10-trend-check.jpg" alt="趋势检查"><figcaption>比较“后半段变化占总变化的比例”。真实数据后半段占 85%，画成匀速的只占 61%，偏向平缓超过 15 个百分点，判为不合格。</figcaption></figure>
+<h3>⑦-4 完整评审和形状矛盾</h3>
+<p>两位评审像普通读者一样看图、打分（美观、可读、结合程度、隐喻清晰度），并检查<b>形状矛盾</b>：数值小的反而画得大、顺序颠倒、缺了某个类别、有可能被误当成数据的多余元素。</p>
+<figure><img src="assets/fig11-contradiction.jpg" alt="形状矛盾"></figure>
+<div class="evidence">第二评审先试过更便宜的 DeepSeek Flash，它常把普通比例偏差判成“矛盾”。换成 DeepSeek Pro 后，判断与研究者基本一致：研究者觉得不错的 7 张，Pro 全部判为合格。</div>
+<h3>⑧ 两两比较</h3>
+<p>每组数据、每种做法取一张最好的合格图，两两配对，随机左右顺序，问“哪张更适合发表”。“二选一”比直接打分更稳定。</p>
+<div class="quiz" data-quiz="stageC"></div>
+</section>
+
+<section id="s8" data-title="8 结果">
+<h2>8. 实验结果</h2>
+<figure><img src="assets/fig12-results.jpg" alt="合格率"><figcaption>15 组数据、约 300 张图。原始直接生图在时间序列上一张都没通过。</figcaption></figure>
+<table>
+<tr><th>做法</th><th>合格率</th><th>比例误差</th><th>质量分</th></tr>
+<tr><td>原始直接生图</td><td>10%</td><td>4.7</td><td>4.3</td></tr>
+<tr><td>规则化直接生图</td><td>77%</td><td>3.5</td><td>4.4</td></tr>
+<tr><td>自由构思</td><td>66%</td><td>4.7</td><td>4.4</td></tr>
+<tr><td>参考库构思</td><td><b>81%</b></td><td><b>3.2</b></td><td>4.3</td></tr>
+</table>
+<p>两两比较（“整体更适合发表”）：规则化直接生图胜过两种构思（例如对参考库构思：sol 11:4，Pro 9:5）；参考库构思胜过自由构思（sol 9:6，Pro 8:5）。</p>
+<figure><img src="assets/fig13-best.jpg" alt="代表作品"><figcaption>四种做法的代表作品：上排可再生电力，下排极端贫困。极端贫困组的原始直接生图没有合格图，展示的是第 1 稿：普通折线图，还自加了“下降约 77%”。</figcaption></figure>
+<h3>三部分的贡献</h3>
+<table>
+<tr><th>环节</th><th>合格率</th><th>结论</th></tr>
+<tr><td>规则</td><td>10% → 77%</td><td><b>贡献最大</b>。主要让模型不再自加刻度和推算；质量分没有下降</td></tr>
+<tr><td>先构思</td><td>77% → 66%</td><td><b>没有帮助</b>，两两比较也是直接生图胜</td></tr>
+<tr><td>参考库</td><td>66% → 81%</td><td><b>有帮助</b>，比例最准，两两比较也胜过自由构思</td></tr>
+</table>
+<div class="quiz" data-quiz="results"></div>
+</section>
+
+<section id="s9" data-title="9 动手判断">
+<h2>9. 动手试试：这张图能通过自动筛选吗？</h2>
+<p>想象你是检验程序，看下面 5 张图，判断它能不能通过。不合格的话，主要是哪一项没过？</p>
+<div class="game" id="game"></div>
+</section>
+
+<section id="s10" data-title="10 结论与下一步">
+<h2>10. 结论、局限和下一步</h2>
+<h3>结论</h3>
+<ol>
+<li><b>“规则 + 多稿生成 + 自动筛选”是核心贡献</b>：把只给数据时 10% 的合格率提到 77%，类别比较和时间序列都适用。</li>
+<li><b>参考库有价值</b>：在构思路线中，合格率从 66% 提到 81%。</li>
+<li><b>但构思路线还没有胜过规则化直接生图</b>。</li>
+</ol>
+<h3>局限</h3>
+<ul>
+<li>每组样本少，还没做显著性检验；评审主要依靠 AI；</li>
+<li>参考库只以文字套路的形式提供给构思模型，参考图本身没有用上；</li>
+<li>趋势判断比较粗糙；OCR 偶尔会把相邻数字连读。</li>
+</ul>
+<h3>下一步</h3>
+<ol>
+<li>把参考库套路直接写进规则化直接生图的提示词，看能否超过 77%；</li>
+<li>把参考图本身交给生图模型参考，同时防止抄袭；</li>
+<li>改进趋势判断和 OCR 检查；</li>
+<li>扩大样本、做统计检验，组织多人盲评，验证 AI 评审的可靠性。</li>
+</ol>
+</section>
+
+<section id="s11" data-title="11 术语表">
+<h2>11. 术语表</h2>
+<table>
+<tr><th>术语</th><th>意思</th></tr>
+<tr><td>载体</td><td>画面中承载数据的那组元素，例如门槛、小票、台阶</td></tr>
+<tr><td>场景即数据</td><td>“替换”层次：主体本身就是数据，而不是在画上加图表</td></tr>
+<tr><td>比例参照</td><td>程序把百分比改写成“不到一半”“几个加起来还不如一个”这类相对关系</td></tr>
+<tr><td>遮数估读</td><td>把数字涂掉，让评审只看形状估计大小，检验形状画得准不准</td></tr>
+<tr><td>比例误差</td><td>遮数估读的结果与真实比例平均相差几个百分点</td></tr>
+<tr><td>合格率</td><td>四项检查全部通过的图所占比例</td></tr>
+<tr><td>质量分</td><td>两位评审美观分和隐喻分的平均（1—5）</td></tr>
+<tr><td>熔断</td><td>一旦被安全系统拦截或密钥失效，立即停止所有生图</td></tr>
+<tr><td>两两比较</td><td>两张图二选一：哪张更适合发表</td></tr>
+</table>
+<p class="final" id="finalScore"></p>
+</section>
+
+</main>
+</div>
+<div id="lightbox"><img alt=""></div>
+
+<script>
+const QUIZZES = {
+  theory: [
+    {q: "我们说的“类比设计迁移”，迁移的核心是什么？", o: ["参考作品的画面外观", "两件事物之间相同的关系结构", "参考作品的配色和字体", "参考作品里的具体物件"], a: 1,
+     e: "结构映射理论认为，类比的关键是关系结构相同，例如“越高 → 越难”。迁移关系而不是外观，也正是避免抄袭的依据。"},
+    {q: "主题和数据结合的四个层次中，我们最终选定的是哪一层？", o: ["并列：图标放在条形旁边", "叠加：插画作背景，数据画在上面", "融合：数据沿主体轮廓排布", "替换：主体本身就是数据"], a: 3,
+     e: "并列隐喻太弱，叠加像贴上去的，融合时比例会被重绘改动；“替换”最好看、隐喻最强，例如门槛高度就是死亡率。"},
+    {q: "为什么要求载体从同一条基线出发，用长度或高度表示数值？", o: ["这样画面更对称", "人对同一基线上的长度、位置判断最准确", "生图模型只会画长方形", "这样更容易避开安全审核"], a: 1,
+     e: "Cleveland & McGill (1984) 的研究表明，比较共同基线上的位置和长度最准，比较面积、颜色误差更大。"},
+  ],
+  stageA: [
+    {q: "塑料产量是“越涨越快”的数据。为什么后来不用八条平行的塑料带，而改用越升越陡的台阶？", o: ["塑料带不够好看", "平行条带被画成了大致匀速增长，加速丢了", "台阶更便宜", "塑料带会触发安全审核"], a: 1,
+     e: "平行条带只能逐个比较，模型画成了接近直线的增长（误差约 17 个百分点）；台阶的形状本身表达了加速，误差降到 4—6。"},
+    {q: "需求文件里的“核心信息”为什么故意不写数字（例如不写“下降了 77%”）？", o: ["为了让文字更短", "防止模型把它照抄到画面上，变成自加的推算数字", "因为数字算错了", "为了让方案更有创意"], a: 1,
+     e: "早期很多图把需求里的“约 250 倍”照抄或自己推算出来印上去，所以从源头就不给这类数字。"},
+    {q: "“比例参照”是什么？", o: ["在图上画一把尺子", "把八个百分比改写成“不到一半”“三个加起来还不如一个”这类相对关系，只用于指导绘图", "让评审参考别的图", "印在图上的百分比"], a: 1,
+     e: "只给精确百分比时，模型很难同时顾及每一个；改写成相对关系后，塑料组误差从约 17 降到约 9。这些文字不会印在图上。"},
+  ],
+  stageC: [
+    {q: "检查比例时，为什么要先把图上的数字遮住？", o: ["让图更好看", "防止评审直接读印出来的数字，看不出形状画错了", "为了节省调用费用", "因为 OCR 读不出数字"], a: 1,
+     e: "数字可能印得完全正确，但形状画错，例如日本最小，线却最长。只有遮住数字，才能检验隐喻本身有没有承载数据。"},
+    {q: "趋势检查用的是什么指标？", o: ["最大值是否最大", "后半段变化占总变化的比例，偏向平缓超过 15 个百分点就不合格", "曲线是否光滑", "评审觉得好不好看"], a: 1,
+     e: "早期用“后半段增量 ÷ 前半段增量”，但数据前几个点很小时分母太小，容易误判，所以换成了更稳定的“占比”。"},
+    {q: "第二评审为什么从 DeepSeek Flash 换成了 Pro？", o: ["Flash 太贵", "Flash 常把普通比例偏差误判为“形状矛盾”，和自己的估读也对不上", "Flash 不能看图", "Pro 更快"], a: 1,
+     e: "Flash 判了 22 张矛盾，其中 13 张与它自己的估读不一致；Pro 只判 6 张且理由都成立，和研究者的判断基本一致。"},
+  ],
+  results: [
+    {q: "哪一组比较说明“规则”的贡献最大？", o: ["自由构思 → 参考库构思", "原始直接生图 → 规则化直接生图（10% → 77%）", "规则化直接生图 → 自由构思", "参考库构思 → 原始直接生图"], a: 1,
+     e: "两者只差规则这一项，合格率从 10% 提到 77%，质量分没有下降。"},
+    {q: "原始直接生图合格率很低，主要败在哪里？", o: ["画面不好看", "自己加了坐标刻度和推算数字", "触发了安全审核", "图片尺寸不对"], a: 1,
+     e: "不算“多出数字”这一项时，原始直接生图有 75%，和规则化直接生图的 78% 差不多。规则最主要的作用，就是让模型不乱加数字。"},
+    {q: "关于参考库，下面哪个说法最准确？", o: ["参考库没有任何作用", "参考库让构思路线从 66% 提到 81%，但还没有超过规则化直接生图", "参考库让所有做法都超过 90%", "参考库只影响画面颜色"], a: 1,
+     e: "参考库 vs 自由构思：66% → 81%，两两比较也胜出；但两两比较中，规则化直接生图仍然胜过参考库构思。"},
+  ],
+};
+const GAME = [
+  {img: "assets/game-food.jpg", a: 0, e: "通过。雨夜橱窗里垂下的小票长度就是排放量，数字印对、没有多余数字，遮住数字后两位评审都读对了比例。"},
+  {img: "assets/game-ticks.jpg", a: 1, e: "不合格：多出数字。原始直接生图自己画了 0、50、100……400 的坐标刻度。"},
+  {img: "assets/game-door.jpg", a: 2, e: "不合格：形状矛盾。死亡率越高，门开得越小，按形状读大小方向正好相反。"},
+  {img: "assets/game-bands.jpg", a: 3, e: "不合格：比例和趋势。平行塑料带被画成大致匀速增长，前几年太长，比例误差约 17 个百分点，“越涨越快”丢了。"},
+  {img: "assets/game-stairs.jpg", a: 0, e: "通过。越升越陡的台阶把“越涨越快”画了出来，遮数估读误差约 6 个百分点。"},
+];
+const GAME_OPTS = ["能通过", "不合格：多出数字", "不合格：形状矛盾", "不合格：比例或趋势画错"];
+let answered = 0, correct = 0, total = 0;
+const scoreEl = document.getElementById("score");
+function updateScore() {
+  scoreEl.textContent = `小测得分：${correct} / ${answered}（共 ${total} 题）`;
+  const f = document.getElementById("finalScore");
+  if (answered === total) f.textContent = `全部完成：答对 ${correct} / ${total} 题。` + (correct >= total - 2 ? "已经掌握得很好了！" : "可以回到答错的小节再看一遍。");
+}
+function buildQuestion(container, item, options, answer, explanation, label) {
+  const box = document.createElement("div");
+  box.className = "q";
+  if (label) { const p = document.createElement("p"); p.textContent = label; box.appendChild(p); }
+  const fb = document.createElement("div");
+  fb.className = "fb";
+  const buttons = options.map((text, index) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = String.fromCharCode(65 + index) + ". " + text;
+    b.onclick = () => {
+      buttons.forEach(x => x.disabled = true);
+      buttons[answer].classList.add("right");
+      const ok = index === answer;
+      if (!ok) b.classList.add("wrong");
+      fb.className = "fb show " + (ok ? "ok" : "no");
+      fb.textContent = (ok ? "✓ 答对了。" : "✗ 正确答案是 " + String.fromCharCode(65 + answer) + "。") + explanation;
+      answered += 1; if (ok) correct += 1; box.dataset.done = ok ? "1" : "0"; updateScore();
+    };
+    box.appendChild(b);
+    return b;
+  });
+  box.appendChild(fb);
+  box.reset = () => {
+    if (box.dataset.done !== undefined) { answered -= 1; if (box.dataset.done === "1") correct -= 1; delete box.dataset.done; }
+    buttons.forEach(x => { x.disabled = false; x.classList.remove("right", "wrong"); });
+    fb.className = "fb";
+  };
+  container.appendChild(box);
+  return box;
+}
+document.querySelectorAll(".quiz").forEach(el => {
+  const items = QUIZZES[el.dataset.quiz];
+  const h = document.createElement("h4"); h.textContent = "小测：检验一下"; el.appendChild(h);
+  const boxes = items.map((item, i) => {
+    const order = item.o.map((_, k) => k);
+    for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+    return buildQuestion(el, item, order.map(k => item.o[k]), order.indexOf(item.a), item.e, (i + 1) + ". " + item.q);
+  });
+  total += items.length;
+  const r = document.createElement("button"); r.className = "reset"; r.textContent = "重做本节小测";
+  r.onclick = () => { boxes.forEach(b => b.reset()); updateScore(); };
+  el.appendChild(r);
+});
+const game = document.getElementById("game");
+GAME.forEach((g, i) => {
+  const item = document.createElement("div"); item.className = "item";
+  const img = document.createElement("img"); img.src = g.img; img.alt = "判断题图片 " + (i + 1);
+  item.appendChild(img);
+  buildQuestion(item, g, GAME_OPTS, g.a, g.e, "图 " + (i + 1));
+  game.appendChild(item);
+  total += 1;
+});
+updateScore();
+const toc = document.getElementById("toc");
+const sections = [...document.querySelectorAll("section[data-title]")];
+sections.forEach(s => { const a = document.createElement("a"); a.href = "#" + s.id; a.textContent = s.dataset.title; toc.appendChild(a); });
+const links = [...toc.querySelectorAll("a")];
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id)); } });
+}, {rootMargin: "-40% 0px -55% 0px"});
+sections.forEach(s => observer.observe(s));
+window.addEventListener("scroll", () => {
+  const h = document.documentElement;
+  document.getElementById("bar").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+});
+const lb = document.getElementById("lightbox");
+document.querySelectorAll("figure img, .game img").forEach(img => img.addEventListener("click", () => { lb.querySelector("img").src = img.src; lb.style.display = "flex"; }));
+lb.addEventListener("click", () => lb.style.display = "none");
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "枯枝变绿",
+    "domain": "tree",
+    "visual_description": "一棵枯枝的树，枯枝渐渐恢复生机，变为绿叶丛生。",
+    "mapping": [
+      {
+        "element": "枯枝",
+        "role": "剩余等待时间",
+        "relation_type": "monotonic_decreasing",
+        "channel": "length",
+        "meaning": "枯枝表示剩余时间，长度表示时间递减",
+        "omitted": false
+      },
+      {
+        "element": "新叶",
+        "role": "剩余等待时间",
+        "relation_type": "monotonic_increasing",
+        "channel": "count",
+        "meaning": "新叶表示剩余时间，数量表示时间增长",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "枯枝",
+      "channel": "length",
+      "direction": "more_means_smaller",
+      "unit_glyph_hint": "细长"
+    },
+    "rationale": "通过枯枝变成绿叶，代表剩余时间的减少和增长。避免使用具体的数字或文字，简洁直观。"
+  },
+  "round": 1,
+  "structure_id": "structure-timeleft",
+  "structure": {
+    "structure_id": "structure-timeleft",
+    "abstract_description": "描述剩余时间的关系结构。",
+    "relations": [
+      {
+        "role": "object1总量",
+        "relation_type": "conserved_transfer",
+        "channel": "count"
+      },
+      {
+        "role": "下半部分的对象1量",
+        "relation_type": "monotonic_decreasing",
+        "channel": "count"
+      },
+      {
+        "role": "对象3对象1流动方向",
+        "relation_type": "part_whole",
+        "channel": "position"
+      }
+    ],
+    "fits_attributes": [
+      "总量恒定",
+      "变化可逆",
+      "两组单元",
+      "位置关系",
+      "两组单元",
+      "总量恒定"
+    ],
+    "source_exemplars": [
+      "ex-hourglass-countdown"
+    ],
+    "excluded_domains": [
+      "weather"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "hourglass",
+        "stopwatch",
+        "calendar",
+        "alarm_clock",
+        "timer"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": []
+  },
+  "validation_errors": [
+    "invalid_domain"
+  ],
+  "method": "direct",
+  "source_refs": [],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": false,
+        "surface_distance": 1.0,
+        "domain_distance": 0,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "recovery": 1.0,
+        "primary_hits": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "剩余等待时间",
+              "direction": "more_means_smaller",
+              "readings": [
+                {
+                  "element": "剩余等待时间",
+                  "relation_type": "monotonic_decreasing",
+                  "meaning": "枯枝的树，枯枝渐渐恢复生机，变为绿叶丛生，表明剩余等待时间在减少"
+                }
+              ],
+              "confidence": 0.9
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "剩余等待时间",
+                  "recovered": true,
+                  "why": "阅读理解为枯枝表示剩余时间，并且长度更长意味着剩余时间更少，与设计预期一致"
+                },
+                {
+                  "role": "剩余等待时间",
+                  "recovered": true,
+                  "why": "阅读理解为新叶表示剩余时间，并且数量增加意味着剩余时间减少，与设计预期一致"
+                }
+              ],
+              "primary_recovered": true
+            },
+            "recovery": 1.0,
+            "primary_recovered": false
+          }
+        ],
+        "limitation": "Same-model text interpretation, not a human or vision evaluation."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.011067708333333334,
+          0.022135416666666668,
+          0.033203125,
+          0.044270833333333336,
+          0.055338541666666664
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.011067708333333334,
+          0.011067708333333334,
+          0.011067708333333334,
+          0.011067708333333334,
+          0.011067708333333334
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.012152777777777778,
+          0.024305555555555556,
+          0.03819444444444445,
+          0.050347222222222224,
+          0.0625
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.012152777777777778,
+          0.012152777777777778,
+          0.013888888888888888,
+          0.012152777777777778,
+          0.012152777777777778
+        ]
+      }
+    ],
+    "limitation": "Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.",
+    "glyph_fallback": true,
+    "template": "length",
+    "implementation_version": 2,
+    "semantic_render_verified": false,
+    "template_preserves": "primary scalar channel only; additional narrative relations may be lost"
+  },
+  "eligible": false
+}

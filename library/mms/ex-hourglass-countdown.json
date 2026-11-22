@@ -1,0 +1,43 @@
+{
+  "target": "剩余时间",
+  "source_surface": [
+    "沙子",
+    "沙漏",
+    "细颈"
+  ],
+  "source_domain": "weather.cloud_rain",
+  "relations": [
+    {
+      "source_property": "沙子总量",
+      "target_attribute": "剩余时间",
+      "relation_type": "conserved_transfer",
+      "channel": "count"
+    },
+    {
+      "source_property": "下半部分的沙子量",
+      "target_attribute": "剩余时间",
+      "relation_type": "monotonic_decreasing",
+      "channel": "count"
+    },
+    {
+      "source_property": "细颈沙子流动方向",
+      "target_attribute": "剩余时间",
+      "relation_type": "part_whole",
+      "channel": "position"
+    }
+  ],
+  "why_it_works": "沙子从上半部分流入下半部分，表示剩余时间在减少，沙子总量保持不变。",
+  "affect": [
+    "安心"
+  ],
+  "cultural_assumptions": [
+    "时间流逝"
+  ],
+  "exemplar_id": "ex-hourglass-countdown",
+  "source_ref": {
+    "url": "convention:hourglass-countdown",
+    "author": "通用设计惯例",
+    "title": "沙漏表示倒计时"
+  },
+  "extraction_consistency": 0.6222222222222222
+}

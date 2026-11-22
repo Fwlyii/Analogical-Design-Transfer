@@ -1,0 +1,97 @@
+{
+  "candidates": [
+    {
+      "fillers": {
+        "material": "隔热毡的均匀微距材质：细密交错的暖灰色纤维，少量浅色纤维截面，柔软而紧实，局部即可辨认纤维结构，不出现毡片外轮廓或包边。生成提示：Seamless macro texture of dense thermal insulation felt, warm grey interwoven microfibers, evenly distributed fine fiber detail, soft matte finish, flat frontal view, uniform diffuse lighting, consistent texture scale throughout. Texture field only, no standalone objects, no text, numbers, charts, borders, seams, perspective or dramatic shadows.",
+        "background_color": "#F3F0E9"
+      },
+      "encoding": "none",
+      "style": "克制的微距材质摄影，低饱和、柔和漫射光。",
+      "key_action": "同样的隔热纤维覆盖六根同起点横条，牛肉对应的长条远远伸出，像多出一大段留住热量的覆盖层。",
+      "constraint_reasons": [
+        "fillers 恰好只有 material 和 background_color；背景使用合法十六进制颜色。",
+        "材质在很小的裁切区域内仍能通过细密纤维辨认，不依赖完整隔热毡、房屋或其他环境。",
+        "生图模型只生成均匀材质，不生成条形、物件轮廓、文字、数字或图表；六根真实横条与全部标签由程序绘制。",
+        "六项使用同一张纹理、同一纹理尺度及明暗，不通过纤维密度、材质厚度或颜色变化增加第二种数值编码。",
+        "抽象迁移共同起点、统一厚度、长度比较及逐条标签绑定，不保留源图容器、端头或表面题材，也不使用禁用元素。",
+        "隔热只是帮助理解温室效应的隐喻，不把毡的长度、厚度或物理重量解释成真实排放量，也不声称温室气体像固体毡一样工作。"
+      ],
+      "binding_explanation": "数据越大，表示生产每千克该食物对应的温室气体排放越高；借用隔热材料，是因为它的日常功能是减缓热量散失，而不是因为它与食物外观相似。程序按原值绘制等厚横条，从上到下为牛肉、羊肉、奶酪、禽肉、大米、豆腐，共同零点、线性长度、无包边或固定端头。隔热毡只填充条内：更长的覆盖层隐喻更大的留热负担，纹理本身不承担统计编码。牛肉与豆腐的可见长度比约为31.48∶1；程序标明单位为千克二氧化碳当量/每千克食物。",
+      "first_read": "牛肉这一项带来的留热负担明显更大，豆腐只占很短一段；这是同等食物质量下的排放比较，不是食物重量比较。"
+    },
+    {
+      "fillers": {
+        "material": "细绳结网的均匀微距材质：灰褐色细绳形成紧密交织的微小绳结与短线段，结点大小和分布密度一致，网眼很小，局部可见绳股与交缠关系，无完整网具、绳头或外围框架。生成提示：Seamless close-up texture of a tightly knotted fine cord mesh, tiny evenly distributed knots, visible twisted cord fibers, muted taupe color, shallow relief, tiny interstices, flat frontal view, soft uniform illumination, identical knot density throughout. Texture field only, no complete net, loose rope ends, tools, people, text, numbers, charts or borders.",
+        "background_color": "#F4F2EC"
+      },
+      "encoding": "none",
+      "style": "手作材料微距摄影，浅浮雕质感，安静而有轻微紧迫感。",
+      "key_action": "六根横条都像同一种交缠材料，牛肉延伸出最长的一段，让读者看到它留下的气候难题更大，而不是看到六种不同食物的装饰。",
+      "constraint_reasons": [
+        "fillers 仅使用 material 与 background_color，encoding 为 none，统计几何完全交给程序。",
+        "细绳股、交叉和微小结点在局部即可辨认，不依靠完整网具或背景故事；纹理尺度应让最短横条也能容纳多个可辨细节。",
+        "生成提示要求单一均匀纹理，无文字、数字、图表和完整物件；程序裁切同一纹理，不要求模型生成六段准确长度。",
+        "绳结密度、结点尺寸、绳径和色彩在所有类别中保持一致，不用疏密或结点计数表示数值，不增加更粗、更紧等视觉等级。",
+        "保留参考卡的独立条形、共同起点、统一方向及标签绑定逻辑，取消容器与装饰端头，不复用任何禁用题材。",
+        "交缠表示需要应对的气候负担，不表示真实气体结构、食物供应链节点数或解结所需时间；二氧化碳当量不被转换成绳网重量。"
+      ],
+      "binding_explanation": "数据大意味着每千克食物带来的排放负担更大。绳结的意义在于交缠形成需要处理的难题，因此把更长的一段结网用于隐喻更大的应对负担，而不是把绳子当成食物关联道具。程序将99.48、39.72、23.88、9.87、4.45、3.16依次映射为六根同起点、同厚度横条的长度，按牛肉至豆腐的降序排列。材质只提供交缠的语义，不统计结点，也不把结点当作独立排放单位。类别、原值、统计单位及牛肉约为豆腐30倍的说明由程序添加。",
+      "first_read": "同样获得一千克食物，牛肉留下的气候负担像一大段待处理的纠结，豆腐明显少得多；并不是牛肉生产包含更多可数的绳结。"
+    },
+    {
+      "fillers": {
+        "material": "细粒磨料面的均匀微距材质：暗赭色微小棱角颗粒密集覆盖平整表面，颗粒尺度、密度与亮度恒定，哑光、干燥，局部即可辨认粗糙摩擦质感，不出现基底边缘、工具或大片磨损痕迹。生成提示：Seamless macro texture of a fine abrasive surface, densely and evenly distributed tiny angular mineral grains, muted dark ochre, dry matte appearance, restrained micro highlights, flat frontal view, uniform lighting, constant grain size and density. Texture field only, no sheet outline, tools, scratches forming symbols, text, numbers, charts, borders or environmental scene.",
+        "background_color": "#F1F3EF"
+      },
+      "encoding": "none",
+      "style": "高可读性的工业材料微距摄影，哑光颗粒与清淡背景对比。",
+      "key_action": "相同粗糙表面构成六条长短不同的横条，牛肉占据最长的阻滞路段，突出它对降低饮食排放目标造成的更大负担。",
+      "constraint_reasons": [
+        "槽位严格限定为 material 和 background_color；背景值为 #RRGGBB，encoding 固定为 none。",
+        "微小棱角颗粒在短条内部也可辨认，不依赖完整磨料片、工具、场景或背景环境。",
+        "生图输出只有均匀材质，不包含统计条形、文字、数字或图表；程序负责真实长度、顺序、类别和数值标签。",
+        "所有条形采用同一纹理尺度、颗粒密度与粗糙程度；大数据只对应更长的条，不对应更粗颗粒、更深颜色或更多磨损。",
+        "借用参考的共同零点与长度比较规则，不借用其盒体构图、细长物件身份、特殊端头或任何禁用元素。",
+        "磨料的摩擦感是降低排放道路上阻力的比喻，不声称排放会产生这种颗粒，不把指标解释为摩擦力、减排成本、距离或材料重量。"
+      ],
+      "binding_explanation": "数据越大，表示每千克食物的温室气体排放越高；在降低饮食排放这一目标下，它意味着更大的排放负担。磨料面不是食物装饰，其可感知的粗糙与阻滞为负担提供触觉联想；更长的一段同质粗糙表面表达更大的阻滞，而不改变粗糙程度。程序用原始排放值绘制牛肉、羊肉、奶酪、禽肉、大米、豆腐六根等厚、同起点横条，牛肉约为羊肉2.5倍、豆腐31.48倍。真实数据只由长度承载，单位始终保留为千克二氧化碳当量/每千克食物，不将比喻中的阻力当作另一个测量结果。",
+      "first_read": "牛肉对应的排放负担是一段格外长的粗糙路面，其他食物尤其豆腐短得多；警示来自差距本身，而不是灾难画面或道德指责。"
+    }
+  ],
+  "screen": {
+    "screens": [
+      {
+        "candidate_index": 1,
+        "constraints_ok": false,
+        "constraint_notes": "不通过。槽位、背景色格式及 encoding 均符合要求，均匀纤维材质可以由程序裁入真实柱形，无须改变长度几何，也未复制香烟题材。但局部纤维结构可辨不等于隔热毡身份可辨：去掉轮廓和环境后，描述中的材质也可能被理解为普通织物。豆腐条长仅为牛肉的约3.18%，未给出像素尺寸或纹理尺度，无法确认短条能保留足够识别线索。隔热材料与留热负担有合理的概念映射，但目前主要依靠文字解释，未满足裁切后仍能辨认承担该语义的物件这一要求。此结论仅依据描述，不是实际图像验证。",
+        "reader_read": "首先会理解为六根填有灰色纤维纹理的排放柱，牛肉最长、豆腐最短。读到隔热毡的说明后，才可能把长条联想到更大的留热负担；仅凭所述局部材质，不一定能建立这层理解。",
+        "misread_risk": "medium",
+        "cliche": false,
+        "score": 3
+      },
+      {
+        "candidate_index": 2,
+        "constraints_ok": false,
+        "constraint_notes": "不通过。格式与均匀材质裁切方式符合渲染器要求，原值长度可以保留，也没有复制源题材。但均匀、规则的细绳结网不自然地等同于待处理的纠结，更没有明确指向排放负担的可见映射；该含义主要来自说明文字。最短条仅约为最长条的3.18%，需要同时保留绳股、结点及交缠关系才能支持识别，而描述没有提供可核验的尺寸条件。裁切后即便能辨认为网状纹理，也不足以让普通读者理解气候负担，不能用候选自身声称短条可辨作为验证结果。",
+        "reader_read": "会理解为使用绳网纹理装饰的普通排放柱状图。规则网结更像编织材料，而非难以解决的气候问题；也可能误以为结点暗示供应链环节或问题数量。",
+        "misread_risk": "high",
+        "cliche": false,
+        "score": 2
+      },
+      {
+        "candidate_index": 3,
+        "constraints_ok": false,
+        "constraint_notes": "不通过。槽位、颜色格式和 encoding 合规，均匀颗粒材质可填入真实柱形，长度映射不需要修改，也未复制香烟或烟盒。但局部磨料颗粒不能稳定表达粗糙路面或阻滞路段；若要强化道路身份，需要引入当前渲染器不提供的轮廓、环境或方向线索。由粗糙感到减排阻力的联系依赖文字，并容易把排放量引申为减排难度或成本。豆腐条长仅约为牛肉的3.18%，短条内即使颗粒可见，也不能据此确认磨料身份及负担语义。没有实际图片，不能认定细节可辨或读图通过。",
+        "reader_read": "首先会看到深赭色颗粒填充的排放柱状图，而不是六段承担气候负担的路面。若接受阻力的解释，可能进一步误读为牛肉更难减排，而数据实际只比较每千克食物的排放量。",
+        "misread_risk": "high",
+        "cliche": false,
+        "score": 2
+      }
+    ]
+  },
+  "code_problems": [
+    [],
+    [],
+    []
+  ]
+}

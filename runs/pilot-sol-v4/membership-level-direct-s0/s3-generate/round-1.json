@@ -1,0 +1,136 @@
+{
+  "candidates": [
+    {
+      "imagery": "向外生长的树木年轮",
+      "domain": "plant.tree",
+      "visual_description": "中央是小圆形木髓，外围有三道清晰的正圆环，圆环线宽一致、间距均匀；新增圆环出现在最外侧，背景留白。",
+      "mapping": [
+        {
+          "element": "年轮",
+          "role": "成长层级",
+          "relation_type": "layered_accumulation",
+          "channel": "count",
+          "meaning": "每增加一道年轮提升1级；0至5级依次有0至5道年轮，已有年轮持续保留。",
+          "omitted": false
+        },
+        {
+          "element": "中央木髓",
+          "role": "成长起点",
+          "relation_type": "other",
+          "channel": "other",
+          "meaning": "固定木髓作为成长的起点，不计入等级；0级仅保留木髓。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "年轮",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "concentric_layers",
+        "parts": [
+          {
+            "slot": "core",
+            "hint": "居中的小圆形木髓，实心且边缘平滑。"
+          }
+        ]
+      },
+      "numeric_states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 1.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 2.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 3.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 4.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 5.0,
+          "visual_amount": 5
+        }
+      ],
+      "rationale": "年轮保留旧层并向外增添新层，契合持续累积的成长经历；同心轮廓简洁，缩小后仍可凭环数分辨等级。"
+    },
+    {
+      "imagery": "逐层建高的楼宇",
+      "domain": "architecture.building",
+      "visual_description": "扁平基座上叠着三层等宽楼层，每层呈宽而低的矩形，中央开有横向窗洞，层间留细缝；新楼层从顶部叠加，楼身逐渐增高。",
+      "mapping": [
+        {
+          "element": "楼层",
+          "role": "成长层级",
+          "relation_type": "layered_accumulation",
+          "channel": "count",
+          "meaning": "每增加一个楼层提升1级；0至5级依次叠加0至5个楼层，已建楼层保留在下方。",
+          "omitted": false
+        },
+        {
+          "element": "基座",
+          "role": "成长起点",
+          "relation_type": "other",
+          "channel": "other",
+          "meaning": "固定基座作为建设起点，不计入等级；0级仅保留基座。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "楼层",
+        "channel": "count",
+        "direction": "more_means_larger"
+      },
+      "scene": {
+        "layout": "stacked_layers",
+        "parts": [
+          {
+            "slot": "layer",
+            "hint": "宽而低的矩形楼层，中央有横向矩形窗洞，外轮廓清晰。"
+          },
+          {
+            "slot": "core",
+            "hint": "略宽于楼层的扁平长方形基座。"
+          }
+        ]
+      },
+      "numeric_states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 1.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 2.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 3.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 4.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 5.0,
+          "visual_amount": 5
+        }
+      ],
+      "rationale": "楼宇逐层建高让升级具有明确的向上趋势，已建部分持续累积；楼层间隙帮助小尺寸下计数，窗洞强化建筑辨识。"
+    }
+  ]
+}

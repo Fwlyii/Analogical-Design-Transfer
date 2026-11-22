@@ -1,0 +1,37 @@
+{
+  "target": "当前成长等级",
+  "source_surface": [
+    "楼梯",
+    "台阶"
+  ],
+  "source_domain": "architecture.bridge",
+  "relations": [
+    {
+      "source_property": "亮着的台阶数",
+      "target_attribute": "当前成长等级",
+      "relation_type": "monotonic_increasing",
+      "channel": "count"
+    },
+    {
+      "source_property": "台阶总数",
+      "target_attribute": "当前成长等级",
+      "relation_type": "part_whole",
+      "channel": "count"
+    },
+    {
+      "source_property": "成长等级",
+      "target_attribute": "亮着的台阶数",
+      "relation_type": "external_cause",
+      "channel": "other"
+    }
+  ],
+  "why_it_works": "楼梯上亮着的台阶数随着成长等级增加而递增，台阶总数代表成长的上限，亮着的台阶数占总数的比例显示当前等级。外部力量（成长）导致亮着的台阶数变化，而不编码具体的数值。",
+  "affect": [
+    "安心",
+    "激励"
+  ],
+  "cultural_assumptions": [
+    "等级提升带来成就感",
+    "层级结构表示进步"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "results": {
+    "G1": {
+      "passed": true,
+      "matches": []
+    },
+    "G2": {
+      "passed": false,
+      "surface_distance": 0.5735985672887791,
+      "domain_distance": 0,
+      "embedding": "character_ngrams_not_semantic"
+    },
+    "G3": {
+      "passed": false,
+      "recovery": 0.6666666666666666,
+      "primary_hits": 1,
+      "samples": [
+        {
+          "reading": {
+            "element": "花托上剩余的伞形绒种簇数",
+            "direction": "more_means_larger",
+            "readings": [
+              {
+                "element": "花托上的绒种簇",
+                "relation_type": "irreversible_depletion",
+                "meaning": "绒种逐簇飘走且不补入，表示剩余等待时间逐渐耗尽。"
+              },
+              {
+                "element": "花托上剩余的绒种簇数",
+                "relation_type": "monotonic_decreasing",
+                "meaning": "还连着的绒种越少，剩余等待时间越短；空花托表示等待结束。"
+              }
+            ],
+            "confidence": 0.96
+          },
+          "judgment": {
+            "items": [
+              {
+                "role": "尚未耗尽的等待时间",
+                "recovered": true,
+                "why": "明确将仍连着的绒种簇数对应剩余等待，并读出逐簇飘走、不补入及空花托时结束。"
+              },
+              {
+                "role": "已经过去的时间",
+                "recovered": false,
+                "why": "虽读出绒种飘走且不补入，但未明确将飘离的绒种解释为已经过去的时间。"
+              },
+              {
+                "role": "等待过程的固定主体",
+                "recovered": true,
+                "why": "明确以花托承载剩余绒种，并将空花托识别为等待结束的终态。"
+              }
+            ],
+            "primary_recovered": true
+          },
+          "recovery": 0.6666666666666666,
+          "primary_recovered": true
+        }
+      ],
+      "limitation": "Same-model text interpretation, not a human or vision evaluation."
+    },
+    "G4": {
+      "passed": null,
+      "verdict": "not_checked",
+      "reason": "No public prior-art search configured in this pilot."
+    }
+  },
+  "local_passed": false,
+  "prior_art_verdict": "not_checked"
+}

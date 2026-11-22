@@ -1,0 +1,224 @@
+Planned 24 poster jobs
+  b-maternal-library-contour-r1: ok
+  b-maternal-library-contour-r2: ok
+  b-maternal-free-contour-r1: ok
+  b-maternal-free-contour-r2: ok
+  b-maternal-library-skeleton-r1: ok
+  b-maternal-direct-r1: ok
+  b-maternal-library-skeleton-r2: ok
+  b-maternal-direct-r2: ok
+  b-food-library-contour-r1: ok
+  b-food-library-contour-r2: ok
+  b-food-free-contour-r1: ok
+  b-food-free-contour-r2: ok
+  b-food-library-skeleton-r1: ok
+  b-food-direct-r1: ok
+  b-food-library-skeleton-r2: ok
+  b-food-direct-r2: ok
+  b-plastic-library-contour-r1: ok
+  b-plastic-library-contour-r2: ok
+  b-plastic-free-contour-r1: ok
+  b-plastic-free-contour-r2: ok
+  b-plastic-library-skeleton-r1: ok
+  b-plastic-direct-r1: ok
+  b-plastic-library-skeleton-r2: ok
+  b-plastic-direct-r2: ok
+  review failed: vision_invalid_response: review-b-food-free-contour-r1; no automatic retry
+  review failed: vision_invalid_response: pair-b-maternal-free-contour-r2--b-maternal-library-skeleton-r1; no automatic retry
+  review failed: vision_invalid_response: pair-b-plastic-library-contour-r1--b-plastic-free-contour-r1; no automatic retry
+  review failed: vision_invalid_response: pair-b-plastic-library-contour-r1--b-plastic-free-contour-r2; no automatic retry
+  review failed: vision_invalid_response: pair-b-plastic-library-contour-r2--b-plastic-free-contour-r2; no automatic retry
+  review failed: vision_invalid_response: pair-b-plastic-free-contour-r2--b-plastic-free-contour-r1; no automatic retry
+  review failed: vision_invalid_response: pair-b-plastic-free-contour-r2--b-plastic-library-skeleton-r2; no automatic retry
+{
+  "generation_failures": {},
+  "by_reviewer": {
+    "sol": {
+      "conditions": {
+        "library-contour": {
+          "n": 6,
+          "aesthetic": 4.167,
+          "readability": 3.833,
+          "integration": 2.333,
+          "metaphor_clarity": 3.667,
+          "images_with_invented_errors": 5,
+          "masked_rank_corr": 0.969,
+          "masked_mae": 19.357,
+          "ray_drift_hit_rate": 0.27,
+          "printed_accuracy": 1.0
+        },
+        "free-contour": {
+          "n": 6,
+          "aesthetic": 4.0,
+          "readability": 4.0,
+          "integration": 2.833,
+          "metaphor_clarity": 3.833,
+          "images_with_invented_errors": 4,
+          "masked_rank_corr": 1.0,
+          "masked_mae": 16.952,
+          "ray_drift_hit_rate": 0.247,
+          "printed_accuracy": 1.0
+        },
+        "library-skeleton": {
+          "n": 6,
+          "aesthetic": 4.167,
+          "readability": 3.833,
+          "integration": 3.333,
+          "metaphor_clarity": 4.333,
+          "images_with_invented_errors": 6,
+          "masked_rank_corr": 1.0,
+          "masked_mae": 7.977,
+          "ray_drift_hit_rate": null,
+          "printed_accuracy": 1.0
+        },
+        "direct": {
+          "n": 6,
+          "aesthetic": 4.833,
+          "readability": 4.333,
+          "integration": 3.167,
+          "metaphor_clarity": 4.167,
+          "images_with_invented_errors": 5,
+          "masked_rank_corr": null,
+          "masked_mae": null,
+          "ray_drift_hit_rate": null,
+          "printed_accuracy": 1.0
+        }
+      },
+      "win_rates": {
+        "overall": {
+          "direct": 0.619,
+          "free-contour": 0.333,
+          "library-contour": 0.286,
+          "library-skeleton": 0.762
+        },
+        "aesthetic": {
+          "direct": 0.857,
+          "free-contour": 0.5,
+          "library-contour": 0.357,
+          "library-skeleton": 0.286
+        },
+        "meaning": {
+          "direct": 0.405,
+          "free-contour": 0.429,
+          "library-contour": 0.31,
+          "library-skeleton": 0.857
+        }
+      },
+      "win_rates_by_brief": {
+        "b-maternal": {
+          "direct": 0.429,
+          "free-contour": 0.214,
+          "library-contour": 0.429,
+          "library-skeleton": 0.929
+        },
+        "b-food": {
+          "direct": 0.714,
+          "free-contour": 0.071,
+          "library-contour": 0.357,
+          "library-skeleton": 0.857
+        },
+        "b-plastic": {
+          "direct": 0.714,
+          "free-contour": 0.714,
+          "library-contour": 0.071,
+          "library-skeleton": 0.5
+        }
+      },
+      "pairs": 84
+    },
+    "opus": {
+      "conditions": {
+        "library-contour": {
+          "n": 6,
+          "aesthetic": 4.167,
+          "readability": 3.0,
+          "integration": 4.167,
+          "metaphor_clarity": 3.833,
+          "images_with_invented_errors": 6,
+          "masked_rank_corr": 0.99,
+          "masked_mae": 3.5,
+          "ray_drift_hit_rate": 0.27,
+          "printed_accuracy": 1.0
+        },
+        "free-contour": {
+          "n": 5,
+          "aesthetic": 4.2,
+          "readability": 3.6,
+          "integration": 3.6,
+          "metaphor_clarity": 3.6,
+          "images_with_invented_errors": 5,
+          "masked_rank_corr": 1.0,
+          "masked_mae": 3.318,
+          "ray_drift_hit_rate": 0.247,
+          "printed_accuracy": 1.0
+        },
+        "library-skeleton": {
+          "n": 6,
+          "aesthetic": 4.5,
+          "readability": 4.333,
+          "integration": 5.0,
+          "metaphor_clarity": 4.833,
+          "images_with_invented_errors": 6,
+          "masked_rank_corr": 1.0,
+          "masked_mae": 0.775,
+          "ray_drift_hit_rate": null,
+          "printed_accuracy": 1.0
+        },
+        "direct": {
+          "n": 6,
+          "aesthetic": 4.667,
+          "readability": 3.667,
+          "integration": 4.5,
+          "metaphor_clarity": 4.667,
+          "images_with_invented_errors": 0,
+          "masked_rank_corr": null,
+          "masked_mae": null,
+          "ray_drift_hit_rate": null,
+          "printed_accuracy": 1.0
+        }
+      },
+      "win_rates": {
+        "overall": {
+          "direct": 0.619,
+          "free-contour": 0.171,
+          "library-contour": 0.308,
+          "library-skeleton": 0.85
+        },
+        "aesthetic": {
+          "direct": 0.881,
+          "free-contour": 0.257,
+          "library-contour": 0.436,
+          "library-skeleton": 0.375
+        },
+        "meaning": {
+          "direct": 0.619,
+          "free-contour": 0.2,
+          "library-contour": 0.295,
+          "library-skeleton": 0.838
+        }
+      },
+      "win_rates_by_brief": {
+        "b-maternal": {
+          "direct": 0.643,
+          "free-contour": 0.077,
+          "library-contour": 0.357,
+          "library-skeleton": 0.923
+        },
+        "b-food": {
+          "direct": 0.357,
+          "free-contour": 0.286,
+          "library-contour": 0.429,
+          "library-skeleton": 0.929
+        },
+        "b-plastic": {
+          "direct": 0.857,
+          "free-contour": 0.125,
+          "library-contour": 0.091,
+          "library-skeleton": 0.692
+        }
+      },
+      "pairs": 78
+    }
+  },
+  "reviewer_overall_agreement": 0.731
+}

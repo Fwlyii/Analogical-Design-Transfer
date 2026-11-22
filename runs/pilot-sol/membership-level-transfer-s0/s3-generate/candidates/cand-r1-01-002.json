@@ -1,0 +1,87 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "逐层裹壳的夹心糖球剖面",
+    "domain": "food.snack",
+    "visual_description": "一颗小圆糖芯外逐次增加厚圆环，最多五层；右上统一缺去四分之一扇区，露出各层断面。每添一层，旧层原位保留，整体向外扩大。糖芯下方放一个小纸托。",
+    "mapping": [
+      {
+        "element": "糖芯外逐层裹上的糖壳",
+        "role": "由内向外逐次增加且各对应一个时间单位的层",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "每个等长成长周期完成一层外壳，旧壳保留在内侧，每层对应一个时间单位。",
+        "omitted": false
+      },
+      {
+        "element": "剖面中可数的糖壳层数",
+        "role": "随累计经历增加而单调增长的层数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count",
+        "meaning": "经历积累使壳层从零增加到五层，层数直接给出成长等级；糖芯和纸托不计数。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "糖芯外围的糖壳",
+      "channel": "count",
+      "direction": "more_means_larger",
+      "unit_glyph_hint": "一条四分之三圆形厚环，两个端面平齐，与内外层之间各留一道白缝。"
+    },
+    "rationale": "裹糖工序把时间累积转成保留旧层的向外加壳；扇形剖口便于直接点数，纸托补足点心识别。"
+  },
+  "round": 1,
+  "structure_id": "structure-outward-layer-accumulation",
+  "structure": {
+    "structure_id": "structure-outward-layer-accumulation",
+    "abstract_description": "整体由内向外逐层叠加，每经过一个等长时间单位便新增一层，已有层保留。层数随经历的时间单位数单调增加，层数越多，表示累计经历越丰富；整体的层数随积累增长，并非固定总量。",
+    "relations": [
+      {
+        "role": "由内向外逐次增加且各对应一个时间单位的层",
+        "relation_type": "layered_accumulation",
+        "channel": "count"
+      },
+      {
+        "role": "随累计经历增加而单调增长的层数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count"
+      }
+    ],
+    "fits_attributes": [
+      "逐期积累",
+      "离散计数",
+      "等时间单位对应",
+      "单调增长",
+      "累计程度"
+    ],
+    "source_exemplars": [
+      "ex-tree-rings-history"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "树干年轮",
+        "珍珠",
+        "贝壳",
+        "鱼鳞",
+        "动物角"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "年轮"
+    ]
+  },
+  "validation_errors": [],
+  "method": "transfer",
+  "source_refs": [
+    {
+      "url": "convention:tree-rings-history",
+      "author": "通用设计惯例",
+      "title": "年轮表示历史积累"
+    }
+  ]
+}

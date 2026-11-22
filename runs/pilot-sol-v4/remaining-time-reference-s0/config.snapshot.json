@@ -1,0 +1,67 @@
+{
+  "llm": {
+    "backend": "session",
+    "session_dir": "/home/wenli/science/Analogy-Based/runs/sol-v4-bridge",
+    "base_url": "session://model-tool",
+    "model": "codex/gpt-6.1-sol",
+    "api_key_env": "",
+    "temperature": 0.8,
+    "timeout_s": 180,
+    "max_tokens": 4096,
+    "json_schema": true,
+    "vision": true,
+    "max_calls": 120,
+    "max_retries": 2,
+    "concurrency": 2,
+    "seed": 20261116
+  },
+  "library": {
+    "samples": 3,
+    "consensus_min_votes": 2,
+    "consistency_min": 0.6,
+    "abstract_attempts": 2
+  },
+  "generation": {
+    "batch_size": 2,
+    "rounds": 1,
+    "target_cards": 2,
+    "top_k": 2,
+    "min_coverage": 0.5,
+    "dedupe_cos": 0.85,
+    "surface_distance_min": 0.2,
+    "decode_samples": 1,
+    "recovery_min": 0.67,
+    "decode_input": "image",
+    "decode_size": 48,
+    "object_required": true,
+    "narrative_required": false,
+    "primary_hits_min": 1
+  },
+  "render": {
+    "sizes": [
+      96,
+      48
+    ],
+    "min_adjacent_diff": 0.006,
+    "count_exact_min_size": 96,
+    "palette": [
+      "#B52338",
+      "#2E282A",
+      "#F4F1EA"
+    ]
+  },
+  "search": {
+    "provider": "none",
+    "top_k": 5
+  },
+  "experiment": {
+    "methods": [
+      "direct",
+      "reference",
+      "transfer"
+    ],
+    "repeats": 1,
+    "candidates_per_task": 2,
+    "rounds": 1
+  }
+}

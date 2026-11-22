@@ -1,84 +1,134 @@
-# Analogical Design Transfer
+# Analogical Design Transfer：自动生成“场景即数据”的隐喻海报
 
-参考驱动的类比设计迁移研究。目标是从优秀设计中提出可迁移的创意机制，再根据新数据生成新的意象、构图与表达，并通过试设计反馈进行选择和修正。
+从优秀的信息设计作品中学习“用意象表达数据”的设计思路，让 AI **自动**为新数据设计并生成**既好看、又能准确读出数据**的隐喻海报。从构思、生图到检查、筛选，全程自动完成。
 
-仓库包含实验代码、研究方案、来源记录、合成数据、模型输出、失败记录和 HTML 效果图。GitHub 上的状态是提交时的快照；服务器后台后续产生的结果需要再次提交才会同步。开发实验与程序修正重放分开存放，模型自评不等于独立人工结论。
+![我们想要的效果](docs/assets/explainer/fig01-problem.jpg)
 
-## 查看与运行
+同样是“六国孕产妇死亡率”：① 普通图表没有设计感；② 直接让 AI 画，画面好看，但数据画错了；③ 我们的目标是“门槛高度就是死亡率”，好看且读得出数据。
 
-先下载或克隆仓库。已生成的 `report.html` 为图片内嵌离线报告，可以直接在浏览器打开；`gallery.html` 需要保留同目录下的图片与数据。GitHub 文件页面本身不会执行 HTML。
+## 从这里开始
 
-当前绘制与检查代码需要 Python 3、`requirements.txt` 中的 Python 包，以及系统 `rsvg-convert` / librsvg（Debian/Ubuntu 对应 `librsvg2-bin`）。
+| 我想…… | 打开 |
+| --- | --- |
+| **快速学懂整个实验**（网页，带互动小测） | [`pre/index.html`](pre/index.html)（下载后用浏览器打开） |
+| 看详细的流程讲解（配图） | [`docs/46-实验流程详解.md`](docs/46-实验流程详解.md) |
+| 看汇报稿：思路、结果、下一步 | [`docs/45-工作汇报.md`](docs/45-工作汇报.md) |
+| 看最终的对比实验结果 | [`docs/44-ablation-results.md`](docs/44-ablation-results.md) |
+| 按阶段浏览全部文档 | [`docs/README.md`](docs/README.md) |
 
-```bash
-python3 -m pip install -r requirements.txt
-cd experiments/analogy-transfer
-python3 source/analogy/verify.py
-```
+## 一张图看懂流程
 
-以上只运行本地工程检查，不调用模型。启动新的模型实验还需要自行安装并登录 Codex CLI；使用新的运行标识保存结果：
+![流程图](docs/assets/explainer/fig03-pipeline.png)
 
-```bash
-ANALOGY_RUN=my_new_run python3 source/analogy/run.py --max-hours 24 --call-cap 900 --repetitions 2
-```
+- **A. 让它更可能画对**：按数据类型选载体（类别比较用并排元素，时间趋势用台阶、坡道）；AI 构思“场景即数据”的方案；给出比例参照；禁止自加数字；可读性要求。
+- **B. 稳定、安全地生成**：生图前做安全预审；每个方案画多稿；一旦被安全系统拦截就熔断。
+- **C. 把画错的自动筛掉**：OCR 核对数字 → 遮住数字后由两位 AI 只看形状估大小 → 检查趋势 → 检查形状矛盾。四项全过才算合格。
 
-保存的历史批次不要覆盖。`source/run-analogy-background.sh` 保留了本次服务器批次的截止时间，用于其他日期的新实验时请采用上面的显式参数命令。
+## 主要结果
 
-## 常用入口
+15 组真实数据（Our World in Data），约 300 张图，四种做法对比：
 
-| 想查看的内容 | 文件 |
-|---|---|
-| 完整研究思路 | [PLAN.md](experiments/analogy-transfer/PLAN.md) |
-| 当前后台实验、时间估计及验收说明 | [EXECUTION.md](experiments/analogy-transfer/EXECUTION.md) |
-| 绘制问题与修正说明 | [CORRECTIONS.md](experiments/analogy-transfer/CORRECTIONS.md) |
-| 实时进度、心跳及预计结束时间 | [status.json](experiments/analogy-transfer/build/transfer_search_v2/status.json) |
-| 修正版实时效果图 | [gallery.html](experiments/analogy-transfer/build/transfer_search_v2/gallery.html) |
-| 修正版结果汇总 | [RESULTS.md](experiments/analogy-transfer/build/transfer_search_v2/RESULTS.md) |
-| 已完成的六条件首批效果图 | [report.html](experiments/analogy-transfer/build/transfer_search/report.html) |
-| 同一批设计的绘制修正前后诊断 | [重放图集](experiments/analogy-transfer/build/compatibility_replay/gallery.html) |
-| 已冻结的首批闭环实验离线报告 | [report.html](experiments/analogy-transfer/build/mechanism_transfer/report.html) |
-| 上一次实验的完整效果图 | [旧实验报告](experiments/analogy-transfer/source/showcase-site/dist/analogy-experiment-report.html) |
-| 相关工作与逐项证据 | [LITERATURE.md](experiments/analogy-transfer/LITERATURE.md) |
-| 全部材料与历次实验索引 | [实验工作区说明](experiments/analogy-transfer/README.md) |
+![结果](docs/assets/explainer/fig12-results.png)
 
-实时图集随运行更新；离线报告在每轮结束或保存检查点时更新。早期报告可能只有参考机制卡，必须结合页内完成数量判断进度。
+| 做法 | 说明 | 合格率 |
+| --- | --- | --- |
+| 原始直接生图 | 只给数据，让 AI “设计成有隐喻的海报” | 10% |
+| 规则化直接生图 | 加上我们总结的规则 | 77% |
+| 自由构思 | 先由 AI 写方案、挑方案，再生图 | 66% |
+| 参考库构思 | 构思时提供从获奖作品总结的 12 种设计套路 | **81%** |
 
-## 目录结构
+- **规则 + 多稿生成 + 自动筛选贡献最大**：合格率从 10% 提到 77%，质量分没有下降。原始直接生图主要败在自己加坐标刻度和推算数字。
+- **参考库有帮助**：在构思路线中，合格率从 66% 提到 81%，比例误差最小。
+- **局限**：构思路线还没有胜过规则化直接生图；每组样本较少；评审主要依靠 AI（研究者抽查认为基本一致）。
+
+## 探索过程
+
+整个过程不是一开始就设计好的，而是一路试错、修正得到的。每个阶段的文档都保留在 [`docs/`](docs/README.md) 中。
+
+| 阶段 | 做了什么 | 结果与教训 |
+| --- | --- | --- |
+| **1. 抽象结构迁移**（11-16） | 把“蒲公英 → 时间”抽象成“单元不可逆地离开”，换成别的意象，由程序画成小图标。迭代 v1—v6 | 流程能跑通，但读者几乎认不出物件，完整合格数始终为 0。**太抽象、画面太小，表达不了隐喻** |
+| **2. 隐喻海报**（11-17） | 明确三步：建思路库 → 检索借鉴 → 生成新设计 | 确定产出带真实数据、审美要求高的海报 |
+| **3. 摸索画法**（11-18—19） | 程序拼素材、骨架引导重绘、沿轮廓排布、先画后叠；重建参考库：1017 件获奖作品 → 110 件 → 12 种套路 | 总结出主题与数据结合的**四个层次：并列 → 叠加 → 融合 → 替换**。好看的图都是**场景本身在承载数据** |
+| **4. 生成 → 检验 → 筛选**（11-20） | 让生图模型直接画“场景即数据”，多稿生成后自动筛选；逐步加入禁止倍数、比例参照、按数据类型选载体等规则 | “门槛”方案 4/4 通过；平行条带画不出“越涨越快”，换成台阶后画出来了 |
+| **5. 正式实验与安全**（11-20—21） | 一次请求因“儿童 + 死亡率”画面被安全系统拦截，密钥被停用；之后加入安全规则、预审和熔断。第二评审从 DeepSeek Flash 换成 Pro | 此后 300 多张图没有再被拦截；Pro 的判断与研究者基本一致 |
+| **6. 扩大规模与贡献拆分**（11-21—22） | 扩到 15 组数据；补充“原始直接生图”，拆分规则、构思、参考库三部分的贡献 | 见上方“主要结果” |
+
+更早的一次原型（2026-10，参考驱动的类比设计）原样保存在 [`archive/2026-10-prototype/`](archive/2026-10-prototype/)。
+
+## 仓库结构
 
 ```text
-Analogical Design Transfer/
-├── README.md
-└── experiments/
-    └── analogy-transfer/
-        ├── *.md               # 方案、文献、协议与历史结论
-        ├── source/
-        │   ├── analogy/       # 当前双入口与反馈搜索实现
-        │   ├── intent/        # 上一次意图迁移实现及数据
-        │   └── showcase-site/ # 上一次报告页面源码和离线成品
-        ├── assets/            # 公开参考图、来源相关素材、字体
-        ├── build/
-        │   ├── transfer_search_v2/ # 修正模板上下文后正在执行
-        │   ├── transfer_search/    # 已停止的六条件首批及修正诊断
-        │   ├── compatibility_replay/ # 固定旧设计的程序诊断
-        │   ├── mechanism_transfer/ # 已停止并冻结的首批闭环实验
-        │   ├── intent_transfer/    # 上一次意图迁移实验
-        │   ├── codex_batch/        # 早期 Codex 方案实验
-        │   └── ...                 # 初期离线试验与报告构建产物
-        └── cache/             # 文献/网页/处理缓存
+├── pre/                  学习用网页（index.html，带互动小测）
+├── docs/                 全部过程文档，按时间编号；docs/README.md 是索引
+│   └── assets/           文档中的图片（explainer/ 为流程示意图）
+├── src/
+│   ├── chartmeta/        当前方法的核心代码
+│   │   ├── screen.py         检验：OCR 数字核对、遮数、趋势检查、比例参照、载体规则
+│   │   ├── safety.py         安全规则与生图前预审
+│   │   ├── image_api.py      生图接口（带记录与缓存，不重复收费）
+│   │   ├── vision_api.py     视觉和语言模型接口
+│   │   ├── data.py           读取需求文件
+│   │   └── contour.py 等     阶段 3 各种画法的实现
+│   └── analogy/          阶段 1 的代码（抽象结构迁移）
+├── scripts/              实验脚本
+│   ├── formal-pilot.py       正式实验：构思 → 预审 → 生图 → 筛选 → 比较
+│   ├── raw-direct.py         原始直接生图对照组
+│   ├── ablation-analysis.py  四种做法汇总与两两比较
+│   ├── screen-pilot.py       阶段 4 的小规模实验
+│   └── build-explainer-figures.py  生成流程示意图
+├── tests/                单元测试（pytest）
+├── data/
+│   ├── chart-briefs/     15 组数据的需求文件（数据、单位、核心信息、来源）
+│   └── chart-sources/    Our World in Data 原始数据
+├── library/
+│   ├── reference-screening/  参考库：思路卡（cards.json）与审阅尺寸参考图
+│   └── chart-patterns/       早期手写的设计模式
+├── runs/                 每一轮实验的记录：提示词、模型回复、评审、结果、图片预览
+│   ├── chart-formal-v11/     扩大规模实验（10 组新数据）
+│   ├── chart-raw-v12/        原始直接生图 + 四种做法汇总（ablation.json）
+│   ├── chart-formal-v10/     第二次正式实验（原 5 组）
+│   └── ……                    更早各轮
+├── reports/ reviews/ guide/  阶段 1 的报告、人工复核材料、实现指南
+├── config.thuvis.toml    当前使用的接口配置（不含密钥）
+└── archive/              早期原型
 ```
 
-将已有实验工作区整体迁入 experiments/analogy-transfer，是为了保留程序的相对路径、冻结输入摘要和历史证据。其内部文件不是多份重复项目。
-
-## 查看后台任务
-
-tmux 会话名仍为 `analogy-closed-loop`。切换到实验目录后查看：
+## 如何运行
 
 ```bash
-cd experiments/analogy-transfer
-tail -f build/transfer_search_v2/worker.log
-cat build/transfer_search_v2/status.json
+python3 -m venv .venv
+.venv/bin/pip install -e ".[test,chart]"
+.venv/bin/python -m pytest -q        # 单元测试，不调用模型
 ```
 
-停止和恢复方式见 EXECUTION.md；已有队列运行时不要重复启动。第二次修正版于 2026-10-28 13:24:16（北京时间）独立启动，沿用原硬截止时间；六条件首批已保存检查点。
+调用模型需要接口密钥：放在环境变量 `THUVIS_API_KEY` 中，或写入本地文件 `.secrets/thuvis-api-key`（已加入 `.gitignore`，不会被提交）。
 
-外部参考项目为 [ideation-v2](https://github.com/diamonddai/ideation-v2)，其仓库与复现试跑不包含在本仓库。本项目结果不与参考项目的实验结论混用。参考图的作者、来源链接及字体许可证保留在素材与实验记录中。
+```bash
+# 正式实验（示例：两组数据；第二评审为 DeepSeek Pro）
+.venv/bin/python scripts/formal-pilot.py --config config.thuvis.toml --execute \
+  --out runs/my-run --briefs b-food,b-poverty \
+  --reviewers sol=codex/gpt-6.1-sol,dspro=deepseek/deepseek-v4-pro --review-tokens 32000 --review-timeout 600
+
+# 只跑到安全预审，先检查提示词，不生图
+.venv/bin/python scripts/formal-pilot.py --config config.thuvis.toml --execute --out runs/my-run --stop-after safety
+
+# 四种做法汇总与示意图（读取已有结果，不调用模型）
+.venv/bin/python scripts/ablation-analysis.py
+.venv/bin/python scripts/build-explainer-figures.py
+```
+
+注意：
+- 生图会产生费用。所有请求都有记录，重跑时直接读取缓存，不会重复收费。
+- 严格的安全审核可能导致密钥被停用，请保留安全规则、预审和熔断。
+
+## 数据、图片与版权说明
+
+- **数据**：来自 Our World in Data（CC BY 4.0），各需求文件中写明了原始来源和处理方式。
+- **生成的海报**：由 `gpt-image-2` 生成。为控制仓库体积，大图已转成预览 JPG（`*.preview.jpg`），原始返回文件（`original.bin`）没有提交。
+- **参考作品**：参考库中的作品来自 Information is Beautiful Awards，版权归原作者所有。仓库只保留审阅尺寸的图片和带原作链接的思路卡，仅供研究参考，请勿再分发。
+- **没有提交的内容**：本地虚拟环境、密钥、本地模型目录 `runtime/`，以及参考作品的大图和缩略图。
+
+## 参考文献
+
+见 [`docs/references.md`](docs/references.md)。主要包括：Gentner (1983) 结构映射理论；*Unpacking Visual Metaphors in Infographics: A Design Space*（CHI 2026）；Cleveland & McGill (1984) 图形感知；Bateman et al. (2010) *Useful Junk?*；Zheng et al. (2023) *Judging LLM-as-a-Judge*。

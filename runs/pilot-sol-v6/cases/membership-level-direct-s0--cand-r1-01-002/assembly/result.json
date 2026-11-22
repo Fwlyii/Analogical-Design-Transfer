@@ -1,0 +1,607 @@
+{
+  "imagery": "逐层建高的楼宇",
+  "candidate": {
+    "imagery": "逐层建高的楼宇",
+    "domain": "architecture.building",
+    "visual_description": "扁平基座上叠着三层等宽楼层，每层呈宽而低的矩形，中央开有横向窗洞，层间留细缝；新楼层从顶部叠加，楼身逐渐增高。",
+    "mapping": [
+      {
+        "element": "楼层",
+        "role": "成长层级",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "每增加一个楼层提升1级；0至5级依次叠加0至5个楼层，已建楼层保留在下方。",
+        "omitted": false
+      },
+      {
+        "element": "基座",
+        "role": "成长起点",
+        "relation_type": "other",
+        "channel": "other",
+        "meaning": "固定基座作为建设起点，不计入等级；0级仅保留基座。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "楼层",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "stacked_layers",
+      "parts": [
+        {
+          "slot": "layer",
+          "hint": "宽而低的矩形楼层，中央有横向矩形窗洞，外轮廓清晰。"
+        },
+        {
+          "slot": "core",
+          "hint": "略宽于楼层的扁平长方形基座。"
+        }
+      ]
+    },
+    "numeric_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 1.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 2.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 3.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 4.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 5.0,
+        "visual_amount": 5
+      }
+    ],
+    "rationale": "楼宇逐层建高让升级具有明确的向上趋势，已建部分持续累积；楼层间隙帮助小尺寸下计数，窗洞强化建筑辨识。"
+  },
+  "brief": {
+    "brief_id": "membership-level",
+    "metric": "会员成长等级",
+    "value_range": {
+      "min": 0.0,
+      "max": 5.0,
+      "unit": "级",
+      "levels": 5
+    },
+    "attributes": [
+      "累积",
+      "离散升级",
+      "层次",
+      "递增"
+    ],
+    "affect": [
+      "成就感"
+    ],
+    "context": {
+      "medium": "手机图标48–96px",
+      "audience": "中文用户"
+    },
+    "forbidden": [
+      "皇冠",
+      "奖牌",
+      "星星"
+    ]
+  },
+  "source_method": "direct",
+  "validation_errors": [],
+  "eligible": false,
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.08506944444444445,
+          0.1655815972222222,
+          0.2387152777777778,
+          0.3192274305555556,
+          0.3923611111111111
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.08506944444444445,
+          0.08051215277777778,
+          0.07313368055555555,
+          0.08051215277777778,
+          0.07313368055555555
+        ]
+      },
+      {
+        "size": 96,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.1423611111111111,
+          0.1193576388888889,
+          0.125,
+          0.11957465277777778,
+          0.11957465277777778
+        ]
+      },
+      {
+        "size": 96,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 96,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": false,
+        "components": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.0798611111111111,
+          0.16666666666666666,
+          0.2404513888888889,
+          0.328125,
+          0.4157986111111111
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.0798611111111111,
+          0.08680555555555555,
+          0.07378472222222222,
+          0.0876736111111111,
+          0.0876736111111111
+        ]
+      },
+      {
+        "size": 48,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.1323784722222222,
+          0.1171875,
+          0.11848958333333333,
+          0.11805555555555555,
+          0.10677083333333333
+        ]
+      },
+      {
+        "size": 48,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 48,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": false,
+        "components": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "instance_visibility",
+        "size": 96,
+        "passed": true,
+        "minimum_fraction": 0.75,
+        "states": [
+          {
+            "visual_amount": 0,
+            "visible_fractions": [],
+            "visible_pixel_counts": []
+          },
+          {
+            "visual_amount": 1,
+            "visible_fractions": [
+              1.0
+            ],
+            "visible_pixel_counts": [
+              716
+            ]
+          },
+          {
+            "visual_amount": 2,
+            "visible_fractions": [
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              716,
+              674
+            ]
+          },
+          {
+            "visual_amount": 3,
+            "visible_fractions": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              716,
+              674,
+              740
+            ]
+          },
+          {
+            "visual_amount": 4,
+            "visible_fractions": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              716,
+              674,
+              740,
+              674
+            ]
+          },
+          {
+            "visual_amount": 5,
+            "visible_fractions": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              716,
+              674,
+              740,
+              674,
+              738
+            ]
+          }
+        ],
+        "limitation": "Measures declared unit instances, not semantic object count; independent blind counting is still required."
+      },
+      {
+        "name": "instance_visibility",
+        "size": 48,
+        "passed": true,
+        "minimum_fraction": 0.75,
+        "states": [
+          {
+            "visual_amount": 0,
+            "visible_fractions": [],
+            "visible_pixel_counts": []
+          },
+          {
+            "visual_amount": 1,
+            "visible_fractions": [
+              1.0
+            ],
+            "visible_pixel_counts": [
+              182
+            ]
+          },
+          {
+            "visual_amount": 2,
+            "visible_fractions": [
+              0.8241758241758241,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              150,
+              200
+            ]
+          },
+          {
+            "visual_amount": 3,
+            "visible_fractions": [
+              0.8241758241758241,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              150,
+              200,
+              202
+            ]
+          },
+          {
+            "visual_amount": 4,
+            "visible_fractions": [
+              0.8241758241758241,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              150,
+              200,
+              202,
+              202
+            ]
+          },
+          {
+            "visual_amount": 5,
+            "visible_fractions": [
+              0.8241758241758241,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              150,
+              200,
+              202,
+              202,
+              168
+            ]
+          }
+        ],
+        "limitation": "Measures declared unit instances, not semantic object count; independent blind counting is still required."
+      }
+    ],
+    "temporal_checks": [
+      {
+        "size": 96,
+        "name": "temporal_layers_added",
+        "passed": true,
+        "areas_in_time_order": [
+          0,
+          784,
+          1526,
+          2200,
+          2942,
+          3616
+        ],
+        "max_new_or_lost_fraction": 0.0
+      },
+      {
+        "size": 48,
+        "name": "temporal_layers_added",
+        "passed": true,
+        "areas_in_time_order": [
+          0,
+          184,
+          384,
+          554,
+          756,
+          958
+        ],
+        "max_new_or_lost_fraction": 0.0
+      }
+    ],
+    "limitation": "Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.",
+    "implementation_version": 6,
+    "renderer": "assembly",
+    "glyph_fallback": false,
+    "numeric_contract": {
+      "intervals": 5,
+      "frame_count": 6,
+      "maximum_visual_amount": 5,
+      "unit": "级",
+      "value_step": 1.0,
+      "states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 1.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 2.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 3.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 4.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 5.0,
+          "visual_amount": 5
+        }
+      ]
+    },
+    "preview": "preview.png",
+    "preview_48": "preview-48.png",
+    "temporal_preview": "temporal-preview.png",
+    "temporal_direction": "increasing",
+    "temporal_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 1.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 2.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 3.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 4.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 5.0,
+        "visual_amount": 5
+      }
+    ],
+    "recognition_cues": [
+      "等宽红色墙体逐层相接，深色楼板边界清楚分隔每层",
+      "每层横向浅色窗洞由深色竖框分成三个窗格",
+      "略宽的扁平基座承托楼身，斜边屋顶随最高楼层上移"
+    ],
+    "count_policy": "declared_instance_visibility_plus_blind_count",
+    "mode": "stack",
+    "legacy_component_diagnostics": true
+  },
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": true,
+        "surface_distance": 1.0,
+        "domain_distance": 2,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "input": "image",
+        "recovery": 1.0,
+        "narrative_recovery": 0.0,
+        "expected_value_task": [
+          {
+            "element": "楼层",
+            "role": "value-1",
+            "relation_type": "layered_accumulation",
+            "channel": "count",
+            "meaning": "只评新增可数层和已有层保留；不评成长门槛、触发条件、单位周期或时间规律。",
+            "scope": "value"
+          },
+          {
+            "element": "基座",
+            "role": "成长起点",
+            "relation_type": "other",
+            "channel": "other",
+            "meaning": "固定基座作为建设起点，不计入等级；0级仅保留基座。",
+            "scope": "narrative"
+          }
+        ],
+        "role_provenance": {
+          "value-1": "成长层级"
+        },
+        "unverified_claims": "Trigger mechanisms, real-time irreversibility and fixed-time periods are not measured by this static value task.",
+        "count_exact_hits": 1,
+        "count_trials": 1,
+        "object_hits": 0,
+        "object_trials": 1,
+        "object_required": true,
+        "primary_hits": 1,
+        "lexical_agreements": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "带白色小格的红色横层",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "红色横层",
+                  "relation_type": "layered_accumulation",
+                  "meaning": "从左到右红色横层由无到有，逐框增加一层，整体向上增高。"
+                },
+                {
+                  "element": "底部横线",
+                  "relation_type": "other",
+                  "meaning": "各框底部均有横线，红色横层位于横线上方。"
+                }
+              ],
+              "confidence": 0.98,
+              "visual_amounts": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "object_name": "带白色小格的红色层叠块",
+              "object_confidence": 0.94
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "value-1",
+                  "recovered": true,
+                  "why": "明确读出红色横层逐框增加一层并向上累积增高。"
+                },
+                {
+                  "role": "成长起点",
+                  "recovered": false,
+                  "why": "只读出各框底部横线及上下位置，未读出建设起点和基座不计入等级。"
+                }
+              ],
+              "primary_recovered": true,
+              "object_recovered": false,
+              "object_reason": "只识别带白色小格的红色层叠块，未明确识别楼宇。"
+            },
+            "recovery": 1.0,
+            "narrative_recovery": 0.0,
+            "direction_matches": true,
+            "primary_recovered": true,
+            "count_matches_contract": true,
+            "object_recovered": false,
+            "lexical_agrees": false
+          }
+        ],
+        "limitation": "Same-model reading of the rendered frames, not a human study."
+      },
+      "G5": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "earlier_layers_kept",
+            "passed": true,
+            "max_violation": 0.0
+          }
+        ],
+        "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  }
+}

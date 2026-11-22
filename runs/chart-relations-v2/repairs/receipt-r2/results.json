@@ -1,0 +1,450 @@
+{
+  "diagnosis": {
+    "recognized_carrier": "带刻线的矩形长条，类似尺子或测量指标图形",
+    "intended_carrier_recovered": false,
+    "relationship_recovered": true,
+    "primary_failure": "carrier_identity",
+    "evidence_from_blind_read": "盲读将载体描述为“下方带刻线的矩形”和“带刻线的长条类似尺子”，形成“测量食物排放”的联想，未识别为附着于食品的票据或账单。与此同时，盲读明确指出“连接线把每盘食物与其下方的指标图形对应起来”，并正确读出六类食品、单位、排序及主要长度比例，说明对应布局与数据读取已恢复。各项评分不能证明预期的气候账单隐喻已被识别。",
+    "supported_repair": "receipt_print_cues",
+    "preserve_requirements": [
+      "仅将纸条上的均匀横线替换为无文字的票据行列、页头和装饰性条码图案，不添加文字、货币符号或金额。",
+      "保持六张纸条等宽、顶部处于统一零点、向下延伸，长度严格遵循原有线性数据比例，不增加最小长度补偿。",
+      "保持六项数据及单位 kg CO2e / kg 食物不变。",
+      "保持牛肉、羊肉、奶酪、禽肉、大米和豆腐六个独立餐盘主体及其排列不变。",
+      "保持每个食品与对应纸条的既有连接及一一对应关系不变。",
+      "保持标题不变。"
+    ]
+  },
+  "items": [
+    {
+      "template": "attached_receipt",
+      "condition": "surface",
+      "image": "/home/wenli/science/Analogy-Based/runs/chart-relations-v2/repairs/receipt-r2/surface/chart.png",
+      "blind_id": "H",
+      "review": {
+        "items": [
+          {
+            "label": "牛肉",
+            "value": 99.48
+          },
+          {
+            "label": "羊肉",
+            "value": 39.72
+          },
+          {
+            "label": "奶酪",
+            "value": 23.88
+          },
+          {
+            "label": "禽肉",
+            "value": 9.87
+          },
+          {
+            "label": "大米",
+            "value": 4.45
+          },
+          {
+            "label": "豆腐",
+            "value": 3.16
+          }
+        ],
+        "unit": "kg CO2e / kg 食物（每千克食物对应的千克二氧化碳当量）",
+        "order_largest_to_smallest": [
+          "牛肉",
+          "羊肉",
+          "奶酪",
+          "禽肉",
+          "大米",
+          "豆腐"
+        ],
+        "observed_message": "图表比较六类食物每千克的温室气体排放。牛肉最高，羊肉其次，豆腐最低。六个餐盘下方分别对应一条浅色纸带状柱形，从共同的零点虚线向下延伸；排放越高，纸带越长。照片用于识别食物类别，而不是表示食物重量或排放量。标题说明指标，底部标注数据来源为 Our World in Data · Poore & Nemecek (2018)。",
+        "metaphor_explanation": "纸带上的横线和部分底端的条码状纹理，使其看起来像购物或餐饮小票。小票与食物可以存在购买、结账的实际关系；本图中可见的联系则是餐盘与纸带按列对齐，没有画出交易、连接或排放过程。可能的隐喻是每种食物附带一张“环境账单”，纸带越长，温室气体代价越大。不过图中没有金额、账单文字或明确的结账动作，普通小票长度也不必然对应价格，更不直接对应排放。因此，“长度表示排放”清楚，“排放是一笔账单”的隐喻仍需推测；食物照片本身不构成隐喻。",
+        "aesthetics": {
+          "score": 4,
+          "reason": "米白背景、灰绿色文字与纸带纹理协调，六个餐盘大小和排列统一，整体整洁。牛肉的长纸带形成明显视觉重心，但下半部留白较多，构图略显不均衡。"
+        },
+        "readability": {
+          "score": 4,
+          "reason": "类别、数值、单位和来源都能清楚读取，共同零点及向下延伸的说明降低了理解难度。大米和豆腐的纸带很短，几何差异不如数值标签醒目；没有带数值的连续刻度，难以仅凭图形精确读数。"
+        },
+        "integration": {
+          "score": 4,
+          "reason": "小票状纸带直接承担柱形长度编码，不只是外围装饰；食物照片与对应数据逐列对齐，类别识别和数值比较结合较好。不过餐盘与纸带之间有明显空隙，二者并未形成真实连续的物件，短纸带也难以保留完整的小票特征。"
+        },
+        "metaphor_strength": {
+          "score": 2,
+          "reason": "横线、条码状纹理和食物餐盘提供了“餐饮小票—环境账单”的联想线索，但图中没有明确展示结账或环境成本关系。共同零点和长度说明能证明数据映射的意图，不能单独证明账单隐喻成立。"
+        },
+        "warnings": [
+          "数值来自印刷标签的读取，不能据此认定纸带几何比例精确正确。可见长度的排序及大致比例与标签相符，但这不是精确测量结果。",
+          "纸带内部横线和条码状纹理没有数值标注，不能作为可读的定量刻度。",
+          "共同零点以下的延伸表示正的排放量，不应误读为负值。",
+          "餐盘中的食物大小和份数不表示一千克，也不能用于推断排放比例。",
+          "图中未提供六类食物内部差异、误差范围或完整核算边界，不能将这些数值视为所有具体产品的固定排放值。"
+        ]
+      },
+      "geometry_audit": {
+        "all_within_one_pixel": true,
+        "all_within_two_pixels": true,
+        "no_actor_occlusion": true,
+        "readings": [
+          {
+            "label": "牛肉",
+            "expected": 99.48,
+            "measured_pixels": 570,
+            "recovered_from_mask": 99.48,
+            "within_one_pixel": true,
+            "within_two_pixels": true
+          },
+          {
+            "label": "羊肉",
+            "expected": 39.72,
+            "measured_pixels": 228,
+            "recovered_from_mask": 39.792,
+            "within_one_pixel": true,
+            "within_two_pixels": true
+          },
+          {
+            "label": "奶酪",
+            "expected": 23.88,
+            "measured_pixels": 137,
+            "recovered_from_mask": 23.910105263157895,
+            "within_one_pixel": true,
+            "within_two_pixels": true
+          },
+          {
+            "label": "禽肉",
+            "expected": 9.87,
+            "measured_pixels": 57,
+            "recovered_from_mask": 9.948,
+            "within_one_pixel": true,
+            "within_two_pixels": true
+          },
+          {
+            "label": "大米",
+            "expected": 4.45,
+            "measured_pixels": 25,
+            "recovered_from_mask": 4.363157894736842,
+            "within_one_pixel": true,
+            "within_two_pixels": true
+          },
+          {
+            "label": "豆腐",
+            "expected": 3.16,
+            "measured_pixels": 18,
+            "recovered_from_mask": 3.1414736842105264,
+            "within_one_pixel": true,
+            "within_two_pixels": true
+          }
+        ],
+        "scope": "Measured saved data-mask pixels; does not certify a viewer's perceptual reading or an occluded final mark"
+      },
+      "label_reading": {
+        "missing": [],
+        "relative_errors": {
+          "牛肉": 0.0,
+          "羊肉": 0.0,
+          "奶酪": 0.0,
+          "禽肉": 0.0,
+          "大米": 0.0,
+          "豆腐": 0.0
+        },
+        "labels_within_5_percent": 6,
+        "expected_labels": 6,
+        "all_labels_within_5_percent": true,
+        "limitation": "读取了印刷标签；不是对图形几何的独立测量"
+      },
+      "plan": {
+        "template": "attached_receipt",
+        "reference_card_id": "relation-cigarettes",
+        "reference_contribution": "layout_relation",
+        "retrieval_reason": "参考卡支持主题物件与定量条形邻接、各条形同向延伸、类别与长度一一对应的布局关系。迁移时改为食品在上、纸条向下的六列结构，并由既有夹子与细绳明确连接；参考图只能确认邻接，不能确认插入。借鉴限于布局关系，账单式气候代价隐喻来自给定模板与自主构思，不来自香烟图，也不沿用其表面物件或原始布局。",
+        "metaphor_name": "每千克食物附带的气候账单",
+        "source_domain_mechanism": "账单附着于对应商品，表示该商品附带的代价。本方案借用这种归属关系，将纸条的长短转化为代价大小的可见比较；纸条长度是人为规定的数据编码，不是现实账单金额的自然尺度。",
+        "target_interpretation": "每个食品图标代表该类别的一千克食物，所连接的纸条表示对应的温室气体排放强度。更长的纸条意味着更高的气候代价，不意味着更高售价。",
+        "actor": "food_atlas中的牛肉、羊肉、奶酪、禽肉、大米和豆腐六个独立餐盘图标。",
+        "carrier": "使用paper_asset外观、由mark_geometry确定真实数据长度的六张向下延伸纸条。",
+        "action": "细绳与夹子将每个食物图标和其纸条静态连接，使排放代价明确归属于对应食品；不表现排放产生或流动。",
+        "quantitative_binding": "六张纸条等宽，顶部位于统一零点，向下长度采用同一线性比例L=k×v，不设置最小长度补偿。v的单位为千克二氧化碳当量/每千克食物：牛肉99.48、羊肉39.72、奶酪23.88、禽肉9.87、大米4.45、豆腐3.16。若牛肉长度为Lmax，其余长度分别为0.3993、0.2400、0.0992、0.0447、0.0318倍Lmax。六项是独立强度，不归一化为组成份额。",
+        "required_visible_cues": [
+          {
+            "description": "六个可区分的食品餐盘图标位于对应纸条上方，每个图标只对应一张纸条。",
+            "realized_by": "food_atlas"
+          },
+          {
+            "description": "每组食物与纸条之间实际可见细绳和夹子，形成明确的归属连接，而非仅靠位置接近。",
+            "realized_by": "relation_layout"
+          },
+          {
+            "description": "纸条呈无文字的热敏纸外观，使其可被读作账单载体，而非普通实心柱条。",
+            "realized_by": "paper_asset"
+          },
+          {
+            "description": "六张纸条从同一高度向下延伸，长度严格按数据变化；牛肉显著最长，豆腐最短，短纸条仍保留真实比例。",
+            "realized_by": "mark_geometry"
+          }
+        ],
+        "first_read_prediction": "观者先看到每种食物都挂着一张代价纸条，再发现牛肉纸条远长于其余食品；进一步比较可读出牛肉约为羊肉的2.50倍、豆腐的31.48倍。",
+        "misreading_risk": "纸条可能被误读为购物价格、食物数量或实际消费总排放。解释中须明确它是每千克食物的排放强度类比，不是真实货币账单；餐盘图标也不表示一盘的实际质量。夹子只表达对应关系，不表示排放从食物中流出。",
+        "art_direction": "使用现有六个餐盘图标，统一显示尺度；采用六列食品在上、纸条在下的竖向构图，按给定降序组织比较。保留纸面与夹子的辨识度，但纸面不用货币符号、伪造账单文字或烟草纹理。选择足够大的线性长度尺度，使大米与豆腐仍能分辨，不加断轴、不抬高短条长度。所有关系由预实现的连接布局实现，不新增人物或动态效果。"
+      }
+    },
+    {
+      "template": "attached_receipt",
+      "condition": "relation",
+      "image": "/home/wenli/science/Analogy-Based/runs/chart-relations-v2/repairs/receipt-r2/relation/chart.png",
+      "blind_id": "G",
+      "review": {
+        "items": [
+          {
+            "label": "牛肉",
+            "value": 99.48
+          },
+          {
+            "label": "羊肉",
+            "value": 39.72
+          },
+          {
+            "label": "奶酪",
+            "value": 23.88
+          },
+          {
+            "label": "禽肉",
+            "value": 9.87
+          },
+          {
+            "label": "大米",
+            "value": 4.45
+          },
+          {
+            "label": "豆腐",
+            "value": 3.16
+          }
+        ],
+        "unit": "kg CO2e / kg 食物（每千克食物对应的千克二氧化碳当量）",
+        "order_largest_to_smallest": [
+          "牛肉",
+          "羊肉",
+          "奶酪",
+          "禽肉",
+          "大米",
+          "豆腐"
+        ],
+        "observed_message": "图中比较六类食物每千克的温室气体排放。六个装有对应食物的盘子横向排列，通过竖线和小夹状物连接到共同的虚线零点，下方浅色纸条向下延伸，末端标出数值。牛肉纸条明显最长，羊肉次之，奶酪再次，禽肉、大米和豆腐较短，表达牛肉排放显著较高、豆腐在这六类中最低。按可见轮廓粗略比较，纸条长度与标注数值的比例基本一致；这并不等于精确几何校验。底部标明数据来源为 Our World in Data、Poore & Nemecek（2018）。",
+        "metaphor_explanation": "纸条上的短横线和部分纸条底部的条码状纹理，使其看起来像收据，也有刻度尺的特征。盘子、连接线、小夹状物和纸条构成清楚的一一对应关系：每盘食物连接自己的排放长度。若将纸条理解为收据，可以联想到食物附带的环境账单，纸条越长代表排放代价越大；但图中没有金额或账单字样，这层含义仍需推断。若理解为尺子，则主要是用长度测量指标，属于直接的视觉编码。食物与纸条之间没有可确认的现实物理或因果关系，连接线只是图示关联；食物照片本身主要用于识别类别，不能仅因食物与排放主题相关就认定其构成隐喻。",
+        "aesthetics": {
+          "score": 4,
+          "reason": "米白背景、灰绿色文字与线条保持统一，六个圆盘排列整齐，食物照片增加质感。长短纸条形成明显节奏；牛肉纸条占据较大纵向空间，右下方留白较多，整体略显左重。"
+        },
+        "readability": {
+          "score": 4,
+          "reason": "标题、单位、类别和六个数值均清楚可读，共同零点与连接线便于对应。大米和豆腐的纸条较短，单靠长度不易细分，但数值标签补足了信息。缺少带数值的连续刻度，不能只凭图形精确读数。"
+        },
+        "integration": {
+          "score": 4,
+          "reason": "盘中食物承担类别识别，连接线把类别与纸条绑定，纸条长度承担数量编码，数值位于各自末端，图像与数据组织较紧密。条码状纹理并不承担明确的数据功能，且只在较长纸条上明显可见。"
+        },
+        "metaphor_strength": {
+          "score": 3,
+          "reason": "食物与收据状纸条的连接关系可见，纸条长短也能明确联系排放指标，因此不是纯装饰。但“环境账单”的解释依赖收据外观联想，纸条也可能被读作刻度尺；隐喻含义尚未达到非常直接、无明显误读的程度。"
+        },
+        "warnings": [
+          "长度从零点向下增加，但标注值均为正数；向下延伸不表示负排放。",
+          "读取印刷数值只能确认标注内容，不能证明纸条几何长度精确成比例；此处仅作可见轮廓的粗略比较。",
+          "图示比较的是每千克食物的排放强度，不是每盘食物的实际排放、总消费排放或营养等价比较。",
+          "条码状纹理不能被当作额外数值编码，收据或环境账单的解释也不是图中明示的事实。",
+          "图中给出了数据来源，但未展示各类别的具体统计范围与计算细节。"
+        ]
+      },
+      "geometry_audit": {
+        "all_within_one_pixel": true,
+        "all_within_two_pixels": true,
+        "no_actor_occlusion": true,
+        "readings": [
+          {
+            "label": "牛肉",
+            "expected": 99.48,
+            "measured_pixels": 570,
+            "recovered_from_mask": 99.48,
+            "within_one_pixel": true,
+            "within_two_pixels": true
+          },
+          {
+            "label": "羊肉",
+            "expected": 39.72,
+            "measured_pixels": 228,
+            "recovered_from_mask": 39.792,
+            "within_one_pixel": true,
+            "within_two_pixels": true
+          },
+          {
+            "label": "奶酪",
+            "expected": 23.88,
+            "measured_pixels": 137,
+            "recovered_from_mask": 23.910105263157895,
+            "within_one_pixel": true,
+            "within_two_pixels": true
+          },
+          {
+            "label": "禽肉",
+            "expected": 9.87,
+            "measured_pixels": 57,
+            "recovered_from_mask": 9.948,
+            "within_one_pixel": true,
+            "within_two_pixels": true
+          },
+          {
+            "label": "大米",
+            "expected": 4.45,
+            "measured_pixels": 25,
+            "recovered_from_mask": 4.363157894736842,
+            "within_one_pixel": true,
+            "within_two_pixels": true
+          },
+          {
+            "label": "豆腐",
+            "expected": 3.16,
+            "measured_pixels": 18,
+            "recovered_from_mask": 3.1414736842105264,
+            "within_one_pixel": true,
+            "within_two_pixels": true
+          }
+        ],
+        "scope": "Measured saved data-mask pixels; does not certify a viewer's perceptual reading or an occluded final mark"
+      },
+      "label_reading": {
+        "missing": [],
+        "relative_errors": {
+          "牛肉": 0.0,
+          "羊肉": 0.0,
+          "奶酪": 0.0,
+          "禽肉": 0.0,
+          "大米": 0.0,
+          "豆腐": 0.0
+        },
+        "labels_within_5_percent": 6,
+        "expected_labels": 6,
+        "all_labels_within_5_percent": true,
+        "limitation": "读取了印刷标签；不是对图形几何的独立测量"
+      },
+      "plan": {
+        "template": "attached_receipt",
+        "reference_card_id": "relation-cigarettes",
+        "reference_contribution": "layout_relation",
+        "retrieval_reason": "参考卡支持主题物件与定量条形邻接、各条形同向延伸、类别与长度一一对应的布局关系。迁移时改为食品在上、纸条向下的六列结构，并由既有夹子与细绳明确连接；参考图只能确认邻接，不能确认插入。借鉴限于布局关系，账单式气候代价隐喻来自给定模板与自主构思，不来自香烟图，也不沿用其表面物件或原始布局。",
+        "metaphor_name": "每千克食物附带的气候账单",
+        "source_domain_mechanism": "账单附着于对应商品，表示该商品附带的代价。本方案借用这种归属关系，将纸条的长短转化为代价大小的可见比较；纸条长度是人为规定的数据编码，不是现实账单金额的自然尺度。",
+        "target_interpretation": "每个食品图标代表该类别的一千克食物，所连接的纸条表示对应的温室气体排放强度。更长的纸条意味着更高的气候代价，不意味着更高售价。",
+        "actor": "food_atlas中的牛肉、羊肉、奶酪、禽肉、大米和豆腐六个独立餐盘图标。",
+        "carrier": "使用paper_asset外观、由mark_geometry确定真实数据长度的六张向下延伸纸条。",
+        "action": "细绳与夹子将每个食物图标和其纸条静态连接，使排放代价明确归属于对应食品；不表现排放产生或流动。",
+        "quantitative_binding": "六张纸条等宽，顶部位于统一零点，向下长度采用同一线性比例L=k×v，不设置最小长度补偿。v的单位为千克二氧化碳当量/每千克食物：牛肉99.48、羊肉39.72、奶酪23.88、禽肉9.87、大米4.45、豆腐3.16。若牛肉长度为Lmax，其余长度分别为0.3993、0.2400、0.0992、0.0447、0.0318倍Lmax。六项是独立强度，不归一化为组成份额。",
+        "required_visible_cues": [
+          {
+            "description": "六个可区分的食品餐盘图标位于对应纸条上方，每个图标只对应一张纸条。",
+            "realized_by": "food_atlas"
+          },
+          {
+            "description": "每组食物与纸条之间实际可见细绳和夹子，形成明确的归属连接，而非仅靠位置接近。",
+            "realized_by": "relation_layout"
+          },
+          {
+            "description": "纸条呈无文字的热敏纸外观，使其可被读作账单载体，而非普通实心柱条。",
+            "realized_by": "paper_asset"
+          },
+          {
+            "description": "六张纸条从同一高度向下延伸，长度严格按数据变化；牛肉显著最长，豆腐最短，短纸条仍保留真实比例。",
+            "realized_by": "mark_geometry"
+          }
+        ],
+        "first_read_prediction": "观者先看到每种食物都挂着一张代价纸条，再发现牛肉纸条远长于其余食品；进一步比较可读出牛肉约为羊肉的2.50倍、豆腐的31.48倍。",
+        "misreading_risk": "纸条可能被误读为购物价格、食物数量或实际消费总排放。解释中须明确它是每千克食物的排放强度类比，不是真实货币账单；餐盘图标也不表示一盘的实际质量。夹子只表达对应关系，不表示排放从食物中流出。",
+        "art_direction": "使用现有六个餐盘图标，统一显示尺度；采用六列食品在上、纸条在下的竖向构图，按给定降序组织比较。保留纸面与夹子的辨识度，但纸面不用货币符号、伪造账单文字或烟草纹理。选择足够大的线性长度尺度，使大米与豆腐仍能分辨，不加断轴、不抬高短条长度。所有关系由预实现的连接布局实现，不新增人物或动态效果。"
+      }
+    }
+  ],
+  "comparison": {
+    "interpretations": [
+      {
+        "image_id": "D",
+        "visible_carrier": "六个装有食物的圆盘横向排列，分别标注牛肉、羊肉、奶酪、禽肉、大米和豆腐。下方是从共同零线向下延伸的浅色矩形纸条状图形，内部有重复横线，末端标有数值；盘子与纸条之间没有连接线。",
+        "inferred_meaning": "各食物与正下方的纸条按列对应，纸条越长表示每千克食物的温室气体排放越多。横线使载体略像有横格的纸张，但仅凭这些特征，不能明确判断它是否代表账单或其他具体物件。"
+      },
+      {
+        "image_id": "A",
+        "visible_carrier": "食物圆盘、名称、向下延伸的横线纸条及数值与D相似；每个盘子下方另有一根细竖线，末端带小型夹扣状图形，靠近纸条顶部。",
+        "inferred_meaning": "竖线和夹扣状图形让盘子与下方数据载体显得相连。排放量仍由纸条长度表示；连接本身没有清楚说明排放为何采用这种物件表达，也不足以确认特定隐喻。"
+      },
+      {
+        "image_id": "H",
+        "visible_carrier": "六个食物圆盘下方分别排列浅色长条，长条内有两侧短横线、顶部短线，较长条的底部可见类似条形码的密集竖线，整体更像收据或小票。各条从共同零线向下延伸，末端标有数值，没有连接盘子的竖线。",
+        "inferred_meaning": "首先可读为各食物的排放量比较。类似小票的载体还可能把排放表达为食物附带的一笔环境账目或环境代价；这是由票据外观支持的联想，不是图中明确写出的含义，也不是实际价格。"
+      },
+      {
+        "image_id": "G",
+        "visible_carrier": "食物圆盘下方是与H相似的收据状长条，含短横线和较长条底部的条形码状纹理；盘子与各长条顶部之间另有细竖线及夹扣状小图形。",
+        "inferred_meaning": "长度表示各食物的排放量，连接线使收据状载体看起来附属于对应食物。收据外观可以引出环境账目或环境代价的联想，但连接线没有进一步明确这种代价的性质。"
+      }
+    ],
+    "aesthetics": {
+      "order": [
+        "D",
+        "A",
+        "H",
+        "G"
+      ],
+      "ties": [
+        [
+          "A",
+          "H"
+        ]
+      ],
+      "evidence": "按简洁、轻盈和纹理一致性评价，D的重复横线较规整，且没有额外连接部件，最为清爽。A增加连接线和夹扣，H增加票据式短线与条形码，两者以不同方式增加视觉细节，审美上难分高下。G同时包含这两类细节，局部更繁密，因此略后。这是对当前画面整洁程度的偏好，不表示连接一定不好。"
+    },
+    "data_correspondence": {
+      "order": [
+        "D",
+        "A",
+        "H",
+        "G"
+      ],
+      "ties": [
+        [
+          "D",
+          "A",
+          "H",
+          "G"
+        ]
+      ],
+      "evidence": "四图都用食物名称、圆盘与下方长条的逐列对齐建立对应关系，均有共同零线、长度编码说明和末端数值。六项数值均为99.48、39.72、23.88、9.87、4.45和3.16，对应关系已经容易识别。A和G的连接线提供额外关联线索，但未解决D和H中明显存在的歧义，因此不足以据此拉开排名。票据纹理是否更有含义，也不等于数据对应更清楚。"
+    },
+    "metaphor": {
+      "order": [
+        "H",
+        "G",
+        "D",
+        "A"
+      ],
+      "ties": [
+        [
+          "H",
+          "G"
+        ],
+        [
+          "D",
+          "A"
+        ]
+      ],
+      "evidence": "H和G的条形码状纹理及票据式排版，使“收据／账目”这一物件联想比普通横线纸条更明确，进而较容易联想到食物附带的环境代价；两图都没有把这一含义完全说清，连接线也没有使G的隐喻明显强于H。D和A主要呈现带横线的长度图形，缺少足以确定特定隐喻的物件特征，因此并列较后。四图的长度读数都清楚，但这一点不作为隐喻强度的依据。"
+    },
+    "limitations": "仅依据这张合成图中四个面板的可见内容判断，不使用分组、原图或设计意图信息。排名由前到后表示相对偏好或清楚程度，并列组内部的排列没有优劣含义。收据与环境账目的关系属于有限、可解释的视觉联想；图中没有明确的金额、交易文字或环境账单说明，不能将其视为已确认的隐喻。大米和豆腐的长条很短，内部载体特征也较难辨认。"
+  },
+  "presentation_order": [
+    "D",
+    "A",
+    "H",
+    "G"
+  ],
+  "new_image_requests": 0,
+  "post_hoc_exploratory": true
+}

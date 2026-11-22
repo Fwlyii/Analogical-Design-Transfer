@@ -1,0 +1,92 @@
+{
+  "metrics": {
+    "direct": {
+      "requested": 4,
+      "generated": 4,
+      "valid": 4,
+      "decoded": 4,
+      "blind_primary_any_hit": 1,
+      "blind_primary_rate": 0.25,
+      "blind_primary_wilson95": [
+        0.045586062644636216,
+        0.6993639475573634
+      ],
+      "primary_judge_hits": 4,
+      "primary_lexical_guard_disagreements": 3,
+      "decode_attempts": 4,
+      "decode_hits": 1,
+      "decode_trial_accuracy": 0.25,
+      "decoder_metric_as_element_errors": 0,
+      "mean_relation_recovery": 0.7916666666666666,
+      "numeric_render_pass": 4,
+      "glyph_fallbacks": 0,
+      "accepted": 0,
+      "accepted_per_requested": 0.0,
+      "mean_surface_distance": 1.0,
+      "model_calls": 16
+    },
+    "transfer": {
+      "requested": 4,
+      "generated": 4,
+      "valid": 4,
+      "decoded": 4,
+      "blind_primary_any_hit": 3,
+      "blind_primary_rate": 0.75,
+      "blind_primary_wilson95": [
+        0.3006360524426366,
+        0.9544139373553637
+      ],
+      "primary_judge_hits": 4,
+      "primary_lexical_guard_disagreements": 1,
+      "decode_attempts": 4,
+      "decode_hits": 3,
+      "decode_trial_accuracy": 0.75,
+      "decoder_metric_as_element_errors": 0,
+      "mean_relation_recovery": 0.5,
+      "numeric_render_pass": 4,
+      "glyph_fallbacks": 0,
+      "accepted": 0,
+      "accepted_per_requested": 0.0,
+      "mean_surface_distance": 0.9868238430826317,
+      "model_calls": 16
+    },
+    "reference": {
+      "requested": 4,
+      "generated": 4,
+      "valid": 4,
+      "decoded": 4,
+      "blind_primary_any_hit": 3,
+      "blind_primary_rate": 0.75,
+      "blind_primary_wilson95": [
+        0.3006360524426366,
+        0.9544139373553637
+      ],
+      "primary_judge_hits": 4,
+      "primary_lexical_guard_disagreements": 1,
+      "decode_attempts": 4,
+      "decode_hits": 3,
+      "decode_trial_accuracy": 0.75,
+      "decoder_metric_as_element_errors": 0,
+      "mean_relation_recovery": 0.5833333333333333,
+      "numeric_render_pass": 2,
+      "glyph_fallbacks": 0,
+      "accepted": 0,
+      "accepted_per_requested": 0.0,
+      "mean_surface_distance": 0.6265447864919498,
+      "model_calls": 16
+    }
+  },
+  "conditions_completed": 6,
+  "all_search_verdicts": "not_checked",
+  "requested_model": "codex/gpt-6.1-sol",
+  "inference_backend": "session_model_tool",
+  "limitations": [
+    "Small single-model pilot; the same requested model generates, decodes and judges in separate contexts.",
+    "Character n-gram distance is a lexical proxy, not a semantic originality score.",
+    "No online image collection, public novelty search, human study, or visual metaphor decoding in this run.",
+    "Relation recovery compares different self-declared mappings; primary-element decoding is more comparable across methods.",
+    "Automatic decoder, judge and lexical guard can disagree; these scores require calibration against human labels.",
+    "Accepted fractions include selection and method-specific structure constraints; they do not prove transfer causes improvement.",
+    "Session inference is stage-batched; temperature, sampling seed, token usage and API billing are not exposed. model_calls counts consumed logical responses, not billed API calls."
+  ]
+}

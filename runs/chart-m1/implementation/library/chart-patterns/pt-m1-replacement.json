@@ -1,0 +1,14 @@
+{
+  "pattern_id": "pt-m1-replacement",
+  "provenance": "handwritten-m1",
+  "note": "M-1 手写的抽象模式卡，不对应任何具体作品，只用于打通链路",
+  "strategy": "replacement",
+  "abstract_rule": "把每根柱子换成同一种具体物件，数值用物件的数量或高度表达，物件本身让人联想到数值越大意味着什么",
+  "slots": [
+    {"slot": "object", "constraint": "单个、轮廓清楚、正面看就能认出的物件；它的数量变多或高度变高时，能联想到信息中的含义"},
+    {"slot": "encoding", "constraint": "repeat：物件一个个往上叠，适合能自然堆叠的物件；crop：物件从顶部被截短，只适合高度至少是宽度4倍、截短后仍然自然的细长物件（例如被用掉的东西）"}
+  ],
+  "data_binding": [{"channel": "物件个数（repeat）或物件可见高度（crop）", "precision": "exact"}],
+  "craft_moves": ["所有物件使用同一个造型，保证可比", "数值标签放在每列物件的顶端，省去纵轴"],
+  "failure_modes": ["物件造型复杂，小尺寸下认不出", "物件和主题的关联要解释才懂"]
+}

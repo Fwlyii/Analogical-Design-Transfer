@@ -1,0 +1,233 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "屋檐下逐根融尽的冰锥",
+    "domain": "weather.snow_ice",
+    "visual_description": "一条短斜屋檐下悬着五根分开的粗冰锥。冰锥从右向左逐根缩短并消失，已消失的位置保持空白，不长出新冰锥；末态仅保留屋檐。",
+    "mapping": [
+      {
+        "element": "尚未融尽的冰锥",
+        "role": "剩余的等待阶段",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "五根冰锥对应六十分钟，每融尽一根减少一个十二分钟阶段，全部消失时等待结束。",
+        "omitted": false
+      },
+      {
+        "element": "固定屋檐及其空位",
+        "role": "等待的有限起点与结束参照",
+        "relation_type": "other",
+        "channel": "shape",
+        "meaning": "屋檐始终保留，空位不再结冰，令逐步减少和最终清空可以直接辨认。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "尚未融尽的冰锥",
+      "channel": "count",
+      "direction": "more_means_larger",
+      "unit_glyph_hint": "一根上端较宽、下端收尖的短冰锥，与两侧留出明显空隙。"
+    },
+    "rationale": "融冰提供自然且不可逆的消退过程，最多五根便于计数，空位持续保留，让用户看到等待正在一段段结束。"
+  },
+  "round": 1,
+  "structure_id": "structure-externally-driven-depletion",
+  "structure": {
+    "structure_id": "structure-externally-driven-depletion",
+    "abstract_description": "整体内的单元在外部作用下逐个脱离原位置并向远处运动，脱离后不再返回，使整体内的剩余单元数持续减少。该减少不可逆，运动由整体之外的作用驱动，体现变化不受整体自身控制。",
+    "relations": [
+      {
+        "role": "整体内逐个脱离且不再返回的剩余单元",
+        "relation_type": "irreversible_depletion",
+        "channel": "count"
+      },
+      {
+        "role": "驱动单元脱离整体并向远处运动的外部作用",
+        "relation_type": "external_cause",
+        "channel": "motion"
+      }
+    ],
+    "fits_attributes": [
+      "不可逆性",
+      "剩余数量递减",
+      "外部驱动性",
+      "不受自身控制"
+    ],
+    "source_exemplars": [
+      "ex-dandelion-time"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "蒲公英",
+        "落叶树",
+        "沙堆",
+        "花朵",
+        "芦苇穗"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "蒲公英"
+    ]
+  },
+  "validation_errors": [],
+  "method": "direct",
+  "source_refs": [],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": true,
+        "surface_distance": 1.0,
+        "domain_distance": 2,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "recovery": 1.0,
+        "primary_hits": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "屋檐下剩余冰锥的数量和长度",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "逐根缩短并消失的冰锥",
+                  "relation_type": "irreversible_depletion",
+                  "meaning": "冰锥消失后不再长出，表示剩余等待时间不断耗尽。"
+                },
+                {
+                  "element": "剩余冰锥的数量和长度",
+                  "relation_type": "monotonic_decreasing",
+                  "meaning": "冰锥越少、越短，剩余等待时间越少；仅剩屋檐时等待结束。"
+                }
+              ],
+              "confidence": 0.97
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "剩余的等待阶段",
+                  "recovered": true,
+                  "why": "明确将剩余冰锥对应剩余等待，读出逐根消失后不再长出以及等待不断耗尽。"
+                },
+                {
+                  "role": "等待的有限起点与结束参照",
+                  "recovered": true,
+                  "why": "读出冰锥消失后不再长出，且仅剩屋檐时等待结束，恢复了保留屋檐作为清空参照的关系。"
+                }
+              ],
+              "primary_recovered": true
+            },
+            "recovery": 1.0,
+            "primary_recovered": false
+          }
+        ],
+        "limitation": "Same-model text interpretation, not a human or vision evaluation."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.007161458333333333,
+          0.0146484375,
+          0.021809895833333332,
+          0.029079861111111112,
+          0.036458333333333336
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.007161458333333333,
+          0.007486979166666667,
+          0.007161458333333333,
+          0.007269965277777778,
+          0.007378472222222222
+        ]
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.0078125,
+          0.015625,
+          0.023003472222222224,
+          0.03125,
+          0.03993055555555555
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.0078125,
+          0.0078125,
+          0.007378472222222222,
+          0.008246527777777778,
+          0.008680555555555556
+        ]
+      },
+      {
+        "size": 48,
+        "name": "count_exact",
+        "passed": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "limitation": "Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.",
+    "glyph_fallback": false,
+    "template": "count",
+    "implementation_version": 2,
+    "semantic_render_verified": false,
+    "template_preserves": "primary scalar channel only; additional narrative relations may be lost"
+  },
+  "eligible": false
+}

@@ -1,0 +1,581 @@
+{
+  "imagery": "树心外逐圈生长的年轮",
+  "candidate": {
+    "imagery": "树心外逐圈生长的年轮",
+    "domain": "plant.tree",
+    "visual_description": "浅色背景中央是一枚小圆树心，外侧围着三道粗细一致的正圆年轮，轮间留白清楚；外围有一道带短裂纹的固定树皮边框。新增圆轮从内向外展开。",
+    "mapping": [
+      {
+        "element": "年轮",
+        "role": "成长积累",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "年轮数量等于会员等级；0级无年轮，每升1级增加1圈，5级共5圈。树心与树皮不计数。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "年轮",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "concentric_layers",
+      "parts": [
+        {
+          "slot": "core",
+          "hint": "一枚占中央小范围的实心圆形树心。"
+        },
+        {
+          "slot": "shell",
+          "hint": "一道圆形树皮外框，外缘有短裂纹，内部留白。"
+        }
+      ]
+    },
+    "numeric_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 1.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 2.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 3.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 4.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 5.0,
+        "visual_amount": 5
+      }
+    ],
+    "rationale": "直接改编树干截面范例，将经历年数改为成长等级；清晰的圆轮逐圈保留，让累积与升级无需文字也能辨认。"
+  },
+  "brief": {
+    "brief_id": "membership-level",
+    "metric": "会员成长等级",
+    "value_range": {
+      "min": 0.0,
+      "max": 5.0,
+      "unit": "级",
+      "levels": 5
+    },
+    "attributes": [
+      "累积",
+      "离散升级",
+      "层次",
+      "递增"
+    ],
+    "affect": [
+      "成就感"
+    ],
+    "context": {
+      "medium": "手机图标48–96px",
+      "audience": "中文用户"
+    },
+    "forbidden": [
+      "皇冠",
+      "奖牌",
+      "星星"
+    ]
+  },
+  "source_method": "reference",
+  "validation_errors": [],
+  "eligible": false,
+  "render": {
+    "passed": false,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.006510416666666667,
+          0.018663194444444444,
+          0.03993055555555555,
+          0.07389322916666667,
+          0.11773003472222222
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.006510416666666667,
+          0.012152777777777778,
+          0.021267361111111112,
+          0.03396267361111111,
+          0.04383680555555555
+        ]
+      },
+      {
+        "size": 96,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.006510416666666667,
+          0.012152777777777778,
+          0.021267361111111112,
+          0.03396267361111111,
+          0.04383680555555555
+        ]
+      },
+      {
+        "size": 96,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 96,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": false,
+        "components": [
+          0,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": false,
+        "values": [
+          0.0,
+          0.0,
+          0.017361111111111112,
+          0.050347222222222224,
+          0.10069444444444445,
+          0.15364583333333334
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": false,
+        "differences": [
+          0.0,
+          0.017361111111111112,
+          0.03298611111111111,
+          0.050347222222222224,
+          0.05295138888888889
+        ]
+      },
+      {
+        "size": 48,
+        "name": "scene_distinguishable",
+        "passed": false,
+        "differences": [
+          0.0,
+          0.017361111111111112,
+          0.03298611111111111,
+          0.050347222222222224,
+          0.05295138888888889
+        ]
+      },
+      {
+        "size": 48,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 48,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": false,
+        "components": [
+          0,
+          0,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "name": "instance_visibility",
+        "size": 96,
+        "passed": false,
+        "minimum_fraction": 0.75,
+        "states": [
+          {
+            "visual_amount": 0,
+            "visible_fractions": [],
+            "visible_pixel_counts": []
+          },
+          {
+            "visual_amount": 1,
+            "visible_fractions": [
+              0.0
+            ],
+            "visible_pixel_counts": [
+              0
+            ]
+          },
+          {
+            "visual_amount": 2,
+            "visible_fractions": [
+              0.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              0,
+              56
+            ]
+          },
+          {
+            "visual_amount": 3,
+            "visible_fractions": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              0,
+              56,
+              116
+            ]
+          },
+          {
+            "visual_amount": 4,
+            "visible_fractions": [
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              0,
+              56,
+              116,
+              188
+            ]
+          },
+          {
+            "visual_amount": 5,
+            "visible_fractions": [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              0,
+              56,
+              116,
+              188,
+              272
+            ]
+          }
+        ],
+        "limitation": "Measures declared unit instances, not semantic object count; independent blind counting is still required."
+      },
+      {
+        "name": "instance_visibility",
+        "size": 48,
+        "passed": false,
+        "minimum_fraction": 0.75,
+        "states": [
+          {
+            "visual_amount": 0,
+            "visible_fractions": [],
+            "visible_pixel_counts": []
+          },
+          {
+            "visual_amount": 1,
+            "visible_fractions": [
+              0.0
+            ],
+            "visible_pixel_counts": [
+              0
+            ]
+          },
+          {
+            "visual_amount": 2,
+            "visible_fractions": [
+              0.0,
+              0.0
+            ],
+            "visible_pixel_counts": [
+              0,
+              0
+            ]
+          },
+          {
+            "visual_amount": 3,
+            "visible_fractions": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "visible_pixel_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "visual_amount": 4,
+            "visible_fractions": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              0,
+              0,
+              0,
+              44
+            ]
+          },
+          {
+            "visual_amount": 5,
+            "visible_fractions": [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "visible_pixel_counts": [
+              0,
+              0,
+              0,
+              44,
+              72
+            ]
+          }
+        ],
+        "limitation": "Measures declared unit instances, not semantic object count; independent blind counting is still required."
+      }
+    ],
+    "temporal_checks": [
+      {
+        "size": 96,
+        "name": "temporal_layers_added",
+        "passed": true,
+        "areas_in_time_order": [
+          0,
+          60,
+          172,
+          368,
+          681,
+          1085
+        ],
+        "max_new_or_lost_fraction": 0.0
+      },
+      {
+        "size": 48,
+        "name": "temporal_layers_added",
+        "passed": false,
+        "areas_in_time_order": [
+          0,
+          0,
+          40,
+          116,
+          232,
+          354
+        ],
+        "max_new_or_lost_fraction": 0.0
+      }
+    ],
+    "limitation": "Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.",
+    "implementation_version": 6,
+    "renderer": "assembly",
+    "glyph_fallback": false,
+    "numeric_contract": {
+      "intervals": 5,
+      "frame_count": 6,
+      "maximum_visual_amount": 5,
+      "unit": "级",
+      "value_step": 1.0,
+      "states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 1.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 2.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 3.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 4.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 5.0,
+          "visual_amount": 5
+        }
+      ]
+    },
+    "preview": "preview.png",
+    "preview_48": "preview-48.png",
+    "temporal_preview": "temporal-preview.png",
+    "temporal_direction": "increasing",
+    "temporal_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 1.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 2.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 3.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 4.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 5.0,
+        "visual_amount": 5
+      }
+    ],
+    "recognition_cues": [
+      "中央小圆形实心树心",
+      "围绕树心向外扩展、内部透明且间隔清楚的正圆年轮",
+      "外缘略不规则并带短裂纹的深色树皮边框"
+    ],
+    "count_policy": "declared_instance_visibility_plus_blind_count",
+    "mode": "rings",
+    "legacy_component_diagnostics": true
+  },
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": false,
+        "surface_distance": 0.6666666666666667,
+        "domain_distance": 0,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "input": "image",
+        "recovery": 1.0,
+        "narrative_recovery": null,
+        "expected_value_task": [
+          {
+            "element": "年轮",
+            "role": "value-1",
+            "relation_type": "layered_accumulation",
+            "channel": "count",
+            "meaning": "只评新增可数层和已有层保留；不评成长门槛、触发条件、单位周期或时间规律。",
+            "scope": "value"
+          }
+        ],
+        "role_provenance": {
+          "value-1": "成长积累"
+        },
+        "unverified_claims": "Trigger mechanisms, real-time irreversibility and fixed-time periods are not measured by this static value task.",
+        "count_exact_hits": 1,
+        "count_trials": 1,
+        "object_hits": 0,
+        "object_trials": 1,
+        "object_required": true,
+        "primary_hits": 1,
+        "lexical_agreements": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "红色同心圆环",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "红色同心圆环",
+                  "relation_type": "layered_accumulation",
+                  "meaning": "从左到右，中心红点外的圆环逐层增加，最外圈向外扩展。"
+                }
+              ],
+              "confidence": 0.98,
+              "visual_amounts": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "object_name": "中心红点及红色同心圆环",
+              "object_confidence": 0.99
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "value-1",
+                  "recovered": true,
+                  "why": "明确读出中心红点外圆环逐层增加，最外圈向外扩展，保留内层。"
+                }
+              ],
+              "primary_recovered": true,
+              "object_recovered": false,
+              "object_reason": "只识别中心红点及红色同心圆环，未识别树心或年轮。"
+            },
+            "recovery": 1.0,
+            "narrative_recovery": null,
+            "direction_matches": true,
+            "primary_recovered": true,
+            "count_matches_contract": true,
+            "object_recovered": false,
+            "lexical_agrees": false
+          }
+        ],
+        "limitation": "Same-model reading of the rendered frames, not a human study."
+      },
+      "G5": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "earlier_layers_kept",
+            "passed": true,
+            "max_violation": 0.0
+          }
+        ],
+        "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  }
+}

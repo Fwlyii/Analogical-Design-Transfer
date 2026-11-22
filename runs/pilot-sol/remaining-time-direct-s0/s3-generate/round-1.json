@@ -1,0 +1,72 @@
+{
+  "candidates": [
+    {
+      "imagery": "逐段燃短的圆柱蜡烛",
+      "domain": "light.candle",
+      "visual_description": "一支圆柱蜡烛立在浅碟中央，顶端有一枚小火苗。烛身以五档高度逐次缩短，直径不变，不画刻度或分格；最后只留下浅碟和短烛芯，火苗消失。",
+      "mapping": [
+        {
+          "element": "剩余烛身",
+          "role": "尚需等待的时间",
+          "relation_type": "irreversible_depletion",
+          "channel": "length",
+          "meaning": "初始全高对应六十分钟，烛身每缩短一档减少十二分钟，燃尽对应零分钟，不补回蜡。",
+          "omitted": false
+        },
+        {
+          "element": "顶端火苗",
+          "role": "等待仍在进行",
+          "relation_type": "threshold",
+          "channel": "shape",
+          "meaning": "有剩余时间时保留火苗，归零后火苗消失，提供清楚的结束状态。",
+          "omitted": false
+        },
+        {
+          "element": "浅碟和短烛芯",
+          "role": "固定参照与完成落点",
+          "relation_type": "other",
+          "channel": "position",
+          "meaning": "底部位置固定，使烛身缩短容易比较，并使结束状态仍有可见主体。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "剩余烛身",
+        "channel": "length",
+        "direction": "more_means_larger",
+        "unit_glyph_hint": "一根顶面为扁椭圆的粗圆柱，上方伸出短烛芯。"
+      },
+      "rationale": "烛身燃短具有单向耗尽感，五档高度给出有界的等待阶段；稳定底座和小火苗让倒数过程平缓易读。"
+    },
+    {
+      "imagery": "屋檐下逐根融尽的冰锥",
+      "domain": "weather.snow_ice",
+      "visual_description": "一条短斜屋檐下悬着五根分开的粗冰锥。冰锥从右向左逐根缩短并消失，已消失的位置保持空白，不长出新冰锥；末态仅保留屋檐。",
+      "mapping": [
+        {
+          "element": "尚未融尽的冰锥",
+          "role": "剩余的等待阶段",
+          "relation_type": "irreversible_depletion",
+          "channel": "count",
+          "meaning": "五根冰锥对应六十分钟，每融尽一根减少一个十二分钟阶段，全部消失时等待结束。",
+          "omitted": false
+        },
+        {
+          "element": "固定屋檐及其空位",
+          "role": "等待的有限起点与结束参照",
+          "relation_type": "other",
+          "channel": "shape",
+          "meaning": "屋檐始终保留，空位不再结冰，令逐步减少和最终清空可以直接辨认。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "尚未融尽的冰锥",
+        "channel": "count",
+        "direction": "more_means_larger",
+        "unit_glyph_hint": "一根上端较宽、下端收尖的短冰锥，与两侧留出明显空隙。"
+      },
+      "rationale": "融冰提供自然且不可逆的消退过程，最多五根便于计数，空位持续保留，让用户看到等待正在一段段结束。"
+    }
+  ]
+}

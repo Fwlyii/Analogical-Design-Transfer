@@ -1,0 +1,240 @@
+{
+  "posthoc": true,
+  "new_model_calls": 6,
+  "results": [
+    {
+      "run": "remaining-time-direct-s0",
+      "candidate_id": "cand-r1-01-001",
+      "imagery": "花凋谢",
+      "expected": {
+        "element": "花茎",
+        "channel": "length",
+        "direction": "more_means_smaller",
+        "unit_glyph_hint": "细长"
+      },
+      "original_reading": {
+        "element": "剩余等待时间",
+        "direction": "more_means_smaller",
+        "readings": [
+          {
+            "element": "剩余等待时间",
+            "relation_type": "monotonic_decreasing",
+            "meaning": "随着花的凋谢，剩余等待时间逐渐减少"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "diagnostic_reading": {
+        "element": "花瓣",
+        "direction": "more_means_smaller",
+        "readings": [
+          {
+            "element": "花瓣",
+            "relation_type": "monotonic_decreasing",
+            "meaning": "随着花瓣的数量减少，剩余等待时间变小"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "element_lexical_match": false,
+      "direction_match": true,
+      "grounded_literal": true
+    },
+    {
+      "run": "remaining-time-direct-s0",
+      "candidate_id": "cand-r1-01-002",
+      "imagery": "枯枝变绿",
+      "expected": {
+        "element": "枯枝",
+        "channel": "length",
+        "direction": "more_means_smaller",
+        "unit_glyph_hint": "细长"
+      },
+      "original_reading": {
+        "element": "剩余等待时间",
+        "direction": "more_means_smaller",
+        "readings": [
+          {
+            "element": "剩余等待时间",
+            "relation_type": "monotonic_decreasing",
+            "meaning": "枯枝的树，枯枝渐渐恢复生机，变为绿叶丛生，表明剩余等待时间在减少"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "diagnostic_reading": {
+        "element": "绿叶丛生",
+        "direction": "more_means_larger",
+        "readings": [
+          {
+            "element": "绿叶丛生",
+            "relation_type": "monotonic_increasing",
+            "meaning": "随着绿叶丛生数量的增加，剩余等待时间逐渐减少"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "element_lexical_match": false,
+      "direction_match": false,
+      "grounded_literal": true
+    },
+    {
+      "run": "remaining-time-reference-s0",
+      "candidate_id": "cand-r1-01-001",
+      "imagery": "枯萎的花蕾",
+      "expected": {
+        "element": "花蕾",
+        "channel": "count",
+        "direction": "more_means_smaller",
+        "unit_glyph_hint": "小花蕾"
+      },
+      "original_reading": {
+        "element": "花蕾",
+        "direction": "more_means_smaller",
+        "readings": [
+          {
+            "element": "花蕾",
+            "relation_type": "monotonic_decreasing",
+            "meaning": "剩余等待时间与花蕾的变化趋势一致，花蕾干瘪意味着剩余等待时间减少"
+          }
+        ],
+        "confidence": 0.8
+      },
+      "diagnostic_reading": {
+        "element": "花蕾",
+        "direction": "more_means_larger",
+        "readings": [
+          {
+            "element": "花蕾",
+            "relation_type": "monotonic_decreasing",
+            "meaning": "剩余等待时间与花蕾的视觉量越小（即花蕾越干瘪）数值越大"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "element_lexical_match": true,
+      "direction_match": false,
+      "grounded_literal": true
+    },
+    {
+      "run": "remaining-time-reference-s0",
+      "candidate_id": "cand-r1-01-002",
+      "imagery": "枯萎的花朵",
+      "expected": {
+        "element": "枯萎的花朵",
+        "channel": "count",
+        "direction": "more_means_smaller",
+        "unit_glyph_hint": "小枯萎花朵"
+      },
+      "original_reading": {
+        "element": "剩余等待时间",
+        "direction": "more_means_smaller",
+        "readings": [
+          {
+            "element": "剩余等待时间",
+            "relation_type": "monotonic_decreasing",
+            "meaning": "花朵的颜色从鲜艳的紫色逐渐变为暗沉的深紫，表明剩余等待时间逐渐减少"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "diagnostic_reading": {
+        "element": "花朵",
+        "direction": "more_means_larger",
+        "readings": [
+          {
+            "element": "花朵",
+            "relation_type": "monotonic_decreasing",
+            "meaning": "随着花朵干枯，剩余等待时间逐渐减少"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "element_lexical_match": true,
+      "direction_match": false,
+      "grounded_literal": true
+    },
+    {
+      "run": "remaining-time-transfer-s0",
+      "candidate_id": "cand-r1-01-001",
+      "imagery": "花盆中的花苗",
+      "expected": {
+        "element": "花苗",
+        "channel": "count",
+        "direction": "more_means_smaller",
+        "unit_glyph_hint": "小型绿色植物"
+      },
+      "original_reading": {
+        "element": "小数字",
+        "direction": "more_means_larger",
+        "readings": [
+          {
+            "element": "小数字",
+            "relation_type": "monotonic_increasing",
+            "meaning": "剩余时间增加"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "diagnostic_reading": {
+        "element": "花苗",
+        "direction": "more_means_smaller",
+        "readings": [
+          {
+            "element": "花苗",
+            "relation_type": "monotonic_decreasing",
+            "meaning": "花苗的剩余等待时间越短"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "element_lexical_match": true,
+      "direction_match": true,
+      "grounded_literal": true
+    },
+    {
+      "run": "remaining-time-transfer-s0",
+      "candidate_id": "cand-r1-01-002",
+      "imagery": "枯萎的花",
+      "expected": {
+        "element": "枯萎的花",
+        "channel": "count",
+        "direction": "more_means_smaller",
+        "unit_glyph_hint": "枯萎的绿色花朵"
+      },
+      "original_reading": {
+        "element": "小数字",
+        "direction": "more_means_larger",
+        "readings": [
+          {
+            "element": "小数字",
+            "relation_type": "monotonic_increasing",
+            "meaning": "剩余时间增加"
+          }
+        ],
+        "confidence": 0.95
+      },
+      "diagnostic_reading": {
+        "element": "花上小数字",
+        "direction": "more_means_smaller",
+        "readings": [
+          {
+            "element": "小数字",
+            "relation_type": "monotonic_decreasing",
+            "meaning": "花上小数字数值越小，表示剩余等待时间越短"
+          },
+          {
+            "element": "小数字",
+            "relation_type": "irreversible_depletion",
+            "meaning": "花上小数字数值逐渐减少，表明花的存活时间逐渐缩短"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "element_lexical_match": false,
+      "direction_match": true,
+      "grounded_literal": false
+    }
+  ],
+  "limitation": "A prompt-contract diagnostic on frozen candidates, not an additional effectiveness study."
+}

@@ -1,0 +1,71 @@
+{
+  "structure_id": "structure-externally-driven-depletion",
+  "abstract_description": "将初始剩余等待时长划分为有限个等时单元，以未完成单元数承载剩余时间。随等待推进，单元逐个完成且不再恢复，剩余数按离散阶段递减至零；明确当前阶段与终点，传达等待正在缩短的安心与期待。",
+  "relations": [
+    {
+      "role": "逐个完成且不再恢复的剩余等待时间单元",
+      "relation_type": "irreversible_depletion",
+      "channel": "count",
+      "source_role": "整体内逐个脱离且不再返回的剩余单元",
+      "dropped_detail": "单元脱离原位置并向远处运动的空间表现"
+    }
+  ],
+  "fits_attributes": [
+    "不可逆性",
+    "剩余数量递减",
+    "外部驱动性",
+    "不受自身控制"
+  ],
+  "source_exemplars": [
+    "ex-dandelion-time"
+  ],
+  "excluded_domains": [
+    "plant"
+  ],
+  "leak_check": {
+    "lexical_hits": [],
+    "reverse_guesses": [
+      "蒲公英",
+      "落叶树",
+      "沙堆",
+      "花朵",
+      "芦苇穗"
+    ],
+    "passed": true
+  },
+  "reverse_guess_warning": [
+    "蒲公英"
+  ],
+  "adaptation": {
+    "target_description": "将初始剩余等待时长划分为有限个等时单元，以未完成单元数承载剩余时间。随等待推进，单元逐个完成且不再恢复，剩余数按离散阶段递减至零；明确当前阶段与终点，传达等待正在缩短的安心与期待。",
+    "relations": [
+      {
+        "role": "整体内逐个脱离且不再返回的剩余单元",
+        "keep": true,
+        "target_role": "逐个完成且不再恢复的剩余等待时间单元",
+        "dropped_detail": "单元脱离原位置并向远处运动的空间表现",
+        "because": "有限等时单元的剩余数量可承载时长，逐个完成对应递减、不可逆和离散阶段。"
+      },
+      {
+        "role": "驱动单元脱离整体并向远处运动的外部作用",
+        "keep": false,
+        "target_role": "驱动等待时间单元完成的外部作用",
+        "dropped_detail": "外部作用驱动远离及变化不受自身控制的因果强调",
+        "because": "剩余时长递减不必归因于外部驱动，强调失控与远离无助于时间判断且可能削弱安心。"
+      }
+    ]
+  },
+  "adaptation_errors": [],
+  "source_relations": [
+    {
+      "role": "整体内逐个脱离且不再返回的剩余单元",
+      "relation_type": "irreversible_depletion",
+      "channel": "count"
+    },
+    {
+      "role": "驱动单元脱离整体并向远处运动的外部作用",
+      "relation_type": "external_cause",
+      "channel": "motion"
+    }
+  ]
+}

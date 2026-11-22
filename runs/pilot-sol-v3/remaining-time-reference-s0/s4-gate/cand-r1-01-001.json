@@ -1,0 +1,82 @@
+{
+  "results": {
+    "G1": {
+      "passed": true,
+      "matches": []
+    },
+    "G2": {
+      "passed": false,
+      "surface_distance": 0.5285954792089683,
+      "domain_distance": 0,
+      "embedding": "character_ngrams_not_semantic"
+    },
+    "G3": {
+      "passed": false,
+      "input": "image",
+      "recovery": 0.0,
+      "narrative_recovery": 0.0,
+      "primary_hits": 1,
+      "lexical_agreements": 0,
+      "samples": [
+        {
+          "reading": {
+            "element": "圆环内及边缘的小扇形图案",
+            "direction": "more_means_larger",
+            "readings": [
+              {
+                "element": "圆环内及边缘的小扇形图案",
+                "relation_type": "monotonic_increasing",
+                "meaning": "从左到右，小扇形图案由零个逐帧增加至五个，已有图案保留在原处。"
+              }
+            ],
+            "confidence": 0.96
+          },
+          "judgment": {
+            "items": [
+              {
+                "role": "尚未过去的等待阶段",
+                "recovered": false,
+                "why": "只读出扇形图案逐帧增加并保留，未读出等待阶段的不可逆消耗。"
+              },
+              {
+                "role": "固定的阶段承载体",
+                "recovered": false,
+                "why": "提到圆环内及边缘的图案，但未明确读出固定花托及清空后保留的终态。"
+              },
+              {
+                "role": "推动流逝的外部力量",
+                "recovered": false,
+                "why": "未提及风线或外力推动种子离开的因果关系。"
+              }
+            ],
+            "primary_recovered": true
+          },
+          "recovery": 0.0,
+          "narrative_recovery": 0.0,
+          "direction_matches": true,
+          "primary_recovered": true,
+          "lexical_agrees": false
+        }
+      ],
+      "limitation": "Same-model reading of the rendered frames, not a human study."
+    },
+    "G5": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "units_leave_without_relocation",
+          "passed": true,
+          "max_violation": 0.0
+        }
+      ],
+      "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+    },
+    "G4": {
+      "passed": null,
+      "verdict": "not_checked",
+      "reason": "No public prior-art search configured in this pilot."
+    }
+  },
+  "local_passed": false,
+  "prior_art_verdict": "not_checked"
+}

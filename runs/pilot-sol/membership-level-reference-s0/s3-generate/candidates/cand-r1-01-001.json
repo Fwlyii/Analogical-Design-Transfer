@@ -1,0 +1,95 @@
+{
+  "candidate_id": "cand-r1-01-001",
+  "candidate": {
+    "imagery": "逐圈长大的树干年轮",
+    "domain": "plant.tree",
+    "visual_description": "中央一个小圆点，外侧逐次增加完整同心圆，最多五圈；每次只向外增加一圈，旧圈保留。最外侧有一圈带两个短裂口的粗树皮边缘，随圆圈向外扩展。零圈时仅有圆点和树皮边缘。",
+    "mapping": [
+      {
+        "element": "完整同心年轮",
+        "role": "累计取得的等级",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "每一圈是已经取得的一级，零至五圈对应零至五级；升级时新增外圈并保留旧圈。",
+        "omitted": false
+      },
+      {
+        "element": "中央小圆点",
+        "role": "成长起点",
+        "relation_type": "other",
+        "channel": "shape",
+        "meaning": "树心是会员成长的起点，本身不计入等级。",
+        "omitted": false
+      },
+      {
+        "element": "带短裂口的粗树皮边缘",
+        "role": "成长主体",
+        "relation_type": "other",
+        "channel": "shape",
+        "meaning": "标明这是树干横截面，使新增年轮读作成长积累；树皮边缘不计入等级。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "完整同心年轮",
+      "channel": "count",
+      "direction": "more_means_larger",
+      "unit_glyph_hint": "一条闭合的细圆线，与相邻圆线留有清晰空隙。"
+    },
+    "rationale": "沿用范例的树干横截面，将一年一圈改为一级一圈。新增外圈与保留内圈同时呈现离散升级和历史积累，五圈以内便于小尺寸辨认。"
+  },
+  "round": 1,
+  "structure_id": "structure-outward-layer-accumulation",
+  "structure": {
+    "structure_id": "structure-outward-layer-accumulation",
+    "abstract_description": "整体由内向外逐层叠加，每经过一个等长时间单位便新增一层，已有层保留。层数随经历的时间单位数单调增加，层数越多，表示累计经历越丰富；整体的层数随积累增长，并非固定总量。",
+    "relations": [
+      {
+        "role": "由内向外逐次增加且各对应一个时间单位的层",
+        "relation_type": "layered_accumulation",
+        "channel": "count"
+      },
+      {
+        "role": "随累计经历增加而单调增长的层数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count"
+      }
+    ],
+    "fits_attributes": [
+      "逐期积累",
+      "离散计数",
+      "等时间单位对应",
+      "单调增长",
+      "累计程度"
+    ],
+    "source_exemplars": [
+      "ex-tree-rings-history"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "树干年轮",
+        "珍珠",
+        "贝壳",
+        "鱼鳞",
+        "动物角"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "年轮"
+    ]
+  },
+  "validation_errors": [],
+  "method": "reference",
+  "source_refs": [
+    {
+      "url": "convention:tree-rings-history",
+      "author": "通用设计惯例",
+      "title": "年轮表示历史积累"
+    }
+  ]
+}

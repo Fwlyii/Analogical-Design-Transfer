@@ -1,0 +1,94 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "绒伞逐根散去的单颗蒲公英种子",
+    "domain": "plant.seed",
+    "visual_description": "下方一颗水滴形种粒连着细直柄，柄顶向上展开五根粗绒丝，呈扇状。绒丝逐根从顶端脱离，向右飘出画面，不新增绒丝。脱离处留下空隙，最后画面只剩种粒和细柄。",
+    "mapping": [
+      {
+        "element": "仍接在柄顶的粗绒丝",
+        "role": "剩余等待阶段",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "每根绒丝是一段十二分钟的等待，五根为六十分钟；逐根消失且不补回，全部散去时归零。",
+        "omitted": false
+      },
+      {
+        "element": "脱离并向右飘出的绒丝",
+        "role": "已消耗阶段的离场",
+        "relation_type": "irreversible_depletion",
+        "channel": "position",
+        "meaning": "离开细柄的绒丝是已经结束的等待阶段，向外移动后消失，不再纳入剩余量。",
+        "omitted": false
+      },
+      {
+        "element": "水滴形种粒和细直柄",
+        "role": "固定识别基底",
+        "relation_type": "other",
+        "channel": "shape",
+        "meaning": "保留范例中蒲公英种子的具体轮廓；绒丝耗尽后仍留下可识别的结束画面。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "仍接在柄顶的粗绒丝",
+      "channel": "count",
+      "direction": "more_means_larger",
+      "unit_glyph_hint": "一根从共同顶点向外弯曲展开、末端圆钝的短粗线。"
+    },
+    "rationale": "从范例飞出的单颗种子取近景，把整朵花的逐颗飞散改为种子绒伞逐根散开。五根粗线适合小图标，以不补回的脱离动作表达时间耗尽。"
+  },
+  "round": 1,
+  "structure_id": "structure-externally-driven-depletion",
+  "structure": {
+    "structure_id": "structure-externally-driven-depletion",
+    "abstract_description": "整体内的单元在外部作用下逐个脱离原位置并向远处运动，脱离后不再返回，使整体内的剩余单元数持续减少。该减少不可逆，运动由整体之外的作用驱动，体现变化不受整体自身控制。",
+    "relations": [
+      {
+        "role": "整体内逐个脱离且不再返回的剩余单元",
+        "relation_type": "irreversible_depletion",
+        "channel": "count"
+      },
+      {
+        "role": "驱动单元脱离整体并向远处运动的外部作用",
+        "relation_type": "external_cause",
+        "channel": "motion"
+      }
+    ],
+    "fits_attributes": [
+      "不可逆性",
+      "剩余数量递减",
+      "外部驱动性",
+      "不受自身控制"
+    ],
+    "source_exemplars": [
+      "ex-dandelion-time"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "蒲公英",
+        "落叶树",
+        "沙堆",
+        "花朵",
+        "芦苇穗"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "蒲公英"
+    ]
+  },
+  "validation_errors": [],
+  "method": "reference",
+  "source_refs": [
+    {
+      "url": "convention:dandelion-time",
+      "author": "通用设计惯例",
+      "title": "蒲公英表示时间流逝"
+    }
+  ]
+}

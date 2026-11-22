@@ -1,0 +1,135 @@
+{
+  "candidate_id": "cand-r1-01-001",
+  "candidate": {
+    "imagery": "逐层叠高的松饼",
+    "domain": "food.snack",
+    "visual_description": "一个浅椭圆盘上叠着三片厚圆松饼，边缘分隔清晰；从空盘开始，每次在顶部增加一片，最多五片，下面各片保留。",
+    "mapping": [
+      {
+        "element": "逐片新增并保留的松饼层",
+        "role": "按成长值门槛逐次解锁的等级层级",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "盘子是零级起点；每达一个成长值门槛，新增一片松饼，原有各片保留。",
+        "omitted": false
+      },
+      {
+        "element": "盘上已叠放的松饼片数",
+        "role": "随累计成长值阶梯式递增的已达成等级数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count",
+        "meaning": "零至五片分别对应零至五级；两个门槛之间片数不变，片数越多等级越高。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "盘上已叠放的松饼片数",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "stacked_layers",
+      "parts": [
+        {
+          "slot": "layer",
+          "hint": "厚圆角扁椭圆松饼，自下向上叠零至五片，相邻片之间留一条清晰暗缝。"
+        },
+        {
+          "slot": "core",
+          "hint": "底部一个宽而浅的椭圆餐盘，轮廓线简洁。"
+        }
+      ]
+    },
+    "rationale": "松饼逐片叠加保留已有成果，整片新增形成离散升级；零至五片可直接计数，厚轮廓和层间缝适合小图标。"
+  },
+  "round": 1,
+  "structure_id": "structure-outward-layer-accumulation",
+  "structure": {
+    "structure_id": "structure-outward-layer-accumulation",
+    "abstract_description": "会员成长值持续累积，每达到下一等级门槛便新增一个已达成等级，保留已有等级成果。已达成等级数承载成长等级数值，随成长值累积呈阶梯式递增；门槛之间等级保持不变，等级越高表示累计成长越丰富，逐级达成强化成就感。",
+    "relations": [
+      {
+        "role": "按成长值门槛逐次解锁的等级层级",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "source_role": "由内向外逐次增加且各对应一个时间单位的层",
+        "dropped_detail": "由内向外的空间方向，以及每个新增层对应一个等长时间单位"
+      },
+      {
+        "role": "随累计成长值阶梯式递增的已达成等级数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count",
+        "source_role": "随累计经历增加而单调增长的层数",
+        "dropped_detail": "以经历的时间单位数作为累计量"
+      }
+    ],
+    "fits_attributes": [
+      "逐期积累",
+      "离散计数",
+      "等时间单位对应",
+      "单调增长",
+      "累计程度"
+    ],
+    "source_exemplars": [
+      "ex-tree-rings-history"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "树干年轮",
+        "珍珠",
+        "贝壳",
+        "鱼鳞",
+        "动物角"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "年轮"
+    ],
+    "adaptation": {
+      "target_description": "会员成长值持续累积，每达到下一等级门槛便新增一个已达成等级，保留已有等级成果。已达成等级数承载成长等级数值，随成长值累积呈阶梯式递增；门槛之间等级保持不变，等级越高表示累计成长越丰富，逐级达成强化成就感。",
+      "relations": [
+        {
+          "role": "由内向外逐次增加且各对应一个时间单位的层",
+          "keep": true,
+          "target_role": "按成长值门槛逐次解锁的等级层级",
+          "dropped_detail": "由内向外的空间方向，以及每个新增层对应一个等长时间单位",
+          "because": "逐层新增且保留成果适合离散升级；新增条件改为成长值达标，不要求等时或等额。"
+        },
+        {
+          "role": "随累计经历增加而单调增长的层数",
+          "keep": true,
+          "target_role": "随累计成长值阶梯式递增的已达成等级数",
+          "dropped_detail": "以经历的时间单位数作为累计量",
+          "because": "等级数承载数值，随成长累积只增不减，达标时跳升，符合累积、层次和递增。"
+        }
+      ]
+    },
+    "adaptation_errors": [],
+    "source_relations": [
+      {
+        "role": "由内向外逐次增加且各对应一个时间单位的层",
+        "relation_type": "layered_accumulation",
+        "channel": "count"
+      },
+      {
+        "role": "随累计经历增加而单调增长的层数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count"
+      }
+    ]
+  },
+  "validation_errors": [],
+  "method": "transfer",
+  "source_refs": [
+    {
+      "url": "convention:tree-rings-history",
+      "author": "通用设计惯例",
+      "title": "年轮表示历史积累"
+    }
+  ]
+}

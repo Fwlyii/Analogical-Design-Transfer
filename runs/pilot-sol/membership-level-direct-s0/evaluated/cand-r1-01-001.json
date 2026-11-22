@@ -1,0 +1,234 @@
+{
+  "candidate_id": "cand-r1-01-001",
+  "candidate": {
+    "imagery": "逐层长高的小楼",
+    "domain": "architecture.building",
+    "visual_description": "一座正面小楼立在短底座上，每层一个方窗。楼身由零至五个等高楼层自下而上逐层增加，已有楼层保留，三角屋顶随最上层上移；零层时屋顶直接落在底座上。",
+    "mapping": [
+      {
+        "element": "带方窗的楼层",
+        "role": "已获得的等级",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "每增加一个完整楼层就升一级，下方楼层保留，零至五层对应零至五级。",
+        "omitted": false
+      },
+      {
+        "element": "三角屋顶",
+        "role": "当前达到的高度",
+        "relation_type": "monotonic_increasing",
+        "channel": "position",
+        "meaning": "屋顶随新增楼层向上移动，突出逐级向上的成就感。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "带方窗的楼层",
+      "channel": "count",
+      "direction": "more_means_larger",
+      "unit_glyph_hint": "一个横向矩形楼层，中央留一个小方窗，上下有清楚的横边。"
+    },
+    "rationale": "盖楼保留已建基础，每次增加一层，直接呈现累积、层次与离散升级；最多五个方窗便于小尺寸计数。"
+  },
+  "round": 1,
+  "structure_id": "structure-outward-layer-accumulation",
+  "structure": {
+    "structure_id": "structure-outward-layer-accumulation",
+    "abstract_description": "整体由内向外逐层叠加，每经过一个等长时间单位便新增一层，已有层保留。层数随经历的时间单位数单调增加，层数越多，表示累计经历越丰富；整体的层数随积累增长，并非固定总量。",
+    "relations": [
+      {
+        "role": "由内向外逐次增加且各对应一个时间单位的层",
+        "relation_type": "layered_accumulation",
+        "channel": "count"
+      },
+      {
+        "role": "随累计经历增加而单调增长的层数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count"
+      }
+    ],
+    "fits_attributes": [
+      "逐期积累",
+      "离散计数",
+      "等时间单位对应",
+      "单调增长",
+      "累计程度"
+    ],
+    "source_exemplars": [
+      "ex-tree-rings-history"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "树干年轮",
+        "珍珠",
+        "贝壳",
+        "鱼鳞",
+        "动物角"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "年轮"
+    ]
+  },
+  "validation_errors": [],
+  "method": "direct",
+  "source_refs": [],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": true,
+        "surface_distance": 1.0,
+        "domain_distance": 2,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "recovery": 1.0,
+        "primary_hits": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "楼层数量",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "楼层",
+                  "relation_type": "layered_accumulation",
+                  "meaning": "新楼层在已有楼层上逐层增加，旧层保留，表示成长等级累积提高。"
+                },
+                {
+                  "element": "楼身高度与屋顶位置",
+                  "relation_type": "monotonic_increasing",
+                  "meaning": "楼层越多，楼身越高、屋顶越靠上，表示会员等级越高。"
+                }
+              ],
+              "confidence": 0.98
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "已获得的等级",
+                  "recovered": true,
+                  "why": "明确读出新楼层逐层增加、旧层保留，表示成长等级累积提高。"
+                },
+                {
+                  "role": "当前达到的高度",
+                  "recovered": true,
+                  "why": "明确读出楼层越多、屋顶越靠上，表示会员等级越高。"
+                }
+              ],
+              "primary_recovered": true
+            },
+            "recovery": 1.0,
+            "primary_recovered": false
+          }
+        ],
+        "limitation": "Same-model text interpretation, not a human or vision evaluation."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.020073784722222224,
+          0.04090711805555555,
+          0.060980902777777776,
+          0.0810546875,
+          0.10188802083333333
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.020073784722222224,
+          0.020833333333333332,
+          0.020073784722222224,
+          0.020073784722222224,
+          0.020833333333333332
+        ]
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.0234375,
+          0.04774305555555555,
+          0.07118055555555555,
+          0.09461805555555555,
+          0.1189236111111111
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.0234375,
+          0.024305555555555556,
+          0.0234375,
+          0.0234375,
+          0.024305555555555556
+        ]
+      },
+      {
+        "size": 48,
+        "name": "count_exact",
+        "passed": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "limitation": "Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.",
+    "glyph_fallback": false,
+    "template": "count",
+    "implementation_version": 2,
+    "semantic_render_verified": false,
+    "template_preserves": "primary scalar channel only; additional narrative relations may be lost"
+  },
+  "eligible": false
+}

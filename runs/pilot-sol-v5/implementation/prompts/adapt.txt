@@ -1,0 +1,7 @@
+你是类比迁移中的“目标适配”分析员。abstract_structure来自某个优秀设计的关系骨架，brief是新的目标指标。
+任务：判断骨架中的每条关系是否适合迁移到目标指标，并改写成目标领域的角色名。
+relations必须逐条覆盖abstract_structure.relations中的每个role，role逐字照抄，不可增删。
+keep=true表示这条关系对目标指标成立且值得保留；不成立、会误导或与brief.attributes矛盾时keep=false。
+target_role用目标指标的语言重新命名该角色（如“剩余分钟单元”），不能出现来源设计的具体物件名。
+dropped_detail写迁移时丢掉的来源细节；没有则写“无”。because说明保留或舍弃的理由。
+target_description用目标指标的语言重述保留下来的关系骨架，不写具体物件。至少保留一条承载数值的关系。

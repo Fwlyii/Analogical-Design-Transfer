@@ -1,0 +1,140 @@
+{
+  "structures": [
+    {
+      "structure_id": "structure-externally-driven-depletion",
+      "abstract_description": "整体内的单元在外部作用下逐个脱离原位置并向远处运动，脱离后不再返回，使整体内的剩余单元数持续减少。该减少不可逆，运动由整体之外的作用驱动，体现变化不受整体自身控制。",
+      "relations": [
+        {
+          "role": "整体内逐个脱离且不再返回的剩余单元",
+          "relation_type": "irreversible_depletion",
+          "channel": "count"
+        },
+        {
+          "role": "驱动单元脱离整体并向远处运动的外部作用",
+          "relation_type": "external_cause",
+          "channel": "motion"
+        }
+      ],
+      "fits_attributes": [
+        "不可逆性",
+        "剩余数量递减",
+        "外部驱动性",
+        "不受自身控制"
+      ],
+      "source_exemplars": [
+        "ex-dandelion-time"
+      ],
+      "excluded_domains": [
+        "plant"
+      ],
+      "leak_check": {
+        "lexical_hits": [],
+        "reverse_guesses": [
+          "蒲公英",
+          "落叶树",
+          "沙堆",
+          "花朵",
+          "芦苇穗"
+        ],
+        "passed": true
+      },
+      "reverse_guess_warning": [
+        "蒲公英"
+      ]
+    },
+    {
+      "structure_id": "structure-fixed-total-layered-progression",
+      "abstract_description": "整体由固定五层单元组成，单元从下向上逐层激活，每次在已激活层的基础上增加一层。总层数保持为五，已激活层数表示当前级次，其与五之比表示当前状态占完整范围的比例；此递增过程未规定能否回退。",
+      "relations": [
+        {
+          "role": "从下向上每次增加一层的已激活单元",
+          "relation_type": "layered_accumulation",
+          "channel": "count"
+        },
+        {
+          "role": "已激活层数占固定五层整体的比例",
+          "relation_type": "part_whole",
+          "channel": "count"
+        }
+      ],
+      "fits_attributes": [
+        "逐级提升",
+        "离散级次",
+        "有序累加",
+        "固定总量",
+        "部分占整体比例",
+        "有界范围"
+      ],
+      "source_exemplars": [
+        "ex-staircase-level"
+      ],
+      "excluded_domains": [
+        "architecture"
+      ],
+      "leak_check": {
+        "lexical_hits": [],
+        "reverse_guesses": [
+          "五格电池电量指示器",
+          "五层信号塔",
+          "五级阶梯",
+          "五层金字塔",
+          "五段液位计"
+        ],
+        "passed": true
+      },
+      "reverse_guess_warning": []
+    },
+    {
+      "structure_id": "structure-outward-layer-accumulation",
+      "abstract_description": "整体由内向外逐层叠加，每经过一个等长时间单位便新增一层，已有层保留。层数随经历的时间单位数单调增加，层数越多，表示累计经历越丰富；整体的层数随积累增长，并非固定总量。",
+      "relations": [
+        {
+          "role": "由内向外逐次增加且各对应一个时间单位的层",
+          "relation_type": "layered_accumulation",
+          "channel": "count"
+        },
+        {
+          "role": "随累计经历增加而单调增长的层数",
+          "relation_type": "monotonic_increasing",
+          "channel": "count"
+        }
+      ],
+      "fits_attributes": [
+        "逐期积累",
+        "离散计数",
+        "等时间单位对应",
+        "单调增长",
+        "累计程度"
+      ],
+      "source_exemplars": [
+        "ex-tree-rings-history"
+      ],
+      "excluded_domains": [
+        "plant"
+      ],
+      "leak_check": {
+        "lexical_hits": [],
+        "reverse_guesses": [
+          "树干年轮",
+          "珍珠",
+          "贝壳",
+          "鱼鳞",
+          "动物角"
+        ],
+        "passed": true
+      },
+      "reverse_guess_warning": [
+        "年轮"
+      ]
+    }
+  ],
+  "summary": {
+    "exemplars": 4,
+    "mms": 3,
+    "structures": 3,
+    "model_calls": 18,
+    "errors": [],
+    "reverse_guess_policy": "warning_only: guessing the source does not establish copying",
+    "embedding": "local character n-gram cosine, not semantic embedding"
+  }
+}

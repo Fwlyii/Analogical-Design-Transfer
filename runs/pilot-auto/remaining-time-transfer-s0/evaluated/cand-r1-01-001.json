@@ -1,0 +1,242 @@
+{
+  "candidate_id": "cand-r1-01-001",
+  "candidate": {
+    "imagery": "花盆中的花苗",
+    "domain": "plant.flower",
+    "visual_description": "一个花盆里有一棵花苗，花苗上方有一个小数字显示剩余时间。",
+    "mapping": [
+      {
+        "element": "花盆",
+        "role": "object1总量",
+        "relation_type": "conserved_transfer",
+        "channel": "count",
+        "meaning": "花盆中的花苗数量不变",
+        "omitted": false
+      },
+      {
+        "element": "花苗",
+        "role": "下半部分的对象1量",
+        "relation_type": "monotonic_decreasing",
+        "channel": "count",
+        "meaning": "花苗数量逐渐减少",
+        "omitted": false
+      },
+      {
+        "element": "小数字",
+        "role": "对象3对象1流动方向",
+        "relation_type": "part_whole",
+        "channel": "position",
+        "meaning": "小数字在花苗上方",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "花苗",
+      "channel": "count",
+      "direction": "more_means_smaller",
+      "unit_glyph_hint": "小型绿色植物"
+    },
+    "rationale": "选择花盆中的花苗作为图标，既能体现花苗数量逐渐减少的特性，又能在视觉上体现小数字在花苗上方的位置关系，符合指标描述的不可逆和离散阶段。"
+  },
+  "round": 1,
+  "structure_id": "structure-timeleft",
+  "structure": {
+    "structure_id": "structure-timeleft",
+    "abstract_description": "描述剩余时间的关系结构。",
+    "relations": [
+      {
+        "role": "object1总量",
+        "relation_type": "conserved_transfer",
+        "channel": "count"
+      },
+      {
+        "role": "下半部分的对象1量",
+        "relation_type": "monotonic_decreasing",
+        "channel": "count"
+      },
+      {
+        "role": "对象3对象1流动方向",
+        "relation_type": "part_whole",
+        "channel": "position"
+      }
+    ],
+    "fits_attributes": [
+      "总量恒定",
+      "变化可逆",
+      "两组单元",
+      "位置关系",
+      "两组单元",
+      "总量恒定"
+    ],
+    "source_exemplars": [
+      "ex-hourglass-countdown"
+    ],
+    "excluded_domains": [
+      "weather"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "hourglass",
+        "stopwatch",
+        "calendar",
+        "alarm_clock",
+        "timer"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": []
+  },
+  "validation_errors": [],
+  "method": "transfer",
+  "source_refs": [
+    {
+      "url": "convention:hourglass-countdown",
+      "author": "通用设计惯例",
+      "title": "沙漏表示倒计时"
+    }
+  ],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": true,
+        "surface_distance": 1.0,
+        "domain_distance": 2,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "recovery": 0.0,
+        "primary_hits": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "小数字",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "小数字",
+                  "relation_type": "monotonic_increasing",
+                  "meaning": "剩余时间增加"
+                }
+              ],
+              "confidence": 0.9
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "花盆中的花苗数量不变",
+                  "recovered": true,
+                  "why": "reading中的小数字与花苗数量关系明确为增加，而expected中的关系为减少，这与reading中的内容冲突，但阅读的内容明确为小数字数量增加，与花盆中的"
+                }
+              ],
+              "primary_recovered": false
+            },
+            "recovery": 0.0,
+            "primary_recovered": false
+          }
+        ],
+        "limitation": "Same-model text interpretation, not a human or vision evaluation."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.03700086805555555,
+          0.0740017361111111,
+          0.11089409722222222,
+          0.14854600694444445,
+          0.18587239583333334
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.03700086805555555,
+          0.03700086805555555,
+          0.03689236111111111,
+          0.037651909722222224,
+          0.03732638888888889
+        ]
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.03993055555555555,
+          0.0798611111111111,
+          0.1189236111111111,
+          0.1579861111111111,
+          0.1974826388888889
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.03993055555555555,
+          0.03993055555555555,
+          0.0390625,
+          0.0390625,
+          0.039496527777777776
+        ]
+      },
+      {
+        "size": 48,
+        "name": "count_exact",
+        "passed": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "limitation": "Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.",
+    "glyph_fallback": false,
+    "template": "count",
+    "implementation_version": 2,
+    "semantic_render_verified": false,
+    "template_preserves": "primary scalar channel only; additional narrative relations may be lost"
+  },
+  "eligible": false
+}

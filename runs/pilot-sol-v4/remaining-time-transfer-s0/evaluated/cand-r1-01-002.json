@@ -1,0 +1,487 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "逐个融尽的残雪团",
+    "domain": "weather.snow_ice",
+    "visual_description": "三团低矮的白色残雪分散在画面中央，深色轮廓勾出圆钝起伏的顶部和扁平底边；雪团逐个消失，空位保持留白。",
+    "mapping": [
+      {
+        "element": "尚未融尽的雪团",
+        "role": "逐个完成且不再恢复的剩余等待时间单元",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "每团残雪对应12分钟剩余等待，最多5团对应60分钟；每完成12分钟融尽一团且不再形成，全部消失对应0分钟。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "尚未融尽的雪团",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "unit_grid",
+      "parts": [
+        {
+          "slot": "unit",
+          "hint": "一团低矮残雪，顶部圆钝起伏，底边平坦，白色内部配深色粗轮廓。"
+        }
+      ]
+    },
+    "numeric_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 12.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 24.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 36.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 48.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 60.0,
+        "visual_amount": 5
+      }
+    ],
+    "rationale": "借残雪融尽传达等待逐步结束；采用整团消失的离散阶段，保留雪团外形一致，缩小后仍能直接清点。"
+  },
+  "round": 1,
+  "structure_id": "structure-externally-driven-depletion",
+  "structure": {
+    "structure_id": "structure-externally-driven-depletion",
+    "abstract_description": "将初始剩余等待时长划分为有限个等时单元，以未完成单元数承载剩余时间。随等待推进，单元逐个完成且不再恢复，剩余数按离散阶段递减至零；明确当前阶段与终点，传达等待正在缩短的安心与期待。",
+    "relations": [
+      {
+        "role": "逐个完成且不再恢复的剩余等待时间单元",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "source_role": "整体内逐个脱离且不再返回的剩余单元",
+        "dropped_detail": "单元脱离原位置并向远处运动的空间表现"
+      }
+    ],
+    "fits_attributes": [
+      "不可逆性",
+      "剩余数量递减",
+      "外部驱动性",
+      "不受自身控制"
+    ],
+    "source_exemplars": [
+      "ex-dandelion-time"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "蒲公英",
+        "落叶树",
+        "沙堆",
+        "花朵",
+        "芦苇穗"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "蒲公英"
+    ],
+    "adaptation": {
+      "target_description": "将初始剩余等待时长划分为有限个等时单元，以未完成单元数承载剩余时间。随等待推进，单元逐个完成且不再恢复，剩余数按离散阶段递减至零；明确当前阶段与终点，传达等待正在缩短的安心与期待。",
+      "relations": [
+        {
+          "role": "整体内逐个脱离且不再返回的剩余单元",
+          "keep": true,
+          "target_role": "逐个完成且不再恢复的剩余等待时间单元",
+          "dropped_detail": "单元脱离原位置并向远处运动的空间表现",
+          "because": "有限等时单元的剩余数量可承载时长，逐个完成对应递减、不可逆和离散阶段。"
+        },
+        {
+          "role": "驱动单元脱离整体并向远处运动的外部作用",
+          "keep": false,
+          "target_role": "驱动等待时间单元完成的外部作用",
+          "dropped_detail": "外部作用驱动远离及变化不受自身控制的因果强调",
+          "because": "剩余时长递减不必归因于外部驱动，强调失控与远离无助于时间判断且可能削弱安心。"
+        }
+      ]
+    },
+    "adaptation_errors": [],
+    "source_relations": [
+      {
+        "role": "整体内逐个脱离且不再返回的剩余单元",
+        "relation_type": "irreversible_depletion",
+        "channel": "count"
+      },
+      {
+        "role": "驱动单元脱离整体并向远处运动的外部作用",
+        "relation_type": "external_cause",
+        "channel": "motion"
+      }
+    ]
+  },
+  "validation_errors": [],
+  "method": "transfer",
+  "source_refs": [
+    {
+      "url": "convention:dandelion-time",
+      "author": "通用设计惯例",
+      "title": "蒲公英表示时间流逝"
+    }
+  ],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": true,
+        "surface_distance": 1.0,
+        "domain_distance": 2,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": false,
+        "input": "image",
+        "recovery": 1.0,
+        "narrative_recovery": null,
+        "count_exact_hits": 0,
+        "count_trials": 1,
+        "object_hits": 0,
+        "object_trials": 1,
+        "object_required": true,
+        "primary_hits": 1,
+        "lexical_agreements": 0,
+        "samples": [
+          {
+            "reading": {
+              "element": "拱顶平底的小轮廓",
+              "direction": "more_means_larger",
+              "readings": [
+                {
+                  "element": "拱顶平底的小轮廓",
+                  "relation_type": "monotonic_increasing",
+                  "meaning": "从左到右数量依次为1、2、3、4、5、6。"
+                },
+                {
+                  "element": "上下两排的小轮廓",
+                  "relation_type": "other",
+                  "meaning": "前三幅只有一排；后三幅上排各有三个，下排依次有一个、两个、三个。"
+                }
+              ],
+              "confidence": 0.99,
+              "visual_amounts": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "object_name": "拱顶平底的小轮廓",
+              "object_confidence": 0.96
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "逐个完成且不再恢复的剩余等待时间单元",
+                  "recovered": true,
+                  "why": "明确读出同一小轮廓数量由1增至6，符合只评数量与数值同向的要求。"
+                }
+              ],
+              "primary_recovered": true,
+              "object_recovered": false,
+              "object_reason": "只识别为拱顶平底的小轮廓，未认出残雪团。"
+            },
+            "recovery": 1.0,
+            "narrative_recovery": null,
+            "direction_matches": true,
+            "primary_recovered": true,
+            "count_matches_contract": false,
+            "object_recovered": false,
+            "lexical_agrees": false
+          }
+        ],
+        "limitation": "Same-model reading of the rendered frames, not a human study."
+      },
+      "G5": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "units_leave_without_relocation",
+            "passed": true,
+            "temporal_checks": [
+              {
+                "size": 96,
+                "name": "temporal_units_leave",
+                "passed": true,
+                "areas_in_time_order": [
+                  337,
+                  260,
+                  180,
+                  121,
+                  58,
+                  0
+                ],
+                "max_new_or_lost_fraction": 0.0
+              },
+              {
+                "size": 48,
+                "name": "temporal_units_leave",
+                "passed": true,
+                "areas_in_time_order": [
+                  110,
+                  86,
+                  64,
+                  43,
+                  21,
+                  0
+                ],
+                "max_new_or_lost_fraction": 0.0
+              }
+            ]
+          }
+        ],
+        "limitation": "Checks the rendered state sequence; irreversibility over real time also depends on the product data."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": false,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.006293402777777778,
+          0.013129340277777778,
+          0.01953125,
+          0.028211805555555556,
+          0.036566840277777776
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.006293402777777778,
+          0.0068359375,
+          0.006401909722222222,
+          0.008680555555555556,
+          0.008355034722222222
+        ]
+      },
+      {
+        "size": 96,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.006293402777777778,
+          0.0068359375,
+          0.006401909722222222,
+          0.008680555555555556,
+          0.008355034722222222
+        ]
+      },
+      {
+        "size": 96,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.009114583333333334,
+          0.018663194444444444,
+          0.027777777777777776,
+          0.03732638888888889,
+          0.04774305555555555
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.009114583333333334,
+          0.009548611111111112,
+          0.009114583333333334,
+          0.009548611111111112,
+          0.010416666666666666
+        ]
+      },
+      {
+        "size": 48,
+        "name": "scene_distinguishable",
+        "passed": true,
+        "differences": [
+          0.009114583333333334,
+          0.009548611111111112,
+          0.009114583333333334,
+          0.009548611111111112,
+          0.010416666666666666
+        ]
+      },
+      {
+        "size": 48,
+        "name": "nested_states",
+        "passed": null,
+        "max_violation": 0.0
+      },
+      {
+        "size": 48,
+        "name": "count_exact_diagnostic",
+        "passed": null,
+        "exact": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "temporal_checks": [
+      {
+        "size": 96,
+        "name": "temporal_units_leave",
+        "passed": true,
+        "areas_in_time_order": [
+          337,
+          260,
+          180,
+          121,
+          58,
+          0
+        ],
+        "max_new_or_lost_fraction": 0.0
+      },
+      {
+        "size": 48,
+        "name": "temporal_units_leave",
+        "passed": true,
+        "areas_in_time_order": [
+          110,
+          86,
+          64,
+          43,
+          21,
+          0
+        ],
+        "max_new_or_lost_fraction": 0.0
+      }
+    ],
+    "limitation": "Pixel tests cover the value-bearing layer and frame differences, not recognition of the metaphor.",
+    "glyph_fallback": false,
+    "fallback_slots": [],
+    "layout": "unit_grid",
+    "template": "count",
+    "implementation_version": 4,
+    "preview": "preview.png",
+    "preview_48": "preview-48.png",
+    "numeric_contract": {
+      "intervals": 5,
+      "frame_count": 6,
+      "maximum_visual_amount": 5,
+      "unit": "分钟",
+      "value_step": 12.0,
+      "states": [
+        {
+          "value": 0.0,
+          "visual_amount": 0
+        },
+        {
+          "value": 12.0,
+          "visual_amount": 1
+        },
+        {
+          "value": 24.0,
+          "visual_amount": 2
+        },
+        {
+          "value": 36.0,
+          "visual_amount": 3
+        },
+        {
+          "value": 48.0,
+          "visual_amount": 4
+        },
+        {
+          "value": 60.0,
+          "visual_amount": 5
+        }
+      ]
+    },
+    "temporal_preview": "temporal-preview.png",
+    "temporal_direction": "decreasing",
+    "temporal_states": [
+      {
+        "value": 60.0,
+        "visual_amount": 5
+      },
+      {
+        "value": 48.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 36.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 24.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 12.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      }
+    ],
+    "frame_order": "left_to_right_metric_min_to_max",
+    "template_preserves": "layout roles: unit"
+  },
+  "eligible": false
+}

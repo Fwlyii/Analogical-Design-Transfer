@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "note": "两层领域分类。neighbors 在加载时自动补成对称关系。",
+  "domains": [
+    {
+      "id": "plant",
+      "name": "植物",
+      "neighbors": [
+        "food",
+        "landscape"
+      ],
+      "subdomains": [
+        {
+          "id": "plant.flower",
+          "name": "花草"
+        },
+        {
+          "id": "plant.tree",
+          "name": "树木"
+        },
+        {
+          "id": "plant.seed",
+          "name": "种子与果实"
+        },
+        {
+          "id": "plant.crop",
+          "name": "农作物"
+        }
+      ]
+    },
+    {
+      "id": "animal",
+      "name": "动物",
+      "neighbors": [
+        "plant",
+        "human"
+      ],
+      "subdomains": [
+        {
+          "id": "animal.insect",
+          "name": "昆虫"
+        },
+        {
+          "id": "animal.bird",
+          "name": "鸟类"
+        },
+        {
+          "id": "animal.aquatic",
+          "name": "水生动物"
+        },
+        {
+          "id": "animal.mammal",
+          "name": "哺乳动物"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "name": "食物与饮品",
+      "neighbors": [
+        "plant",
+        "household",
+        "festival"
+      ],
+      "subdomains": [
+        {
+          "id": "food.snack",
+          "name": "小吃点心"
+        },
+        {
+          "id": "food.staple",
+          "name": "主食"
+        },
+        {
+          "id": "food.drink",
+          "name": "饮品"
+        },
+        {
+          "id": "food.cooking",
+          "name": "烹饪器具与过程"
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "name": "天气与天象",
+      "neighbors": [
+        "landscape",
+        "light"
+      ],
+      "subdomains": [
+        {
+          "id": "weather.cloud_rain",
+          "name": "云雨"
+        },
+        {
+          "id": "weather.snow_ice",
+          "name": "冰雪"
+        },
+        {
+          "id": "weather.celestial",
+          "name": "日月星辰"
+        },
+        {
+          "id": "weather.wind",
+          "name": "风"
+        }
+      ]
+    },
+    {
+      "id": "landscape",
+      "name": "地理与水体",
+      "neighbors": [
+        "weather",
+        "plant"
+      ],
+      "subdomains": [
+        {
+          "id": "landscape.mountain",
+          "name": "山石"
+        },
+        {
+          "id": "landscape.water",
+          "name": "江河湖海"
+        },
+        {
+          "id": "landscape.desert",
+          "name": "沙漠"
+        },
+        {
+          "id": "landscape.soil",
+          "name": "土壤"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "建筑与城市",
+      "neighbors": [
+        "transport",
+        "household"
+      ],
+      "subdomains": [
+        {
+          "id": "architecture.building",
+          "name": "楼宇"
+        },
+        {
+          "id": "architecture.street",
+          "name": "街道"
+        },
+        {
+          "id": "architecture.bridge",
+          "name": "桥"
+        },
+        {
+          "id": "architecture.interior",
+          "name": "室内"
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "name": "交通工具",
+      "neighbors": [
+        "architecture",
+        "machine"
+      ],
+      "subdomains": [
+        {
+          "id": "transport.car",
+          "name": "汽车"
+        },
+        {
+          "id": "transport.train",
+          "name": "火车与地铁"
+        },
+        {
+          "id": "transport.boat",
+          "name": "船"
+        },
+        {
+          "id": "transport.aircraft",
+          "name": "飞行器"
+        }
+      ]
+    },
+    {
+      "id": "household",
+      "name": "日用器物",
+      "neighbors": [
+        "food",
+        "architecture"
+      ],
+      "subdomains": [
+        {
+          "id": "household.container",
+          "name": "容器"
+        },
+        {
+          "id": "household.textile",
+          "name": "布料与衣物"
+        },
+        {
+          "id": "household.stationery",
+          "name": "文具"
+        },
+        {
+          "id": "household.tableware",
+          "name": "餐具"
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "乐器与声音",
+      "neighbors": [
+        "festival",
+        "sport"
+      ],
+      "subdomains": [
+        {
+          "id": "music.string",
+          "name": "弦乐"
+        },
+        {
+          "id": "music.percussion",
+          "name": "打击乐"
+        },
+        {
+          "id": "music.wind_inst",
+          "name": "管乐"
+        },
+        {
+          "id": "music.rhythm",
+          "name": "节拍"
+        }
+      ]
+    },
+    {
+      "id": "sport",
+      "name": "运动与游戏",
+      "neighbors": [
+        "music",
+        "human"
+      ],
+      "subdomains": [
+        {
+          "id": "sport.ball",
+          "name": "球类"
+        },
+        {
+          "id": "sport.board",
+          "name": "棋牌"
+        },
+        {
+          "id": "sport.toy",
+          "name": "玩具"
+        },
+        {
+          "id": "sport.track",
+          "name": "田径"
+        }
+      ]
+    },
+    {
+      "id": "human",
+      "name": "人体与动作",
+      "neighbors": [
+        "sport",
+        "animal"
+      ],
+      "subdomains": [
+        {
+          "id": "human.body",
+          "name": "身体部位"
+        },
+        {
+          "id": "human.gesture",
+          "name": "手势与动作"
+        },
+        {
+          "id": "human.emotion",
+          "name": "表情"
+        },
+        {
+          "id": "human.breath",
+          "name": "呼吸与心跳"
+        }
+      ]
+    },
+    {
+      "id": "festival",
+      "name": "节庆与民俗",
+      "neighbors": [
+        "food",
+        "music",
+        "light"
+      ],
+      "subdomains": [
+        {
+          "id": "festival.lantern",
+          "name": "灯笼"
+        },
+        {
+          "id": "festival.paper_craft",
+          "name": "剪纸与纸艺"
+        },
+        {
+          "id": "festival.firework",
+          "name": "烟花爆竹"
+        },
+        {
+          "id": "festival.ritual",
+          "name": "习俗"
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "name": "光与火",
+      "neighbors": [
+        "festival",
+        "weather"
+      ],
+      "subdomains": [
+        {
+          "id": "light.candle",
+          "name": "蜡烛"
+        },
+        {
+          "id": "light.lamp",
+          "name": "灯具"
+        },
+        {
+          "id": "light.flame",
+          "name": "火焰"
+        },
+        {
+          "id": "light.shadow",
+          "name": "影子"
+        }
+      ]
+    },
+    {
+      "id": "machine",
+      "name": "机械与工具",
+      "neighbors": [
+        "transport",
+        "household"
+      ],
+      "subdomains": [
+        {
+          "id": "machine.gear",
+          "name": "齿轮"
+        },
+        {
+          "id": "machine.tool",
+          "name": "手工工具"
+        },
+        {
+          "id": "machine.clockwork",
+          "name": "钟表机芯"
+        },
+        {
+          "id": "machine.electric",
+          "name": "电器"
+        }
+      ]
+    }
+  ]
+}

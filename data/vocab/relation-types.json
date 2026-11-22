@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "relation_types": [
+    {"id": "irreversible_depletion", "name": "不可逆耗尽", "definition": "单元一旦离开就不会回来，数量只减不增", "encodes_value": true, "typical_attributes": ["递减", "不可逆", "有界", "消耗"], "compatible_channels": ["count", "area", "length"]},
+    {"id": "monotonic_increasing", "name": "单调增加", "definition": "数值越大，视觉量越多", "encodes_value": true, "typical_attributes": ["递增", "累积", "增长"], "compatible_channels": ["count", "length", "area", "position"]},
+    {"id": "monotonic_decreasing", "name": "单调减少", "definition": "数值越大，视觉量越少，或数值随时间减少", "encodes_value": true, "typical_attributes": ["递减", "减少"], "compatible_channels": ["count", "length", "area", "position"]},
+    {"id": "layered_accumulation", "name": "分层累积", "definition": "逐层叠加，每一层代表一个单位、周期或等级", "encodes_value": true, "typical_attributes": ["等级", "阶段", "累积", "离散升级"], "compatible_channels": ["count", "length"]},
+    {"id": "cycle", "name": "周期循环", "definition": "状态周而复始，位置代表周期内的进度", "encodes_value": true, "typical_attributes": ["周期", "重复", "循环"], "compatible_channels": ["position", "shape"]},
+    {"id": "threshold", "name": "阈值突变", "definition": "越过某个临界点后状态明显改变，常用于警示", "encodes_value": true, "typical_attributes": ["警示", "临界", "超限"], "compatible_channels": ["color", "shape", "position"]},
+    {"id": "part_whole", "name": "部分-整体", "definition": "部分占整体的比例代表完成度或占比", "encodes_value": true, "typical_attributes": ["比例", "占比", "完成度"], "compatible_channels": ["area", "count", "length"]},
+    {"id": "conserved_transfer", "name": "守恒转移", "definition": "总量不变，一处减少、另一处增加", "encodes_value": true, "typical_attributes": ["转移", "此消彼长", "总量固定"], "compatible_channels": ["count", "area", "position"]},
+    {"id": "external_cause", "name": "外力驱动", "definition": "变化由外部力量引起，只承载情感或叙事，不编码数值", "encodes_value": false, "typical_attributes": ["不受控制", "被动"], "compatible_channels": ["motion", "other"]},
+    {"id": "other", "name": "其他", "definition": "无法归入以上类型的关系", "encodes_value": false, "typical_attributes": [], "compatible_channels": ["other"]}
+  ]
+}

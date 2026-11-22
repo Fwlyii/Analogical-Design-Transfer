@@ -1,0 +1,97 @@
+{
+  "candidate_id": "cand-r1-01-002",
+  "candidate": {
+    "imagery": "洋葱横切面逐层包裹",
+    "domain": "plant.crop",
+    "visual_description": "一枚横切洋葱居中，中央为小椭圆芯，外侧有零至五条同心椭圆环，逐层向外增加。固定外皮顶端留两根短芽，底端留三根短根；环间留出清晰白缝。",
+    "mapping": [
+      {
+        "element": "同心椭圆鳞茎环层",
+        "role": "逐级累积的成长层",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "可数环层从零层增至五层，每增加一层对应升一级，内层始终保留。",
+        "omitted": false
+      },
+      {
+        "element": "葱芯、固定外皮与短芽短根",
+        "role": "包裹层次的生长主体",
+        "relation_type": "part_whole",
+        "channel": "shape",
+        "meaning": "葱芯和外皮构成鳞茎，芽与根提供洋葱识别线索；这些固定部分不计级。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "同心椭圆鳞茎环层",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "concentric_layers",
+      "parts": [
+        {
+          "slot": "core",
+          "hint": "小椭圆葱芯外添零至五条分隔清楚的椭圆环，固定外皮上接两根短芽、下接三根短根。"
+        }
+      ]
+    },
+    "rationale": "把范例的截面同心圈改编为洋葱包裹层；逐层加环兼顾累积和升级，芽根轮廓便于小尺寸辨认。"
+  },
+  "round": 1,
+  "structure_id": "structure-outward-layer-accumulation",
+  "structure": {
+    "structure_id": "structure-outward-layer-accumulation",
+    "abstract_description": "整体由内向外逐层叠加，每经过一个等长时间单位便新增一层，已有层保留。层数随经历的时间单位数单调增加，层数越多，表示累计经历越丰富；整体的层数随积累增长，并非固定总量。",
+    "relations": [
+      {
+        "role": "由内向外逐次增加且各对应一个时间单位的层",
+        "relation_type": "layered_accumulation",
+        "channel": "count"
+      },
+      {
+        "role": "随累计经历增加而单调增长的层数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count"
+      }
+    ],
+    "fits_attributes": [
+      "逐期积累",
+      "离散计数",
+      "等时间单位对应",
+      "单调增长",
+      "累计程度"
+    ],
+    "source_exemplars": [
+      "ex-tree-rings-history"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "树干年轮",
+        "珍珠",
+        "贝壳",
+        "鱼鳞",
+        "动物角"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "年轮"
+    ]
+  },
+  "validation_errors": [
+    "layout_cannot_render:part_whole"
+  ],
+  "method": "reference",
+  "source_refs": [
+    {
+      "url": "convention:tree-rings-history",
+      "author": "通用设计惯例",
+      "title": "年轮表示历史积累"
+    }
+  ]
+}

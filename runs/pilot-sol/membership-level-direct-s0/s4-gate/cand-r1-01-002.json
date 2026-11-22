@@ -1,0 +1,65 @@
+{
+  "results": {
+    "G1": {
+      "passed": true,
+      "matches": []
+    },
+    "G2": {
+      "passed": false,
+      "surface_distance": 1.0,
+      "domain_distance": 0,
+      "embedding": "character_ngrams_not_semantic"
+    },
+    "G3": {
+      "passed": false,
+      "recovery": 0.5,
+      "primary_hits": 0,
+      "samples": [
+        {
+          "reading": {
+            "element": "已长出的花瓣数量",
+            "direction": "more_means_larger",
+            "readings": [
+              {
+                "element": "花瓣",
+                "relation_type": "monotonic_increasing",
+                "meaning": "花瓣逐片增加且保留，花瓣越多表示会员成长等级越高。"
+              },
+              {
+                "element": "五个瓣位",
+                "relation_type": "part_whole",
+                "meaning": "已长出的花瓣占据五个瓣位中的一部分，五瓣齐全时达到画面所示上限。"
+              }
+            ],
+            "confidence": 0.97
+          },
+          "judgment": {
+            "items": [
+              {
+                "role": "累积获得的级别",
+                "recovered": true,
+                "why": "明确读出花瓣逐片增加且保留，数量越多等级越高，五瓣齐全达到上限。"
+              },
+              {
+                "role": "持续成长的会员主体",
+                "recovered": false,
+                "why": "未提及花心、短茎和叶片作为贯穿所有状态且零级仍可识别的会员主体。"
+              }
+            ],
+            "primary_recovered": true
+          },
+          "recovery": 0.5,
+          "primary_recovered": false
+        }
+      ],
+      "limitation": "Same-model text interpretation, not a human or vision evaluation."
+    },
+    "G4": {
+      "passed": null,
+      "verdict": "not_checked",
+      "reason": "No public prior-art search configured in this pilot."
+    }
+  },
+  "local_passed": false,
+  "prior_art_verdict": "not_checked"
+}

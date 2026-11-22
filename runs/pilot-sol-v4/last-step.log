@@ -1,0 +1,152 @@
+[direct][S3] remaining-time round=1, structure=structure-externally-driven-depletion
+[direct][S4] cand-r1-01-001: 暖阳下逐块融化的冰块
+[direct][S4] cand-r1-01-002: 逐块吃完的花边饼干
+[transfer][S3] remaining-time round=1, structure=structure-externally-driven-depletion
+[transfer][S4] cand-r1-01-001: 盘中逐个吃完的小饼干
+[transfer][S4] cand-r1-01-002: 逐个融尽的残雪团
+[reference][S3] membership-level round=1, structure=structure-outward-layer-accumulation
+[reference][S4] cand-r1-01-001: 树心外逐圈生长的年轮
+[reference][S4] cand-r1-01-002: 逐层烘成的年轮蛋糕切面
+[direct][S3] membership-level round=1, structure=structure-outward-layer-accumulation
+[direct][S4] cand-r1-01-001: 向外生长的树木年轮
+[direct][S4] cand-r1-01-002: 逐层建高的楼宇
+[transfer][S3] membership-level round=1, structure=structure-outward-layer-accumulation
+[transfer][S4] cand-r1-01-001: 逐层叠高的松饼
+[transfer][S4] cand-r1-01-002: 逐块垒起的山径石堆
+[reference][S3] remaining-time round=1, structure=structure-externally-driven-depletion
+[reference][S4] cand-r1-01-001: 随风渐散的蒲公英伞种
+[reference][S4] cand-r1-01-002: 张开乳草荚中的绒毛种子
+{
+  "protocol_version": 4,
+  "metrics": {
+    "direct": {
+      "requested": 4,
+      "generated": 4,
+      "valid": 4,
+      "decoded": 4,
+      "blind_primary_any_hit": 4,
+      "blind_primary_rate": 1.0,
+      "blind_primary_wilson95": [
+        0.5100999795960008,
+        1
+      ],
+      "decode_inputs": [
+        "image"
+      ],
+      "primary_lexical_disagreements": 4,
+      "count_exact_hits": 4,
+      "count_trials": 4,
+      "object_hits": 0,
+      "object_trials": 4,
+      "mean_narrative_recovery": 0.25,
+      "process_pass": 4,
+      "layouts": {
+        "concentric_layers": 1,
+        "container_units": 2,
+        "stacked_layers": 1
+      },
+      "decode_attempts": 4,
+      "decode_hits": 4,
+      "decode_trial_accuracy": 1.0,
+      "decoder_metric_as_element_errors": 0,
+      "mean_relation_recovery": 1.0,
+      "numeric_render_pass": 4,
+      "glyph_fallbacks": 0,
+      "accepted": 0,
+      "accepted_per_requested": 0.0,
+      "mean_surface_distance": 0.9116116523516815,
+      "model_calls": 16
+    },
+    "transfer": {
+      "requested": 4,
+      "generated": 4,
+      "valid": 4,
+      "decoded": 4,
+      "blind_primary_any_hit": 4,
+      "blind_primary_rate": 1.0,
+      "blind_primary_wilson95": [
+        0.5100999795960008,
+        1
+      ],
+      "decode_inputs": [
+        "image"
+      ],
+      "primary_lexical_disagreements": 4,
+      "count_exact_hits": 2,
+      "count_trials": 4,
+      "object_hits": 0,
+      "object_trials": 4,
+      "mean_narrative_recovery": null,
+      "process_pass": 4,
+      "layouts": {
+        "container_units": 1,
+        "stacked_layers": 2,
+        "unit_grid": 1
+      },
+      "decode_attempts": 4,
+      "decode_hits": 4,
+      "decode_trial_accuracy": 1.0,
+      "decoder_metric_as_element_errors": 0,
+      "mean_relation_recovery": 0.75,
+      "numeric_render_pass": 4,
+      "glyph_fallbacks": 0,
+      "accepted": 0,
+      "accepted_per_requested": 0.0,
+      "mean_surface_distance": 1.0,
+      "model_calls": 18
+    },
+    "reference": {
+      "requested": 4,
+      "generated": 4,
+      "valid": 4,
+      "decoded": 4,
+      "blind_primary_any_hit": 4,
+      "blind_primary_rate": 1.0,
+      "blind_primary_wilson95": [
+        0.5100999795960008,
+        1
+      ],
+      "decode_inputs": [
+        "image"
+      ],
+      "primary_lexical_disagreements": 4,
+      "count_exact_hits": 4,
+      "count_trials": 4,
+      "object_hits": 0,
+      "object_trials": 4,
+      "mean_narrative_recovery": 0.0,
+      "process_pass": 4,
+      "layouts": {
+        "concentric_layers": 2,
+        "container_units": 1,
+        "unit_grid": 1
+      },
+      "decode_attempts": 4,
+      "decode_hits": 4,
+      "decode_trial_accuracy": 1.0,
+      "decoder_metric_as_element_errors": 0,
+      "mean_relation_recovery": 1.0,
+      "numeric_render_pass": 3,
+      "glyph_fallbacks": 0,
+      "accepted": 0,
+      "accepted_per_requested": 0.0,
+      "mean_surface_distance": 0.5828279555884077,
+      "model_calls": 16
+    }
+  },
+  "conditions_completed": 6,
+  "all_search_verdicts": "not_checked",
+  "requested_model": "codex/gpt-6.1-sol",
+  "inference_backend": "session_model_tool",
+  "limitations": [
+    "Small single-model pilot; the same requested model generates, decodes and judges in separate contexts.",
+    "Character n-gram distance is a lexical proxy, not a semantic originality score.",
+    "No online image collection, public novelty search or human study in this run; see decode_inputs for whether images were read.",
+    "Carrier match, exact visual counts and concrete object recognition are separate; no participant supplied exact metric values without a legend.",
+    "Relation recovery compares different self-declared mappings and is not a controlled cross-method measure.",
+    "Automatic decoder, judge and lexical guard can disagree; these scores require calibration against human labels.",
+    "Accepted fractions include selection and method-specific structure constraints; they do not prove transfer causes improvement.",
+    "Session inference is stage-batched; temperature, sampling seed, token usage and API billing are not exposed. model_calls counts consumed logical responses, not billed API calls."
+  ]
+}
+[]

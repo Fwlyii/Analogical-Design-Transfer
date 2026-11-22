@@ -1,0 +1,38 @@
+{
+  "target": "历史积累",
+  "source_surface": [
+    "年轮",
+    "树干横截面"
+  ],
+  "source_domain": "plant.tree",
+  "relations": [
+    {
+      "source_property": "由内向外叠加的年轮，每圈对应一年",
+      "target_attribute": "经历年份的逐年积累",
+      "relation_type": "layered_accumulation",
+      "channel": "count"
+    },
+    {
+      "source_property": "年轮圈数越多",
+      "target_attribute": "历史积累越深厚",
+      "relation_type": "monotonic_increasing",
+      "channel": "count"
+    }
+  ],
+  "why_it_works": "以一层对应一年的离散叠加保留历年痕迹，层数增加直接对应经历年份增多和积累加深。",
+  "affect": [
+    "厚重",
+    "沉稳"
+  ],
+  "cultural_assumptions": [
+    "理解年轮一圈代表一年",
+    "将经历年份的增加与历史底蕴的加深相联系"
+  ],
+  "exemplar_id": "ex-tree-rings-history",
+  "source_ref": {
+    "url": "convention:tree-rings-history",
+    "author": "通用设计惯例",
+    "title": "年轮表示历史积累"
+  },
+  "extraction_consistency": 0.8333333333333334
+}

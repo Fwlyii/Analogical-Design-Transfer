@@ -1,0 +1,1848 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>类比迁移实验 · 全部候选</title><style>body{font:16px system-ui;background:#f3f1eb;color:#242424;margin:36px}h1{max-width:900px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}article{padding:24px;background:white;border-radius:14px}small{color:#666}img.level{width:180px;height:180px;display:block;margin:auto}input{width:100%}pre{white-space:pre-wrap;font-size:12px}.status{font-size:14px;color:#92512e}nav{margin:24px 0}button{padding:10px;margin:4px}</style><h1>类比迁移实验：全部生成结果</h1><p>滑动查看数值变化。包含失败候选；小模型文字盲读和像素检查不能代替真人评测。</p><nav><button onclick="document.querySelectorAll('article').forEach(x=>x.hidden='all'!=='all'&&x.dataset.method!=='all')">all</button><button onclick="document.querySelectorAll('article').forEach(x=>x.hidden='direct'!=='all'&&x.dataset.method!=='direct')">direct</button><button onclick="document.querySelectorAll('article').forEach(x=>x.hidden='transfer'!=='all'&&x.dataset.method!=='transfer')">transfer</button><button onclick="document.querySelectorAll('article').forEach(x=>x.hidden='reference'!=='all'&&x.dataset.method!=='reference')">reference</button></nav><main><article data-method="direct"><small>remaining-time · direct · cand-r1-01-001</small><h2>逐段燃短的圆柱蜡烛</h2><p>一支圆柱蜡烛立在浅碟中央，顶端有一枚小火苗。烛身以五档高度逐次缩短，直径不变，不画刻度或分格；最后只留下浅碟和短烛芯，火苗消失。</p><img class="level" src="remaining-time-direct-s0/s5-render/cand-r1-01-001/level-2.svg" data-directory="remaining-time-direct-s0/s5-render/cand-r1-01-001"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 2,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;recovery&quot;: 0.6666666666666666,
+        &quot;primary_hits&quot;: 1,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;剩余烛身的高度&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;烛身&quot;,
+                  &quot;relation_type&quot;: &quot;irreversible_depletion&quot;,
+                  &quot;meaning&quot;: &quot;烛身逐次缩短直至耗尽，表示剩余等待时间逐步减少。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;顶端火苗&quot;,
+                  &quot;relation_type&quot;: &quot;threshold&quot;,
+                  &quot;meaning&quot;: &quot;烛身耗尽后火苗消失，表示等待结束。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.98
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;尚需等待的时间&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确将烛身缩短直至耗尽解读为剩余等待时间减少，并识别为不可逆消耗。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;等待仍在进行&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出烛身耗尽后火苗消失表示等待结束，识别了火苗的结束阈值。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;固定参照与完成落点&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;未提及浅碟、短烛芯，也未读出固定参照或结束后仍可见的主体。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true
+            },
+            &quot;recovery&quot;: 0.6666666666666666,
+            &quot;primary_recovered&quot;: true
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model text interpretation, not a human or vision evaluation.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.008572048611111112,
+          0.017035590277777776,
+          0.025716145833333332,
+          0.0341796875,
+          0.04275173611111111
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.008572048611111112,
+          0.008463541666666666,
+          0.008680555555555556,
+          0.008463541666666666,
+          0.008572048611111112
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.010850694444444444,
+          0.021267361111111112,
+          0.029947916666666668,
+          0.04079861111111111,
+          0.05164930555555555
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.010850694444444444,
+          0.010416666666666666,
+          0.008680555555555556,
+          0.010850694444444444,
+          0.010850694444444444
+        ]
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;template&quot;: &quot;length&quot;,
+    &quot;implementation_version&quot;: 2,
+    &quot;semantic_render_verified&quot;: false,
+    &quot;template_preserves&quot;: &quot;primary scalar channel only; additional narrative relations may be lost&quot;
+  }
+}</pre></details></article><article data-method="direct"><small>remaining-time · direct · cand-r1-01-002</small><h2>屋檐下逐根融尽的冰锥</h2><p>一条短斜屋檐下悬着五根分开的粗冰锥。冰锥从右向左逐根缩短并消失，已消失的位置保持空白，不长出新冰锥；末态仅保留屋檐。</p><img class="level" src="remaining-time-direct-s0/s5-render/cand-r1-01-002/level-2.svg" data-directory="remaining-time-direct-s0/s5-render/cand-r1-01-002"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 2,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;recovery&quot;: 1.0,
+        &quot;primary_hits&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;屋檐下剩余冰锥的数量和长度&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;逐根缩短并消失的冰锥&quot;,
+                  &quot;relation_type&quot;: &quot;irreversible_depletion&quot;,
+                  &quot;meaning&quot;: &quot;冰锥消失后不再长出，表示剩余等待时间不断耗尽。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;剩余冰锥的数量和长度&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_decreasing&quot;,
+                  &quot;meaning&quot;: &quot;冰锥越少、越短，剩余等待时间越少；仅剩屋檐时等待结束。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.97
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;剩余的等待阶段&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确将剩余冰锥对应剩余等待，读出逐根消失后不再长出以及等待不断耗尽。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;等待的有限起点与结束参照&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;读出冰锥消失后不再长出，且仅剩屋檐时等待结束，恢复了保留屋檐作为清空参照的关系。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true
+            },
+            &quot;recovery&quot;: 1.0,
+            &quot;primary_recovered&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model text interpretation, not a human or vision evaluation.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.007161458333333333,
+          0.0146484375,
+          0.021809895833333332,
+          0.029079861111111112,
+          0.036458333333333336
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.007161458333333333,
+          0.007486979166666667,
+          0.007161458333333333,
+          0.007269965277777778,
+          0.007378472222222222
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.0078125,
+          0.015625,
+          0.023003472222222224,
+          0.03125,
+          0.03993055555555555
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.0078125,
+          0.0078125,
+          0.007378472222222222,
+          0.008246527777777778,
+          0.008680555555555556
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 2,
+    &quot;semantic_render_verified&quot;: false,
+    &quot;template_preserves&quot;: &quot;primary scalar channel only; additional narrative relations may be lost&quot;
+  }
+}</pre></details></article><article data-method="transfer"><small>remaining-time · transfer · cand-r1-01-001</small><h2>岸吊逐箱卸空货船</h2><p>左下一个船形轮廓，甲板上最多五只方箱，分两排且互不遮挡。右侧岸吊的吊钩逐次提起一箱，沿右上方轨迹移出画面；船上方箱依次减少，空位留白，最后只剩空船。</p><img class="level" src="remaining-time-transfer-s0/s5-render/cand-r1-01-001/level-2.svg" data-directory="remaining-time-transfer-s0/s5-render/cand-r1-01-001"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 2,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;recovery&quot;: 0.5,
+        &quot;primary_hits&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;船上剩余方箱的数量&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;船上方箱&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_decreasing&quot;,
+                  &quot;meaning&quot;: &quot;方箱逐只减少，表示剩余等待时间逐步缩短；空船表示等待结束。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;右侧岸吊的吊钩&quot;,
+                  &quot;relation_type&quot;: &quot;external_cause&quot;,
+                  &quot;meaning&quot;: &quot;吊钩把方箱逐只提走，造成船上方箱减少。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.96
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;整体内逐个脱离且不再返回的剩余单元&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;读出了方箱逐只减少和剩余等待缩短，但未明确读出离船后不再返回或补入。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;驱动单元脱离整体并向远处运动的外部作用&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出岸吊吊钩逐只提走方箱，造成船上方箱减少，恢复了外部作用驱动脱离的关系。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true
+            },
+            &quot;recovery&quot;: 0.5,
+            &quot;primary_recovered&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model text interpretation, not a human or vision evaluation.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.027669270833333332,
+          0.05544704861111111,
+          0.08311631944444445,
+          0.11078559027777778,
+          0.13856336805555555
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.027669270833333332,
+          0.027777777777777776,
+          0.027669270833333332,
+          0.027669270833333332,
+          0.027777777777777776
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.027777777777777776,
+          0.05555555555555555,
+          0.08333333333333333,
+          0.1111111111111111,
+          0.1388888888888889
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.027777777777777776,
+          0.027777777777777776,
+          0.027777777777777776,
+          0.027777777777777776,
+          0.027777777777777776
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 2,
+    &quot;semantic_render_verified&quot;: false,
+    &quot;template_preserves&quot;: &quot;primary scalar channel only; additional narrative relations may be lost&quot;
+  }
+}</pre></details></article><article data-method="transfer"><small>remaining-time · transfer · cand-r1-01-002</small><h2>食物夹逐只取空蒸笼</h2><p>左下一个俯视圆蒸笼，里面最多五只带一道弧褶的半月形饺子，彼此分开。右上伸入一把双臂食物夹，每次夹起一只，沿斜线向右上移出画面；笼内逐只减少，最后露出空底。</p><img class="level" src="remaining-time-transfer-s0/s5-render/cand-r1-01-002/level-2.svg" data-directory="remaining-time-transfer-s0/s5-render/cand-r1-01-002"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 1,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;recovery&quot;: 0.5,
+        &quot;primary_hits&quot;: 1,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;蒸笼内剩余的饺子数量&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;蒸笼内剩余的饺子&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_decreasing&quot;,
+                  &quot;meaning&quot;: &quot;笼内饺子逐只减少，表示剩余等待时间减少；空笼表示等待结束。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;伸入蒸笼的食物夹&quot;,
+                  &quot;relation_type&quot;: &quot;external_cause&quot;,
+                  &quot;meaning&quot;: &quot;食物夹每次夹走一只饺子，是笼内数量减少的直接原因。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.9
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;整体内逐个脱离且不再返回的剩余单元&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;读出逐只夹走及剩余数量减少，但未明确读出不再返回或不补入，不能证明不可逆。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;驱动单元脱离整体并向远处运动的外部作用&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出伸入蒸笼的食物夹每次夹走一只，是笼内数量减少的直接原因。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true
+            },
+            &quot;recovery&quot;: 0.5,
+            &quot;primary_recovered&quot;: true
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model text interpretation, not a human or vision evaluation.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.015516493055555556,
+          0.030924479166666668,
+          0.046440972222222224,
+          0.06174045138888889,
+          0.0771484375
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.015516493055555556,
+          0.015407986111111112,
+          0.015516493055555556,
+          0.015299479166666666,
+          0.015407986111111112
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.015625,
+          0.030381944444444444,
+          0.04600694444444445,
+          0.06336805555555555,
+          0.0798611111111111
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.015625,
+          0.014756944444444444,
+          0.015625,
+          0.017361111111111112,
+          0.016493055555555556
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 2,
+    &quot;semantic_render_verified&quot;: false,
+    &quot;template_preserves&quot;: &quot;primary scalar channel only; additional narrative relations may be lost&quot;
+  }
+}</pre></details></article><article data-method="reference"><small>membership-level · reference · cand-r1-01-001</small><h2>逐圈长大的树干年轮</h2><p>中央一个小圆点，外侧逐次增加完整同心圆，最多五圈；每次只向外增加一圈，旧圈保留。最外侧有一圈带两个短裂口的粗树皮边缘，随圆圈向外扩展。零圈时仅有圆点和树皮边缘。</p><img class="level" src="membership-level-reference-s0/s5-render/cand-r1-01-001/level-2.svg" data-directory="membership-level-reference-s0/s5-render/cand-r1-01-001"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: false,
+        &quot;surface_distance&quot;: 0.6464466094067263,
+        &quot;domain_distance&quot;: 0,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;recovery&quot;: 0.3333333333333333,
+        &quot;primary_hits&quot;: 1,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;中央圆点外的完整同心圆圈数&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;向外逐圈增加的同心圆&quot;,
+                  &quot;relation_type&quot;: &quot;layered_accumulation&quot;,
+                  &quot;meaning&quot;: &quot;新圈加在旧圈外且旧圈保留，表示会员成长逐层积累。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;完整同心圆的圈数&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_increasing&quot;,
+                  &quot;meaning&quot;: &quot;圈数越多，会员成长等级越高；零圈对应最低的起始状态。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.97
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;累计取得的等级&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出新圈加在旧圈外且旧圈保留，圈数越多会员成长等级越高。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;成长起点&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;虽提到中央圆点外计圈及零圈为起始状态，但未明确将中央圆点解读为成长起点。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;成长主体&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;未提到树皮边缘，也未读出其标识树干横截面及成长主体的作用。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true
+            },
+            &quot;recovery&quot;: 0.3333333333333333,
+            &quot;primary_recovered&quot;: true
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model text interpretation, not a human or vision evaluation.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: false,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.005642361111111111,
+          0.011610243055555556,
+          0.017252604166666668,
+          0.022894965277777776,
+          0.028971354166666668
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: false,
+        &quot;differences&quot;: [
+          0.005642361111111111,
+          0.005967881944444444,
+          0.005642361111111111,
+          0.005642361111111111,
+          0.006076388888888889
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.008246527777777778,
+          0.016927083333333332,
+          0.025173611111111112,
+          0.03342013888888889,
+          0.04210069444444445
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.008246527777777778,
+          0.008680555555555556,
+          0.008246527777777778,
+          0.008246527777777778,
+          0.008680555555555556
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 2,
+    &quot;semantic_render_verified&quot;: false,
+    &quot;template_preserves&quot;: &quot;primary scalar channel only; additional narrative relations may be lost&quot;
+  }
+}</pre></details></article><article data-method="reference"><small>membership-level · reference · cand-r1-01-002</small><h2>扇形木切片的层层年轮</h2><p>一块直角扇形木切片，尖角朝左下，弧边朝右上。尖角外依次增加宽阔的同心弧带，最多五层，各层之间留白。新增弧带只出现在外侧；最外弧边带两个短缺口。零层时仅留尖角小木芯。</p><img class="level" src="membership-level-reference-s0/s5-render/cand-r1-01-002/level-2.svg" data-directory="membership-level-reference-s0/s5-render/cand-r1-01-002"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: false,
+        &quot;surface_distance&quot;: 0.6783662395486616,
+        &quot;domain_distance&quot;: 0,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;recovery&quot;: 0.6666666666666666,
+        &quot;primary_hits&quot;: 1,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;木切片同心弧带的层数&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;同心弧带&quot;,
+                  &quot;relation_type&quot;: &quot;layered_accumulation&quot;,
+                  &quot;meaning&quot;: &quot;新增弧带逐层出现在外侧，表示会员成长等级逐层增加。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;尖角小木芯&quot;,
+                  &quot;relation_type&quot;: &quot;other&quot;,
+                  &quot;meaning&quot;: &quot;没有弧带时只保留木芯，表示成长等级的起始状态。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.97
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;逐层累积的等级&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出新增同心弧带逐层出现在外侧，表示会员成长等级逐层增加。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;等级零点&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出没有弧带时只保留木芯，表示成长等级的起始状态。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;当前成长边界&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;未提到带缺口的最外弧边，未明确读出树皮边界随等级提升向外推进。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true
+            },
+            &quot;recovery&quot;: 0.6666666666666666,
+            &quot;primary_recovered&quot;: true
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model text interpretation, not a human or vision evaluation.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.015082465277777778,
+          0.030598958333333332,
+          0.04568142361111111,
+          0.06043836805555555,
+          0.07573784722222222
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.015082465277777778,
+          0.015516493055555556,
+          0.015082465277777778,
+          0.014756944444444444,
+          0.015299479166666666
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.016493055555555556,
+          0.03298611111111111,
+          0.050347222222222224,
+          0.06640625,
+          0.08159722222222222
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.016493055555555556,
+          0.016493055555555556,
+          0.017361111111111112,
+          0.016059027777777776,
+          0.015190972222222222
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 2,
+    &quot;semantic_render_verified&quot;: false,
+    &quot;template_preserves&quot;: &quot;primary scalar channel only; additional narrative relations may be lost&quot;
+  }
+}</pre></details></article><article data-method="direct"><small>membership-level · direct · cand-r1-01-001</small><h2>逐层长高的小楼</h2><p>一座正面小楼立在短底座上，每层一个方窗。楼身由零至五个等高楼层自下而上逐层增加，已有楼层保留，三角屋顶随最上层上移；零层时屋顶直接落在底座上。</p><img class="level" src="membership-level-direct-s0/s5-render/cand-r1-01-001/level-2.svg" data-directory="membership-level-direct-s0/s5-render/cand-r1-01-001"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 2,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;recovery&quot;: 1.0,
+        &quot;primary_hits&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;楼层数量&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;楼层&quot;,
+                  &quot;relation_type&quot;: &quot;layered_accumulation&quot;,
+                  &quot;meaning&quot;: &quot;新楼层在已有楼层上逐层增加，旧层保留，表示成长等级累积提高。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;楼身高度与屋顶位置&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_increasing&quot;,
+                  &quot;meaning&quot;: &quot;楼层越多，楼身越高、屋顶越靠上，表示会员等级越高。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.98
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;已获得的等级&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出新楼层逐层增加、旧层保留，表示成长等级累积提高。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;当前达到的高度&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出楼层越多、屋顶越靠上，表示会员等级越高。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true
+            },
+            &quot;recovery&quot;: 1.0,
+            &quot;primary_recovered&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model text interpretation, not a human or vision evaluation.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.020073784722222224,
+          0.04090711805555555,
+          0.060980902777777776,
+          0.0810546875,
+          0.10188802083333333
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.020073784722222224,
+          0.020833333333333332,
+          0.020073784722222224,
+          0.020073784722222224,
+          0.020833333333333332
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.0234375,
+          0.04774305555555555,
+          0.07118055555555555,
+          0.09461805555555555,
+          0.1189236111111111
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.0234375,
+          0.024305555555555556,
+          0.0234375,
+          0.0234375,
+          0.024305555555555556
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 2,
+    &quot;semantic_render_verified&quot;: false,
+    &quot;template_preserves&quot;: &quot;primary scalar channel only; additional narrative relations may be lost&quot;
+  }
+}</pre></details></article><article data-method="direct"><small>membership-level · direct · cand-r1-01-002</small><h2>逐瓣绽开的五瓣花</h2><p>中央一个圆形花心，下接短茎和一片叶。花心四周有五个均匀分布的瓣位，宽圆花瓣从顶部起顺时针逐片长出，数量由零至五，已长出的花瓣始终保留。</p><img class="level" src="membership-level-direct-s0/s5-render/cand-r1-01-002/level-2.svg" data-directory="membership-level-direct-s0/s5-render/cand-r1-01-002"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: false,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 0,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;recovery&quot;: 0.5,
+        &quot;primary_hits&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;已长出的花瓣数量&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;花瓣&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_increasing&quot;,
+                  &quot;meaning&quot;: &quot;花瓣逐片增加且保留，花瓣越多表示会员成长等级越高。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;五个瓣位&quot;,
+                  &quot;relation_type&quot;: &quot;part_whole&quot;,
+                  &quot;meaning&quot;: &quot;已长出的花瓣占据五个瓣位中的一部分，五瓣齐全时达到画面所示上限。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.97
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;累积获得的级别&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出花瓣逐片增加且保留，数量越多等级越高，五瓣齐全达到上限。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;持续成长的会员主体&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;未提及花心、短茎和叶片作为贯穿所有状态且零级仍可识别的会员主体。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true
+            },
+            &quot;recovery&quot;: 0.5,
+            &quot;primary_recovered&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model text interpretation, not a human or vision evaluation.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.016059027777777776,
+          0.032552083333333336,
+          0.04861111111111111,
+          0.0652126736111111,
+          0.08170572916666667
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.016059027777777776,
+          0.016493055555555556,
+          0.016059027777777776,
+          0.0166015625,
+          0.016493055555555556
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.016927083333333332,
+          0.03515625,
+          0.05251736111111111,
+          0.06987847222222222,
+          0.08897569444444445
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.016927083333333332,
+          0.018229166666666668,
+          0.017361111111111112,
+          0.017361111111111112,
+          0.019097222222222224
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 2,
+    &quot;semantic_render_verified&quot;: false,
+    &quot;template_preserves&quot;: &quot;primary scalar channel only; additional narrative relations may be lost&quot;
+  }
+}</pre></details></article><article data-method="transfer"><small>membership-level · transfer · cand-r1-01-001</small><h2>逐圈缠厚的毛线球</h2><p>中央一小段弯曲线头，外围逐次增加闭合的粗线圈，最多五圈。每次只在最外侧添一圈，内圈全部保留；最外圈右下伸出一段带弯钩的线尾。各圈之间留白。</p><img class="level" src="membership-level-transfer-s0/s5-render/cand-r1-01-001/level-2.svg" data-directory="membership-level-transfer-s0/s5-render/cand-r1-01-001"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 1.0,
+        &quot;domain_distance&quot;: 2,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;recovery&quot;: 0.5,
+        &quot;primary_hits&quot;: 1,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;闭合粗线圈的数量&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;内外线圈&quot;,
+                  &quot;relation_type&quot;: &quot;layered_accumulation&quot;,
+                  &quot;meaning&quot;: &quot;每次在最外侧增加一圈且保留内圈，表示成长等级逐层累积。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;线圈数量与整体大小&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_increasing&quot;,
+                  &quot;meaning&quot;: &quot;线圈越多，整体向外扩展得越大，表示会员成长等级越高。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.92
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;由内向外逐次增加且各对应一个时间单位的层&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;读出了每次外侧新增一圈并保留内圈，但未读出一圈对应一个等长成长周期。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;随累计经历增加而单调增长的层数&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出线圈累积保留，线圈数量越多表示会员成长等级越高。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true
+            },
+            &quot;recovery&quot;: 0.5,
+            &quot;primary_recovered&quot;: true
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model text interpretation, not a human or vision evaluation.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.01953125,
+          0.038411458333333336,
+          0.058051215277777776,
+          0.07747395833333333,
+          0.09624565972222222
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.01953125,
+          0.018880208333333332,
+          0.019639756944444444,
+          0.019422743055555556,
+          0.018771701388888888
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.021267361111111112,
+          0.04123263888888889,
+          0.0625,
+          0.08333333333333333,
+          0.1032986111111111
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.021267361111111112,
+          0.019965277777777776,
+          0.021267361111111112,
+          0.020833333333333332,
+          0.019965277777777776
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 2,
+    &quot;semantic_render_verified&quot;: false,
+    &quot;template_preserves&quot;: &quot;primary scalar channel only; additional narrative relations may be lost&quot;
+  }
+}</pre></details></article><article data-method="transfer"><small>membership-level · transfer · cand-r1-01-002</small><h2>逐层裹壳的夹心糖球剖面</h2><p>一颗小圆糖芯外逐次增加厚圆环，最多五层；右上统一缺去四分之一扇区，露出各层断面。每添一层，旧层原位保留，整体向外扩大。糖芯下方放一个小纸托。</p><img class="level" src="membership-level-transfer-s0/s5-render/cand-r1-01-002/level-2.svg" data-directory="membership-level-transfer-s0/s5-render/cand-r1-01-002"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: true,
+        &quot;surface_distance&quot;: 0.947295372330527,
+        &quot;domain_distance&quot;: 1,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;recovery&quot;: 0.5,
+        &quot;primary_hits&quot;: 1,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;糖芯外围的厚圆环层数&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;厚圆环&quot;,
+                  &quot;relation_type&quot;: &quot;layered_accumulation&quot;,
+                  &quot;meaning&quot;: &quot;新圆环包在旧层外，旧层保留，表示会员成长等级逐层累积。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;圆环层数与整体大小&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_increasing&quot;,
+                  &quot;meaning&quot;: &quot;圆环越多，整体越大，表示会员成长等级越高；断面使各层可见。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.97
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;由内向外逐次增加且各对应一个时间单位的层&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;读出了外层新增与旧层保留，但未读出每层对应一个等长时间单位。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;随累计经历增加而单调增长的层数&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确读出圆环层数累积，且圆环越多表示会员成长等级越高。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true
+            },
+            &quot;recovery&quot;: 0.5,
+            &quot;primary_recovered&quot;: true
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model text interpretation, not a human or vision evaluation.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.013780381944444444,
+          0.027777777777777776,
+          0.041666666666666664,
+          0.05577256944444445,
+          0.06966145833333333
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.013780381944444444,
+          0.013997395833333334,
+          0.013888888888888888,
+          0.014105902777777778,
+          0.013888888888888888
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.016059027777777776,
+          0.031684027777777776,
+          0.04774305555555555,
+          0.06336805555555555,
+          0.07899305555555555
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.016059027777777776,
+          0.015625,
+          0.016059027777777776,
+          0.015625,
+          0.015625
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 2,
+    &quot;semantic_render_verified&quot;: false,
+    &quot;template_preserves&quot;: &quot;primary scalar channel only; additional narrative relations may be lost&quot;
+  }
+}</pre></details></article><article data-method="reference"><small>remaining-time · reference · cand-r1-01-001</small><h2>五簇绒种逐个飞散的蒲公英</h2><p>一根弯茎顶着小圆花托，周围最多连着五簇疏开的伞形绒种。每次一簇向右上方飘离，随后移出画面，花托上不再补入。最后只留弯茎和空花托；飞离的一簇与花托之间留有明显间隔。</p><img class="level" src="remaining-time-reference-s0/s5-render/cand-r1-01-001/level-2.svg" data-directory="remaining-time-reference-s0/s5-render/cand-r1-01-001"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: false,
+        &quot;surface_distance&quot;: 0.5735985672887791,
+        &quot;domain_distance&quot;: 0,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;recovery&quot;: 0.6666666666666666,
+        &quot;primary_hits&quot;: 1,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;花托上剩余的伞形绒种簇数&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;花托上的绒种簇&quot;,
+                  &quot;relation_type&quot;: &quot;irreversible_depletion&quot;,
+                  &quot;meaning&quot;: &quot;绒种逐簇飘走且不补入，表示剩余等待时间逐渐耗尽。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;花托上剩余的绒种簇数&quot;,
+                  &quot;relation_type&quot;: &quot;monotonic_decreasing&quot;,
+                  &quot;meaning&quot;: &quot;还连着的绒种越少，剩余等待时间越短；空花托表示等待结束。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.96
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;尚未耗尽的等待时间&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确将仍连着的绒种簇数对应剩余等待，并读出逐簇飘走、不补入及空花托时结束。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;已经过去的时间&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;虽读出绒种飘走且不补入，但未明确将飘离的绒种解释为已经过去的时间。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;等待过程的固定主体&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确以花托承载剩余绒种，并将空花托识别为等待结束的终态。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true
+            },
+            &quot;recovery&quot;: 0.6666666666666666,
+            &quot;primary_recovered&quot;: true
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model text interpretation, not a human or vision evaluation.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: false,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.006727430555555556,
+          0.012586805555555556,
+          0.019205729166666668,
+          0.026041666666666668,
+          0.031684027777777776
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: false,
+        &quot;differences&quot;: [
+          0.006727430555555556,
+          0.005859375,
+          0.006618923611111111,
+          0.0068359375,
+          0.005642361111111111
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.007378472222222222,
+          0.015190972222222222,
+          0.022569444444444444,
+          0.029079861111111112,
+          0.037760416666666664
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.007378472222222222,
+          0.0078125,
+          0.007378472222222222,
+          0.006510416666666667,
+          0.008680555555555556
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 2,
+    &quot;semantic_render_verified&quot;: false,
+    &quot;template_preserves&quot;: &quot;primary scalar channel only; additional narrative relations may be lost&quot;
+  }
+}</pre></details></article><article data-method="reference"><small>remaining-time · reference · cand-r1-01-002</small><h2>绒伞逐根散去的单颗蒲公英种子</h2><p>下方一颗水滴形种粒连着细直柄，柄顶向上展开五根粗绒丝，呈扇状。绒丝逐根从顶端脱离，向右飘出画面，不新增绒丝。脱离处留下空隙，最后画面只剩种粒和细柄。</p><img class="level" src="remaining-time-reference-s0/s5-render/cand-r1-01-002/level-2.svg" data-directory="remaining-time-reference-s0/s5-render/cand-r1-01-002"><input type="range" min="0" max="5" value="2" oninput="this.previousElementSibling.src=this.previousElementSibling.dataset.directory+'/level-'+this.value+'.svg'"><p class="status">本地检查：未通过 · 查新未执行</p><details><summary>查看原始检查记录</summary><pre>{
+  &quot;validation&quot;: [],
+  &quot;gates&quot;: {
+    &quot;results&quot;: {
+      &quot;G1&quot;: {
+        &quot;passed&quot;: true,
+        &quot;matches&quot;: []
+      },
+      &quot;G2&quot;: {
+        &quot;passed&quot;: false,
+        &quot;surface_distance&quot;: 0.6077677297236319,
+        &quot;domain_distance&quot;: 0,
+        &quot;embedding&quot;: &quot;character_ngrams_not_semantic&quot;
+      },
+      &quot;G3&quot;: {
+        &quot;passed&quot;: false,
+        &quot;recovery&quot;: 0.6666666666666666,
+        &quot;primary_hits&quot;: 0,
+        &quot;samples&quot;: [
+          {
+            &quot;reading&quot;: {
+              &quot;element&quot;: &quot;柄顶剩余绒丝的数量&quot;,
+              &quot;direction&quot;: &quot;more_means_larger&quot;,
+              &quot;readings&quot;: [
+                {
+                  &quot;element&quot;: &quot;柄顶绒丝&quot;,
+                  &quot;relation_type&quot;: &quot;irreversible_depletion&quot;,
+                  &quot;meaning&quot;: &quot;绒丝逐根脱离且不补充，表示剩余等待时间不断减少。&quot;
+                },
+                {
+                  &quot;element&quot;: &quot;只剩种粒和细柄的状态&quot;,
+                  &quot;relation_type&quot;: &quot;threshold&quot;,
+                  &quot;meaning&quot;: &quot;绒丝全部脱离时，表示剩余等待时间归零。&quot;
+                }
+              ],
+              &quot;confidence&quot;: 0.94
+            },
+            &quot;judgment&quot;: {
+              &quot;items&quot;: [
+                {
+                  &quot;role&quot;: &quot;剩余等待阶段&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确将柄顶剩余绒丝对应剩余等待，且读出逐根脱离、不补充及全部脱离时归零。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;已消耗阶段的离场&quot;,
+                  &quot;recovered&quot;: false,
+                  &quot;why&quot;: &quot;读出了绒丝脱离且不补充，但未明确将离场绒丝解释为已消耗的等待阶段。&quot;
+                },
+                {
+                  &quot;role&quot;: &quot;固定识别基底&quot;,
+                  &quot;recovered&quot;: true,
+                  &quot;why&quot;: &quot;明确识别出绒丝全部脱离后仍留下种粒和细柄，并将此状态读作等待归零。&quot;
+                }
+              ],
+              &quot;primary_recovered&quot;: true
+            },
+            &quot;recovery&quot;: 0.6666666666666666,
+            &quot;primary_recovered&quot;: false
+          }
+        ],
+        &quot;limitation&quot;: &quot;Same-model text interpretation, not a human or vision evaluation.&quot;
+      },
+      &quot;G4&quot;: {
+        &quot;passed&quot;: null,
+        &quot;verdict&quot;: &quot;not_checked&quot;,
+        &quot;reason&quot;: &quot;No public prior-art search configured in this pilot.&quot;
+      }
+    },
+    &quot;local_passed&quot;: false,
+    &quot;prior_art_verdict&quot;: &quot;not_checked&quot;
+  },
+  &quot;render&quot;: {
+    &quot;passed&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.009765625,
+          0.019422743055555556,
+          0.029188368055555556,
+          0.03884548611111111,
+          0.04871961805555555
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.009765625,
+          0.009657118055555556,
+          0.009765625,
+          0.009657118055555556,
+          0.009874131944444444
+        ]
+      },
+      {
+        &quot;size&quot;: 96,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;monotonic&quot;,
+        &quot;passed&quot;: true,
+        &quot;values&quot;: [
+          0.0,
+          0.010416666666666666,
+          0.021701388888888888,
+          0.03298611111111111,
+          0.04383680555555555,
+          0.055121527777777776
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;distinguishable&quot;,
+        &quot;passed&quot;: true,
+        &quot;differences&quot;: [
+          0.010416666666666666,
+          0.011284722222222222,
+          0.011284722222222222,
+          0.010850694444444444,
+          0.011284722222222222
+        ]
+      },
+      {
+        &quot;size&quot;: 48,
+        &quot;name&quot;: &quot;count_exact&quot;,
+        &quot;passed&quot;: true,
+        &quot;components&quot;: [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    &quot;limitation&quot;: &quot;Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.&quot;,
+    &quot;glyph_fallback&quot;: false,
+    &quot;template&quot;: &quot;count&quot;,
+    &quot;implementation_version&quot;: 2,
+    &quot;semantic_render_verified&quot;: false,
+    &quot;template_preserves&quot;: &quot;primary scalar channel only; additional narrative relations may be lost&quot;
+  }
+}</pre></details></article></main></html>

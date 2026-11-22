@@ -1,0 +1,28 @@
+{
+  "spec_id": "b-food-replacement-r3",
+  "protocol_version": 3,
+  "provenance": "VLM reference extraction plus rule retrieval and VLM transfer",
+  "reference_card": "ref-cigarettes",
+  "route": "replacement",
+  "chart_type": "bar",
+  "forced_selection": false,
+  "chosen_index": 0,
+  "fillers": {
+    "object": "一块折叠整齐的厚毛毡保温垫，方正、扁厚、圆角，侧面可见紧密叠合的纤维层；统一灰褐色，不带图案、商标或装饰。供生图模型使用：A single neatly folded thick wool-felt insulation pad, compact rectangular silhouette, softly rounded corners, visibly layered fibrous edges, muted warm gray, orthographic front view, even studio lighting, isolated on a transparent background. No text, numbers, symbols, charts, other objects, or cast shadows."
+  },
+  "encoding": "repeat",
+  "style": "克制的材质写实插画，突出毛毡纤维和折叠层次，不采用灾难场景。",
+  "key_action": "六列相同保温垫从同一底线向上叠加，牛肉列远高于其他列，豆腐列只有很短的一叠，形成“保温效应不断累积”的直观关系。",
+  "constraint_reasons": [
+    "fillers 仅包含 object；生图模型只生成一块保温垫素材，不生成六列、统计几何、文字、数字或图表。",
+    "采用 repeat：折叠保温垫可以自然叠放，统一的块状轮廓和纤维层在小尺寸下仍可辨认。",
+    "以相同垫子的重复数量和累计高度承载数值，不改变各类别的单块尺寸、颜色、材质或透视。",
+    "毛毡的保温属性解释了物件选择：温室气体增加会加强地球系统的保温效应，而不是因为毛毡与食物外观相似。该隐喻不表示两者具有相同的传热机制。",
+    "垫子是概念符号，不表示一块垫子对应某个真实排放量，也不把排放单位解释成垫子的重量、厚度或实际保温性能。",
+    "没有沿用源图物件、容器构图、旧试验材料或题目列出的气候视觉俗套。"
+  ],
+  "binding_explanation": "程序按牛肉、羊肉、奶酪、禽肉、大米、豆腐的顺序建立六列，共享底线、列宽和线性尺度。列高严格对应99.48、39.72、23.88、9.87、4.45、3.16，采用同一素材周期平铺，必要时裁切最上方的余量；不将可见整块数量当作离散统计。程序添加类别、数值和完整单位“千克二氧化碳当量/每千克食物”，并注明重复物件仅为概念纹理。牛肉与豆腐的累计高度比约为31.48，标题可使用“约为30倍”。迁移的是共同基线、统一尺度和一项一列的比较逻辑，不保留源图的横向容器结构。",
+  "first_read": "同样生产一千克食物，牛肉带来的温室气体影响像叠了很多层保温材料，明显高于其他选择；这不是在比较食物或垫子的重量。",
+  "message": "每千克食物的温室气体排放：牛肉约为豆腐的31倍",
+  "prompt": "A single complete 一块折叠整齐的厚毛毡保温垫，方正、扁厚、圆角，侧面可见紧密叠合的纤维层；统一灰褐色，不带图案、商标或装饰。供生图模型使用：A single neatly folded thick wool-felt insulation pad, compact rectangular silhouette, softly rounded corners, visibly layered fibrous edges, muted warm gray, orthographic front view, even studio lighting, isolated on a transparent background. No text, numbers, symbols, charts, other objects, or cast shadows., front view, centered, fully visible and not cropped, isolated on a transparent background (if transparency is unavailable, on a plain pure white background), no cast shadow, nothing else in the frame. Style: 克制的材质写实插画，突出毛毡纤维和折叠层次，不采用灾难场景。. No text, letters, numbers, charts, axes, logos, labels or watermark anywhere in the image."
+}

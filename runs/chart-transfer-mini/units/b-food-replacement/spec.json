@@ -1,0 +1,27 @@
+{
+  "spec_id": "b-food-replacement",
+  "provenance": "VLM reference extraction plus rule retrieval and VLM transfer",
+  "reference_card": "ref-cigarettes",
+  "route": "replacement",
+  "chart_type": "bar",
+  "forced_selection": false,
+  "chosen_index": 1,
+  "fillers": {
+    "object": "一块无孔、无标记的灰色砌筑砖，标准长方体，边缘略有磨损，正面和顶面仅保留轻微颗粒质感；所有砖使用同一尺寸与色调。供生图模型使用：One plain solid masonry brick, a clean rectangular block with subtly worn edges and fine mineral texture, neutral cool gray, near-orthographic view with minimal depth, isolated on a transparent background, restrained editorial illustration. No holes, stamps, text, numbers, symbols, charts, other objects, or cast shadows."
+  },
+  "encoding": "repeat",
+  "style": "简洁建筑模型风格，以冷灰砖块和浅色留白形成警示感，不加入废墟或人物。",
+  "key_action": "六道等宽砖墙由同一地面向上累积，牛肉对应的墙显著最高，像一道最难跨越的减排障碍。",
+  "constraint_reasons": [
+    "fillers 恰好只有 object；生图仅提供单块砖素材，墙体排列、边界和标签全部由程序建立。",
+    "采用 repeat：砌筑砖天然适合重复堆叠，小尺寸下仍有清晰的长方体轮廓，不需要复杂装饰识别。",
+    "所有墙体使用相同砖块、墙宽和砌筑规则，只让累积高度发生变化，不以墙体厚度、透视深度或颜色表达数值。",
+    "砖块的关系隐喻是“逐项累积成阻碍”：较大的排放强度意味着同等食物产出给减排目标增加更多障碍。借用的是砌筑和阻隔关系，不是砖与食物的题材关联。",
+    "墙高不代表实际治理费用、跨越难度或完成减排所需时间；砖的密度和物理重量均不参与编码，物件不存在真实排放换算系数。",
+    "不使用源图及旧试验的禁用元素，也不以工厂烟囱、地球或冒烟动物解释气候问题。"
+  ],
+  "binding_explanation": "程序将六个原值映射为等宽墙体的高度，所有墙从同一底线开始，按原始类别顺序排列。每道墙使用固定的砖块尺度和相同错缝规则，顶端用程序边界裁切，以免整层取整改变比例。牛肉墙约为羊肉墙的2.5倍、豆腐墙的31.48倍。程序在墙下逐项绑定中文类别，在墙顶附近标注原值，并保留完整统计单位与来源。这里比较的是单位食物的排放强度，不是总消费排放；墙体也不是全球碳预算份额图。",
+  "first_read": "不同食物给减排带来的障碍差别很大：牛肉是一道突出的大墙，豆腐则低得多。画面强调可比较的影响差异，而不是指责食用者。",
+  "message": "每千克食物的温室气体排放：牛肉约为豆腐的31倍",
+  "prompt": "A single complete 一块无孔、无标记的灰色砌筑砖，标准长方体，边缘略有磨损，正面和顶面仅保留轻微颗粒质感；所有砖使用同一尺寸与色调。供生图模型使用：One plain solid masonry brick, a clean rectangular block with subtly worn edges and fine mineral texture, neutral cool gray, near-orthographic view with minimal depth, isolated on a transparent background, restrained editorial illustration. No holes, stamps, text, numbers, symbols, charts, other objects, or cast shadows., front view, centered, fully visible and not cropped, isolated on a transparent background (if transparency is unavailable, on a plain pure white background), no cast shadow, nothing else in the frame. Style: 简洁建筑模型风格，以冷灰砖块和浅色留白形成警示感，不加入废墟或人物。. No text, letters, numbers, charts, axes, logos, labels or watermark anywhere in the image."
+}

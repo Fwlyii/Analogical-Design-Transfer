@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "imagery": "岸吊逐箱卸空货船",
+      "domain": "transport.boat",
+      "visual_description": "左下一个船形轮廓，甲板上最多五只方箱，分两排且互不遮挡。右侧岸吊的吊钩逐次提起一箱，沿右上方轨迹移出画面；船上方箱依次减少，空位留白，最后只剩空船。",
+      "mapping": [
+        {
+          "element": "货船甲板上尚未吊走的方箱",
+          "role": "整体内逐个脱离且不再返回的剩余单元",
+          "relation_type": "irreversible_depletion",
+          "channel": "count",
+          "meaning": "每箱对应十二分钟剩余等待；箱子逐个离船后不再返回或补入，五箱至空船覆盖六十至零分钟。",
+          "omitted": false
+        },
+        {
+          "element": "船外岸吊的提箱与向外移运动作",
+          "role": "驱动单元脱离整体并向远处运动的外部作用",
+          "relation_type": "external_cause",
+          "channel": "motion",
+          "meaning": "船外吊机主动将方箱提离并移向远处，体现等待随外部处理推进而减少，货船不能自行控制。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "仍在甲板上的方箱",
+        "channel": "count",
+        "direction": "more_means_larger",
+        "unit_glyph_hint": "一个粗边小正方形，中央一条短竖缝，箱与箱之间留白。"
+      },
+      "rationale": "卸货把外部处理和剩余数量放在同一画面；只数船上箱子，离船箱持续远移且不补货，空船形成清楚终点。"
+    },
+    {
+      "imagery": "食物夹逐只取空蒸笼",
+      "domain": "food.cooking",
+      "visual_description": "左下一个俯视圆蒸笼，里面最多五只带一道弧褶的半月形饺子，彼此分开。右上伸入一把双臂食物夹，每次夹起一只，沿斜线向右上移出画面；笼内逐只减少，最后露出空底。",
+      "mapping": [
+        {
+          "element": "蒸笼内尚未被夹出的饺子",
+          "role": "整体内逐个脱离且不再返回的剩余单元",
+          "relation_type": "irreversible_depletion",
+          "channel": "count",
+          "meaning": "每只笼内饺子对应十二分钟剩余等待；夹出的不放回，笼内不添新饺子，数量从五只减至零。",
+          "omitted": false
+        },
+        {
+          "element": "笼外食物夹夹起并向外带走的动作",
+          "role": "驱动单元脱离整体并向远处运动的外部作用",
+          "relation_type": "external_cause",
+          "channel": "motion",
+          "meaning": "来自蒸笼之外的夹取动作带走单元，映射外部服务流程消耗等待时间；蒸笼自身不驱动减少。",
+          "omitted": false
+        }
+      ],
+      "primary_encoding": {
+        "element": "仍在蒸笼内的饺子",
+        "channel": "count",
+        "direction": "more_means_larger",
+        "unit_glyph_hint": "一个粗轮廓半月形，中间仅留一道短弧褶。"
+      },
+      "rationale": "逐只夹出使剩余阶段可点数，夹子明确提供外部动力；饺子远移不返回，空笼作为等待结束的可见状态。"
+    }
+  ]
+}

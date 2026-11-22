@@ -1,0 +1,105 @@
+{
+  "requested_model": "codex/gpt-6.1-sol",
+  "route": "current-session spawn_agent tool with explicit model override",
+  "scope": "stage-inference workers; no shared conversation and no access to prior experiment outputs",
+  "temperature_control": false,
+  "seed_control": false,
+  "token_usage_exposed": false,
+  "condition_comparability": "Same source examples, prompts, schemas and thresholds as pilot-auto; transport and sampling controls differ.",
+  "agent_batches": [
+    {
+      "id": "01a1e3d0-c624-7020-8029-37dabc93ad37",
+      "stage": "extract",
+      "sample": 0
+    },
+    {
+      "id": "01a1e3d1-0238-74d2-b6da-7b0838b9dfb4",
+      "stage": "extract",
+      "sample": 1
+    },
+    {
+      "id": "01a1e3d1-3dbc-77c0-aa32-97913f47547e",
+      "stage": "extract",
+      "sample": 2
+    },
+    {
+      "id": "01a1e3d4-7117-7ee1-8e31-2e7e2555631f",
+      "stage": "abstract",
+      "batch": "abstract-a.json"
+    },
+    {
+      "id": "01a1e3d6-aa3b-7942-bc27-ceb6b0b72003",
+      "stage": "guess",
+      "batch": "guess-a.json"
+    },
+    {
+      "id": "01a1e3d8-c446-7cb0-a0f5-cbfdc8beb19a",
+      "stage": "match",
+      "batch": "match-a.json"
+    },
+    {
+      "id": "01a1e3da-23fd-7353-bcad-6f019d61e7e7",
+      "stage": "generate",
+      "batch": "generate-direct.json"
+    },
+    {
+      "id": "01a1e3da-5c97-7713-b1b2-9210ffb2729a",
+      "stage": "generate",
+      "batch": "generate-reference.json"
+    },
+    {
+      "id": "01a1e3da-959d-7020-8e62-a92ba1905411",
+      "stage": "generate",
+      "batch": "generate-transfer.json"
+    },
+    {
+      "id": "01a1e3dd-9bfc-7433-a718-fa86b113fe90",
+      "stage": "decode",
+      "batch": "decode-0.json"
+    },
+    {
+      "id": "01a1e3dd-cf69-77d3-a64d-6f2bdb43b22d",
+      "stage": "decode",
+      "batch": "decode-1.json"
+    },
+    {
+      "id": "01a1e3de-087f-7071-aae1-8a65d4ef6754",
+      "stage": "decode",
+      "batch": "decode-2.json"
+    },
+    {
+      "id": "01a1e3e0-11de-7571-90bd-71a15dd88d5f",
+      "stage": "recovery",
+      "batch": "recovery-0.json"
+    },
+    {
+      "id": "01a1e3e0-413c-7cc3-9575-2ab3d5dea7ea",
+      "stage": "recovery",
+      "batch": "recovery-1.json"
+    },
+    {
+      "id": "01a1e3e0-752e-7c82-b830-1651269c6965",
+      "stage": "recovery",
+      "batch": "recovery-2.json"
+    },
+    {
+      "id": "01a1e3e1-2da5-7ca0-8c9b-160c36bd4799",
+      "stage": "glyph",
+      "batch": "glyph-0.json"
+    },
+    {
+      "id": "01a1e3e1-8d06-7300-82da-6fffe171c681",
+      "stage": "glyph",
+      "batch": "glyph-1.json"
+    },
+    {
+      "id": "01a1e3e1-c416-7f12-a726-b8cb5cd9bfed",
+      "stage": "glyph",
+      "batch": "glyph-2.json"
+    }
+  ],
+  "status": "complete",
+  "completed_at": "2026-11-16T10:30:11.426161+00:00",
+  "distinct_request_count": 62,
+  "distinct_response_count": 62
+}

@@ -1,0 +1,65 @@
+{
+  "results": {
+    "G1": {
+      "passed": true,
+      "matches": []
+    },
+    "G2": {
+      "passed": true,
+      "surface_distance": 1.0,
+      "domain_distance": 2,
+      "embedding": "character_ngrams_not_semantic"
+    },
+    "G3": {
+      "passed": false,
+      "recovery": 1.0,
+      "primary_hits": 0,
+      "samples": [
+        {
+          "reading": {
+            "element": "屋檐下剩余冰锥的数量和长度",
+            "direction": "more_means_larger",
+            "readings": [
+              {
+                "element": "逐根缩短并消失的冰锥",
+                "relation_type": "irreversible_depletion",
+                "meaning": "冰锥消失后不再长出，表示剩余等待时间不断耗尽。"
+              },
+              {
+                "element": "剩余冰锥的数量和长度",
+                "relation_type": "monotonic_decreasing",
+                "meaning": "冰锥越少、越短，剩余等待时间越少；仅剩屋檐时等待结束。"
+              }
+            ],
+            "confidence": 0.97
+          },
+          "judgment": {
+            "items": [
+              {
+                "role": "剩余的等待阶段",
+                "recovered": true,
+                "why": "明确将剩余冰锥对应剩余等待，读出逐根消失后不再长出以及等待不断耗尽。"
+              },
+              {
+                "role": "等待的有限起点与结束参照",
+                "recovered": true,
+                "why": "读出冰锥消失后不再长出，且仅剩屋檐时等待结束，恢复了保留屋檐作为清空参照的关系。"
+              }
+            ],
+            "primary_recovered": true
+          },
+          "recovery": 1.0,
+          "primary_recovered": false
+        }
+      ],
+      "limitation": "Same-model text interpretation, not a human or vision evaluation."
+    },
+    "G4": {
+      "passed": null,
+      "verdict": "not_checked",
+      "reason": "No public prior-art search configured in this pilot."
+    }
+  },
+  "local_passed": false,
+  "prior_art_verdict": "not_checked"
+}

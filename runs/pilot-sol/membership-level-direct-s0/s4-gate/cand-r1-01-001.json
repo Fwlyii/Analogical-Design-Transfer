@@ -1,0 +1,65 @@
+{
+  "results": {
+    "G1": {
+      "passed": true,
+      "matches": []
+    },
+    "G2": {
+      "passed": true,
+      "surface_distance": 1.0,
+      "domain_distance": 2,
+      "embedding": "character_ngrams_not_semantic"
+    },
+    "G3": {
+      "passed": false,
+      "recovery": 1.0,
+      "primary_hits": 0,
+      "samples": [
+        {
+          "reading": {
+            "element": "楼层数量",
+            "direction": "more_means_larger",
+            "readings": [
+              {
+                "element": "楼层",
+                "relation_type": "layered_accumulation",
+                "meaning": "新楼层在已有楼层上逐层增加，旧层保留，表示成长等级累积提高。"
+              },
+              {
+                "element": "楼身高度与屋顶位置",
+                "relation_type": "monotonic_increasing",
+                "meaning": "楼层越多，楼身越高、屋顶越靠上，表示会员等级越高。"
+              }
+            ],
+            "confidence": 0.98
+          },
+          "judgment": {
+            "items": [
+              {
+                "role": "已获得的等级",
+                "recovered": true,
+                "why": "明确读出新楼层逐层增加、旧层保留，表示成长等级累积提高。"
+              },
+              {
+                "role": "当前达到的高度",
+                "recovered": true,
+                "why": "明确读出楼层越多、屋顶越靠上，表示会员等级越高。"
+              }
+            ],
+            "primary_recovered": true
+          },
+          "recovery": 1.0,
+          "primary_recovered": false
+        }
+      ],
+      "limitation": "Same-model text interpretation, not a human or vision evaluation."
+    },
+    "G4": {
+      "passed": null,
+      "verdict": "not_checked",
+      "reason": "No public prior-art search configured in this pilot."
+    }
+  },
+  "local_passed": false,
+  "prior_art_verdict": "not_checked"
+}

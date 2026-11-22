@@ -1,0 +1,30 @@
+{
+  "target": "irreversible_depletion",
+  "source_surface": [
+    "蒲公英种子"
+  ],
+  "source_domain": "plant.seed",
+  "relations": [
+    {
+      "source_property": "递减",
+      "target_attribute": "count",
+      "relation_type": "monotonic_decreasing",
+      "channel": "count"
+    },
+    {
+      "source_property": "有界",
+      "target_attribute": "count",
+      "relation_type": "irreversible_depletion",
+      "channel": "count"
+    },
+    {
+      "source_property": "不可逆",
+      "target_attribute": "count",
+      "relation_type": "irreversible_depletion",
+      "channel": "count"
+    }
+  ],
+  "why_it_works": "蒲公英种子数量减少，表明时间在流逝且不可逆。此图像表达时间的不可逆性及过去无法再回。",
+  "affect": [],
+  "cultural_assumptions": []
+}

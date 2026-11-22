@@ -1,0 +1,244 @@
+{
+  "candidate_id": "cand-r1-01-001",
+  "candidate": {
+    "imagery": "枯萎的花蕾",
+    "domain": "plant.flower",
+    "visual_description": "一个花蕾，花茎干枯，花蕾干瘪，颜色从鲜亮的粉色逐渐变为暗淡的棕色。",
+    "mapping": [
+      {
+        "element": "花蕾",
+        "role": "剩余时间",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "剩余时间越少，花蕾数量越少",
+        "omitted": false
+      },
+      {
+        "element": "干枯的花茎",
+        "role": "剩余时间",
+        "relation_type": "irreversible_depletion",
+        "channel": "count",
+        "meaning": "剩余时间越少，花茎数量越少",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "花蕾",
+      "channel": "count",
+      "direction": "more_means_smaller",
+      "unit_glyph_hint": "小花蕾"
+    },
+    "rationale": "枯萎的花蕾直观地表示剩余时间减少，干枯的花茎也通过数量的变化间接暗示时间减少，避免直接使用沙漏等受限元素。"
+  },
+  "round": 1,
+  "structure_id": "structure-timeleft",
+  "structure": {
+    "structure_id": "structure-timeleft",
+    "abstract_description": "描述剩余时间的关系结构。",
+    "relations": [
+      {
+        "role": "object1总量",
+        "relation_type": "conserved_transfer",
+        "channel": "count"
+      },
+      {
+        "role": "下半部分的对象1量",
+        "relation_type": "monotonic_decreasing",
+        "channel": "count"
+      },
+      {
+        "role": "对象3对象1流动方向",
+        "relation_type": "part_whole",
+        "channel": "position"
+      }
+    ],
+    "fits_attributes": [
+      "总量恒定",
+      "变化可逆",
+      "两组单元",
+      "位置关系",
+      "两组单元",
+      "总量恒定"
+    ],
+    "source_exemplars": [
+      "ex-hourglass-countdown"
+    ],
+    "excluded_domains": [
+      "weather"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "hourglass",
+        "stopwatch",
+        "calendar",
+        "alarm_clock",
+        "timer"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": []
+  },
+  "validation_errors": [],
+  "method": "reference",
+  "source_refs": [
+    {
+      "url": "convention:hourglass-countdown",
+      "author": "通用设计惯例",
+      "title": "沙漏表示倒计时"
+    }
+  ],
+  "gates": {
+    "results": {
+      "G1": {
+        "passed": true,
+        "matches": []
+      },
+      "G2": {
+        "passed": true,
+        "surface_distance": 1.0,
+        "domain_distance": 2,
+        "embedding": "character_ngrams_not_semantic"
+      },
+      "G3": {
+        "passed": true,
+        "recovery": 1.0,
+        "primary_hits": 1,
+        "samples": [
+          {
+            "reading": {
+              "element": "花蕾",
+              "direction": "more_means_smaller",
+              "readings": [
+                {
+                  "element": "花蕾",
+                  "relation_type": "monotonic_decreasing",
+                  "meaning": "剩余等待时间与花蕾的变化趋势一致，花蕾干瘪意味着剩余等待时间减少"
+                }
+              ],
+              "confidence": 0.8
+            },
+            "judgment": {
+              "items": [
+                {
+                  "role": "剩余时间",
+                  "recovered": true,
+                  "why": "reading中的明确内容为'剩余等待时间与花蕾的变化趋势一致，花蕾干瘪意味着剩余等待时间减少'"
+                },
+                {
+                  "role": "剩余时间",
+                  "recovered": true,
+                  "why": "reading中的明确内容为'剩余等待时间与花蕾的变化趋势一致，花蕾干瘪意味着剩余等待时间减少'"
+                },
+                {
+                  "role": "堆叠",
+                  "recovered": false,
+                  "why": "reading没有明确提到堆叠关系"
+                }
+              ],
+              "primary_recovered": true
+            },
+            "recovery": 1.0,
+            "primary_recovered": true
+          }
+        ],
+        "limitation": "Same-model text interpretation, not a human or vision evaluation."
+      },
+      "G4": {
+        "passed": null,
+        "verdict": "not_checked",
+        "reason": "No public prior-art search configured in this pilot."
+      }
+    },
+    "local_passed": true,
+    "prior_art_verdict": "not_checked"
+  },
+  "render": {
+    "passed": true,
+    "checks": [
+      {
+        "size": 96,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.021158854166666668,
+          0.042643229166666664,
+          0.06380208333333333,
+          0.0849609375,
+          0.1064453125
+        ]
+      },
+      {
+        "size": 96,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.021158854166666668,
+          0.021484375,
+          0.021158854166666668,
+          0.021158854166666668,
+          0.021484375
+        ]
+      },
+      {
+        "size": 96,
+        "name": "count_exact",
+        "passed": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "size": 48,
+        "name": "monotonic",
+        "passed": true,
+        "values": [
+          0.0,
+          0.0234375,
+          0.04600694444444445,
+          0.06944444444444445,
+          0.09288194444444445,
+          0.1154513888888889
+        ]
+      },
+      {
+        "size": 48,
+        "name": "distinguishable",
+        "passed": true,
+        "differences": [
+          0.0234375,
+          0.022569444444444444,
+          0.0234375,
+          0.0234375,
+          0.022569444444444444
+        ]
+      },
+      {
+        "size": 48,
+        "name": "count_exact",
+        "passed": true,
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "limitation": "Pixel tests establish numeric rendering only, not recognition of the metaphor or perceptual JND.",
+    "glyph_fallback": true,
+    "template": "count",
+    "implementation_version": 2,
+    "semantic_render_verified": false,
+    "template_preserves": "primary scalar channel only; additional narrative relations may be lost"
+  },
+  "eligible": false
+}

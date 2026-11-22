@@ -1,0 +1,221 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "size": 96,
+      "name": "monotonic",
+      "passed": true,
+      "values": [
+        0.0,
+        0.024522569444444444,
+        0.048828125,
+        0.07356770833333333,
+        0.09765625,
+        0.12055121527777778
+      ]
+    },
+    {
+      "size": 96,
+      "name": "distinguishable",
+      "passed": true,
+      "differences": [
+        0.024522569444444444,
+        0.024305555555555556,
+        0.024739583333333332,
+        0.024088541666666668,
+        0.022894965277777776
+      ]
+    },
+    {
+      "size": 96,
+      "name": "scene_distinguishable",
+      "passed": true,
+      "differences": [
+        0.024522569444444444,
+        0.024305555555555556,
+        0.024739583333333332,
+        0.024088541666666668,
+        0.022894965277777776
+      ]
+    },
+    {
+      "size": 96,
+      "name": "nested_states",
+      "passed": null,
+      "max_violation": 0.0
+    },
+    {
+      "size": 96,
+      "name": "count_exact",
+      "passed": false,
+      "exact": false,
+      "components": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15
+      ]
+    },
+    {
+      "size": 48,
+      "name": "monotonic",
+      "passed": true,
+      "values": [
+        0.0,
+        0.027777777777777776,
+        0.06076388888888889,
+        0.09027777777777778,
+        0.1254340277777778,
+        0.1566840277777778
+      ]
+    },
+    {
+      "size": 48,
+      "name": "distinguishable",
+      "passed": true,
+      "differences": [
+        0.027777777777777776,
+        0.03298611111111111,
+        0.029513888888888888,
+        0.03515625,
+        0.03125
+      ]
+    },
+    {
+      "size": 48,
+      "name": "scene_distinguishable",
+      "passed": true,
+      "differences": [
+        0.027777777777777776,
+        0.03298611111111111,
+        0.029513888888888888,
+        0.03515625,
+        0.03125
+      ]
+    },
+    {
+      "size": 48,
+      "name": "nested_states",
+      "passed": null,
+      "max_violation": 0.0
+    },
+    {
+      "size": 48,
+      "name": "count_exact_diagnostic",
+      "passed": null,
+      "exact": true,
+      "components": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "temporal_checks": [
+    {
+      "size": 96,
+      "name": "temporal_units_leave",
+      "passed": true,
+      "areas_in_time_order": [
+        1111,
+        900,
+        678,
+        450,
+        226,
+        0
+      ],
+      "max_new_or_lost_fraction": 0.0
+    },
+    {
+      "size": 48,
+      "name": "temporal_units_leave",
+      "passed": true,
+      "areas_in_time_order": [
+        361,
+        289,
+        208,
+        140,
+        64,
+        0
+      ],
+      "max_new_or_lost_fraction": 0.0
+    }
+  ],
+  "limitation": "Only count layouts are covered. Context identity and semantic consistency need separate visual audit.",
+  "implementation_version": 5,
+  "renderer": "composition",
+  "glyph_fallback": false,
+  "numeric_contract": {
+    "intervals": 5,
+    "frame_count": 6,
+    "maximum_visual_amount": 5,
+    "unit": "分钟",
+    "value_step": 12.0,
+    "states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 12.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 24.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 36.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 48.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 60.0,
+        "visual_amount": 5
+      }
+    ]
+  },
+  "preview": "preview.png",
+  "preview_48": "preview-48.png",
+  "temporal_preview": "temporal-preview.png",
+  "temporal_direction": "decreasing",
+  "temporal_states": [
+    {
+      "value": 60.0,
+      "visual_amount": 5
+    },
+    {
+      "value": 48.0,
+      "visual_amount": 4
+    },
+    {
+      "value": 36.0,
+      "visual_amount": 3
+    },
+    {
+      "value": 24.0,
+      "visual_amount": 2
+    },
+    {
+      "value": 12.0,
+      "visual_amount": 1
+    },
+    {
+      "value": 0.0,
+      "visual_amount": 0
+    }
+  ],
+  "recognition_cues": [
+    "圆角浅盘的完整外框与内沿",
+    "冰块的斜切顶面、侧棱和底部融水形缺口",
+    "右上角带短光芒的暖阳"
+  ]
+}

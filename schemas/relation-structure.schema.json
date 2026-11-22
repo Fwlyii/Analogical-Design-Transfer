@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RelationStructure",
+  "description": "L3 关系结构：去掉表面意象后的可迁移结构，结构库中的一条记录",
+  "type": "object",
+  "required": ["structure_id", "abstract_description", "relations", "source_exemplars", "excluded_domains", "leak_check"],
+  "properties": {
+    "structure_id": {"type": "string"},
+    "abstract_description": {"type": "string", "description": "不含源意象的关系描述"},
+    "relations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role", "relation_type", "channel"],
+        "properties": {
+          "role": {"type": "string", "description": "抽象角色，例如“可数单元”“整体”"},
+          "relation_type": {
+            "type": "string",
+            "enum": ["irreversible_depletion", "monotonic_increasing", "monotonic_decreasing", "layered_accumulation", "cycle", "threshold", "part_whole", "conserved_transfer", "external_cause", "other"]
+          },
+          "channel": {
+            "type": "string",
+            "enum": ["count", "length", "area", "position", "color", "shape", "motion", "texture", "other"]
+          }
+        }
+      }
+    },
+    "fits_attributes": {"type": "array", "items": {"type": "string"}, "description": "适合表达的指标属性，供 S2 匹配"},
+    "source_exemplars": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "来源映射结构的 exemplar_id"},
+    "excluded_domains": {"type": "array", "items": {"type": "string"}, "description": "来源示例所在领域，S3 生成时排除"},
+    "leak_check": {
+      "type": "object",
+      "required": ["lexical_hits", "reverse_guesses", "passed"],
+      "properties": {
+        "lexical_hits": {"type": "array", "items": {"type": "string"}},
+        "reverse_guesses": {"type": "array", "items": {"type": "string"}},
+        "passed": {"type": "boolean"}
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "candidate_id": "cand-r1-01-001",
+  "candidate": {
+    "imagery": "向外生长的树木年轮",
+    "domain": "plant.tree",
+    "visual_description": "中央是小圆形木髓，外围有三道清晰的正圆环，圆环线宽一致、间距均匀；新增圆环出现在最外侧，背景留白。",
+    "mapping": [
+      {
+        "element": "年轮",
+        "role": "成长层级",
+        "relation_type": "layered_accumulation",
+        "channel": "count",
+        "meaning": "每增加一道年轮提升1级；0至5级依次有0至5道年轮，已有年轮持续保留。",
+        "omitted": false
+      },
+      {
+        "element": "中央木髓",
+        "role": "成长起点",
+        "relation_type": "other",
+        "channel": "other",
+        "meaning": "固定木髓作为成长的起点，不计入等级；0级仅保留木髓。",
+        "omitted": false
+      }
+    ],
+    "primary_encoding": {
+      "element": "年轮",
+      "channel": "count",
+      "direction": "more_means_larger"
+    },
+    "scene": {
+      "layout": "concentric_layers",
+      "parts": [
+        {
+          "slot": "core",
+          "hint": "居中的小圆形木髓，实心且边缘平滑。"
+        }
+      ]
+    },
+    "numeric_states": [
+      {
+        "value": 0.0,
+        "visual_amount": 0
+      },
+      {
+        "value": 1.0,
+        "visual_amount": 1
+      },
+      {
+        "value": 2.0,
+        "visual_amount": 2
+      },
+      {
+        "value": 3.0,
+        "visual_amount": 3
+      },
+      {
+        "value": 4.0,
+        "visual_amount": 4
+      },
+      {
+        "value": 5.0,
+        "visual_amount": 5
+      }
+    ],
+    "rationale": "年轮保留旧层并向外增添新层，契合持续累积的成长经历；同心轮廓简洁，缩小后仍可凭环数分辨等级。"
+  },
+  "round": 1,
+  "structure_id": "structure-outward-layer-accumulation",
+  "structure": {
+    "structure_id": "structure-outward-layer-accumulation",
+    "abstract_description": "整体由内向外逐层叠加，每经过一个等长时间单位便新增一层，已有层保留。层数随经历的时间单位数单调增加，层数越多，表示累计经历越丰富；整体的层数随积累增长，并非固定总量。",
+    "relations": [
+      {
+        "role": "由内向外逐次增加且各对应一个时间单位的层",
+        "relation_type": "layered_accumulation",
+        "channel": "count"
+      },
+      {
+        "role": "随累计经历增加而单调增长的层数",
+        "relation_type": "monotonic_increasing",
+        "channel": "count"
+      }
+    ],
+    "fits_attributes": [
+      "逐期积累",
+      "离散计数",
+      "等时间单位对应",
+      "单调增长",
+      "累计程度"
+    ],
+    "source_exemplars": [
+      "ex-tree-rings-history"
+    ],
+    "excluded_domains": [
+      "plant"
+    ],
+    "leak_check": {
+      "lexical_hits": [],
+      "reverse_guesses": [
+        "树干年轮",
+        "珍珠",
+        "贝壳",
+        "鱼鳞",
+        "动物角"
+      ],
+      "passed": true
+    },
+    "reverse_guess_warning": [
+      "年轮"
+    ]
+  },
+  "validation_errors": [],
+  "method": "direct",
+  "source_refs": []
+}
