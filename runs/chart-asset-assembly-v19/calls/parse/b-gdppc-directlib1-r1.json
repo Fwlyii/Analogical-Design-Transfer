@@ -1,0 +1,30 @@
+{
+  "state": "outcome_uncertain",
+  "request": {
+    "model": "codex/gpt-6.1-sol",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "把这张海报分解成可以由代码重新组装的素材层。所有坐标都是原图像素，左上原点。尺寸1024x1536。真实数据：[[\"卢森堡\", 127421.0], [\"美国\", 76931.0], [\"中国\", 25067.0], [\"巴西\", 20025.0], [\"印度\", 10039.0], [\"布隆迪\", 1067.0]]\n只处理竖直高度或填充高度。逐类输出label、承载数值的body_bbox、实际编码起点baseline_y和顶部top_y。金币柱只把金币堆计入高度，地标是独立followers；灯杆把数据高度定义为从底部到灯杆顶的距离，灯头作为独立followers，灯杆可变形但灯头不可拉伸；填充图只计液体高度，不能把食物作为液体材质。followers是必须跟随数据图形移动但不变形的独立部件：顶部装饰anchor=top，杆上挂牌anchor=fraction，保持其在数据高度中的相对位置。bbox必须包含完整物件/挂牌，不能只框文字。foreground_bboxes是保持原位置及形状、遮挡在数据材质前的物体，例如容器内的食物。填充图的容器轮廓和顶部标签保持原位，不把整个容器列为foreground；body_bbox只框内部液体。如果有透视如实标注。不要为使代码成功隐藏风险。所有类别必须各一项。\n只输出一个 JSON 对象，不要 Markdown，不要解释。字段与下面的示例完全相同，把示例中的值换成你的判断：\n{\"encoding\": \"height\", \"perspective\": false, \"description\": \"说明实际编码\", \"layers\": [{\"label\": \"卢森堡\", \"body_bbox\": [10, 20, 100, 200], \"top_y\": 20, \"baseline_y\": 200, \"followers\": [], \"foreground_bboxes\": []}], \"risks\": []}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/chart-asset-assembly-v19/samples/b-gdppc-directlib1-r1/A/raw.png",
+        "sha256": "4fe255ce8ded694176e59ef9203ddc0caae12a1d9bbed3506a9970d2d4af2312"
+      }
+    ],
+    "max_tokens": 16000
+  },
+  "request_sha256": "5d7b03ea7791a1a34a08c4363cab184d599cbab5cb99bd4e6296c4e85377db7e",
+  "http_status": 200,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "model",
+    "object",
+    "usage"
+  ],
+  "finish_reason": "stop",
+  "answer": "{\n  \"encoding\": \"height\",\n  \"perspective\": true,\n  \"description\": \"以各国金币堆顶部到共同底部的竖直距离编码数值，baseline_y均为1060。body_bbox仅包含金币堆，不包含地标、植被、底座文字或背景。地标及其附带的岩石、台基、植被作为独立followers，随金币堆顶部平移，保持原尺寸。金币呈圆柱体透视，顶部和底部存在椭圆弧面；top_y取金币堆可见顶部的最高点。\",\n  \"layers\": [\n    {\n      \"label\": \"卢森堡\",\n      \"body_bbox\": [24, 462, 220, 1060],\n      \"top_y\": 462,\n      \"baseline_y\": 1060,\n      \"followers\": [\n        {\n          \"bbox\": [19, 295, 225, 480],\n          \"anchor\": \"top\"\n        }\n      ],\n      \"foreground_bboxes\": []\n    },\n    {\n      \"label\": \"美国\",\n      \"body_bbox\": [244, 672, 420, 1060],\n      \"top_y\": 672,\n      \"baseline_y\": 1060,\n      \"followers\": [\n        {\n          \"bbox\": [253, 424, 408, 680],\n          \"anchor\": \"top\"\n        }\n      ],\n      \"foreground_bboxes\": []\n    },\n    {\n      \"label\": \"中国\",\n      \"body_bbox\": [440, 963, 583, 1060],\n      \"top_y\": 963,\n      \"baseline_y\": 1060,\n      \"followers\": [\n        {\n          \"bbox\": [448, 851, 577, 970],\n          \"anchor\": \"top\"\n        }\n      ],\n      \"foreground_bboxes\": []\n    },\n    {\n      \"label\": \"巴西\",\n      \"body_bbox\": [604, 985, 731, 1060],\n      \"top_y\": 985,\n      \"baseline_y\": 1060,\n      \"followers\": [\n        {\n          \"bbox\": [609, 892, 725, 990],\n          \"anchor\": \"top\"\n        }\n      ],\n      \"foreground_bboxes\": []\n    },\n    {\n      \"label\": \"印度\",\n      \"body_bbox\": [752, 1010, 867, 1060],\n      \"top_y\": 1010,\n      \"baseline_y\": 1060,\n      \"followers\": [\n        {\n          \"bbox\": [760, 936, 860, 1015],\n          \"anchor\": \"top\"\n        }\n      ],\n      \"foreground_bboxes\": []\n    },\n    {\n      \"label\": \"布隆迪\",\n      \"body_bbox\": [918, 1042, 987, 1060],\n      \"top_y\": 1042,\n      \"baseline_y\": 1060,\n      \"followers\": [\n        {\n          \"bbox\": [918, 992, 990, 1045],\n          \"anchor\": \"top\"\n        }\n      ],\n      \"foreground_bboxes\": []\n    }\n  ],\n  \"risks\": [\n    \"原图金币堆高度并未严格按给定真实数据成比例绘制。六类可见高度约为598、388、97、75、50、18像素；按真实数据重新编码会改变原图各柱的高度关系。\",\n    \"布隆迪真实数值很小；若以卢森堡现有598像素高度建立统一零起点线性比例，布隆迪金币堆应仅约5像素高，难以保留现有金币层次。\",\n    \"金币顶部具有椭圆透视，地标、岩石及植被与金币顶面存在遮挡和接触重叠。body_bbox与followers的bbox因此允许重叠，不能仅用矩形裁切获得干净的独立素材，需要精细蒙版及被遮挡区域补绘。\",\n    \"followers的bbox包含完整地标及附属底座或植被，也包含部分背景空隙；实际重组应使用透明蒙版，不能将矩形内的背景一起移动。\",\n    \"直接竖直缩放金币堆会改变单枚金币厚度及顶部椭圆形状；若需保持材质可信，应分离顶面并重复或裁切中段金币纹理。\",\n    \"坐标为依据可见图像估计的像素边界，细小尖顶、树冠和抗锯齿边缘可能存在数像素误差。\"\n  ]\n}",
+  "error": "transport_or_schema_error",
+  "latency_s": 31.161
+}

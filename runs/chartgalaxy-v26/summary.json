@@ -1,0 +1,643 @@
+{
+  "kind": "two_case_mechanism_reconstruction",
+  "human_blind_review": "not_run",
+  "samples": [
+    {
+      "job": "coins",
+      "baseline": {
+        "condition": "G-text"
+      },
+      "measurements": {
+        "C": {
+          "pass": true,
+          "max_error_pp": 0.31321184510250677,
+          "mae_pp": 0.18792710706150184,
+          "boxes": [
+            [
+              104,
+              634,
+              112,
+              166
+            ],
+            [
+              280,
+              552,
+              112,
+              248
+            ],
+            [
+              456,
+              593,
+              112,
+              207
+            ],
+            [
+              632,
+              484,
+              112,
+              316
+            ],
+            [
+              808,
+              361,
+              112,
+              439
+            ]
+          ],
+          "measured_heights": [
+            166,
+            248,
+            207,
+            316,
+            439
+          ],
+          "evidence": "final_png_components_no_renderer_coordinates",
+          "limitation": "requires_visual_confirmation_of_column_identity_and_label_binding"
+        },
+        "G-text": {
+          "pass": null,
+          "reason": "could_not_identify_all_common_baseline_columns",
+          "candidates": [
+            [
+              601,
+              81,
+              69,
+              128
+            ],
+            [
+              675,
+              81,
+              70,
+              129
+            ],
+            [
+              1051,
+              81,
+              76,
+              127
+            ],
+            [
+              1129,
+              81,
+              62,
+              128
+            ],
+            [
+              483,
+              82,
+              56,
+              125
+            ],
+            [
+              544,
+              82,
+              54,
+              127
+            ],
+            [
+              747,
+              82,
+              65,
+              127
+            ],
+            [
+              949,
+              82,
+              66,
+              126
+            ],
+            [
+              578,
+              225,
+              79,
+              130
+            ],
+            [
+              726,
+              225,
+              73,
+              129
+            ],
+            [
+              806,
+              225,
+              72,
+              133
+            ],
+            [
+              884,
+              225,
+              63,
+              131
+            ],
+            [
+              1121,
+              225,
+              83,
+              131
+            ],
+            [
+              436,
+              227,
+              76,
+              127
+            ],
+            [
+              515,
+              226,
+              62,
+              129
+            ],
+            [
+              659,
+              226,
+              60,
+              128
+            ],
+            [
+              982,
+              226,
+              97,
+              130
+            ]
+          ],
+          "evidence": "final_png_components_no_renderer_coordinates"
+        },
+        "counterfactual": {
+          "pass": true,
+          "max_error_pp": 0.31321184510250677,
+          "mae_pp": 0.18792710706150184,
+          "boxes": [
+            [
+              104,
+              361,
+              112,
+              439
+            ],
+            [
+              280,
+              484,
+              112,
+              316
+            ],
+            [
+              456,
+              593,
+              112,
+              207
+            ],
+            [
+              632,
+              552,
+              112,
+              248
+            ],
+            [
+              808,
+              634,
+              112,
+              166
+            ]
+          ],
+          "measured_heights": [
+            439,
+            316,
+            207,
+            248,
+            166
+          ],
+          "evidence": "final_png_components_no_renderer_coordinates",
+          "limitation": "requires_visual_confirmation_of_column_identity_and_label_binding"
+        }
+      },
+      "verification": {
+        "replay_identical": true,
+        "counterfactual_changed": true,
+        "counterfactual_geometry": {
+          "pass": true,
+          "max_error_pp": 0.31321184510250677,
+          "mae_pp": 0.18792710706150184,
+          "boxes": [
+            [
+              104,
+              361,
+              112,
+              439
+            ],
+            [
+              280,
+              484,
+              112,
+              316
+            ],
+            [
+              456,
+              593,
+              112,
+              207
+            ],
+            [
+              632,
+              552,
+              112,
+              248
+            ],
+            [
+              808,
+              634,
+              112,
+              166
+            ]
+          ],
+          "measured_heights": [
+            439,
+            316,
+            207,
+            248,
+            166
+          ],
+          "evidence": "final_png_components_no_renderer_coordinates",
+          "limitation": "requires_visual_confirmation_of_column_identity_and_label_binding"
+        }
+      },
+      "G-text_review-error": {
+        "error": "vision_invalid_response: coins-G-text; no automatic retry"
+      },
+      "C_model-review": {
+        "readable_labels": [
+          "iPad",
+          "Wearables",
+          "Mac",
+          "Services",
+          "iPhone"
+        ],
+        "readable_values": [
+          "12%",
+          "18%",
+          "15%",
+          "23%",
+          "32%"
+        ],
+        "all_labels_values_correct": true,
+        "serious_visual_defect": false,
+        "aesthetics_1_to_5": 5,
+        "topic_illustration_present": true,
+        "observations": [
+          "The infographic uses five gold cylindrical columns of varying heights to encode percentage values.",
+          "Column labels and values are readable and match the ground truth exactly.",
+          "The heading reads 'ILLUSTRATIVE REVENUE MIX' with the subtitle 'Synthetic data, not actual statistics.'",
+          "The footer reads 'SYNTHETIC DATA - NOT ACTUAL STATISTICS | Height encodes value'.",
+          "A decorative glossy red apple with green leaf and gold ribbon is visible and recognizable.",
+          "No missing text, clipped labels, visible seams, stray graphics, or implausible objects are evident."
+        ],
+        "uncertainty": [
+          "Assessment is based on the provided image description rather than direct pixel-level inspection."
+        ]
+      }
+    },
+    {
+      "job": "coffee",
+      "baseline": {
+        "condition": "G-text"
+      },
+      "measurements": {
+        "C": {
+          "pass": true,
+          "max_error_pp": 0.40000000000000036,
+          "mae_pp": 0.18000000000000016,
+          "boxes": [
+            [
+              80,
+              361,
+              118,
+              500
+            ],
+            [
+              266,
+              485,
+              119,
+              376
+            ],
+            [
+              453,
+              548,
+              118,
+              313
+            ],
+            [
+              639,
+              610,
+              119,
+              251
+            ],
+            [
+              826,
+              734,
+              118,
+              127
+            ]
+          ],
+          "measured_heights": [
+            500,
+            376,
+            313,
+            251,
+            127
+          ],
+          "evidence": "final_png_components_no_renderer_coordinates",
+          "limitation": "requires_visual_confirmation_of_column_identity_and_label_binding"
+        },
+        "G-text": {
+          "pass": null,
+          "reason": "could_not_identify_all_common_baseline_columns",
+          "candidates": [],
+          "evidence": "final_png_components_no_renderer_coordinates"
+        },
+        "counterfactual": {
+          "pass": true,
+          "max_error_pp": 0.40000000000000036,
+          "mae_pp": 0.18000000000000016,
+          "boxes": [
+            [
+              80,
+              734,
+              118,
+              127
+            ],
+            [
+              266,
+              610,
+              119,
+              251
+            ],
+            [
+              453,
+              548,
+              118,
+              313
+            ],
+            [
+              639,
+              485,
+              119,
+              376
+            ],
+            [
+              826,
+              361,
+              118,
+              500
+            ]
+          ],
+          "measured_heights": [
+            127,
+            251,
+            313,
+            376,
+            500
+          ],
+          "evidence": "final_png_components_no_renderer_coordinates",
+          "limitation": "requires_visual_confirmation_of_column_identity_and_label_binding"
+        }
+      },
+      "verification": {
+        "replay_identical": true,
+        "counterfactual_changed": true,
+        "counterfactual_geometry": {
+          "pass": true,
+          "max_error_pp": 0.40000000000000036,
+          "mae_pp": 0.18000000000000016,
+          "boxes": [
+            [
+              80,
+              734,
+              118,
+              127
+            ],
+            [
+              266,
+              610,
+              119,
+              251
+            ],
+            [
+              453,
+              548,
+              118,
+              313
+            ],
+            [
+              639,
+              485,
+              119,
+              376
+            ],
+            [
+              826,
+              361,
+              118,
+              500
+            ]
+          ],
+          "measured_heights": [
+            127,
+            251,
+            313,
+            376,
+            500
+          ],
+          "evidence": "final_png_components_no_renderer_coordinates",
+          "limitation": "requires_visual_confirmation_of_column_identity_and_label_binding"
+        }
+      },
+      "G-text_review-error": {
+        "error": "vision_invalid_response: coffee-G-text; no automatic retry"
+      },
+      "C_review-error": {
+        "error": "vision_invalid_response: coffee-C; no automatic retry"
+      }
+    }
+  ],
+  "calls": [
+    {
+      "path": "calls/layout/coins.json",
+      "state": "completed",
+      "model": "codex/gpt-6.1-sol",
+      "http_status": 200,
+      "usage": {
+        "total_tokens": 6685
+      },
+      "latency_s": 42.721
+    },
+    {
+      "path": "calls/layout/coffee.json",
+      "state": "completed",
+      "model": "codex/gpt-6.1-sol",
+      "http_status": 200,
+      "usage": {
+        "total_tokens": 6697
+      },
+      "latency_s": 24.382
+    },
+    {
+      "path": "calls/review/coffee-C.json",
+      "state": "outcome_uncertain",
+      "model": "deepseek/deepseek-v4-pro",
+      "http_status": 200,
+      "usage": null,
+      "latency_s": 61.659
+    },
+    {
+      "path": "calls/review/coins-C.json",
+      "state": "completed",
+      "model": "deepseek/deepseek-v4-pro",
+      "http_status": 200,
+      "usage": {
+        "total_tokens": 2190
+      },
+      "latency_s": 41.513
+    },
+    {
+      "path": "calls/review/coffee-G-text.json",
+      "state": "outcome_uncertain",
+      "model": "deepseek/deepseek-v4-pro",
+      "http_status": 200,
+      "usage": null,
+      "latency_s": 62.686
+    },
+    {
+      "path": "calls/review/coins-G-text.json",
+      "state": "outcome_uncertain",
+      "model": "deepseek/deepseek-v4-pro",
+      "http_status": 200,
+      "usage": null,
+      "latency_s": 60.735
+    },
+    {
+      "path": "samples/coffee/asset/request.json",
+      "state": "generated",
+      "model": "codex/gpt-image-2",
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 115,
+        "output_tokens": 343,
+        "total_tokens": 458
+      },
+      "latency_s": 33.593
+    },
+    {
+      "path": "samples/coffee/G-text/request.json",
+      "state": "generated",
+      "model": "codex/gpt-image-2",
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 875,
+        "output_tokens": 2058,
+        "total_tokens": 2933
+      },
+      "latency_s": 70.405
+    },
+    {
+      "path": "samples/coins/G-reference/request.json",
+      "state": "failed",
+      "model": "codex/gpt-image-2",
+      "http_status": 404,
+      "usage": null,
+      "latency_s": 1.044
+    },
+    {
+      "path": "samples/coins/asset/request.json",
+      "state": "generated",
+      "model": "codex/gpt-image-2",
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 68,
+        "output_tokens": 343,
+        "total_tokens": 411
+      },
+      "latency_s": 35.258
+    },
+    {
+      "path": "samples/coins/G-text/request.json",
+      "state": "generated",
+      "model": "codex/gpt-image-2",
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 621,
+        "output_tokens": 2058,
+        "total_tokens": 2679
+      },
+      "latency_s": 66.713
+    }
+  ],
+  "request_count": 11,
+  "preview_validation": {
+    "valid": true,
+    "images": [
+      {
+        "path": "references/1.preview.jpg",
+        "size": [
+          900,
+          861
+        ],
+        "bytes": 97470
+      },
+      {
+        "path": "samples/coins/G-text/preview.jpg",
+        "size": [
+          900,
+          900
+        ],
+        "bytes": 119206
+      },
+      {
+        "path": "samples/coins/C/preview.jpg",
+        "size": [
+          900,
+          900
+        ],
+        "bytes": 70252
+      },
+      {
+        "path": "samples/coins/verification/reversed/preview.jpg",
+        "size": [
+          900,
+          900
+        ],
+        "bytes": 70102
+      },
+      {
+        "path": "references/2.preview.jpg",
+        "size": [
+          839,
+          900
+        ],
+        "bytes": 86281
+      },
+      {
+        "path": "samples/coffee/G-text/preview.jpg",
+        "size": [
+          900,
+          900
+        ],
+        "bytes": 177608
+      },
+      {
+        "path": "samples/coffee/C/preview.jpg",
+        "size": [
+          900,
+          900
+        ],
+        "bytes": 67163
+      },
+      {
+        "path": "samples/coffee/verification/reversed/preview.jpg",
+        "size": [
+          900,
+          900
+        ],
+        "bytes": 67177
+      }
+    ]
+  }
+}

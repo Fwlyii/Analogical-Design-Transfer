@@ -1,0 +1,30 @@
+Reviewed b-gdppc-directlib1-r1 A
+Reviewed b-gdppc-directlib1-r1 C
+Reviewed b-gdppc-directlib1-r1 pair
+Traceback (most recent call last):
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/asset-assembly-v19-review.py", line 127, in guarded
+    review_task(task)
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/asset-assembly-v19-review.py", line 114, in review_task
+    geometry = client.complete(job + '-' + arm, prompt, Geometry,
+  File "/home/wenli/science/Analogical-Design-Transfer/src/chartmeta/vision_api.py", line 65, in complete
+    raise ImageAPIError(f"vision_http_{response.status_code}: {name}")
+chartmeta.image_api.ImageAPIError: vision_http_502: b-water-directlib3-r2-A
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/asset-assembly-v19-review.py", line 244, in <module>
+    target.parent.mkdir(parents=True, exist_ok=True)
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/asset-assembly-v19-review.py", line 239, in main
+    for relative in ['scripts/asset-assembly-v19.py', 'scripts/asset-assembly-v19-review.py',
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/asset-assembly-v19-review.py", line 239, in <listcomp>
+    for relative in ['scripts/asset-assembly-v19.py', 'scripts/asset-assembly-v19-review.py',
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/asset-assembly-v19-review.py", line 130, in guarded
+    save_record(OUT / 'review-errors' / ('-'.join(task) + '.json'),
+  File "/home/wenli/science/Analogical-Design-Transfer/src/chartmeta/image_api.py", line 24, in save_record
+    temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+  File "/usr/lib/python3.10/pathlib.py", line 1154, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+  File "/usr/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/home/wenli/science/Analogical-Design-Transfer/runs/chart-asset-assembly-v19/review-errors/b-water-directlib3-r2-A.tmp'

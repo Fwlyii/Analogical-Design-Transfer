@@ -1,0 +1,16 @@
+你是视觉资产编译规划师。附件是一张生图模型完成的设计稿，尺寸1199x1312。
+你的工作不是重新设计海报，也不是直接写绘图代码，而是把它拆成可以被程序安全重组的资产和数据关系。
+真实数据以brief.json为准：{"brief_id": "b-wind", "data": "b-wind.csv", "kind": "time", "unit": "太瓦时", "message": "二十年间全球风电增长了几十倍，而且越涨越快", "plain_message": "二十年间全球风电大幅增长，而且越涨越快", "audience": "大众", "tone": "清醒克制，引发思考", "precision_required": "ordinal", "topic_domain": "能源转型", "cliches": ["风车剪影排成一排", "向上的箭头", "绿叶包裹的灯泡", "地球上插满风车", "笑脸太阳"], "source": {"dataset": "Our World in Data (Ember、Energy Institute (2026) / Our World in Data)", "local_copy": "data/chart-sources/owid-wind-generation.csv", "processing": "取 World 2003—2024 年每三年数值，取整"}, "metric": "全球风力发电量", "source_short": "Ember、Energy Institute (2026) / Our World in Data", "allowed_numbers": ["2026"], "context": "数据来源为 Ember、Energy Institute (2026)", "labels": ["2003", "2006", "2009", "2012", "2015", "2018", "2021", "2024"], "values": [63.0, 133.0, 276.0, 529.0, 830.0, 1268.0, 1857.0, 2510.0], "x": [2003.0, 2006.0, 2009.0, 2012.0, 2015.0, 2018.0, 2021.0, 2024.0]}
+
+请识别：
+- 哪些形状是真正承载数据、可以按真实值改变；用一个统一且可测量的encoding说明方向、基准和可见范围。
+- 哪些主体、装饰、树木、动物、风机、食物、阴影和标签必须整体保护，不能被拉伸、分裂或复制。
+- 哪些主体需要完整分割，哪些只应作为纹理或背景保留；一个主体尽量只有一个asset，保持部件关系。
+- 哪些区域必须从原图清除旧载体/旧文字，哪些区域必须保持原像素。清除区域允许后续用LaMa补全，但不能用大片纯色盖住场景。
+
+坐标按原图像素，左上角为0。每个asset用box给出大致完整包围框；SAM优先用于可独立分离的物件，polygon用于不规则载体或你能可靠圈出的主体，rect只用于标签牌/纹理等矩形层。polygon必须给出至少3个点。
+通用工具会提取assets中的RGBA；remove_from_scene=true会用LaMa从原场景去除该物件。erasures里target=both会从清洁纹理和背景都擦除（适合旧数值和文字）；target=background只从背景擦除，清洁纹理仍保留该区域（适合数据载体）。
+texture角色的资产不应remove_from_scene，动物/风机等可移动主体通常需要remove_from_scene。载体与主体分开清除：先清主体和文字，再清载体背景。原始资产旁另存-clean.png，是同一遮罩下清除旧字/主体后的版本，适合空白牌子和纹理。
+protected_regions用矩形声明必须完全保留的区域，edit_regions用多边形声明允许修改的所有范围（包括移动目的地、清除区域及足够的边缘缓冲），不得将全页都列成可编辑。
+资产计划必须能让代码保持原画幅，同时根据运行时brief.json修改数据几何。不要把标题、天空或纯背景算作核心语义资产。若单层位图无法可靠拆分，写入asset_issues并将ready_for_codegen=false。
+输出一个JSON对象，字段必须完全按示例：{"design_analysis": "原图的数据载体、视觉资产和关系", "encoding": "一个统一、可测量的编码及可见起点", "assets": [{"id": "main_object", "name": "完整主体", "role": "object", "method": "sam", "box": [0, 0, 100, 100], "polygon": [], "remove_from_scene": true, "relation": "与载体的关系"}], "erasures": [{"name": "主体旧位置", "polygon": [[0, 0], [100, 0], [100, 100]], "target": "both"}], "edit_regions": [[[0, 0], [100, 0], [100, 100], [0, 100]]], "protected_regions": [[0, 0, 20, 20]], "relationships": ["主体与载体的接触或遮挡"], "asset_issues": [], "ready_for_codegen": true, "limitations": []}

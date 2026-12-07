@@ -1,0 +1,90 @@
+{
+  "brief_id": "b-renew",
+  "data": "b-renew.csv",
+  "kind": "category",
+  "unit": "每100度电中来自可再生能源的电量（度）",
+  "message": "各国电力结构差别巨大，有的几乎全靠可再生能源，有的几乎完全没有",
+  "plain_message": "各国电力结构差别巨大，有的几乎全靠可再生能源，有的几乎完全没有",
+  "audience": "大众",
+  "tone": "清醒克制，引发思考",
+  "precision_required": "ordinal",
+  "topic_domain": "能源转型",
+  "cliches": [
+    "笑脸太阳",
+    "绿叶包裹的灯泡",
+    "向上的箭头",
+    "风车剪影排成一排",
+    "插满太阳能板的地球"
+  ],
+  "source": {
+    "dataset": "Our World in Data (Ember (2026) 等 / Our World in Data)",
+    "local_copy": "data/chart-sources/owid-share-electricity-renewables.csv",
+    "processing": "取各国最新年份（沙特 2024 年，其余 2025 年），保留一位小数"
+  },
+  "metric": "各国电力中的可再生能源份额",
+  "source_short": "Ember (2026) 等 / Our World in Data",
+  "allowed_numbers": [
+    "2026",
+    "100",
+    "2024",
+    "2025"
+  ],
+  "context": "数据为 2025 年（沙特阿拉伯为 2024 年）",
+  "labels": [
+    "挪威",
+    "巴西",
+    "德国",
+    "中国",
+    "美国",
+    "沙特阿拉伯"
+  ],
+  "values": [
+    2.2,
+    99.0,
+    86.6,
+    59.1,
+    37.0,
+    25.6
+  ],
+  "x": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "id": "renewables",
+  "family": "fill",
+  "title": "电力中的可再生份额",
+  "scene": "六个等尺寸储能容器的有色填充高度表示可再生电力百分比；0到100统一量程，保持容器身份与清楚液面。",
+  "style": "当代能源设计；奶油白、深蓝、橘红能源材质；轻微丝网印刷颗粒、漂亮留白与鲜明层次。",
+  "reference": {
+    "pattern_id": "filled-container",
+    "name": "容器填充图",
+    "visual_form": "容器填充",
+    "rule": "为每个类别设置相同或可解释的容器，把重复单元、填充区段或液面放入容器中，使容器成为主题框架而非额外的数据变量。",
+    "how_to_encode": "填充高度、长度或固定单元数量编码数值，容器位置编码类别。容器应等尺寸或明确区分容量与占比，使用数字标签和统一基线避免把容器大小误认为数据。",
+    "why_beautiful": "容器与主题之间有直接语义联系，内部填充让抽象比例变得可见。多个容器并置能形成稳定节奏，透明材质、纹理或边界也能增加生活感和触觉感。",
+    "suitable_data": [
+      "part-to-whole",
+      "count",
+      "category",
+      "ranking"
+    ],
+    "pitfalls": "容器形状、透视、容量和遮挡会干扰填充量判断；不同容器的宽度可能让面积看起来像数量。应统一容器尺度，并明确填充代表绝对值还是百分比。",
+    "exemplar_ids": [
+      "iib-596",
+      "iib-3674",
+      "iib-4030",
+      "iib-5284"
+    ]
+  },
+  "display_source": "合成变化｜非真实统计",
+  "scale_max": 100,
+  "input_provenance": {
+    "/home/wenli/science/Analogy-Based/data/chart-briefs/b-renew.json": "51af70684d86ea611861d5591de501863fa4a5981e0e75b4e35c6808c8a57c6e",
+    "/home/wenli/science/Analogy-Based/data/chart-briefs/b-renew.csv": "16c5d6ebf08638d7f88bceab8cf1b833ec750cc83cede2559e5f4bc761b734ee",
+    "/home/wenli/science/Analogy-Based/library/reference-v2/patterns.json": "13eeab811e7c55f41a0aef27d78f23e8f1f34087af5fa6e5599d0a900bcbabbd"
+  }
+}

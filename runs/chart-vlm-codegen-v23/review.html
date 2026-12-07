@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>v23 素材编译验证</title>
+<style>body{font:16px sans-serif;margin:24px;background:#eee}.row{display:flex;gap:14px}figure{margin:0;flex:1;min-width:0}img{width:100%;max-width:420px}pre{white-space:pre-wrap}.status{background:white;padding:12px}</style>
+<h1>v23 素材编译验证</h1><p>原图 / v22 / v23诊断候选。候选不等于通过验收。缩略图长边≤960像素、单张≤200 KiB，懒加载；点击查看原尺寸。</p>
+<h2>b-landuse-directlib1-r1</h2><p class="status">工程通过：[&#x27;first&#x27;]；接受：None</p><div class="row">
+<figure><figcaption>A</figcaption><a href="samples/b-landuse-directlib1-r1/A/render.png"><img loading="lazy" src="samples/b-landuse-directlib1-r1/gallery/A.jpg"></a></figure>
+<figure><figcaption>v22</figcaption><a href="../chart-vlm-codegen-v22/samples/b-landuse-directlib1-r1/C/render.png"><img loading="lazy" src="samples/b-landuse-directlib1-r1/gallery/v22.jpg"></a></figure>
+<figure><figcaption>first</figcaption><a href="samples/b-landuse-directlib1-r1/code/first/output/render.png"><img loading="lazy" src="samples/b-landuse-directlib1-r1/gallery/first.jpg"></a></figure>
+<figure><figcaption>refined</figcaption><a href="samples/b-landuse-directlib1-r1/code/refined/output/render.png"><img loading="lazy" src="samples/b-landuse-directlib1-r1/gallery/refined.jpg"></a></figure>
+</div>
+<p>资产验收资格：False；以下为助手非盲缩略图观察。</p>
+<p>first：工程比例和文字检查通过，但成图丢失羊、牛、奶酪、巧克力等原图核心主体，不能接受。</p>
+<p>refined：缩图中主体和原构图大体保留；细节未作独立验收。工程导出遮罩比例最大误差23.30个百分点，整体结果不合格；该误差不是从缩图测得。</p>
+<p><a href="samples/b-landuse-directlib1-r1/assets/first/sheet.png">初次资产</a></p>
+<p><a href="samples/b-landuse-directlib1-r1/assets/revised/sheet.png">修订资产</a></p>
+<p><a href="samples/b-landuse-directlib1-r1/assets/revised/mask-overlay.png">分割遮罩</a></p>
+<p><a href="samples/b-landuse-directlib1-r1/verification/refined/half_max/preview.png">最大值减半</a></p>
+<p><a href="samples/b-landuse-directlib1-r1/verification/refined/reversed/preview.png">数值逆序</a></p>
+<h2>b-wind-directlib1-r1</h2><p class="status">工程通过：[]；接受：None</p><div class="row">
+<figure><figcaption>A</figcaption><a href="samples/b-wind-directlib1-r1/A/render.png"><img loading="lazy" src="samples/b-wind-directlib1-r1/gallery/A.jpg"></a></figure>
+<figure><figcaption>v22</figcaption><a href="../chart-vlm-codegen-v22/samples/b-wind-directlib1-r1/C/render.png"><img loading="lazy" src="samples/b-wind-directlib1-r1/gallery/v22.jpg"></a></figure>
+<figure><figcaption>first</figcaption><a href="samples/b-wind-directlib1-r1/code/first/output/render.png"><img loading="lazy" src="samples/b-wind-directlib1-r1/gallery/first.jpg"></a></figure>
+</div>
+<p>资产验收资格：False；以下为助手非盲缩略图观察。</p>
+<p>first：初稿几乎清空原有阶梯数据载体与数值，无法视为保留设计的有效编译结果。</p>
+<p>refined：修订程序因只读数组赋值错误未成图，不能接受。</p>
+<p><a href="samples/b-wind-directlib1-r1/assets/first/sheet.png">初次资产</a></p>
+<p><a href="samples/b-wind-directlib1-r1/assets/revised/sheet.png">修订资产</a></p>
+<p><a href="samples/b-wind-directlib1-r1/assets/revised/mask-overlay.png">分割遮罩</a></p>
+<p><a href="samples/b-wind-directlib1-r1/verification/first/half_max/preview.png">最大值减半</a></p>
+<p><a href="samples/b-wind-directlib1-r1/verification/first/reversed/preview.png">数值逆序</a></p>

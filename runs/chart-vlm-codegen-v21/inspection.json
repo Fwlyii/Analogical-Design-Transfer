@@ -1,0 +1,27 @@
+{
+  "observer": "executing_assistant",
+  "kind": "nonblind_development_observation_not_human_rating",
+  "samples": {
+    "b-landuse-directlib1-r1": {
+      "viewed": "samples/b-landuse-directlib1-r1/comparison.jpg",
+      "observations": [
+        "原稿是带动物、树木、食品、挂牌和透视的牧场地块场景，数值主要由地块大小表达。",
+        "B是暖纸背景上的赭土色水平条带，C是浅纸背景上的草绿水平条带，均保持了清楚的类别和数值。",
+        "C保留了土地与草皮的材质联想，但放弃原稿的牧场构图、动物及食物图像；有参考图并未自动促使模型保留场景丰富度。",
+        "B/C都趋近条形图，C主要新增绿色材质和土地语义；不能仅以能执行或自报比例正确判定设计价值成立。"
+      ],
+      "manual_edits_to_generated_programs": 0
+    },
+    "b-wind-directlib1-r1": {
+      "viewed": "samples/b-wind-directlib1-r1/final-inspection.jpg",
+      "observations": [
+        "原稿使用天空、山地、风机和上升的绿青色剖面组合，具备明确的风电场景。",
+        "B使用深色背景上的连续台阶剖面，C使用浅色天空渐变背景和绿青色连续坡面；两组都将数值对应到共同基线上的高度。",
+        "C保留了原图的天空配色、绿青过渡和连续上升轮廓，较B更接近原图，但删除了风机、山地和摄影式材质。",
+        "C和B均未复用任何原图像素；目前验证的是参考图引导下的纯代码重绘，不是素材提取组合能力。",
+        "发现存档风电原图实际为1199×1312，B/C按统一约定输出1024×1536。B/C画布一致，但A/C外观比较受画幅变化影响，不能将全部差异归因于绘制方式。"
+      ],
+      "manual_edits_to_generated_programs": 0
+    }
+  }
+}

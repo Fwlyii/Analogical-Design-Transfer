@@ -1,0 +1,253 @@
+{
+  "state": "completed",
+  "request": {
+    "model": "codex/gpt-6.1-sol",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "把这张海报分解成可以由代码重新组装的素材层。所有坐标都是原图像素，左上原点。尺寸1024x1536。真实数据：[[\"中国\", 100.0], [\"肯尼亚\", 77.0], [\"尼日利亚\", 62.5], [\"埃塞俄比亚\", 56.6], [\"乍得\", 13.4], [\"南苏丹\", 5.4]]\n只处理竖直高度或填充高度。逐类输出label、承载数值的body_bbox、实际编码起点baseline_y和顶部top_y。金币柱只把金币堆计入高度，地标是独立followers；灯杆把数据高度定义为从底部到灯杆顶的距离，灯头作为独立followers，灯杆可变形但灯头不可拉伸；填充图只计液体高度，不能把食物作为液体材质。followers是必须跟随数据图形移动但不变形的独立部件：顶部装饰anchor=top，杆上挂牌anchor=fraction，保持其在数据高度中的相对位置。bbox必须包含完整物件/挂牌，不能只框文字。foreground_bboxes是保持原位置及形状、遮挡在数据材质前的物体，例如容器内的食物。填充图的容器轮廓和顶部标签保持原位，不把整个容器列为foreground；body_bbox只框内部液体。如果有透视如实标注。不要为使代码成功隐藏风险。所有类别必须各一项。\n只输出一个 JSON 对象，不要 Markdown，不要解释。字段与下面的示例完全相同，把示例中的值换成你的判断：\n{\"encoding\": \"height\", \"perspective\": false, \"description\": \"说明实际编码\", \"layers\": [{\"label\": \"中国\", \"body_bbox\": [10, 20, 100, 200], \"top_y\": 20, \"baseline_y\": 200, \"followers\": [], \"foreground_bboxes\": []}], \"risks\": []}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/chart-asset-assembly-v19/samples/b-elecaccess-directlib2-r2/A/raw.png",
+        "sha256": "f7a70ac24f9bd8cc407f71432d54975a026a2ce13ca2fac726ded462ea6b18e8"
+      }
+    ],
+    "max_tokens": 16000
+  },
+  "request_sha256": "efd045f3df747632ef3181cbfb2d4c0588c1736c4d40140fc6d75bc3113c39e9",
+  "http_status": 200,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "model",
+    "object",
+    "usage"
+  ],
+  "finish_reason": "stop",
+  "answer": "{\n  \"encoding\": \"height\",\n  \"perspective\": true,\n  \"description\": \"各类以灯杆底座落地处为baseline_y，以弯曲灯杆的最高点为top_y，编码高度为baseline_y-top_y。body_bbox覆盖灯杆、弯臂及底座的完整范围，不包含独立灯头和挂牌；重组时需从该范围内分割杆体。灯头整体随杆顶移动且不可拉伸，挂牌整体按其中心在数据高度中的相对位置移动且不可变形。followers中的fraction表示从baseline_y向上量取的高度比例。画面存在透视，六根灯杆的落地高度和物体尺度不同。\",\n  \"layers\": [\n    {\n      \"label\": \"中国\",\n      \"body_bbox\": [7, 292, 175, 1236],\n      \"top_y\": 292,\n      \"baseline_y\": 1236,\n      \"followers\": [\n        {\n          \"bbox\": [70, 316, 264, 486],\n          \"anchor\": \"top\"\n        },\n        {\n          \"bbox\": [26, 528, 180, 661],\n          \"anchor\": \"fraction\",\n          \"fraction\": 0.68\n        }\n      ],\n      \"foreground_bboxes\": []\n    },\n    {\n      \"label\": \"肯尼亚\",\n      \"body_bbox\": [220, 509, 355, 1263],\n      \"top_y\": 509,\n      \"baseline_y\": 1263,\n      \"followers\": [\n        {\n          \"bbox\": [275, 529, 419, 649],\n          \"anchor\": \"top\"\n        },\n        {\n          \"bbox\": [231, 706, 361, 812],\n          \"anchor\": \"fraction\",\n          \"fraction\": 0.668\n        }\n      ],\n      \"foreground_bboxes\": []\n    },\n    {\n      \"label\": \"尼日利亚\",\n      \"body_bbox\": [399, 671, 516, 1278],\n      \"top_y\": 671,\n      \"baseline_y\": 1278,\n      \"followers\": [\n        {\n          \"bbox\": [449, 687, 569, 785],\n          \"anchor\": \"top\"\n        },\n        {\n          \"bbox\": [416, 836, 542, 932],\n          \"anchor\": \"fraction\",\n          \"fraction\": 0.649\n        }\n      ],\n      \"foreground_bboxes\": []\n    },\n    {\n      \"label\": \"埃塞俄比亚\",\n      \"body_bbox\": [585, 769, 683, 1294],\n      \"top_y\": 769,\n      \"baseline_y\": 1294,\n      \"followers\": [\n        {\n          \"bbox\": [628, 783, 726, 862],\n          \"anchor\": \"top\"\n        },\n        {\n          \"bbox\": [587, 901, 723, 994],\n          \"anchor\": \"fraction\",\n          \"fraction\": 0.66\n        }\n      ],\n      \"foreground_bboxes\": []\n    },\n    {\n      \"label\": \"乍得\",\n      \"body_bbox\": [748, 1058, 808, 1304],\n      \"top_y\": 1058,\n      \"baseline_y\": 1304,\n      \"followers\": [\n        {\n          \"bbox\": [781, 1065, 829, 1109],\n          \"anchor\": \"top\"\n        },\n        {\n          \"bbox\": [751, 1131, 840, 1205],\n          \"anchor\": \"fraction\",\n          \"fraction\": 0.553\n        }\n      ],\n      \"foreground_bboxes\": []\n    },\n    {\n      \"label\": \"南苏丹\",\n      \"body_bbox\": [905, 1125, 953, 1320],\n      \"top_y\": 1125,\n      \"baseline_y\": 1320,\n      \"followers\": [\n        {\n          \"bbox\": [933, 1130, 968, 1161],\n          \"anchor\": \"top\"\n        },\n        {\n          \"bbox\": [908, 1177, 994, 1247],\n          \"anchor\": \"fraction\",\n          \"fraction\": 0.554\n        }\n      ],\n      \"foreground_bboxes\": []\n    }\n  ],\n  \"risks\": [\n    \"原图灯杆高度不与给定真实数据成比例，不能直接把现有像素高度作为统一比例尺。六类可见高度约为944、754、607、525、246、195像素，尤其乍得和南苏丹与真实比例差异明显。\",\n    \"透视使各灯杆的基线、宽度和灯头尺度不同；按真实数值重编码时需要明确采用画面像素高度还是经过透视校正的高度。\",\n    \"body_bbox是轴对齐包围框，弯臂下方包含背景，且与灯头、挂牌及电线的包围范围重叠。仅裁剪矩形不能得到可直接伸缩的独立杆体，需要像素级分割及被遮挡杆体的补绘。\",\n    \"灯杆底座属于本次高度范围，但整体纵向缩放会同时改变底座和弯臂形状；若需要保持结构自然，应主要调整直杆段，并保留底座和弯臂的原有形状。\",\n    \"前四根灯杆之间存在相连的下垂电线。改变杆高后需要按连接点重新生成电线，原图电线不能直接保持原位。\",\n    \"灯头周围的光晕、背景受光和杆体阴影没有清晰的矩形分界，移动灯头后需要处理原位置残留和新位置的光照。\",\n    \"部分底座边缘被地面、草丛和阴影遮挡，baseline_y按可见落地位置估计，无法从单张图准确恢复被遮挡的完整结构。\"\n  ]\n}",
+  "response_json": {
+    "encoding": "height",
+    "perspective": true,
+    "description": "各类以灯杆底座落地处为baseline_y，以弯曲灯杆的最高点为top_y，编码高度为baseline_y-top_y。body_bbox覆盖灯杆、弯臂及底座的完整范围，不包含独立灯头和挂牌；重组时需从该范围内分割杆体。灯头整体随杆顶移动且不可拉伸，挂牌整体按其中心在数据高度中的相对位置移动且不可变形。followers中的fraction表示从baseline_y向上量取的高度比例。画面存在透视，六根灯杆的落地高度和物体尺度不同。",
+    "layers": [
+      {
+        "label": "中国",
+        "body_bbox": [
+          7,
+          292,
+          175,
+          1236
+        ],
+        "top_y": 292,
+        "baseline_y": 1236,
+        "followers": [
+          {
+            "name": "",
+            "bbox": [
+              70,
+              316,
+              264,
+              486
+            ],
+            "anchor": "top"
+          },
+          {
+            "name": "",
+            "bbox": [
+              26,
+              528,
+              180,
+              661
+            ],
+            "anchor": "fraction"
+          }
+        ],
+        "foreground_bboxes": []
+      },
+      {
+        "label": "肯尼亚",
+        "body_bbox": [
+          220,
+          509,
+          355,
+          1263
+        ],
+        "top_y": 509,
+        "baseline_y": 1263,
+        "followers": [
+          {
+            "name": "",
+            "bbox": [
+              275,
+              529,
+              419,
+              649
+            ],
+            "anchor": "top"
+          },
+          {
+            "name": "",
+            "bbox": [
+              231,
+              706,
+              361,
+              812
+            ],
+            "anchor": "fraction"
+          }
+        ],
+        "foreground_bboxes": []
+      },
+      {
+        "label": "尼日利亚",
+        "body_bbox": [
+          399,
+          671,
+          516,
+          1278
+        ],
+        "top_y": 671,
+        "baseline_y": 1278,
+        "followers": [
+          {
+            "name": "",
+            "bbox": [
+              449,
+              687,
+              569,
+              785
+            ],
+            "anchor": "top"
+          },
+          {
+            "name": "",
+            "bbox": [
+              416,
+              836,
+              542,
+              932
+            ],
+            "anchor": "fraction"
+          }
+        ],
+        "foreground_bboxes": []
+      },
+      {
+        "label": "埃塞俄比亚",
+        "body_bbox": [
+          585,
+          769,
+          683,
+          1294
+        ],
+        "top_y": 769,
+        "baseline_y": 1294,
+        "followers": [
+          {
+            "name": "",
+            "bbox": [
+              628,
+              783,
+              726,
+              862
+            ],
+            "anchor": "top"
+          },
+          {
+            "name": "",
+            "bbox": [
+              587,
+              901,
+              723,
+              994
+            ],
+            "anchor": "fraction"
+          }
+        ],
+        "foreground_bboxes": []
+      },
+      {
+        "label": "乍得",
+        "body_bbox": [
+          748,
+          1058,
+          808,
+          1304
+        ],
+        "top_y": 1058,
+        "baseline_y": 1304,
+        "followers": [
+          {
+            "name": "",
+            "bbox": [
+              781,
+              1065,
+              829,
+              1109
+            ],
+            "anchor": "top"
+          },
+          {
+            "name": "",
+            "bbox": [
+              751,
+              1131,
+              840,
+              1205
+            ],
+            "anchor": "fraction"
+          }
+        ],
+        "foreground_bboxes": []
+      },
+      {
+        "label": "南苏丹",
+        "body_bbox": [
+          905,
+          1125,
+          953,
+          1320
+        ],
+        "top_y": 1125,
+        "baseline_y": 1320,
+        "followers": [
+          {
+            "name": "",
+            "bbox": [
+              933,
+              1130,
+              968,
+              1161
+            ],
+            "anchor": "top"
+          },
+          {
+            "name": "",
+            "bbox": [
+              908,
+              1177,
+              994,
+              1247
+            ],
+            "anchor": "fraction"
+          }
+        ],
+        "foreground_bboxes": []
+      }
+    ],
+    "risks": [
+      "原图灯杆高度不与给定真实数据成比例，不能直接把现有像素高度作为统一比例尺。六类可见高度约为944、754、607、525、246、195像素，尤其乍得和南苏丹与真实比例差异明显。",
+      "透视使各灯杆的基线、宽度和灯头尺度不同；按真实数值重编码时需要明确采用画面像素高度还是经过透视校正的高度。",
+      "body_bbox是轴对齐包围框，弯臂下方包含背景，且与灯头、挂牌及电线的包围范围重叠。仅裁剪矩形不能得到可直接伸缩的独立杆体，需要像素级分割及被遮挡杆体的补绘。",
+      "灯杆底座属于本次高度范围，但整体纵向缩放会同时改变底座和弯臂形状；若需要保持结构自然，应主要调整直杆段，并保留底座和弯臂的原有形状。",
+      "前四根灯杆之间存在相连的下垂电线。改变杆高后需要按连接点重新生成电线，原图电线不能直接保持原位。",
+      "灯头周围的光晕、背景受光和杆体阴影没有清晰的矩形分界，移动灯头后需要处理原位置残留和新位置的光照。",
+      "部分底座边缘被地面、草丛和阴影遮挡，baseline_y按可见落地位置估计，无法从单张图准确恢复被遮挡的完整结构。"
+    ]
+  },
+  "usage": {
+    "total_tokens": 8024
+  },
+  "returned_model": "codex/gpt-6.1-sol",
+  "latency_s": 39.22
+}

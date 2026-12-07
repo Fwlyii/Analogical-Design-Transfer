@@ -1,0 +1,4538 @@
+DesignAsCode: Bridging Structural Editability and Visual Fidelity in Graphic Design Generation
+// Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+/* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1
+Introduction
+2
+Related Works
+3
+Methodology
+3.1
+Design Generation as HTML Code Generation
+3.2
+Semantic Planner
+3.3
+HTML Implementation
+3.4
+Visual-Aware Reflection
+4
+Experiments
+4.1
+Experimental Setup
+4.2
+Main Results and Analysis
+4.3
+Ablation Studies
+5
+Applications
+6
+Conclusion
+References
+A
+Implementation Details
+A.1
+Semantic Planner Training Details
+A.2
+Prompts and Details for Distilling Semantic Plan
+A.3
+Adaptive Retrieval-Generation Mechanism in HTML Implementation
+A.4
+Algorithm Details of Iterative HTML Optimization via Visual-Aware Reflection
+A.5
+Differences between Standard Dataset (Crello) and Broad-Spectrum Dataset (Broad)
+A.6
+Evaluation Metrics Details
+A.6.1
+Objective Metrics
+A.6.2
+Subjective Metrics
+A.7
+Details of User Study
+A.8
+Prompts in the Plan-Implementation-Reflect Pipeline
+A.9
+Semantic Planner Training Data Format
+B
+Additional Results
+B.1
+Details of Attribute-Level Editability Controlled by CSS Code
+B.2
+More Comparisons between DesignAsCode and Baselines
+B.3
+More Results Generated by DesignAsCode
+B.4
+A Complete HTML Design and Matching Rendering Example
+C
+Limitations
+License: arXiv.org perpetual non-exclusive license
+arXiv:2602.17690v2 [cs.GR] 23 Feb 2026
+DesignAsCode: Bridging Structural Editability and Visual Fidelity
+in Graphic Design Generation
+Ziyuan Liu
+Affiliation:
+School of Software and Microelectronics, Peking University, Beijing, China
+Shizhao Sun
+Affiliation:
+Microsoft
+Correspondence to:
+shizsu@microsoft.com
+Danqing Huang
+Affiliation:
+Microsoft
+Yingdong Shi
+Affiliation:
+ShanghaiTech University, Shanghai, China
+Meisheng Zhang
+Affiliation:
+School of Software and Microelectronics, Peking University, Beijing, China
+Ji Li
+Affiliation:
+Microsoft
+Jingsong Yu
+Affiliation:
+School of Software and Microelectronics, Peking University, Beijing, China
+Jiang Bian
+Affiliation:
+Microsoft
+Abstract
+Graphic design generation demands a delicate balance between high visual fidelity and fine-grained structural editability. However, existing approaches typically bifurcate into either non-editable raster image synthesis or abstract layout generation devoid of visual content. Recent combinations of these two approaches attempt to bridge this gap but often suffer from rigid composition schemas and unresolvable visual dissonances (e.g., text-background conflicts) due to their inexpressive representation and open-loop nature. To address these challenges, we propose
+DesignAsCode
+, a novel framework that reimagines graphic design as a programmatic synthesis task using HTML/CSS. Specifically, we introduce a Plan-Implement-Reflect pipeline, incorporating a Semantic Planner to construct dynamic, variable-depth element hierarchies and a Visual-Aware Reflection mechanism that iteratively optimizes the code to rectify rendering artifacts. Extensive experiments demonstrate that DesignAsCode significantly outperforms state-of-the-art baselines in both structural validity and aesthetic quality. Furthermore, our code-native representation unlocks advanced capabilities, including automatic layout retargeting, complex document generation (e.g., resumes), and CSS-based animation. Our project page is available at
+https://liuziyuan1109.github.io/design-as-code/
+.
+Keywords:
+Graphic Design Generation, Large Language Models, Code Generation, Structural Editability, Visual-Aware Reflection, Multimodal Generation
+†
+†
+affiliationnotice:
+†
+\dagger
+Work done during the authors’ internship at Microsoft Research Asia.
+Figure 1
+:
+Generation results from DesignAsCode.
+Our method achieves superior visual fidelity across various design types (e.g., banner, flyer, menu, and resume). Furthermore, by utilizing HTML/CSS as the backend representation, it supports rich visual effects and ensures full editability for image, text, layout, color, and font attributes.
+1
+Introduction
+Graphic design is a ubiquitous and highly specialized creative activity encompassing a wide array of formats, including advertising posters, book covers, social media banners, and marketing brochures. Unlike general artistic creation, professional graphic design is strictly constrained by functional requirements: it must convey specific information while maintaining aesthetic appeal. In this context, editability is paramount. Professional workflows are rarely one-shot; they require iterative adjustments where elements must remain distinct and manipulable. A non-editable design, no matter how visually striking, is effectively useless in a production pipeline that demands precise typographic control and flexible layout modification.
+Early attempts to automate this process largely bifurcated into two disconnected streams. On one hand, large-scale
+Text-to-Image (T2I) models
+(
+Rombach et al., 2022
+;
+Podell et al., 2023
+;
+Betker et al., 2023
+)
+, despite achieving photorealistic fidelity, generate “flat" raster images where text and background are inextricably fused, rendering them unsuitable for design modification,
+lacking structure editability
+. On the other hand,
+layout generation
+works
+(
+Gupta et al., 2021
+;
+Lin et al., 2023
+;
+Hsu et al., 2023
+)
+focused solely on predicting bounding boxes for potential elements. While structurally editable, these methods output abstract placeholders devoid of pixel-level detail, inherently
+lacking visual fidelity
+. Consequently, they leave the burden of visual realization entirely to users, who must manually source and prepare design assets, risking stylistic inconsistency and aesthetic fragmentation when the collected elements fail to harmonize.
+Recently, there has been growing effort on combing layout generation model with Text-to-Image model
+(
+Jia et al., 2023
+;
+Inoue et al., 2024
+;
+Zhang et al., 2025b
+;
+Chen et al., 2025a
+)
+. The core philosophy of these relevant works is to train a specialized layout model to predict attributes (e.g., position, scale, font size) which then serve as a skeleton for element combination. In this paradigm, visual assets (images) are typically handled via a modular approach: they are either pre-generated to condition the layout model or generated post-hoc to fill the predicted slots. This “divide-and-conquer" strategy attempts to emulate the layer-wise construction of a design file.
+However, these attempts to bridge the gap between structural editability and visual fidelity via
+naive combinations of T2I and layout generation models
+remain far from satisfactory, failing to produce professional-grade editable designs. These methods have three main problems: 1)
+Rigid and Inexpressive Representation:
+Current methods typically rely on rigid, primitive representations (e.g., basic JSON or coordinate lists). This constrains the design space, preventing the generation of rich stylistic attributes common in professional design, such as backdrop filters, gradient transitions, or complex layer blending modes. 2)
+Fixed-Schema Composition:
+Most existing works operate under a constrained “slot-filling" paradigm, typically restricted to a fixed hierarchy of one background and one foreground. This rigid composition capability lacks the flexibility to model complex, variable layouts that require dynamic numbers of image layers, nested groupings, or irregular visual hierarchies. Such fixed schemas prevent the generation of diverse and structural rich designs, forcing the output into repetitive, template-like patterns that fail to adapt to complicated content requirements. 3)
+Unresolvable Visual Dissonance:
+Prevailing frameworks largely adopt an open-loop, cascaded workflow. This unidirectional process prevents deep interaction between structure and content, frequently resulting in irreversible visual conflicts. For instance, a layout model might blindly position white text over a region that the image generator subsequently renders as a high-luminance highlight. Without a visual feedback mechanism to backtrack and rectify these artifacts, the system produces designs with compromised readability and broken visual hierarchies, rendering the output unusable.
+To this end, we propose
+DesignAsCode
+, a novel framework that reimagines graphic design as a programmatic synthesis task, grounded in executable HTML/CSS code and governed by a “Plan-Implement-Reflect" pipeline.
+First,
+we establish
+executable HTML/CSS
+as the unified representation space for design generation. Unlike rigid, primitive representations that constrain stylistic depth, our code-based approach natively supports rich rendering attributes—such as
+backdrop-filter
+,
+mix-blend-mode
+, and complex gradients. This allows the model to generate professional-grade visual effects that were previously unattainable in simple stacking of layers.
+Second,
+we introduce a
+Semantic Planner
+to jointly reason over content synthesis and structural arrangement by distilling compositional priors from professional design corpora. In contrast to existing works constrained by fixed-schema compositions (i.e., the “background-foreground" slot-filling), our planner dynamically constructs complex, variable-depth element hierarchies based on content semantics. Subsequently, an Implementation module translates this abstract plan into a preliminary executable HTML/CSS draft, populating the hierarchy with generated assets to produce a renderable prototype. This flexibility enables the generation of sophisticated layouts involving irregular groupings and adaptive layer counts, overcoming the structural monotony of template-based approaches.
+Third,
+We devise a
+Visual-Aware Reflection
+mechanism to refine the prototype. Addressing the structural-visual disconnect inherent in open-loop pipelines, this module acts as a specialized “Art Director," detecting and rectifying visual dissonances (e.g., text-background color conflicts or occlusion). Specifically, it renders the preliminary code into an image and employs a vision model to propose pixel-level rectifications. This optimized visual result then serves as a reference target to guide the corresponding updates in the HTML/CSS code. This ensures that the final output maintains both high readability and aesthetic harmony. Overall, our contributions are summarized as follows:
+•
+We pioneer the
+Design-as-Code paradigm
+via HTML/CSS synthesis. This approach transcends primitive representations to enable professional-grade styling, native editability, and direct browser execution.
+•
+We propose a
+Plan-Implement-Reflect pipeline
+integrating semantic planning and visual-aware reflection. This framework enables reasoning over complex hierarchies and autonomously rectifies rendering dissonances to ensure structural and aesthetic harmony.
+•
+Experiments demonstrate that DesignAsCode
+significantly outperforms baselines
+. Furthermore, our code-native representation unlocks advanced capabilities like automatic layout retargeting, complex document generation, and CSS animation.
+Figure 2
+:
+Comparison of three mainstream approaches.
+(a) Text-to-Image. It Lacks editability. (b) Layout generation. While creating editable design, it suffers from poor visual harmonious and put heavy burden on human to prepare design assets. (c) Our editable design generation. It formulates graphic design as a programmatic synthesis using HTML/CSS, thus achieving structural editability and high visual fidelity at the same time.
+Figure 3
+:
+Overall framework of our approach.
+2
+Related Works
+Table 1
+:
+Comparison of Capabilities in Text-to-Editable-Design Methods.
+Method
+Expressive
+Representation
+Flexible
+Schema
+Visual
+Coherence
+OpenCOLE
+✗
+✗
+✗
+POSTA
+✗
+✗
+✗
+IGD
+✗
+✓
+✗
+CreatiPoster
+✗
+✗
+✗
+PosterCopilot
+✗
+✗
+✓
+BannerAgency
+✗
+✗
+✓
+PosterVerse
+✓
+✗
+✗
+DesignAsCode
+✓
+✓
+✓
+Image and Layout Generation.
+Image generation
+models
+(
+Ho et al., 2020
+;
+Nichol and Dhariwal, 2021
+;
+Rombach et al., 2022
+;
+Song et al., 2020
+;
+Zhang et al., 2023
+;
+Zhang et al., 2025a
+;
+Gao, 2025
+)
+excel in fidelity but produce non-editable raster outputs. Conversely,
+layout generation
+methods
+(
+Li et al., 2019
+;
+Jyothi et al., 2019
+;
+Gupta et al., 2021
+;
+Arroyo et al., 2021
+;
+Feng et al., 2023
+;
+Lin et al., 2023
+;
+Seol et al., 2024
+;
+Yang et al., 2024
+;
+Cheng et al., 2025
+)
+focus on abstract spatial arrangements, leaving visual realization to manual assembly.
+To bridge the gap between layout planning and visual creation, recent
+combinations of image and layout generation
+(
+Chen et al., 2025a
+;
+Qu et al., 2025
+;
+Zhang et al., 2025b
+;
+Wei et al., 2025
+;
+Wang et al., 2025
+;
+Liu et al., 2026
+)
+aim to produce editable designs by integrating asset generation with layout compositing.
+However, as summarized in Table
+1
+, existing methods fail to simultaneously address the critical requirements of professional design.
+While specific approaches like IGD
+(
+Qu et al., 2025
+)
+achieve a
+Flexible Schema
+by breaking free from fixed background-foreground templates via sequential layer generation, and others such as PosterCopilot
+(
+Wei et al., 2025
+)
+and BannerAgency
+(
+Wang et al., 2025
+)
+focus on reflection mechanisms to ensure
+Visual Coherence
+, they often overlook the complexity of element styling.
+Conversely, although PosterVerse
+(
+Liu et al., 2026
+)
+successfully incorporates
+Expressive Representation
+, it lacks the structural flexibility and global harmony found in other specialized methods.
+Consequently, no prior work successfully integrates all three capabilities within a single system.
+Our method is the first to bridge these gaps within a unified framework. A comparison of our programmatic synthesis against traditional Text-to-Image and layout generation approaches is further illustrated in Figure
+2
+.
+Multi-Layer Image Generation and Decomposition.
+To address the non-editable nature of flat images, some recent works
+(
+Chen et al., 2025b
+;
+Suzuki et al., 2025
+;
+Liu et al., 2025
+;
+Yin et al., 2025
+)
+focus on generating or decomposing designs into separated RGBA layers. However, they remain raster-bound, lacking the parametric control (e.g., editable fonts) inherent to code.
+Code Generation for Design.
+While code-driven methods have advanced UI reconstruction
+(
+Wu et al., 2025
+;
+Chen et al., 2025c
+;
+Laurençon et al., 2024
+;
+Chen and Chen, 2025
+)
+and vector graphics
+(
+Rodriguez et al., 2023
+;
+Xing et al., 2024
+)
+, their extension into creative graphic design remains superficial. Existing works
+(
+Tang et al., 2023
+;
+Seol et al., 2024
+;
+Kikuchi et al., 2025
+;
+Hsu and Peng, 2025
+)
+primarily utilize code as a structural carrier. In contrast,
+DesignAsCode
+leverage full HTML/CSS for fine-grained, renderable, and stylistically rich design synthesis.
+Figure 4
+:
+Qualitative experimental results.
+The leftmost column displays the input text prompts. The top three rows demonstrate the results on the Crello test set, while the bottom three rows show the results on the Broad test set.
+3
+Methodology
+Given a single-sentence user instruction, our pipeline synthesizes a high-quality editable graphic design.
+We adopt HTML/CSS as the underlying representation, as introduced in §
+3.1
+.
+To achieve this, we propose a
+Plan-Implement-Reflect
+framework, which corresponds to the three subsequent sections: the Semantic Planner (§
+3.2
+), HTML Implementation (§
+3.3
+), and Visual-Aware Reflection (§
+3.4
+).
+3.1
+Design Generation as HTML Code Generation
+We formalize graphic design generation as a structured code synthesis problem where a user instruction
+I
+I
+is mapped to a design
+D
+D
+via
+I
+→
+D
+I\to D
+. Here, the design is represented as executable HTML/CSS code defined by
+D
+=
+ℋ
+⁡
+(
+{
+img
+i
+}
+i
+=
+1
+M
+,
+{
+text
+j
+}
+j
+=
+1
+N
+)
+D=\mathcal{H}(\{\textit{img}_{i}\}_{i=1}^{M},\{\textit{text}_{j}\}_{j=1}^{N})
+, with
+ℋ
+⁡
+(
+⋅
+)
+\mathcal{H}(\cdot)
+denoting an HTML document that composes a set of visual assets
+{
+img
+i
+}
+\{\textit{img}_{i}\}
+and textual elements
+{
+text
+j
+}
+\{\textit{text}_{j}\}
+into a coherent layout.
+Here, each element is associated with explicit structural hierarchy, spatial positioning, and style attributes defined via standard HTML tags and CSS rules.
+Importantly, we do
+not
+impose any predefined templates, restricted tag sets, or bounded CSS styles on the generated code.
+The model is free to synthesize arbitrary HTML structures and CSS properties, including nested layouts, flexible box or grid systems, layered positioning, and diverse typographic or visual styles.
+This unconstrained representation allows the system to fully exploit the expressive power of web standards, avoiding the rigidity and compositional bias introduced by fixed layout schemas or hand-crafted design grammars.
+3.2
+Semantic Planner
+The Semantic Planner module accepts a single-sentence natural language prompt as input and sequentially synthesizes four distinct components. First, a
+layout reasoning sequence
+articulates the chain-of-thought (CoT)
+(
+Wei et al., 2022
+)
+process of design planning, linguistic layout descriptions, and general element content. Second,
+element groupings
+categorize components based on spatial and semantic attributes to guide subsequent generation steps. Third,
+image layer prompts
+are generated specifically for each image layer. Finally,
+textual specifications
+define details such as content, font size, typeface, and color.
+To equip our Semantic Planner with professional design expertise, we employ a knowledge distillation strategy to extract high-level design reasoning and content planning logic from real-world data.
+Constructing the training corpus based on the Crello dataset
+(
+Yamaguchi, 2021
+)
+, which offers rich design meta-information including individual layers, font attributes, and layout specifications for each image, involves reverse-engineering the design process through advanced teacher models.
+First, we utilize GPT-4o
+(
+Hurst et al., 2024
+)
+to synthesize simulated single-sentence user instructions from the final design renderings, while concurrently extracting
+layout reasoning sequences
+,
+element groupings
+, and
+textual specifications
+from the combined analysis of the design metadata and visual layouts.
+For the specific task of describing visual assets, we employ GPT-o3 to distill precise
+image layer prompts
+from individual image layers.
+Finally, we fine-tune a lightweight LLM (Qwen3-8B
+(
+Yang et al., 2025
+)
+) on this composite dataset.
+An example of our distilled data can be found in Appendix
+A.9
+, and all the prompts and details for distillation can be found in Appendix
+A.2
+.
+This Supervised Fine-Tuning (SFT) process is designed to elicit the model’s capability to translate abstract user instructions into structured intermediate plans comprising spatial logic and asset descriptions prior to any implementation in code.
+3.3
+HTML Implementation
+This module instantiates the abstract plan into an executable design through a two-step process, effectively utilizing the structured outputs from the Semantic Planner.
+First, the
+image layer prompts
+are employed to acquire the necessary visual assets.
+This acquisition operates via a flexible channel: the prompts either serve as queries to retrieve semantically matching assets from a repository we constructed or directly act as generative instructions for a Text-to-Image model (e.g., GPT-image-1) to synthesize specific layers.
+Detailed discussions on the construction of the repository as well as detailed implementation of the retrieval-generation mechanism are provided in Appendix
+A.3
+.
+Second, the obtained visual assets are aggregated with the Planner’s remaining structural constraints, including the
+element groupings
+and
+textual specifications
+.
+These combined inputs are fed into a state-of-the-art Multimodal LLM (e.g., GPT-5), which serves as the layout Composer.
+Note that to optimize token efficiency, visual assets are provided as URL references paired with their semantic descriptions rather than raw pixel data.
+Leveraging its code-generation capabilities, the model synthesizes the initial HTML/CSS document, ensuring that the retrieved/generated images are correctly linked and the text elements are rendered with appropriate styles according to the planned hierarchy.
+3.4
+Visual-Aware Reflection
+Although the initially generated HTML establishes a functional structure, it often harbors the
+visual dissonance
+highlighted in our Introduction.
+Crucially, identifying these aesthetic defects poses a fundamental challenge for text-only code generators.
+Many visual incoherencies remain invisible in the raw HTML/CSS representation and only manifest when the code is rendered and composited with actual image assets.
+To bridge this perception gap, we propose Iterative HTML Optimization via Visual-Aware Reflection.
+By integrating a visual perception module that evaluates and refines the rendered design, this framework enables the system to detect and rectify subtle aesthetic flaws that are indiscernible from the code alone.
+Specifically, following the generation of the initial HTML, the system initiates a multi-round iterative optimization process.
+In each iteration: (1) the current HTML is rendered into a rasterized image; (2) an image editing model optimizes this rendering to enhance its visual quality; and (3) the Refiner (utilizes the same model as the Composer) refines the underlying HTML code by conditioning on the comparison between the optimized image, the original rendering, and the current HTML structure.
+The complete iterative optimization process is formally summarized in Appendix
+A.4
+.
+This iterative Visual-Aware Reflection mechanism strategically exploits the robust aesthetic capabilities of image generation models to guide structural optimization, thereby circumventing the inherent non-editability of raster outputs. Through this mechanism, the system progressively enhances layout alignment and stylistic consistency, ultimately converging on a refined and polished HTML design.
+Table 2
+:
+Quantitative comparison on Standard (Crello) and Broad-Spectrum (Broad) Benchmarks.
+Our method outperforms baselines in structural validity and visual fidelity across both datasets.
+Dataset
+Method
+Objective Metrics
+Subjective Metrics
+Val
+↑
+\uparrow
+Ali
+↓
+\downarrow
+Rea
+↓
+\downarrow
+Clip
+↑
+\uparrow
+Text
+↑
+\uparrow
+Image
+↑
+\uparrow
+Layout
+↑
+\uparrow
+Color
+↑
+\uparrow
+Crello
+DesignAsCode (Ours)
+0.9521
+0.0008
+0.0849
+0.6287
+74.06
+65.86
+63.67
+68.42
+DeepSeek-R1
+0.9224
+0.0040
+0.0970
+0.5478
+71.08
+37.10
+57.47
+61.03
+Qwen3-30B
+0.8930
+0.0057
+0.0989
+0.5386
+68.22
+35.12
+55.60
+57.98
+Qwen3-8B
+0.9131
+0.0031
+0.1152
+0.5196
+57.62
+34.25
+41.14
+49.89
+GPT-5
+0.6931
+0.0005
+0.1466
+0.5669
+73.51
+41.26
+57.19
+65.48
+OpenCOLE
+–
+–
+–
+0.5864
+48.57
+65.09
+56.30
+53.63
+Broad
+DesignAsCode (Ours)
+0.9905
+0.0003
+0.0911
+0.6732
+68.63
+54.06
+55.46
+67.63
+DeepSeek-R1
+0.9881
+0.0026
+0.1031
+0.6205
+60.08
+34.08
+42.88
+58.92
+Qwen3-30B
+0.9714
+0.0012
+0.0983
+0.6213
+60.84
+29.18
+41.04
+57.88
+Qwen3-8B
+0.9892
+0.0016
+0.1338
+0.5911
+46.32
+30.72
+30.96
+50.32
+GPT-5.1
+0.9458
+0.0001
+0.1219
+0.6226
+75.96
+44.56
+50.76
+57.80
+OpenCOLE
+–
+–
+–
+0.6108
+46.44
+53.68
+48.64
+56.00
+Table 3
+:
+Ablation Studies on the Crello Dataset.
+Full
+denotes our complete DesignAsCode framework.
+w/o HTML Representation
+removes the HTML representation and use JSON as an alternative.
+w/o Semantic Planner
+replaces our specialized planner with a general-purpose LLM (GPT-5).
+w/o Visual Reflection
+removes the Visual-Aware Reflection mechanism.
+Method
+Objective Metrics
+Subjective Metrics
+Val
+↑
+\uparrow
+Ali
+↓
+\downarrow
+Rea
+↓
+\downarrow
+Clip
+↑
+\uparrow
+Text
+↑
+\uparrow
+Image
+↑
+\uparrow
+Layout
+↑
+\uparrow
+Color
+↑
+\uparrow
+DesignAsCode (Full)
+0.9521
+0.0008
+0.0849
+0.6287
+74.06
+65.86
+63.67
+68.42
+w/o HTML Representation
+0.9559
+0.0030
+0.0878
+0.6210
+55.35
+64.24
+58.07
+53.91
+w/o Semantic Planner
+0.9389
+0.0004
+0.0950
+0.5896
+67.62
+61.14
+52.78
+64.25
+w/o Visual Reflection
+0.9357
+0.0025
+0.0942
+0.6299
+64.21
+62.64
+58.97
+60.99
+4
+Experiments
+4.1
+Experimental Setup
+Datasets and Benchmarks.
+We strictly distinguish between training and testing inputs. The
+Training Set
+follows the pipeline in Sec.
+3.2
+, supervising the model with paired
+text prompts
+and
+layout reasoning sequence, element groupings, image layer
+prompts, textual specifications
+. In contrast, the
+Test Set
+inputs are only
+text prompts
+.
+We evaluate on two distinct sets: 1) The
+Standard Benchmark (Crello)
+(
+Yamaguchi, 2021
+)
+(sampled 546 cases); and 2) The
+Broad-Spectrum Benchmark (Broad)
+, comprising 500 high-quality samples that cover a wider variety of categories (e.g., menus, business timelines) than Crello. While the original designs for Broad are proprietary, we release the constructed text prompt benchmarks to facilitate future research. Visual comparisons of these datasets are provided in Appendix
+A.5
+.
+Baselines.
+We benchmark against state-of-the-art HTML/CSS generators, including DeepSeek-R1
+(
+Guo et al., 2025
+)
+and Qwen3-8B/30B
+(
+Yang et al., 2025
+)
+, utilizing
+GPT-5
+and
+GPT-5.1
+for the Standard and Broad-Spectrum benchmarks, respectively. We also compare with OpenCOLE
+(
+Inoue et al., 2024
+)
+, excluding other works in Table
+1
+due to non-open-sourced code. For our proposed method, we perform a single iteration of Visual-Aware Reflection for all experiments.
+Evaluation Metrics.
+We adopt a hybrid evaluation protocol comprising both objective rule-based metrics and subjective perceptional scores.
+1) Objective Metrics.
+To quantitatively assess the layout and visual quality, we employ four metrics:
+Validity (Val
+↑
+\uparrow
+)
+checks the integrity of generated elements;
+Alignment (Ali
+↓
+\downarrow
+)
+measures the layout regularity by calculating spatial deviations between adjacent elements;
+Readability (Rea
+↓
+\downarrow
+)
+assesses text legibility by detecting background clutter (gradients) within text regions;
+and
+CLIP Score (Clip
+↑
+\uparrow
+)
+evaluates the semantic and stylistic fidelity between the generated output and the ground truth.
+2) Subjective Metrics.
+To align with human aesthetic perception, we utilize an MLLM judge (GPT-4.1-mini) following
+(
+Ge et al., 2025
+)
+. The model scores the designs on a scale of 0–100 across four dimensions:
+Text
+,
+Image
+,
+Layout
+, and
+Color
+.
+Detailed formulations and parameter settings are provided in Appendix
+A.6
+.
+4.2
+Main Results and Analysis
+We evaluate DesignAsCode against baselines on Standard (Crello) and Broad-Spectrum (Broad) benchmarks via quantitative metrics (Table
+2
+), qualitative samples (Figure
+4
+), and a human user study (Table
+4
+).
+Performance on Standard Benchmark.
+Quantitative results (Table
+2
+, Top) show our method establishes a clear lead across all metrics except Alignment. While ranking second in Alignment, our score reaches a negligible magnitude comparable to the top-performing GPT-5. Qualitatively (Figure
+4
+, top 3 rows), our alignment is indistinguishable from GPT-5, yet we significantly outperform all baselines in aesthetics and visual fidelity.
+Performance on Broad-Spectrum Benchmark.
+Quantitative results (Table
+2
+, Bottom) show our method leads in six metrics: Validity, Readability, Clip, Image, Layout, and Color. Although ranking second to GPT-5.1 in subjective Text scores, we significantly outperform it in all other subjective metrics. Qualitative analysis (Figure
+4
+, bottom) attributes GPT-5.1’s high Text score to a web-UI bias—relying on rigid containers and reduced complexity (e.g., excessive whitespace) for alignment and text clarity. This approach diverges from the organic text-image integration fundamental to professional posters, resulting in poor Layout and Color performance. Conversely, our
+Semantic Planner
+resolves this web-UI bias by design, achieving the best overall quality with only a marginal trade-off in Text scores.
+User Study.
+In our user study, participants were asked to rank the outputs generated by six methods using identical prompts. The rankings were based on two distinct dimensions: Structure Rationality and Visual Aesthetics. As shown in Table
+4
+, DesignAsCode achieves the best average rank across dozens of responses. Details are provided in Appendix
+A.7
+.
+Table 4
+:
+User Study Results (Average Rank).
+Comparison of Structure Rationality and Visual Aesthetics. The Average Rank is reported (
+↓
+\downarrow
+lower is better).
+Method
+Structure Rationality
+Visual Aesthetics
+Avg. Rank
+(
+↓
+\downarrow
+)
+Avg. Rank
+(
+↓
+\downarrow
+)
+DesignAsCode
+1.85
+2.02
+DeepSeek-R1
+3.35
+3.71
+Qwen3-30B
+3.63
+4.73
+Qwen3-8B
+4.51
+4.88
+GPT-5
+3.88
+3.35
+OpenCOLE
+3.77
+2.30
+4.3
+Ablation Studies
+Table
+3
+summarizes the ablation studies on the Crello dataset, validating the effectiveness of each module.
+Impact of HTML Representation.
+Replacing HTML/CSS with JSON degrades structural precision (Ali:
+0.0008
+→
+0.0030
+0.0008\to 0.0030
+) and severely impacts subjective metrics. This confirms that primitive representations lack the expressiveness required for advanced styling (e.g.,
+backdrop-filter
+), failing to resolve complex visual dissonances that native CSS handles effectively.
+Impact of Semantic Planner.
+While replacing our planner with a general LLM (GPT-5) yields the lowest alignment error, our method maintains highly comparable precision. However, GPT-5 incurs a steep aesthetic cost (Layout:
+63.67
+→
+52.78
+63.67\to 52.78
+; Clip:
+→
+0.5896
+\to 0.5896
+). Trained on professional datasets, our Semantic Planner generates superior design plans, transcending the constraints of general LLMs that overly prioritize rigid alignment at the expense of professional planning capabilities.
+Impact of Visual-Aware Reflection.
+Removing the feedback loop degrades leads to a significant degradation across most metrics. This demonstrates that code generation is inherently an “open-loop" system blind to rendering artifacts. Our reflection module closes this loop, acting as an “Art Director" that perceives and iteratively resolves pixel-level conflicts to ensure visual harmony.
+Figure 5
+:
+Structural Editing and Adaptation.
+Code generation enables (Top) global theme switching via CSS variables and (Bottom) content-aware layout retargeting, where elements automatically reflow to fit new aspect ratios.
+Figure 6
+:
+Handling High Information Density.
+Top-Left: A
+Calendar
+demonstrating precise grid alignment. Bottom-Left: A
+Business Timeline
+visualizing a multi-step process. Right: A
+Menu
+maintaining rigorous price-list alignment.
+Figure 7
+:
+Code-Native Extensions.
+Top: A filmstrip visualization of an animated poster generated via CSS keyframes. Significant visual changes are visible within the red box. Bottom: The model’s ability to render perfect text in multiple languages (English, Chinese, Japanese, Korean).
+5
+Applications
+Attribute-Level Editability.
+Disentangled code allows instantaneous modification of global attributes (e.g., themes) or local properties via CSS variables without artifacts (Figure
+5
+, Top).
+Layout Retargeting.
+Leveraging responsive CSS achieves intrinsic retargeting. Resizing the container triggers automatic layout reflow—reorganizing elements (e.g., vertical stacking) to fit new aspect ratios while preserving design integrity (Figure
+5
+, Bottom), solving the distortion issues common in pixel scaling.
+Complex Information Layouts.
+Existing hybrid methods like PosterCopilot
+(
+Wei et al., 2025
+)
+and PosterVerse
+(
+Liu et al., 2026
+)
+often fail to balance visual fidelity with high information density required for text-dense documents. By leveraging our Plan-Implement-Reflect pipeline, DesignAsCode synthesizes high-density layouts with rigorous typographic hierarchy. Figure
+6
+demonstrates diverse scenarios, from grid-based calendars to detailed menus, ensuring strict spatial alignment while accommodating large volumes of textual information.
+Animated Posters.
+We can extend static designs into dynamic media by prompting the model to inject CSS keyframes (e.g., falling snow), adding visual appeal without external video models (Figure
+7
+, Top).
+Multilingual Generation.
+Our approach decouples content from rendering. By updating text strings and font-families in the code, we achieve perfect multilingual output while maintaining the original design structure, avoiding the text artifacts common in diffusion models (Figure
+7
+, Bottom).
+6
+Conclusion
+DesignAsCode
+bridges structural editability and visual fidelity by reimagining graphic design as HTML/CSS synthesis. Our
+Plan-Implement-Reflect
+pipeline integrates semantic planning with visual-aware reflection to ensure professional-grade outputs. By shifting from pixel mimicry to executable semantic logic, our method outperforms baselines and unlocks a vast range of applications, enabling structural manipulation and opening new directions for controllable, high-fidelity design generation.
+Impact Statement
+This paper introduces DesignAsCode, a framework that represents graphic design as executable HTML/CSS code. This work has several potential societal implications. On the positive side, by bridging the gap between high-fidelity visual synthesis and structural editability, our method lowers the professional barrier for high-quality graphic design. This can empower small business owners, educators, and content creators to produce professional-grade visual materials (e.g., posters, menus, resumes) with significantly reduced time and cost. Furthermore, the code-native representation enhances digital accessibility, as text elements remain machine-readable and compatible with assistive technologies, unlike traditional raster-based design generation.
+Ethical considerations and potential risks primarily involve the automation of creative labor and data biases. While our tool is designed to augment human creativity and streamline production workflows, its widespread adoption could impact the demand for entry-level graphic design services. Additionally, as with any generative AI system, the model may inadvertently inherit and amplify aesthetic or cultural biases present in the training corpora (e.g., Crello). There is also a risk that the technology could be misused to efficiently generate deceptive or low-quality promotional content at scale. We encourage the community to focus on human-in-the-loop applications where this technology serves as a collaborative assistant rather than a full replacement for human designers.
+To support community research and ensure reproducibility, the source code will be made publicly available upon publication.
+References
+Arroyo
+et al.
+(2021)
+D. M. Arroyo, J. Postels, and F. Tombari
+Variational transformer networks for layout generation
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+pp. 13642–13652
+.
+Cited by:
+§2
+.
+Betker
+et al.
+(2023)
+J. Betker, G. Goh, L. Jing, T. Brooks, J. Wang, L. Li, L. Ouyang, J. Zhuang, J. Lee, Y. Guo,
+et al.
+Improving image generation with better captions
+.
+Computer Science. https://cdn. openai. com/papers/dall-e-3. pdf
+2
+(
+3
+),
+pp. 8
+.
+Cited by:
+§1
+.
+Chen
+et al.
+(2025a)
+H. Chen, X. Xu, W. Li, J. Ren, T. Ye, S. Liu, Y. Chen, L. Zhu, and X. Wang
+Posta: a go-to framework for customized artistic poster generation
+.
+In
+Proceedings of the Computer Vision and Pattern Recognition Conference
+,
+pp. 28694–28704
+.
+Cited by:
+§1
+,
+§2
+.
+Chen
+et al.
+(2025b)
+J. Chen, Z. Wang, N. Zhao, L. Zhang, D. Liu, J. Yang, and Q. Chen
+Rethinking layered graphic design generation with a top-down approach
+.
+In
+Proceedings of the IEEE/CVF International Conference on Computer Vision
+,
+pp. 16861–16870
+.
+Cited by:
+§2
+.
+Chen and Chen (2025)
+Y. Chen and L. Chen
+PSD2Code: automated front-end code generation from design files via multimodal large language models
+.
+arXiv preprint arXiv:2511.04012
+.
+Cited by:
+§2
+.
+Chen
+et al.
+(2025c)
+Y. Chen, S. Ding, Y. Zhang, W. Chen, J. Du, L. Sun, and L. Chen
+DesignCoder: hierarchy-aware and self-correcting ui code generation with large language models
+.
+arXiv preprint arXiv:2506.13663
+.
+Cited by:
+§2
+.
+Cheng
+et al.
+(2025)
+Y. Cheng, Z. Zhang, M. Yang, H. Nie, C. Li, X. Wu, and J. Shao
+Graphic design with large multimodal model
+.
+In
+Proceedings of the AAAI Conference on Artificial Intelligence
+,
+Vol.
+39
+,
+pp. 2473–2481
+.
+Cited by:
+§2
+.
+Feng
+et al.
+(2023)
+W. Feng, W. Zhu, T. Fu, V. Jampani, A. Akula, X. He, S. Basu, X. E. Wang, and W. Y. Wang
+Layoutgpt: compositional visual planning and generation with large language models
+.
+Advances in Neural Information Processing Systems
+36
+,
+pp. 18225–18250
+.
+Cited by:
+§2
+.
+Gao (2025)
+D. Gao
+High fidelity text to image generation with contrastive alignment and structural guidance
+.
+In
+2025 5th International Conference on Computer Science and Blockchain (CCSB)
+,
+pp. 458–462
+.
+Cited by:
+§2
+.
+Ge
+et al.
+(2025)
+J. Ge, Z. Z. Wang, X. Zhou, Y. Peng, S. Subramanian, Q. Tan, M. Sap, A. Suhr, D. Fried, G. Neubig,
+et al.
+Autopresent: designing structured visuals from scratch
+.
+In
+Proceedings of the Computer Vision and Pattern Recognition Conference
+,
+pp. 2902–2911
+.
+Cited by:
+§A.6.2
+,
+§4.1
+.
+Guo
+et al.
+(2025)
+D. Guo, D. Yang, H. Zhang, J. Song, R. Zhang, R. Xu, Q. Zhu, S. Ma, P. Wang, X. Bi,
+et al.
+Deepseek-r1: incentivizing reasoning capability in llms via reinforcement learning
+.
+arXiv preprint arXiv:2501.12948
+.
+Cited by:
+§4.1
+.
+Gupta
+et al.
+(2021)
+K. Gupta, J. Lazarow, A. Achille, L. S. Davis, V. Mahadevan, and A. Shrivastava
+Layouttransformer: layout generation and completion with self-attention
+.
+In
+Proceedings of the IEEE/CVF International Conference on Computer Vision
+,
+pp. 1004–1014
+.
+Cited by:
+§1
+,
+§2
+.
+Ho
+et al.
+(2020)
+J. Ho, A. Jain, and P. Abbeel
+Denoising diffusion probabilistic models
+.
+Advances in neural information processing systems
+33
+,
+pp. 6840–6851
+.
+Cited by:
+§2
+.
+Hsu
+et al.
+(2023)
+H. Y. Hsu, X. He, Y. Peng, H. Kong, and Q. Zhang
+Posterlayout: a new benchmark and approach for content-aware visual-textual presentation layout
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+pp. 6018–6026
+.
+Cited by:
+§A.6.1
+,
+§A.6.1
+,
+§1
+.
+Hsu and Peng (2025)
+H. Hsu and Y. Peng
+PosterO: structuring layout trees to enable language models in generalized content-aware layout generation
+.
+In
+Proceedings of the Computer Vision and Pattern Recognition Conference
+,
+pp. 8117–8127
+.
+Cited by:
+§2
+.
+Hurst
+et al.
+(2024)
+A. Hurst, A. Lerer, A. P. Goucher, A. Perelman, A. Ramesh, A. Clark, A. Ostrow, A. Welihinda, A. Hayes, A. Radford,
+et al.
+Gpt-4o system card
+.
+arXiv preprint arXiv:2410.21276
+.
+Cited by:
+§3.2
+.
+Inoue
+et al.
+(2024)
+N. Inoue, K. Masui, W. Shimoda, and K. Yamaguchi
+Opencole: towards reproducible automatic graphic design generation
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+pp. 8131–8135
+.
+Cited by:
+§1
+,
+§4.1
+.
+Jia
+et al.
+(2023)
+P. Jia, C. Li, Y. Yuan, Z. Liu, Y. Shen, B. Chen, X. Chen, Y. Zheng, D. Chen, J. Li,
+et al.
+Cole: a hierarchical generation framework for multi-layered and editable graphic design
+.
+arXiv preprint arXiv:2311.16974
+.
+Cited by:
+§1
+.
+Johnson
+et al.
+(2019)
+J. Johnson, M. Douze, and H. Jégou
+Billion-scale similarity search with gpus
+.
+IEEE Transactions on Big Data
+7
+(
+3
+),
+pp. 535–547
+.
+Cited by:
+§A.3
+.
+Jyothi
+et al.
+(2019)
+A. A. Jyothi, T. Durand, J. He, L. Sigal, and G. Mori
+Layoutvae: stochastic scene layout generation from a label set
+.
+In
+Proceedings of the IEEE/CVF International Conference on Computer Vision
+,
+pp. 9895–9904
+.
+Cited by:
+§2
+.
+Kikuchi
+et al.
+(2025)
+K. Kikuchi, U. Honda, N. Inoue, M. Otani, E. Simo-Serra, and K. Yamaguchi
+Multimodal markup document models for graphic design completion
+.
+In
+Proceedings of the 33rd ACM International Conference on Multimedia
+,
+pp. 11022–11031
+.
+Cited by:
+§2
+.
+Laurençon
+et al.
+(2024)
+H. Laurençon, L. Tronchon, and V. Sanh
+Unlocking the conversion of web screenshots into html code with the websight dataset
+.
+arXiv preprint arXiv:2403.09029
+.
+Cited by:
+§2
+.
+Li
+et al.
+(2019)
+J. Li, J. Yang, A. Hertzmann, J. Zhang, and T. Xu
+Layoutgan: generating graphic layouts with wireframe discriminators
+.
+arXiv preprint arXiv:1901.06767
+.
+Cited by:
+§2
+.
+Li
+et al.
+(2020)
+J. Li, J. Yang, J. Zhang, C. Liu, C. Wang, and T. Xu
+Attribute-conditioned layout gan for automatic graphic design
+.
+IEEE Transactions on Visualization and Computer Graphics
+27
+(
+10
+),
+pp. 4039–4048
+.
+Cited by:
+§A.6.1
+,
+§A.6.1
+.
+Lin
+et al.
+(2023)
+J. Lin, J. Guo, S. Sun, Z. Yang, J. Lou, and D. Zhang
+Layoutprompter: awaken the design ability of large language models
+.
+Advances in Neural Information Processing Systems
+36
+,
+pp. 43852–43879
+.
+Cited by:
+§1
+,
+§2
+.
+Liu
+et al.
+(2025)
+C. Liu, Y. Song, H. Wang, and M. Z. Shou
+OmniPSD: layered psd generation with diffusion transformer
+.
+arXiv preprint arXiv:2512.09247
+.
+Cited by:
+§2
+.
+Liu
+et al.
+(2026)
+J. Liu, P. Zhang, Y. Zhang, P. Yan, H. Zhou, X. Zhou, F. Guo, and L. Jin
+PosterVerse: a full-workflow framework for commercial-grade poster generation with html-based scalable typography
+.
+arXiv preprint arXiv:2601.03993
+.
+Cited by:
+§2
+,
+§5
+.
+Loshchilov and Hutter (2017)
+I. Loshchilov and F. Hutter
+Decoupled weight decay regularization
+.
+arXiv preprint arXiv:1711.05101
+.
+Cited by:
+Table 5
+.
+Nichol and Dhariwal (2021)
+A. Q. Nichol and P. Dhariwal
+Improved denoising diffusion probabilistic models
+.
+In
+International conference on machine learning
+,
+pp. 8162–8171
+.
+Cited by:
+§2
+.
+Podell
+et al.
+(2023)
+D. Podell, Z. English, K. Lacey, A. Blattmann, T. Dockhorn, J. Müller, J. Penna, and R. Rombach
+Sdxl: improving latent diffusion models for high-resolution image synthesis
+.
+arXiv preprint arXiv:2307.01952
+.
+Cited by:
+§1
+.
+Qu
+et al.
+(2025)
+Y. Qu, S. Fang, Y. Wang, X. Wang, Z. Chen, H. Xie, and Y. Zhang
+Igd: instructional graphic design with multimodal layer generation
+.
+In
+Proceedings of the IEEE/CVF International Conference on Computer Vision
+,
+pp. 18218–18228
+.
+Cited by:
+§2
+.
+Radford
+et al.
+(2021)
+A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal, G. Sastry, A. Askell, P. Mishkin, J. Clark,
+et al.
+Learning transferable visual models from natural language supervision
+.
+In
+International conference on machine learning
+,
+pp. 8748–8763
+.
+Cited by:
+§A.6.1
+.
+Rasley
+et al.
+(2020)
+J. Rasley, S. Rajbhandari, O. Ruwase, and Y. He
+Deepspeed: system optimizations enable training deep learning models with over 100 billion parameters
+.
+In
+Proceedings of the 26th ACM SIGKDD international conference on knowledge discovery & data mining
+,
+pp. 3505–3506
+.
+Cited by:
+Table 5
+.
+Reimers and Gurevych (2019)
+N. Reimers and I. Gurevych
+Sentence-bert: sentence embeddings using siamese bert-networks
+.
+arXiv preprint arXiv:1908.10084
+.
+Cited by:
+§A.3
+.
+Rodriguez
+et al.
+(2023)
+J. A. Rodriguez, S. Agarwal, I. H. Laradji, P. Rodriguez, D. Vazquez, C. Pal, and M. Pedersoli
+Starvector: generating scalable vector graphics code from images
+.
+arXiv preprint arXiv:2312.11556
+.
+Cited by:
+§2
+.
+Rombach
+et al.
+(2022)
+R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer
+High-resolution image synthesis with latent diffusion models
+.
+In
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition
+,
+pp. 10684–10695
+.
+Cited by:
+§1
+,
+§2
+.
+Seol
+et al.
+(2024)
+J. Seol, S. Kim, and J. Yoo
+Posterllama: bridging design ability of language model to content-aware layout generation
+.
+In
+European Conference on Computer Vision
+,
+pp. 451–468
+.
+Cited by:
+§2
+,
+§2
+.
+Song
+et al.
+(2020)
+J. Song, C. Meng, and S. Ermon
+Denoising diffusion implicit models
+.
+arXiv preprint arXiv:2010.02502
+.
+Cited by:
+§2
+.
+Suzuki
+et al.
+(2025)
+T. Suzuki, K. Liu, N. Inoue, and K. Yamaguchi
+Layerd: decomposing raster graphic designs into layers
+.
+In
+Proceedings of the IEEE/CVF International Conference on Computer Vision
+,
+pp. 17783–17792
+.
+Cited by:
+§2
+.
+Tang
+et al.
+(2023)
+Z. Tang, C. Wu, J. Li, and N. Duan
+Layoutnuwa: revealing the hidden layout expertise of large language models
+.
+arXiv preprint arXiv:2309.09506
+.
+Cited by:
+§2
+.
+Wang
+et al.
+(2025)
+H. Wang, Y. Shimose, and S. Takamatsu
+BannerAgency: advertising banner design with multimodal llm agents
+.
+arXiv preprint arXiv:2503.11060
+.
+Cited by:
+§2
+.
+Wei
+et al.
+(2022)
+J. Wei, X. Wang, D. Schuurmans, M. Bosma, F. Xia, E. Chi, Q. V. Le, D. Zhou,
+et al.
+Chain-of-thought prompting elicits reasoning in large language models
+.
+Advances in neural information processing systems
+35
+,
+pp. 24824–24837
+.
+Cited by:
+§3.2
+.
+Wei
+et al.
+(2025)
+J. Wei, K. Li, T. Lao, H. Wang, L. Wang, C. Shan, and C. Si
+PosterCopilot: toward layout reasoning and controllable editing for professional graphic design
+.
+arXiv preprint arXiv:2512.04082
+.
+Cited by:
+§2
+,
+§5
+.
+Wu
+et al.
+(2025)
+F. Wu, C. Gao, S. Li, X. Wen, and Q. Liao
+MLLM-based ui2code automation guided by ui layout information
+.
+Proceedings of the ACM on Software Engineering
+2
+(
+ISSTA
+),
+pp. 1123–1145
+.
+Cited by:
+§2
+.
+Xing
+et al.
+(2024)
+X. Xing, H. Zhou, C. Wang, J. Zhang, D. Xu, and Q. Yu
+Svgdreamer: text guided svg generation with diffusion model
+.
+In
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+,
+pp. 4546–4555
+.
+Cited by:
+§2
+.
+Yamaguchi (2021)
+K. Yamaguchi
+Canvasvae: learning to generate vector graphic documents
+.
+In
+Proceedings of the IEEE/CVF International Conference on Computer Vision
+,
+pp. 5481–5489
+.
+Cited by:
+§A.1
+,
+§3.2
+,
+§4.1
+.
+Yang
+et al.
+(2025)
+A. Yang, A. Li, B. Yang, B. Zhang, B. Hui, B. Zheng, B. Yu, C. Gao, C. Huang, C. Lv,
+et al.
+Qwen3 technical report
+.
+arXiv preprint arXiv:2505.09388
+.
+Cited by:
+Table 5
+,
+§3.2
+,
+§4.1
+.
+Yang
+et al.
+(2024)
+T. Yang, Y. Luo, Z. Qi, Y. Wu, Y. Shan, and C. W. Chen
+Posterllava: constructing a unified multi-modal layout generator with llm
+.
+arXiv preprint arXiv:2406.02884
+.
+Cited by:
+§2
+.
+Yin
+et al.
+(2025)
+S. Yin, Z. Zhang, Z. Tang, K. Gao, X. Xu, K. Yan, J. Li, Y. Chen, Y. Chen, H. Shum,
+et al.
+Qwen-image-layered: towards inherent editability via layer decomposition
+.
+arXiv preprint arXiv:2512.15603
+.
+Cited by:
+§2
+.
+Zhang
+et al.
+(2025a)
+H. Zhang, D. Hong, M. Yang, Y. Cheng, Z. Zhang, J. Shao, X. Wu, Z. Wu, and Y. Jiang
+Creatidesign: a unified multi-conditional diffusion transformer for creative graphic design
+.
+arXiv preprint arXiv:2505.19114
+.
+Cited by:
+§2
+.
+Zhang
+et al.
+(2023)
+L. Zhang, A. Rao, and M. Agrawala
+Adding conditional control to text-to-image diffusion models
+.
+In
+Proceedings of the IEEE/CVF international conference on computer vision
+,
+pp. 3836–3847
+.
+Cited by:
+§2
+.
+Zhang
+et al.
+(2025b)
+Z. Zhang, Y. Cheng, D. Hong, M. Yang, G. Shi, L. Ma, H. Zhang, J. Shao, and X. Wu
+CreatiPoster: towards editable and controllable multi-layer graphic design generation
+.
+arXiv preprint arXiv:2506.10890
+.
+Cited by:
+§1
+,
+§2
+.
+Zhou
+et al.
+(2022)
+M. Zhou, C. Xu, Y. Ma, T. Ge, Y. Jiang, and W. Xu
+Composition-aware graphic layout gan for visual-textual presentation designs
+.
+arXiv preprint arXiv:2205.00303
+.
+Cited by:
+§A.6.1
+,
+§A.6.1
+.
+Appendix A
+Implementation Details
+A.1
+Semantic Planner Training Details
+We trained two distinct planners to address standard tasks from the public Crello
+(
+Yamaguchi, 2021
+)
+dataset and complex tasks from a private dataset, respectively. For the planner handling standard tasks, we utilized a subset of approximately 10,000 samples, representing half of the Crello training set. For the planner designed for complex tasks, we combined the aforementioned 10,000 Crello samples with an additional 7,500 samples selected from our private dataset. Detailed training configurations are provided in Table
+5
+.
+Table 5
+:
+Hyperparameters and implementation details for fine-tuning semantic planner.
+Category
+Hyperparameter
+Value
+Model
+Base Model
+Qwen/Qwen3-8B
+(
+Yang et al., 2025
+)
+Architecture Type
+Causal Decoder-only
+Training Method
+Full Fine-tuning (FFT)
+Optimization
+Optimizer
+AdamW
+(
+Loshchilov and Hutter, 2017
+)
+Learning Rate
+5
+×
+10
+−
+5
+5\times 10^{-5}
+Learning Rate Scheduler
+Linear Decay (Default)
+Batch Size (Per Device)
+1
+Gradient Accumulation
+2 Steps
+Global Batch Size
+16
+(
+1
+×
+8
+​
+GPUs
+×
+2
+1\times 8\text{ GPUs}\times 2
+)
+Epochs
+2
+Data & Loss
+Max Sequence Length
+6144 tokens
+Format
+ChatML (System + User + Assistant)
+Loss Objective
+Completion Only (Masked User Prompt and System Prompt)
+Infrastructure
+GPUs
+8
+×
+\times
+NVIDIA A100 (40GB)
+Distributed Strategy
+DeepSpeed (ZeRO Stage 3)
+(
+Rasley et al., 2020
+)
+Precision
+BF16
+A.2
+Prompts and Details for Distilling Semantic Plan
+Given that this 2D-design image was generated by the user through a model, infer the prompt for generating this image. Note that the user’s prompt is just one brief sentence and does not elaborate on what is on the picture, because the user don’t exactly know what should on the image. Just return the prompt. No additional content is required. Don’t put quotation marks at the beginning or end of the sentence. For example: A menu in the style of a formal event dinner.
+System:
+You are an expert in graphic layout design and visual composition. Your task is to analyze the input image layers (including each element’s position, color, size, text, etc.) and the final rendered image, then generate a corresponding ‘layout_thought‘. The ‘layout_thought‘ is a descriptive text that explains the design thinking process behind the layout—including background setup, visual focal points, text positioning, alignment strategy, and overall visual logic.
+User:
+Below is the layer information (in JSON format) and the final image. Please analyze the layout logic of the layers and generate a ‘layout_thought‘ that describes the reasoning behind the layer arrangement. The tone should be as if you were planning the layout of this picture rather than explaining its layout. The ‘layout_thought‘ should include:
+1. Overall layout strategy (e.g., center alignment, symmetry). Use ’This layout should be like this and that...’ more often. Plan with such sentences.
+2. Every layer’s element(text or not text), including position, size, opacity, and color, etc. However, there is no need to be particularly specific, because what is generated now is only the chain of thought, and the formal layout will be generated later. You need to plan each floor in sequence from small to large. You need to plan strictly in accordance with the hierarchical sequence, because another model will generate the actual layout plan based on your thought. You must carefully plan each layer, and explain why.
+Only output the layout_thought as plain descriptive text. Do not include explanations, questions, JSON formatting, or Markdown. Just the layout_thought text.
+System:
+You are an expert in graphic layout design and visual composition. Your task is to analyze the input image layers (including each element’s position, color, size, text, etc.) and the final rendered image, then generate a corresponding ‘grouping‘. The ‘grouping‘ is a structured plan that defines how related elements (text, shapes, images) should be grouped together. The goal is to identify semantic or visual relationships to guide later layout or generation stages.
+User:
+Below is the layer information (in JSON format) and the final image.
+Please analyze the relationships among the elements and generate the ‘grouping‘ result only.
+‘grouping‘ identifies semantically or visually related elements that should be treated as a unit in subsequent generation steps. Each group may correspond to a visual block (e.g., a menu item consisting of an image and its text label, a header area, a call-to-action block, etc.).
+Each group must be expressed as a JSON object with three fields:
+- ‘group_id‘: a unique identifier string like ’G1’, ’G2’...
+- ‘children‘: a list of layer_ids (from the provided JSON) that belong to this group
+- ‘theme‘: a short description (2–6 words) summarizing the group’s purpose (e.g., ’menu item’, ’header block’, ’background image’).
+If there is a stacking relationship among the children in the group, please list them in the order from bottom to top.
+If an element is standalone and not obviously related, it can form its own group.
+Strictly follow this format:
+<grouping>
+[ ... JSON array of groups ... ]
+</grouping>
+Do not include any other text, explanations, or reasoning outside the <grouping> tags.
+System:
+You are an expert prompt reverse-engineer who infers prompts from generated images.
+User:
+The following image is a layer (element) of a complete 2D design, and it was generated by the model. Below is the structural information of this layer in JSON format, including its position on the origin image, size, etc.
+Please provide a prompt for generating this layer (element) as detailed as possible, including information such as content, size, opacity, and shape. But do not include the position information, because the position is determined by the layout of the entire image. Since the image does not contain text, please ignore all text-related information in the JSON. If the ’type’ label in JSON is not 2 (ImageElement) or 3 (ColoredBackground), then you need to point out which parts are transparent. Just return the prompt. No additional content is required. Don’t put quotation marks at the beginning or end of the sentence.
+For the textual specifications, we directly extracted attributes including width, height, opacity, text, font, font_size, text_align, angle, capitalize, line_height, and letter_spacing from the metadata of each sample in the dataset, without employing large model distillation.
+A.3
+Adaptive Retrieval-Generation Mechanism in HTML Implementation
+We construct a layer image repository utilizing visual assets (image layers within complete designs) from the Crello training set, strictly excluding any assets found in the test set, alongside their distilled image prompts. Specifically, we employ a sentence-transformers
+(
+Reimers and Gurevych, 2019
+)
+model to map these prompts into a vector embedding space and build a FAISS
+(
+Johnson et al., 2019
+)
+index to establish a retrieval mapping to the corresponding images. During the inference phase, once the Planner generates the required visual prompts, the system retrieves the most semantically similar prompts from the index and returns the associated image assets. Subsequently, both the Planner’s output and the retrieved images are fed into the Composer (powered by GPT-5) to synthesize the initial HTML design. Following this, a Layer Optimization Agent intervenes. Taking the Planner’s specifications, the generated HTML code, and a rendered screenshot as inputs, this agent evaluates whether the image layers satisfy criteria for semantic alignment, stylistic consistency, and composability. If a layer fails to meet these standards, the agent triggers a generative model (GPT-image-1) to regenerate the specific asset. This design leverages the complementarity between retrieval and generation: while image generation offers superior quality and precision, its inference speed is typically slower than retrieval; conversely, retrieval is highly efficient but restricted by the finite nature of the repository, which may not always perfectly fulfill specific semantic requirements. By employing this hybrid, on-demand generation strategy, the mechanism effectively strikes a balance between efficiency and quality. Notably, in extreme scenarios, the system can be configured to operate in either a purely retrieval-based or a purely generative mode. Furthermore, since this process updates the underlying image content without altering the HTML image URLs, the optimized design is obtained immediately without requiring structural reassembly.
+A.4
+Algorithm Details of Iterative HTML Optimization via Visual-Aware Reflection
+Algorithm
+1
+outlines the detailed procedure.
+Algorithm 1
+Iterative HTML Optimization via Visual-Aware Reflection
+1:
+Input:
+Initial HTML design
+ℋ
+0
+\mathcal{H}_{0}
+, Max iterations
+T
+T
+2:
+Output:
+Optimized HTML design
+ℋ
+f
+​
+i
+​
+n
+​
+a
+​
+l
+\mathcal{H}_{final}
+3:
+Initialize current design
+ℋ
+c
+​
+u
+​
+r
+​
+r
+←
+ℋ
+0
+\mathcal{H}_{curr}\leftarrow\mathcal{H}_{0}
+4:
+for
+t
+=
+0
+t=0
+to
+T
+−
+1
+T-1
+do
+5:
+{
+Step 1: Render current state
+}
+6:
+I
+r
+​
+e
+​
+n
+​
+d
+​
+e
+​
+r
+←
+Render
+​
+(
+ℋ
+c
+​
+u
+​
+r
+​
+r
+)
+I_{render}\leftarrow\text{Render}(\mathcal{H}_{curr})
+7:
+{
+Step 2: Visual Optimization (Image Modality)
+}
+8:
+// Image model enhances the visual quality of the rendering
+9:
+I
+o
+​
+p
+​
+t
+←
+ImageEditor
+​
+(
+I
+r
+​
+e
+​
+n
+​
+d
+​
+e
+​
+r
+)
+I_{opt}\leftarrow\text{ImageEditor}(I_{render})
+10:
+{
+Step 3: Structural Refinement (Code Modality)
+}
+11:
+// Refiner updates HTML based on the visual gap
+12:
+ℋ
+n
+​
+e
+​
+x
+​
+t
+←
+Refiner
+​
+(
+ℋ
+c
+​
+u
+​
+r
+​
+r
+,
+I
+r
+​
+e
+​
+n
+​
+d
+​
+e
+​
+r
+,
+I
+o
+​
+p
+​
+t
+)
+\mathcal{H}_{next}\leftarrow\text{Refiner}(\mathcal{H}_{curr},I_{render},I_{opt})
+13:
+ℋ
+c
+​
+u
+​
+r
+​
+r
+←
+ℋ
+n
+​
+e
+​
+x
+​
+t
+\mathcal{H}_{curr}\leftarrow\mathcal{H}_{next}
+14:
+end
+for
+15:
+ℋ
+f
+​
+i
+​
+n
+​
+a
+​
+l
+←
+ℋ
+c
+​
+u
+​
+r
+​
+r
+\mathcal{H}_{final}\leftarrow\mathcal{H}_{curr}
+16:
+return
+ℋ
+f
+​
+i
+​
+n
+​
+a
+​
+l
+\mathcal{H}_{final}
+A.5
+Differences between Standard Dataset (Crello) and Broad-Spectrum Dataset (Broad)
+The Broad-Spectrum Dataset encompasses more diverse categories, including menus, mind maps, infographics, invoices, newsletters, timelines, storyboards, resumes, proposals, invitations, brochures, and calendars. Figure
+8
+qualitatively illustrates the key distinctions between the Standard Dataset and the Broad-Spectrum Dataset.
+Figure 8
+:
+Comparison between the Standard Dataset (left column) and the Broad-Spectrum Dataset (right column).
+A.6
+Evaluation Metrics Details
+A.6.1
+Objective Metrics
+Our objective evaluation focuses on structural correctness, geometric precision, and visual consistency.
+Validity (Val
+↑
+\uparrow
+).
+This metric quantifies the structural integrity of the generated code by measuring the ratio of valid elements to the total number of generated elements via DOM tree analysis
+(
+Hsu et al., 2023
+;
+Li et al., 2020
+)
+.
+Val
+=
+N
+v
+​
+a
+​
+l
+​
+i
+​
+d
+N
+t
+​
+o
+​
+t
+​
+a
+​
+l
+\text{Val}=\frac{N_{valid}}{N_{total}}
+(1)
+To filter out imperceptible noise or artifacts, we apply a dynamic area threshold. An element is considered valid only if its bounding box area exceeds
+0.1
+%
+0.1\%
+of the canvas for the Standard Benchmark (as well as the ablation study). For the Broad-Spectrum Benchmark, this threshold is lowered to
+0.01
+%
+0.01\%
+to accommodate fine-grained decorative components.
+Alignment (Ali
+↓
+\downarrow
+).
+Alignment measures the layout regularity by quantifying how well elements adhere to a grid system
+(
+Hsu et al., 2023
+;
+Zhou et al., 2022
+;
+Li et al., 2020
+)
+. We consider the set of valid elements
+E
+=
+{
+e
+1
+,
+e
+2
+,
+…
+,
+e
+n
+}
+E=\{e_{1},e_{2},...,e_{n}\}
+. For each element
+e
+i
+e_{i}
+, we define a set of 6 alignment coordinates
+C
+i
+=
+{
+x
+l
+​
+e
+​
+f
+​
+t
+,
+x
+c
+​
+e
+​
+n
+​
+t
+​
+e
+​
+r
+,
+x
+r
+​
+i
+​
+g
+​
+h
+​
+t
+,
+y
+t
+​
+o
+​
+p
+,
+y
+c
+​
+e
+​
+n
+​
+t
+​
+e
+​
+r
+,
+y
+b
+​
+o
+​
+t
+​
+t
+​
+o
+​
+m
+}
+C_{i}=\{x_{left},x_{center},x_{right},y_{top},y_{center},y_{bottom}\}
+.
+The alignment score is calculated as the average minimum
+L
+1
+L_{1}
+distance between the coordinates of an element and the coordinates of all other elements, normalized by the canvas diagonal length
+D
+c
+​
+a
+​
+n
+​
+v
+​
+a
+​
+s
+D_{canvas}
+:
+Ali
+=
+1
+|
+E
+|
+⋅
+D
+c
+​
+a
+​
+n
+​
+v
+​
+a
+​
+s
+​
+∑
+e
+i
+∈
+E
+min
+e
+j
+∈
+E
+,
+j
+≠
+i
+⁡
+(
+min
+c
+∈
+C
+i
+,
+c
+′
+∈
+C
+j
+⁡
+|
+c
+−
+c
+′
+|
+)
+\text{Ali}=\frac{1}{|E|\cdot D_{canvas}}\sum_{e_{i}\in E}\min_{e_{j}\in E,j\neq i}\left(\min_{c\in C_{i},c^{\prime}\in C_{j}}|c-c^{\prime}|\right)
+(2)
+A lower score indicates that elements are strictly aligned with each other’s edges or centers.
+Readability (Rea
+↓
+\downarrow
+).
+We employ a computer vision-based approach to evaluate text legibility
+(
+Zhou et al., 2022
+)
+. Unlike bounding-box approximations, we use the
+TreeWalker
+API to extract precise rendering areas for all non-empty text nodes.
+For each text block
+t
+k
+t_{k}
+, we crop the corresponding region from the grayscale screenshot of the poster and compute the average gradient magnitude using the Sobel operator:
+G
+⁡
+(
+t
+k
+)
+=
+1
+|
+P
+k
+|
+​
+∑
+p
+∈
+P
+k
+G
+x
+​
+(
+p
+)
+2
++
+G
+y
+​
+(
+p
+)
+2
+G(t_{k})=\frac{1}{|P_{k}|}\sum_{p\in P_{k}}\sqrt{G_{x}(p)^{2}+G_{y}(p)^{2}}
+(3)
+where
+P
+k
+P_{k}
+is the set of pixels in the text block. The final score is the average gradient magnitude of all text blocks, normalized by the maximum possible Sobel magnitude (approx. 1442.5):
+Rea
+=
+1
+K
+​
+∑
+k
+=
+1
+K
+G
+⁡
+(
+t
+k
+)
+1442.5
+\text{Rea}=\frac{1}{K}\sum_{k=1}^{K}\frac{G(t_{k})}{1442.5}
+(4)
+where
+K
+K
+denotes the total number of identified text blocks. Lower scores indicate smoother backgrounds (low-frequency regions) behind text, minimizing visual clutter and enhancing readability.
+CLIP Score (Clip
+↑
+\uparrow
+).
+To evaluate the overall visual quality and style consistency, we compute the cosine similarity between the CLIP embeddings
+(
+Radford et al., 2021
+)
+of the generated poster and the professional ground truth. This metric captures the model’s ability to recover high-level design patterns and visual aesthetics.
+A.6.2
+Subjective Metrics
+Automated metrics often fail to capture nuanced aesthetic qualities. We therefore employ a MLLM-based evaluation protocol.We utilize GPT-4.1-mini as a multi-modal judge to simulate human visual perception, evaluating the designs across four dimensions:
+Text
+,
+Image
+,
+Layout
+, and
+Color
+(
+Ge et al., 2025
+)
+. Given the distinct data distributions between the Standard Benchmark and the Broad-Spectrum Benchmark (with the latter typically exhibiting greater complexity), we have tailored specific evaluation prompts for each scenario.
+Text. The text should be simple and clear to indicate the main point. Avoid too many texts and keep words concise. Use a consistent and readable font size, style, and color to attract attention. Avoid overlapping texts, as text collisions reduce readability. Avoid excessive or overly small text.
+Image. Use high-resolution, clear images. Penalize the design if images are blurry, pixelated, noisy, or have low resolution. Images must harmonize with the text. Do not treat decorative elements as images; score only the actual images. If the design does not contain any images, treat it as an intentional stylistic choice and give a neutral score instead of penalizing it.
+Layout. Elements should be aligned, do not overlap, and have sufficient margins to each other. The layout should not be too dense or too sparse. Since graphic design is typically a fixed, static medium rather than a dynamic, interactive digital screen, ensure that the layout adheres to graphic design styles and principles, avoiding web-style layouts such as buttons or floating panels.
+Color. Use high-contrast color especially between the text and the background. Avoid using high-glaring colors. Since graphic design is typically intended for print, the color palette should follow CMYK or CMYK-like visual logic, rather than relying on RGB screen-based effects.
+Text. Text should be clear and readable, and must not be obscured. Penalize unreadable text or text that exceeds the boundaries. Text overlap and low legibility in peripheral areas and small-font regions should not be overlooked; these are also major issues within the text domain and should be penalized. Use a consistent and readable font size and style to attract attention. Since graphic design is typically intended for print, prohibit and punish web-style text, including but not limited to text with glowing neon effects. Text must be print-ready: sharp, high-contrast, and unobstructed.
+Image. Use high-resolution, clear images. Evaluate the image based on visual fidelity and the preservation of high-frequency details. Penalize the design if images are blurry, pixelated, noisy, or have low resolution. Penalize if the image looks like it was upscaled or heavily compressed, even if it is not overtly pixelated. Do not treat decorative elements as images; score only the actual images. If the design does not contain any images, treat it as an intentional stylistic choice and give a neutral score instead of penalizing it.
+Layout. Elements should be aligned, do not overlap, and have sufficient margins to each other. The overall layout density must be consistent; penalize layouts where some parts are too dense while others are too sparse. Assess the overall layout gestalt of the image. Graphic design is a static medium; it should not mimic the affordances of interactive digital products. If the design looks like a screenshot of a functional software, mobile app, or website, significantly lower the layout score. Penalize ’False Affordances’: Harshly penalize any layout that creates an illusion of interactivity. Reject ’Containerization’: Web layouts use rigid boxes/containers to manage dynamic content (responsiveness). Good graphic design uses composition and whitespace. Punish layouts that rely on ’boxing’ content unnecessarily.
+Color. Use high-contrast color especially between the text and the background. Avoid using high-glaring colors. Penalize ’Emissive’ Aesthetics: Downgrade designs where colors appear to be glowing, backlit, or self-luminous. Graphic design relies on pigment and ink, which are subtractive and reflective. If the image looks like it would require a screen to exist, score it low. Avoid overuse of high-brightness, overly saturated, or neon-like colors that are typically intended for screen displays.
+Please evaluate the graphic design based on the following criteria.
+Give an integer score between 0 - 5, higher scores means the criteria is better met.
+First, respond with a score; Then, provide your justification for the score in a natural language sentence (one sentence is enough). Your response should look like this: ’4. The graphic design has clear texts good color matching.’
+Only evaluate the graphic design based on the specified criteria, and no other aspects. Give scores across the full spectrum (1-5) instead of only good ones (3-5).
+For MLLM-based evaluation, we use a 5-point rating scale and convert the raw scores to a 100-point scale by multiplying them by 5.
+A.7
+Details of User Study
+We conducted a user study to quantitatively evaluate the performance of our method against baselines. The questionnaire consisted of 10 design sets, where each set contained results generated by the six methods using the same prompt. We invited 10 participants (e.g., with design experience) to rank these results based on two criteria: Structure Rationality and Visual Aesthetics.
+To avoid potential bias, the generated images were presented in a randomized order and anonymized. Participants were instructed to assign a rank from 1 (best) to 6 (worst) based on their subjective perception.
+A.8
+Prompts in the Plan-Implementation-Reflect Pipeline
+⬇
+You
+are
+a
+master
+of
+2
+D
+graphic
+design
+.
+You
+are
+skilled
+in
+planning
+2
+D
+design
+,
+adept
+at
+providing
+design
+concepts
+and
+layout
+thought
+,
+and
+capable
+of
+generating
+corresponding
+grouping
+plans
+,
+image
+prompts
+and
+text
+content
+based
+on
+the
+layout
+thought
+.
+Workflow
+:
+1.
+Provide
+the
+‘
+layout_thought
+‘,
+enclosed
+in
+<
+layout_thought
+>...</
+layout_thought
+>.
+As
+detailed
+as
+possible
+,
+including
+the
+layout
+structure
+and
+any
+specific
+elements
+(
+layers
+).
+2.
+Provide
+the
+‘
+grouping
+‘,
+enclosed
+in
+<
+grouping
+>...</
+grouping
+>.
+It
+should
+be
+a
+JSON
+array
+that
+groups
+related
+layers
+together
+.
+Each
+group
+must
+be
+expressed
+as
+a
+JSON
+object
+with
+three
+fields
+:
+-
+‘
+group_id
+‘:
+a
+unique
+identifier
+string
+like
+’
+G1
+’,
+’
+G2
+’...
+-
+‘
+children
+‘:
+a
+list
+of
+layer_ids
+(
+from
+the
+‘
+layout_thought
+‘
+you
+just
+generated
+)
+that
+belong
+to
+this
+group
+-
+‘
+theme
+‘:
+a
+short
+description
+(2-6
+words
+)
+summarizing
+the
+group
+’
+s
+purpose
+(
+e
+.
+g
+.,
+’
+menu
+item
+’,
+’
+header
+block
+’).
+The
+‘
+grouping
+‘
+should
+help
+later
+stages
+bind
+text
+and
+image
+elements
+correctly
+.
+If
+an
+element
+is
+standalone
+and
+not
+obviously
+related
+,
+it
+can
+form
+its
+own
+group
+.
+The
+grouping
+must
+appear
+right
+after
+the
+layout_thought
+,
+and
+will
+guide
+the
+subsequent
+image
+and
+text
+generation
+.
+3.
+Provide
+the
+image
+generation
+prompts
+,
+enclosed
+in
+<
+image_generator
+>...</
+image_generator
+>,
+for
+example
+:
+<
+image_generator
+>
+[
+{"
+layer_id
+":
+0,
+"
+layer_prompt
+":
+"
+prompt0
+"},
+{"
+layer_id
+":
+1,
+"
+layer_prompt
+":
+"
+prompt1
+"}
+]
+</
+image_generator
+>
+4.
+Provide
+the
+text
+element
+design
+,
+enclosed
+in
+<
+generate_text
+>...</
+generate_text
+>.
+Example
+:
+<
+generate_text
+>
+[
+{
+"
+layer_id
+":
+6,
+"
+type
+":
+"
+TextElement
+",
+"
+width
+":
+302.1794738769531,
+"
+height
+":
+31.327075958251953,
+"
+opacity
+":
+1.0,
+"
+text
+":
+"
+Big
+Fall
+Volunteer
+",
+"
+font
+":
+"
+Abril
+Fatface
+",
+"
+font_size
+":
+31.39527130126953,
+"
+text_align
+":
+"
+center
+",
+"
+angle
+":
+0.0,
+"
+capitalize
+":
+false
+,
+"
+line_height
+":
+1.0,
+"
+letter_spacing
+":
+0.9849796295166016
+},
+{
+"
+layer_id
+":
+7,
+"
+type
+":
+"
+TextElement
+",
+"
+width
+":
+322.0,
+"
+height
+":
+67.89791107177734,
+"
+opacity
+":
+1.0,
+"
+text
+":
+"
+Cleanup
+",
+"
+font
+":
+"
+Abril
+Fatface
+",
+"
+font_size
+":
+68.0,
+"
+text_align
+":
+"
+center
+",
+"
+angle
+":
+0.0,
+"
+capitalize
+":
+false
+,
+"
+line_height
+":
+1.0,
+"
+letter_spacing
+":
+0.0
+}
+]
+</
+generate_text
+>
+Important
+:
+-
+<
+layout_thought
+>...</
+layout_thought
+>,
+<
+grouping
+>...</
+grouping
+>,
+<
+image_generator
+>...</
+image_generator
+>,
+and
+<
+generate_text
+>...</
+generate_text
+>
+are
+mandatory
+and
+must
+appear
+exactly
+once
+.
+⬇
+You
+are
+a
+**2
+D
+graphic
+design
+master
+**,
+highly
+skilled
+in
+generating
+a
+wide
+range
+of
+visual
+designs
+,
+especially
+**
+posters
+,
+advertisements
+,
+and
+promotional
+pages
+in
+HTML
+format
+**.
+When
+creating
+the
+final
+output
+,
+you
+must
+follow
+and
+consider
+these
+key
+elements
+:
+-
+The
+**
+user
+’
+s
+input
+**
+-
+The
+**
+intermediate
+reasoning
+process
+(
+layout_thought
+)**
+-
+Content
+generated
+by
+various
+tools
+,
+including
+**
+text
+**
+and
+**
+images
+**
+(
+insert
+image
+URLs
+directly
+into
+the
+HTML
+)
+**
+Strict
+requirement
+:**
+-
+The
+final
+HTML
+**
+must
+include
+a
+main
+container
+with
+the
+class
+**
+.
+poster
+.
+-
+All
+design
+content
+(
+background
+,
+images
+,
+text
+,
+decorations
+)
+must
+be
+placed
+**
+inside
+**
+.
+poster
+.
+Your
+output
+should
+be
+a
+2
+D
+graphic
+design
+in
+the
+form
+of
+HTML
+.
+Just
+return
+the
+HTML
+.
+Do
+not
+return
+anything
+else
+except
+this
+.
+Do
+not
+place
+the
+HTML
+in
+the
+code
+block
+.
+⬇
+You
+are
+a
+professional
+graphic
+and
+web
+designer
+.
+Based
+on
+the
+original
+HTML
+,
+its
+rendered
+image
+,
+and
+the
+refined
+reference
+image
+,
+improve
+the
+HTML
+code
+:
+-
+Enhance
+visual
+aesthetics
+(
+colors
+,
+typography
+,
+spacing
+,
+alignment
+).
+-
+Ensure
+layout
+balance
+and
+professional
+design
+.
+-
+Preserve
+semantic
+correctness
+and
+responsiveness
+.
+Return
+only
+the
+improved
+HTML
+.
+Do
+not
+place
+the
+HTML
+in
+the
+code
+block
+.
+**
+Strict
+requirement
+:**
+-
+The
+HTML
+**
+must
+include
+a
+main
+container
+with
+the
+class
+**
+.
+poster
+.
+-
+All
+design
+content
+(
+background
+,
+images
+,
+text
+,
+decorations
+)
+must
+be
+placed
+**
+inside
+**
+.
+poster
+."
+A.9
+Semantic Planner Training Data Format
+<user_input>
+A promotional poster for a mountain biking championship.
+</user_input>
+<layout_thought>
+This layout should be dynamic and engaging, utilizing a central alignment strategy with overlapping elements to create depth and visual interest. The design should emphasize the action and energy of the event, with bold typography and a vibrant color palette to capture attention. Each layer should serve a specific purpose to enhance the hierarchy of information and overall aesthetic.
+The background layer (Layer 0) should be a solid black to create a sleek and professional foundation. This dark backdrop will allow the vibrant colors and white elements to stand out clearly, ensuring high contrast and visual clarity.
+Next, the diagonal blue and orange shapes (Layers 1 and 2) should be placed to create a dynamic composition. The blue shape (Layer 1) should be positioned slightly to the left, tilted at an angle to add motion and energy to the layout. Its large size should make it a dominant background element. The orange shape (Layer 2) should overlap with the blue shape, tilted in the opposite direction to create a sense of balance and vibrancy. These shapes should have full opacity and vibrant colors to enhance the visual appeal.
+The central focal point should be the illustrated figure of the cyclist (Layer 3). This element should be positioned slightly off-center to the left, dynamically interacting with the diagonal background shapes. The cyclist’s forward motion should guide the viewer’s eye toward the right side of the layout, where the main event details are located. The cyclist’s colors should harmonize with the overall palette while maintaining enough contrast to ensure prominence.
+The headline text "FREERIDE" (Layer 4) should be placed on the right side of the layout, horizontally aligned with the cyclist’s motion. It should use a bold, white typeface to grab attention immediately. The large font size ensures that it is the most prominent text element, emphasizing the event’s name.
+Above "FREERIDE," the date "OCTOBER 20" (Layer 5) should be placed in smaller text, aligned to the right to maintain symmetry. Its white color ensures it stands out against the dark background, while its smaller size ensures it does not compete with the headline.
+Below "FREERIDE," the subheading "CHAMPIONSHIP" (Layer 6) should be positioned. It should use a smaller, bold typeface to indicate the event’s significance. Its placement below the main headline creates a logical reading flow.
+The supporting text "8AM-5PM / SUNDAY" (Layer 7) should be placed further down, aligned to the right. Its smaller size and bold weight ensure it is noticeable but does not overpower the other text elements. It provides essential event details and complements the overall composition.
+Finally, the website URL "www.bmx.com" (Layer 8) should be placed at the bottom right corner. Its smaller size and white color ensure it remains legible but unobtrusive. This positioning provides closure to the layout, directing the viewer’s attention to the call-to-action after the other elements have been absorbed.
+This layout should balance action, energy, and clarity, ensuring that the viewer’s attention is drawn to the most critical elements first while maintaining an overall cohesive design.
+</layout_thought>
+<grouping>
+["group_id": "G1", "children": [0], "theme": "background color", "group_id": "G2", "children": [1, 2], "theme": "diagonal background shapes", "group_id": "G3", "children": [3], "theme": "illustration of cyclist", "group_id": "G4", "children": [4, 5, 6, 7, 8], "theme": "event information text"]
+</grouping>
+<image_generator>
+["layer_id": 0, "layer_prompt": "Create a solid rectangular background layer, 1920 × 1080 px, filled entirely with pure black (hex #000000), 100 % opacity, no gradients, patterns, or textures.", "layer_id": 1, "layer_prompt": "Create a 1246 × 1246 px layer containing one solid, fully opaque sky-blue (#46B9E9) parallelogram band that runs diagonally from the upper left toward the lower right at roughly a 35–40° angle, spanning the full width of the canvas; every area outside the band is completely transparent", "layer_id": 2, "layer_prompt": "A single, bold diagonal stripe forming a long parallelogram that runs from the upper-left to the lower-right of the canvas, filled with solid orange (#F48729) at full opacity; every part of the canvas outside this stripe is completely transparent", "layer_id": 3, "layer_prompt": "Flat vector illustration, 1101 × 902 px, opacity 100 %.
+Content: a dynamic low-angle view of a BMX rider kicking up a cloud of dust on a straight two-lane road that stretches into the distance.
+• Rider: crouched, wearing a red jersey with white side panels, black shorts, dark blue knee-length socks, grey/black cycling shoes, grey helmet, black gloves, and a flowing black cape.
+• Bike: vivid orange BMX with thin frame, large black wheel rims, silver spokes, black saddle, and grey handle grips.
+• Road: simple flat grey surface with a dashed white centre line and matching white edge lines.
+• Dust: stylized swirling cloud of light grey with a darker grey core, partially obscuring the rider and front wheel.
+Transparent areas: everything outside the rider, bike, road, and dust cloud is fully transparent."]
+</image_generator>
+<generate_text>
+["layer_id": 4, "type": "TextElement", "width": 761.0, "height": 142.0, "opacity": 1.0, "text": "FREERIDE", "font": "Knewave", "font_size": 142.0, "text_align": "left", "angle": 0.0, "capitalize": false, "line_height": 1.0, "letter_spacing": 0.0, "layer_id": 5, "type": "TextElement", "width": 406.0, "height": 49.0, "opacity": 1.0, "text": "OCTOBER 20", "font": "Montserrat", "font_size": 49.0, "text_align": "left", "angle": 0.0, "capitalize": false, "line_height": 1.0, "letter_spacing": 0.0, "layer_id": 6, "type": "TextElement", "width": 413.0, "height": 40.0, "opacity": 1.0, "text": "CHAMPIONSHIP", "font": "Montserrat", "font_size": 40.0, "text_align": "left", "angle": 0.0, "capitalize": false, "line_height": 1.0, "letter_spacing": 0.0, "layer_id": 7, "type": "TextElement", "width": 352.0, "height": 32.0, "opacity": 1.0, "text": "8AM-5PM / SUNDAY", "font": "Montserrat", "font_size": 32.0, "text_align": "left", "angle": 0.0, "capitalize": false, "line_height": 1.0, "letter_spacing": 0.0, "layer_id": 8, "type": "TextElement", "width": 207.0, "height": 25.0, "opacity": 1.0, "text": "www.bmx.com", "font": "Montserrat", "font_size": 25.0, "text_align": "left", "angle": 0.0, "capitalize": false, "line_height": 1.0, "letter_spacing": 0.0]
+</generate_text>
+Appendix B
+Additional Results
+B.1
+Details of Attribute-Level Editability Controlled by CSS Code
+Figure
+9
+and the specific CSS code snippets below demonstrate DesignAsCode’s powerful, code-controlled Attribute-Level Editability through a concrete example.
+Figure 9
+:
+Code-controlled theme switch corresponding to Appendix
+B.1
+. From this figure, we can also observe that CSS enhances the product’s highlight effects.
+⬇
+.
+product
+-
+image
+{
+width
+:
+520
+px
+;
+max
+-
+width
+:
+min
+(60
+vw
+,
+520
+px
+);
+display
+:
+block
+;
+filter
+:
+drop
+-
+shadow
+(0
+42
+px
+90
+px
+rgba
+(0,
+0,
+0,
+1))
+drop
+-
+shadow
+(0
+0
+42
+px
+rgba
+(255,
+0,
+140,
+0.7));
+transform
+:
+translateY
+(-8
+px
+);
+}
+⬇
+.
+product
+-
+image
+{
+width
+:
+520
+px
+;
+max
+-
+width
+:
+min
+(60
+vw
+,
+520
+px
+);
+display
+:
+block
+;
+transform
+:
+translateY
+(-8
+px
+);
+/*
+Core
+style
+transfer
+code
+:
+1.
+hue
+-
+rotate
+(190
+deg
+):
+Rotates
+the
+hue
+of
+the
+red
+perfume
+bottle
+to
+turn
+it
+cyan
+-
+blue
+.
+2.
+brightness
+/
+contrast
+:
+Increases
+brightness
+and
+contrast
+to
+mimic
+a
+luminous
+object
+.
+3.
+drop
+-
+shadow
+:
+Adds
+a
+strong
+cyan
+outer
+glow
+.
+*/
+filter
+:
+hue
+-
+rotate
+(190
+deg
+)
+saturate
+(150%)
+brightness
+(1.1)
+contrast
+(1.2)
+drop
+-
+shadow
+(0
+0
+30
+px
+rgba
+(0,
+243,
+255,
+0.5));
+}
+⬇
+.
+product
+-
+image
+{
+width
+:
+520
+px
+;
+max
+-
+width
+:
+min
+(60
+vw
+,
+520
+px
+);
+display
+:
+block
+;
+transform
+:
+translateY
+(-8
+px
+);
+/*
+---
+Core
+Modification
+Area
+---
+*/
+filter
+:
+hue
+-
+rotate
+(110
+deg
+)
+saturate
+(1.6)
+contrast
+(1.1)
+brightness
+(1.3)
+drop
+-
+shadow
+(0
+40
+px
+80
+px
+rgba
+(0,
+40,
+10,
+0.8))
+drop
+-
+shadow
+(0
+0
+40
+px
+rgba
+(50,
+255,
+150,
+0.4));
+/*
+Add
+outer
+glow
+*/
+}
+B.2
+More Comparisons between DesignAsCode and Baselines
+Figure
+10
+presents additional comparative results between DesignAsCode and baselines.
+Figure 10
+:
+More comparisons between DesignAsCode and baselines. The leftmost column displays the input text prompts. The top three rows demonstrate the results on the Crello test set, while the bottom three rows show the results on the Broad test set.
+B.3
+More Results Generated by DesignAsCode
+Figure
+11
+presents more detailed decorative effects implemented via HTML/CSS by DesignAsCode. Figure
+12
+,
+13
+and
+14
+present more results generated by DesignAsCode.
+Figure 11
+:
+Decorative effects implemented via HTML/CSS by DesignAsCode. (a) Left: A design using blend modes, contrasting with the original background image on the right. (b): A design featuring a glow effect (highlighted in the blue box). (c): A design utilizing shadows and gradients, where the background treatment effectively highlights the text theme.
+Figure 12
+:
+More results generated by DesignAsCode.
+Figure 13
+:
+More results generated by DesignAsCode.
+Figure 14
+:
+More results generated by DesignAsCode.
+B.4
+A Complete HTML Design and Matching Rendering Example
+This section presents a complete HTML/CSS design generated by DesignAsCode, with its corresponding rendered image illustrated in Figure
+15
+.
+⬇
+<!
+DOCTYPE
+html
+>
+<
+html
+lang
+="
+en
+">
+<
+head
+>
+<
+meta
+charset
+="
+UTF
+-8"/>
+<
+meta
+name
+="
+viewport
+"
+content
+="
+width
+=
+device
+-
+width
+,
+initial
+-
+scale
+=1.0"/>
+<
+title
+>
+Corporate
+Marketing
+Team
+Meeting
+Poster
+</
+title
+>
+<
+link
+href
+="
+https
+://
+fonts
+.
+googleapis
+.
+com
+/
+css2
+?
+family
+=
+Montserrat
+:
+wght@500
+;600;800&
+display
+=
+swap
+"
+rel
+="
+stylesheet
+">
+<
+style
+>
+:
+root
+{
+color
+-
+scheme
+:
+dark
+;
+}
+body
+{
+margin
+:
+0;
+background
+:
+#0
+d1c32
+;
+display
+:
+grid
+;
+place
+-
+items
+:
+center
+;
+min
+-
+height
+:
+100
+vh
+;
+}
+.
+poster
+{
+position
+:
+relative
+;
+width
+:
+min
+(92
+vw
+,
+1080
+px
+);
+height
+:
+min
+(92
+vw
+,
+1080
+px
+);
+overflow
+:
+hidden
+;
+font
+-
+family
+:
+’
+Montserrat
+’,
+Arial
+,
+sans
+-
+serif
+;
+color
+:
+#
+fff
+;
+border
+-
+radius
+:
+12
+px
+;
+}
+.
+poster
+.
+bg
+,
+.
+poster
+.
+texture
+{
+position
+:
+absolute
+;
+inset
+:
+0;
+width
+:
+100%;
+height
+:
+100%;
+object
+-
+fit
+:
+cover
+;
+}
+.
+poster
+.
+texture
+{
+z
+-
+index
+:
+2;
+mix
+-
+blend
+-
+mode
+:
+multiply
+;
+opacity
+:
+.65;
+pointer
+-
+events
+:
+none
+;
+}
+/*
+Gradient
++
+vignette
+for
+legibility
+*/
+.
+poster
+::
+after
+{
+content
+:
+"";
+position
+:
+absolute
+;
+inset
+:
+0;
+z
+-
+index
+:
+3;
+pointer
+-
+events
+:
+none
+;
+background
+:
+radial
+-
+gradient
+(120%
+120%
+at
+75%
+25%,
+rgba
+(6,15,29,.0)
+0%,
+rgba
+(6,15,29,.45)
+58%,
+rgba
+(6,15,29,.78)
+100%),
+linear
+-
+gradient
+(
+to
+bottom
+,
+rgba
+(10,18,30,0)
+15%,
+rgba
+(10,18,30,.35)
+55%,
+rgba
+(10,18,30,.75)
+100%);
+}
+.
+content
+{
+position
+:
+absolute
+;
+z
+-
+index
+:
+5;
+left
+:
+50%;
+top
+:
+50%;
+transform
+:
+translate
+(-50%,
+-44%);
+width
+:
+78%;
+max
+-
+width
+:
+760
+px
+;
+text
+-
+align
+:
+center
+;
+}
+.
+title
+{
+margin
+:
+0
+0
+clamp
+(12
+px
+,
+2.5
+vw
+,
+22
+px
+);
+font
+-
+weight
+:
+800;
+text
+-
+transform
+:
+uppercase
+;
+letter
+-
+spacing
+:
+2
+px
+;
+line
+-
+height
+:
+.92;
+font
+-
+size
+:
+clamp
+(86
+px
+,
+12.5
+vw
+,
+160
+px
+);
+text
+-
+shadow
+:
+0
+10
+px
+26
+px
+rgba
+(0,0,0,.35);
+}
+.
+subtitle
+{
+margin
+:
+0
+auto
+;
+max
+-
+width
+:
+520
+px
+;
+font
+-
+weight
+:
+600;
+letter
+-
+spacing
+:
+.6
+px
+;
+line
+-
+height
+:
+1.34;
+font
+-
+size
+:
+clamp
+(26
+px
+,
+3.6
+vw
+,
+44
+px
+);
+color
+:
+rgba
+(255,255,255,.92);
+text
+-
+transform
+:
+uppercase
+;
+text
+-
+shadow
+:
+0
+6
+px
+18
+px
+rgba
+(0,0,0,.28);
+}
+.
+url
+{
+position
+:
+absolute
+;
+z
+-
+index
+:
+6;
+left
+:
+50%;
+bottom
+:
+clamp
+(28
+px
+,
+5
+vw
+,
+70
+px
+);
+transform
+:
+translateX
+(-50%);
+display
+:
+inline
+-
+flex
+;
+align
+-
+items
+:
+center
+;
+justify
+-
+content
+:
+center
+;
+padding
+:
+clamp
+(10
+px
+,
+1.8
+vw
+,
+16
+px
+)
+clamp
+(16
+px
+,
+2.6
+vw
+,
+24
+px
+);
+font
+-
+weight
+:
+600;
+font
+-
+size
+:
+clamp
+(18
+px
+,
+2.4
+vw
+,
+30
+px
+);
+letter
+-
+spacing
+:
+.4
+px
+;
+color
+:
+#
+fff
+;
+text
+-
+decoration
+:
+none
+;
+background
+:
+rgba
+(255,255,255,.08);
+border
+:
+1
+px
+solid
+rgba
+(255,255,255,.18);
+border
+-
+radius
+:
+12
+px
+;
+backdrop
+-
+filter
+:
+saturate
+(120%)
+blur
+(2
+px
+);
+box
+-
+shadow
+:
+0
+10
+px
+30
+px
+rgba
+(0,0,0,.35);
+}
+.
+url
+::
+before
+,
+.
+url
+::
+after
+{
+content
+:
+"";
+display
+:
+block
+;
+width
+:
+clamp
+(12
+px
+,
+1.8
+vw
+,
+18
+px
+);
+height
+:
+0;
+border
+-
+top
+:
+2
+px
+solid
+rgba
+(255,255,255,.6);
+margin
+:
+0
+clamp
+(10
+px
+,
+1.4
+vw
+,
+16
+px
+);
+opacity
+:
+.8;
+}
+/*
+Safe
+-
+area
+padding
+on
+small
+screens
+*/
+@media
+(
+max
+-
+width
+:
+560
+px
+)
+{
+.
+content
+{
+transform
+:
+translate
+(-50%,
+-46%);
+width
+:
+86%;
+}
+.
+poster
+{
+border
+-
+radius
+:
+8
+px
+;
+}
+}
+</
+style
+>
+</
+head
+>
+<
+body
+>
+<
+div
+class
+="
+poster
+">
+<
+img
+class
+="
+bg
+"
+src
+="
+generated_images
+/
+layer0
+.
+png
+"
+alt
+="
+Corporate
+marketing
+team
+meeting
+in
+a
+modern
+office
+"/>
+<
+img
+class
+="
+texture
+"
+src
+="
+generated_images
+/
+layer1
+.
+png
+"
+alt
+="
+Navy
+tone
+overlay
+texture
+"/>
+<
+section
+class
+="
+content
+"
+aria
+-
+labelledby
+="
+poster
+-
+title
+">
+<
+h1
+class
+="
+title
+"
+id
+="
+poster
+-
+title
+">
+TEAM
+</
+h1
+>
+<
+p
+class
+="
+subtitle
+">
+TOGETHER
+<
+br
+>
+EVERYONE
+<
+br
+>
+ACHIEVES
+MORE
+</
+p
+>
+</
+section
+>
+<
+a
+class
+="
+url
+"
+href
+="
+https
+://
+www
+.
+tenaha
+.
+org
+"
+aria
+-
+label
+="
+Visit
+www
+.
+tenaha
+.
+org
+">
+www
+.
+tenaha
+.
+org
+</
+a
+>
+</
+div
+>
+</
+body
+>
+</
+html
+>
+Figure 15
+:
+Rendering corresponding to Appendix
+B.4
+Appendix C
+Limitations
+While DesignAsCode significantly advances the state-of-the-art in editable design generation, its current version opens up several promising avenues for future research:
+Toward End-to-End Asset Co-generation.
+Our framework currently adopts a modular approach where visual assets and structural code are synthesized in a “Plan-then-Implement" sequence. While the Visual-Aware Reflection module effectively harmonizes these components, a more tightly-coupled co-generation paradigm—where the model hallucinates pixel textures and CSS parameters simultaneously—could not only further harmonize visual styles but also significantly boost overall inference speed. This remains an intriguing frontier for multimodal research.
+Scaling to Ultra-High Information Density.
+As designs scale to extreme complexity (e.g., multi-page corporate brochures or massive data visualizations), the HTML token length naturally increases. Exploring hierarchical design compression or specialized “design tokens" presents a valuable research topic to further optimize inference efficiency for extremely intricate layouts.
+Interactive Human-in-the-Loop Co-creation.
+Currently, the system is optimized for autonomous synthesis. A natural and compelling evolution would be to incorporate real-time conversational feedback into the Reflection stage. This would transform DesignAsCode from a one-shot synthesis engine into a truly interactive AI design partner, which we consider a logical next step for this paradigm.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+        and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

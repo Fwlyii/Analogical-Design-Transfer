@@ -1,0 +1,127 @@
+{
+  "state": "completed",
+  "request": {
+    "model": "codex/gpt-6.1-sol",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "把附件设计转成可换数据的完整场景。任务：{\"title\": \"风电的二十年\", \"labels\": [\"2003\", \"2006\", \"2009\", \"2012\", \"2015\", \"2018\", \"2021\", \"2024\"], \"values\": [63.0, 133.0, 276.0, 529.0, 830.0, 1268.0, 1857.0, 2510.0], \"x\": [2003.0, 2006.0, 2009.0, 2012.0, 2015.0, 2018.0, 2021.0, 2024.0], \"unit\": \"太瓦时\", \"family\": \"trend\", \"scene\": \"连续地形台阶的绝对高度表示各年发电量，共同水平零点；小风机附着于地形但自身尺寸不编码，年份按真实时间间距排列。\", \"style\": \"青绿纸雕地景、暖金落日、深青文字；细腻层次和建筑模型般质感，叙事海报构图。\", \"reference\": {\"pattern_id\": \"terrain-profile\", \"name\": \"地形剖面图\", \"visual_form\": \"层叠剖面\", \"rule\": \"把连续数据投影到一条具有方向性的剖面或带状主体上，用起伏高度表达强度，用分区和引线解释阶段、位置或类别。\", \"how_to_encode\": \"横向位置编码顺序、距离或时间，垂直高度编码数值，颜色或轮廓区分类别。标出基准线、纵轴刻度和比例，避免用透视、纹理和体积改变数据形状。\", \"why_beautiful\": \"剖面的起伏具有地貌和切片的视觉联想，连续轮廓能把抽象变化转化为宏观景观。分层色带、网格线和局部标注让真实质感与图表秩序并存。\", \"suitable_data\": [\"time\", \"count\", \"ranking\", \"category\"], \"pitfalls\": \"三维透视、阴影和纹理会改变高度与面积判断；叠层剖面还会遮挡内部类别。应使用正交视图、清晰刻度和独立小图校验。\", \"exemplar_ids\": [\"iib-5028\", \"iib-199\", \"iib-5207\", \"iib-4214\"]}, \"scale_max\": 2510.0, \"display_source\": \"历史数据快照｜开发实验\"}。\n先明确必须保留的主题、物件、前后景、质感、标题层次。规划3到5张纯文字生图素材，identifier依次asset0等。\nmaterial为无字连续材质，cutout为统一纯#FF00FF底的完整主体或有明确顺序的一组主体，主体不能有品红色；backdrop为完整连续静态场景。\n只拆开确实需要随数据变化或移动的内容。静态的光照、场景与物件组合尽可能一起生成，避免一堆风格不一致的小碎片。\n每条英文prompt要独立完整、含共同视角光照色彩与构图位置，不写“参考附件”，生图模型只能收到文字。\n所有图不含文字数字、不画固定数据高度。背景不能预画后续要变的数据物件；主体区域要留足对比与空间。\n填充任务需要等高且内腔足够高的完整容器，可将外壳与水纹分开，保留全部食物类别，可把按类别顺序的食物摆台作为一组素材。\n地形任务保留纸雕远近景和完整风机，数据轮廓由代码裁剪材质，风机只移动不拉伸。\n每个must_preserve项必须出现在assets.covered_elements中。写清楚放置意图和数据边界、连接、标签规则；不提供绘图源码。\nassets必须3—5项，覆盖列表中的名称逐字复用must_preserve，不只写近义词。\n只输出一个 JSON 对象，不要 Markdown，不要解释。字段与下面的示例完全相同，把示例中的值换成你的判断：\n{\"shared_style\": \"共同美术方向\", \"visual_intent\": \"必须保留的设计意图\", \"must_preserve\": [\"视觉元素名称，须逐字出现在covered_elements中\"], \"assets\": [{\"identifier\": \"asset0\", \"kind\": \"backdrop\", \"purpose\": \"用途\", \"prompt\": \"完整英文生图提示\", \"covered_elements\": [\"与must_preserve逐字相同的元素名称\"], \"placement\": \"画布位置及构图关系\"}], \"data_role\": \"实际定量边界\", \"transform_rules\": [\"变形规则\"], \"attachment_rules\": [\"连接规则\"], \"label_rules\": [\"文字规则\"], \"layout_rules\": [\"布局规则\"]}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/scene-design-v30/wind/concept/preview.jpg",
+        "sha256": "ccaa4dc56a34b189f4964841fbb9c6e7b1365f1ee11725a7d0b2923704b49b19"
+      }
+    ],
+    "max_tokens": 6500
+  },
+  "request_sha256": "3730b7d4a36c04d0938f3b56854ebe17f773c9f4c53ed91865bd9f0888cc7b49",
+  "http_status": 200,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "model",
+    "object",
+    "usage"
+  ],
+  "finish_reason": "stop",
+  "answer": "{\n  \"shared_style\": \"正交正视的青绿纸雕叙事海报，暖金夕照从画面左后方照入，米白天空、青绿山体、深青文字、奶油金轮廓相互呼应。纸纤维细腻，切边清楚，浅浮雕阴影克制，具有建筑沙盘般的手工质感。静态远景可以表现空间层次，定量地形必须采用无透视的二维剖面，所有素材保持一致的光照、色温与纸张尺度。\",\n  \"visual_intent\": \"保留落日山川中的风电成长叙事：上部是醒目的中文标题与开阔天空，中部是连续抬升的青绿纸雕地形和尺寸一致的完整风机，下部是湖水、岸线与植物构成的近景。数据地形的绝对高度忠实表达各年发电量，年份采用真实时间位置；纸雕叠层、金色顶缘和风机提供景观联想，不能改变定量边界。标题、年份、数值、刻度与来源全部由代码生成。\",\n  \"must_preserve\": [\n    \"暖金落日与米白纸雕云层\",\n    \"青绿远山的前后层次\",\n    \"青绿连续地形的纸雕剖面\",\n    \"奶油金色地形顶缘\",\n    \"完整三叶风机\",\n    \"湖水倒影、岸线与近景植物\",\n    \"深青主标题与奶油色信息牌层级\",\n    \"共同水平零点与年份数值标注\"\n  ],\n  \"assets\": [\n    {\n      \"identifier\": \"asset0\",\n      \"kind\": \"backdrop\",\n      \"purpose\": \"一次生成静态天空、落日、云层与远山，确定海报光照和景深；为标题、坐标与可变地形预留清楚的视觉空间。\",\n      \"prompt\": \"Create a complete square static background for an elegant handcrafted paper-cut landscape poster, viewed straight on with an orthographic composition. Use warm ivory textured paper sky, muted turquoise and deep teal mountains, and soft golden sunset light coming from the left rear. Place a large warm golden sun around the left third at 34 percent of the image height, partly behind distant mountain silhouettes. Add a few softly layered ivory and peach paper clouds near the outer top corners. Keep the upper central 23 percent spacious and quiet for a future title, without drawing any lettering or plaques. Confine recognizable distant mountain ridges mainly to the middle-left and middle horizontal zone, using low-contrast atmospheric paper layers. Keep the middle and lower right visually calm and sufficiently light to support a separately added dark teal quantitative terrain silhouette. The bottom fifth should be a quiet muted teal underpainting for a separately composited foreground. Fine paper fibers, clean cut edges, restrained shallow relief shadows, delicate architectural model craftsmanship. This is only the static environment: no wind turbines, no rising chart terrain, no staircase, no chart lines, no markers, no labels, no letters, no numbers, no logos, no watermarks.\",\n      \"covered_elements\": [\n        \"暖金落日与米白纸雕云层\",\n        \"青绿远山的前后层次\",\n        \"深青主标题与奶油色信息牌层级\",\n        \"共同水平零点与年份数值标注\"\n      ],\n      \"placement\": \"满画布铺底。顶部约5%—22%保留主标题空间；左中部保留落日；中部远山作为低对比背景。标题、信息牌、坐标轴和标注均后加，背景不含这些图形或文字。\"\n    },\n    {\n      \"identifier\": \"asset1\",\n      \"kind\": \"material\",\n      \"purpose\": \"提供可连续裁剪和调色的纸张材质，由代码构建青绿地形填充、内部纸雕色层及奶油金色顶缘。\",\n      \"prompt\": \"Create a seamless edge-to-edge continuous material swatch of fine handmade paper in a restrained medium jade teal color, suitable for a straight-on orthographic paper-cut landscape poster. Show subtle natural paper fibers, tiny matte grain, gentle diffuse illumination from the upper left, and extremely even brightness across the entire image. Match a warm ivory, jade teal, deep turquoise and golden sunset art direction with refined architectural model craftsmanship. Keep all texture details small and nondirectional so the material can be cropped, tiled, recolored into darker teal layers or warm cream gold, and masked into arbitrary silhouettes. The entire image must be uninterrupted usable paper material. No objects, no landscape, no mountains, no ridges, no horizon, no bands, no cut edges, no border, no cast shadows, no gradients suggesting height, no lettering, no numbers, no symbols, no watermark.\",\n      \"covered_elements\": [\n        \"青绿连续地形的纸雕剖面\",\n        \"奶油金色地形顶缘\"\n      ],\n      \"placement\": \"仅作为材质输入，不直接整张展示。代码以真实数据路径裁剪主体，并在同一掩膜内生成青绿层次；同一纹理调为奶油金色后，沿定量顶缘生成细窄描边。\"\n    },\n    {\n      \"identifier\": \"asset2\",\n      \"kind\": \"cutout\",\n      \"purpose\": \"生成一台完整风机作为可重复实例，随年份与地形高度移动，尺寸和形状保持一致。\",\n      \"prompt\": \"Create one complete elegant miniature wind turbine as an isolated handcrafted paper model, viewed straight on in orthographic elevation with no perspective distortion. The turbine has a slim warm ivory tower, a small clear nacelle, a visible rotor hub, and exactly three complete slender blades with a delicate pale cream paper thickness. Show the full object from every blade tip down to the tower foot, with generous empty padding on every side. Use soft warm golden light from the upper left and restrained teal-tinted shading on the right edges, matching an ivory and jade teal paper-cut sunset landscape poster with fine paper fibers and architectural model craftsmanship. Keep the tower vertical and the silhouette readable at small size. Center the object on a perfectly uniform pure #FF00FF background. The turbine itself must contain no magenta or pink. No ground, no pedestal, no scenery, no extra objects, no cast shadow on the background, no letters, no numbers, no logo, no watermark.\",\n      \"covered_elements\": [\n        \"完整三叶风机\"\n      ],\n      \"placement\": \"去除纯品红背景后按数据点附近的位置重复放置。塔脚锚定地形顶缘，所有实例等比缩放到同一固定尺寸，避开数值牌、标记点和相邻风机。\"\n    },\n    {\n      \"identifier\": \"asset3\",\n      \"kind\": \"cutout\",\n      \"purpose\": \"将湖面、金色倒影、岸线、岩石和前景植物作为一个完整静态前景组合，统一生成并整体放置。\",\n      \"prompt\": \"Create one complete wide shallow foreground diorama strip for the bottom of a square handcrafted paper-cut landscape poster, viewed straight on with an orthographic composition. Build a coherent continuous scene containing a calm jade teal lake in the center, a narrow warm golden sunset reflection slightly left of center, softly layered paper shorelines, a few low ivory rocks, small olive green shrubs at the left, and tasteful larger paper leaves near the lower right corner. Keep the tallest foliage low enough that the entire scene forms a shallow horizontal strip, with the lake surface open and readable. Use fine paper fibers, clean cut edges, subtle shallow relief shadows, warm golden light from the upper left, deep turquoise water, sage and jade vegetation, and refined architectural model craftsmanship. Show the whole connected foreground composition with generous padding, no cropped leaves or rocks. Place the entire isolated scene on a perfectly uniform pure #FF00FF background, including all surrounding negative space. No part of the foreground may contain magenta or pink. No turbines, no rising chart terrain, no chart axes, no labels, no letters, no numbers, no logos, no watermarks.\",\n      \"covered_elements\": [\n        \"湖水倒影、岸线与近景植物\"\n      ],\n      \"placement\": \"去底后整体置于画布底部约79%—100%，与背景自然衔接。最高植物不得进入年份标签区或遮挡共同零线；来源文字放在预留的低纹理湖面或独立奶油色底牌上。\"\n    }\n  ],\n  \"data_role\": \"唯一承担发电量编码的是地形顶缘的纵向坐标，以及顶缘下方到共同水平零点之间的高度。当前数据为2003、2006、2009、2012、2015、2018、2021、2024年，对应63.0、133.0、276.0、529.0、830.0、1268.0、1857.0、2510.0太瓦时。横坐标按真实年份线性映射，纵坐标采用从0到2510.0的线性尺度；每个数据点满足y=y_zero-(value/scale_max)*plot_height。内部色层、阴影、风机、远山与湖面均不承担额外数量编码。\",\n  \"transform_rules\": [\n    \"地形轮廓必须由数据计算，再裁剪asset1材质；禁止通过拉伸一张预制山体图来拟合数据。\",\n    \"按年份排序，将相邻真实数据点用直线连续连接，形成连续上升的折线剖面。纸雕台阶感来自内部层次和切边，不添加虚构的平台、陡升或中间数据。\",\n    \"所有数据点共享同一条水平零线。地形路径从首个数据点沿顶缘连接到末点，再向零线闭合；不使用透视、倾斜底面或局部纵轴缩放。\",\n    \"替换数据时重新计算横向时间位置与纵向高度；当前scale_max为2510.0，若新值超出上限，则更新上限并同步更新刻度，不能截断或压平。\",\n    \"内部纸雕色层只能出现在数据轮廓内部，并统一使用固定的装饰层间距；不得呈现为多条独立统计序列。\",\n    \"金色顶缘以计算得到的数据路径为中心绘制细描边，标记点中心与该路径精确重合。投影保持轻薄，不改变轮廓读数。\",\n    \"风机只允许平移和统一的等比缩放，不允许按发电量拉高塔身、放大叶片或改变完整轮廓。静态背景和前景不随数据变形。\"\n  ],\n  \"attachment_rules\": [\n    \"每台风机以塔脚中心为锚点，贴合其所在横坐标处的真实地形顶缘，塔身始终竖直。允许在对应年份附近小幅水平避让，并重新计算该位置的地形高度。\",\n    \"风机塔脚与地形连接处可用极小的接触阴影增强附着感，不能增加遮盖数据点的平台或土丘。\",\n    \"每个真实数据点放置奶油色小圆点，并由该点向共同零线绘制细虚线；虚线在地形上保持可见，不能连接到风机轮毂或信息牌边缘。\",\n    \"数值牌通过短引线连接真实数据点。发生碰撞时移动信息牌和折线引线，数据点与地形轮廓保持不动。\",\n    \"图层顺序为静态背景、数据地形及内部色层、数据辅助线与顶缘、风机、标记与信息牌、底部前景、标题和来源。前景不得覆盖定量绘图区。\"\n  ],\n  \"label_rules\": [\n    \"所有文字由代码生成，所有生图素材均不含文字、数字或预绘标签。\",\n    \"主标题使用“风电的二十年”，置于顶部留白，以深青色大字号中文字体形成第一视觉层级；不以装饰形变影响可读性。\",\n    \"纵轴标题为“发电量（太瓦时）”。显示共同零点0及500、1000、1500、2000、2510等刻度，末级明确标为2510；刻度位置严格按数值映射，可使用低对比水平辅助线。\",\n    \"年份标签逐一显示2003、2006、2009、2012、2015、2018、2021、2024，中心对齐对应的真实横坐标，采用奶油色小底牌与深青文字。\",\n    \"各数据点的信息牌显示一位小数数值，次行显示“太瓦时”。牌面尺寸按文字自适应，圆角和轻微纸张阴影统一，不将牌面高度编码为数据。\",\n    \"标签避让优先使用上移、左右移动和短引线，不隐藏数值，不移动数据点，不用信息牌遮住相邻地形转折。\",\n    \"底部来源准确显示“历史数据快照｜开发实验”，字号小于年份与数值，保持足够对比。\"\n  ],\n  \"layout_rules\": [\n    \"采用1:1海报画布。顶部约5%—22%为标题区；定量绘图区横向约9%—94%，最高值位于约30%画布高度，共同零线位于约72%；年份标签位于约74%—78%，近景主要位于79%以下。\",\n    \"纵轴位于首个年份点左侧，与横向零线明确相交；从0到2510的有效高度完整可见，地形不得沉入湖面或延伸到零线以下制造额外面积。\",\n    \"横轴采用实际年份间距。当前各年份间隔均为三年，因此点位等距；换成不等间隔年份后必须呈现相应的不等距布局。\",\n    \"最高数据点上方预留风机叶片和数值牌的完整空间，标题与最高风机之间保留明确间隔。必要时统一缩小全部风机或调整绘图区，不单独缩小某一台。\",\n    \"远山、云层、落日和水面保持静态，图表区域的背景对比低于地形顶缘与刻度；任何静态山脊不得伪装成数据轮廓。\",\n    \"小尺寸画布优先增加整体画布高度或将数值牌分布在相邻空白位置，保留全部年份、数值、纵轴刻度与来源；不得为适应版面而改变数值比例。\"\n  ]\n}",
+  "response_json": {
+    "shared_style": "正交正视的青绿纸雕叙事海报，暖金夕照从画面左后方照入，米白天空、青绿山体、深青文字、奶油金轮廓相互呼应。纸纤维细腻，切边清楚，浅浮雕阴影克制，具有建筑沙盘般的手工质感。静态远景可以表现空间层次，定量地形必须采用无透视的二维剖面，所有素材保持一致的光照、色温与纸张尺度。",
+    "visual_intent": "保留落日山川中的风电成长叙事：上部是醒目的中文标题与开阔天空，中部是连续抬升的青绿纸雕地形和尺寸一致的完整风机，下部是湖水、岸线与植物构成的近景。数据地形的绝对高度忠实表达各年发电量，年份采用真实时间位置；纸雕叠层、金色顶缘和风机提供景观联想，不能改变定量边界。标题、年份、数值、刻度与来源全部由代码生成。",
+    "must_preserve": [
+      "暖金落日与米白纸雕云层",
+      "青绿远山的前后层次",
+      "青绿连续地形的纸雕剖面",
+      "奶油金色地形顶缘",
+      "完整三叶风机",
+      "湖水倒影、岸线与近景植物",
+      "深青主标题与奶油色信息牌层级",
+      "共同水平零点与年份数值标注"
+    ],
+    "assets": [
+      {
+        "identifier": "asset0",
+        "kind": "backdrop",
+        "purpose": "一次生成静态天空、落日、云层与远山，确定海报光照和景深；为标题、坐标与可变地形预留清楚的视觉空间。",
+        "prompt": "Create a complete square static background for an elegant handcrafted paper-cut landscape poster, viewed straight on with an orthographic composition. Use warm ivory textured paper sky, muted turquoise and deep teal mountains, and soft golden sunset light coming from the left rear. Place a large warm golden sun around the left third at 34 percent of the image height, partly behind distant mountain silhouettes. Add a few softly layered ivory and peach paper clouds near the outer top corners. Keep the upper central 23 percent spacious and quiet for a future title, without drawing any lettering or plaques. Confine recognizable distant mountain ridges mainly to the middle-left and middle horizontal zone, using low-contrast atmospheric paper layers. Keep the middle and lower right visually calm and sufficiently light to support a separately added dark teal quantitative terrain silhouette. The bottom fifth should be a quiet muted teal underpainting for a separately composited foreground. Fine paper fibers, clean cut edges, restrained shallow relief shadows, delicate architectural model craftsmanship. This is only the static environment: no wind turbines, no rising chart terrain, no staircase, no chart lines, no markers, no labels, no letters, no numbers, no logos, no watermarks.",
+        "covered_elements": [
+          "暖金落日与米白纸雕云层",
+          "青绿远山的前后层次",
+          "深青主标题与奶油色信息牌层级",
+          "共同水平零点与年份数值标注"
+        ],
+        "placement": "满画布铺底。顶部约5%—22%保留主标题空间；左中部保留落日；中部远山作为低对比背景。标题、信息牌、坐标轴和标注均后加，背景不含这些图形或文字。"
+      },
+      {
+        "identifier": "asset1",
+        "kind": "material",
+        "purpose": "提供可连续裁剪和调色的纸张材质，由代码构建青绿地形填充、内部纸雕色层及奶油金色顶缘。",
+        "prompt": "Create a seamless edge-to-edge continuous material swatch of fine handmade paper in a restrained medium jade teal color, suitable for a straight-on orthographic paper-cut landscape poster. Show subtle natural paper fibers, tiny matte grain, gentle diffuse illumination from the upper left, and extremely even brightness across the entire image. Match a warm ivory, jade teal, deep turquoise and golden sunset art direction with refined architectural model craftsmanship. Keep all texture details small and nondirectional so the material can be cropped, tiled, recolored into darker teal layers or warm cream gold, and masked into arbitrary silhouettes. The entire image must be uninterrupted usable paper material. No objects, no landscape, no mountains, no ridges, no horizon, no bands, no cut edges, no border, no cast shadows, no gradients suggesting height, no lettering, no numbers, no symbols, no watermark.",
+        "covered_elements": [
+          "青绿连续地形的纸雕剖面",
+          "奶油金色地形顶缘"
+        ],
+        "placement": "仅作为材质输入，不直接整张展示。代码以真实数据路径裁剪主体，并在同一掩膜内生成青绿层次；同一纹理调为奶油金色后，沿定量顶缘生成细窄描边。"
+      },
+      {
+        "identifier": "asset2",
+        "kind": "cutout",
+        "purpose": "生成一台完整风机作为可重复实例，随年份与地形高度移动，尺寸和形状保持一致。",
+        "prompt": "Create one complete elegant miniature wind turbine as an isolated handcrafted paper model, viewed straight on in orthographic elevation with no perspective distortion. The turbine has a slim warm ivory tower, a small clear nacelle, a visible rotor hub, and exactly three complete slender blades with a delicate pale cream paper thickness. Show the full object from every blade tip down to the tower foot, with generous empty padding on every side. Use soft warm golden light from the upper left and restrained teal-tinted shading on the right edges, matching an ivory and jade teal paper-cut sunset landscape poster with fine paper fibers and architectural model craftsmanship. Keep the tower vertical and the silhouette readable at small size. Center the object on a perfectly uniform pure #FF00FF background. The turbine itself must contain no magenta or pink. No ground, no pedestal, no scenery, no extra objects, no cast shadow on the background, no letters, no numbers, no logo, no watermark.",
+        "covered_elements": [
+          "完整三叶风机"
+        ],
+        "placement": "去除纯品红背景后按数据点附近的位置重复放置。塔脚锚定地形顶缘，所有实例等比缩放到同一固定尺寸，避开数值牌、标记点和相邻风机。"
+      },
+      {
+        "identifier": "asset3",
+        "kind": "cutout",
+        "purpose": "将湖面、金色倒影、岸线、岩石和前景植物作为一个完整静态前景组合，统一生成并整体放置。",
+        "prompt": "Create one complete wide shallow foreground diorama strip for the bottom of a square handcrafted paper-cut landscape poster, viewed straight on with an orthographic composition. Build a coherent continuous scene containing a calm jade teal lake in the center, a narrow warm golden sunset reflection slightly left of center, softly layered paper shorelines, a few low ivory rocks, small olive green shrubs at the left, and tasteful larger paper leaves near the lower right corner. Keep the tallest foliage low enough that the entire scene forms a shallow horizontal strip, with the lake surface open and readable. Use fine paper fibers, clean cut edges, subtle shallow relief shadows, warm golden light from the upper left, deep turquoise water, sage and jade vegetation, and refined architectural model craftsmanship. Show the whole connected foreground composition with generous padding, no cropped leaves or rocks. Place the entire isolated scene on a perfectly uniform pure #FF00FF background, including all surrounding negative space. No part of the foreground may contain magenta or pink. No turbines, no rising chart terrain, no chart axes, no labels, no letters, no numbers, no logos, no watermarks.",
+        "covered_elements": [
+          "湖水倒影、岸线与近景植物"
+        ],
+        "placement": "去底后整体置于画布底部约79%—100%，与背景自然衔接。最高植物不得进入年份标签区或遮挡共同零线；来源文字放在预留的低纹理湖面或独立奶油色底牌上。"
+      }
+    ],
+    "data_role": "唯一承担发电量编码的是地形顶缘的纵向坐标，以及顶缘下方到共同水平零点之间的高度。当前数据为2003、2006、2009、2012、2015、2018、2021、2024年，对应63.0、133.0、276.0、529.0、830.0、1268.0、1857.0、2510.0太瓦时。横坐标按真实年份线性映射，纵坐标采用从0到2510.0的线性尺度；每个数据点满足y=y_zero-(value/scale_max)*plot_height。内部色层、阴影、风机、远山与湖面均不承担额外数量编码。",
+    "transform_rules": [
+      "地形轮廓必须由数据计算，再裁剪asset1材质；禁止通过拉伸一张预制山体图来拟合数据。",
+      "按年份排序，将相邻真实数据点用直线连续连接，形成连续上升的折线剖面。纸雕台阶感来自内部层次和切边，不添加虚构的平台、陡升或中间数据。",
+      "所有数据点共享同一条水平零线。地形路径从首个数据点沿顶缘连接到末点，再向零线闭合；不使用透视、倾斜底面或局部纵轴缩放。",
+      "替换数据时重新计算横向时间位置与纵向高度；当前scale_max为2510.0，若新值超出上限，则更新上限并同步更新刻度，不能截断或压平。",
+      "内部纸雕色层只能出现在数据轮廓内部，并统一使用固定的装饰层间距；不得呈现为多条独立统计序列。",
+      "金色顶缘以计算得到的数据路径为中心绘制细描边，标记点中心与该路径精确重合。投影保持轻薄，不改变轮廓读数。",
+      "风机只允许平移和统一的等比缩放，不允许按发电量拉高塔身、放大叶片或改变完整轮廓。静态背景和前景不随数据变形。"
+    ],
+    "attachment_rules": [
+      "每台风机以塔脚中心为锚点，贴合其所在横坐标处的真实地形顶缘，塔身始终竖直。允许在对应年份附近小幅水平避让，并重新计算该位置的地形高度。",
+      "风机塔脚与地形连接处可用极小的接触阴影增强附着感，不能增加遮盖数据点的平台或土丘。",
+      "每个真实数据点放置奶油色小圆点，并由该点向共同零线绘制细虚线；虚线在地形上保持可见，不能连接到风机轮毂或信息牌边缘。",
+      "数值牌通过短引线连接真实数据点。发生碰撞时移动信息牌和折线引线，数据点与地形轮廓保持不动。",
+      "图层顺序为静态背景、数据地形及内部色层、数据辅助线与顶缘、风机、标记与信息牌、底部前景、标题和来源。前景不得覆盖定量绘图区。"
+    ],
+    "label_rules": [
+      "所有文字由代码生成，所有生图素材均不含文字、数字或预绘标签。",
+      "主标题使用“风电的二十年”，置于顶部留白，以深青色大字号中文字体形成第一视觉层级；不以装饰形变影响可读性。",
+      "纵轴标题为“发电量（太瓦时）”。显示共同零点0及500、1000、1500、2000、2510等刻度，末级明确标为2510；刻度位置严格按数值映射，可使用低对比水平辅助线。",
+      "年份标签逐一显示2003、2006、2009、2012、2015、2018、2021、2024，中心对齐对应的真实横坐标，采用奶油色小底牌与深青文字。",
+      "各数据点的信息牌显示一位小数数值，次行显示“太瓦时”。牌面尺寸按文字自适应，圆角和轻微纸张阴影统一，不将牌面高度编码为数据。",
+      "标签避让优先使用上移、左右移动和短引线，不隐藏数值，不移动数据点，不用信息牌遮住相邻地形转折。",
+      "底部来源准确显示“历史数据快照｜开发实验”，字号小于年份与数值，保持足够对比。"
+    ],
+    "layout_rules": [
+      "采用1:1海报画布。顶部约5%—22%为标题区；定量绘图区横向约9%—94%，最高值位于约30%画布高度，共同零线位于约72%；年份标签位于约74%—78%，近景主要位于79%以下。",
+      "纵轴位于首个年份点左侧，与横向零线明确相交；从0到2510的有效高度完整可见，地形不得沉入湖面或延伸到零线以下制造额外面积。",
+      "横轴采用实际年份间距。当前各年份间隔均为三年，因此点位等距；换成不等间隔年份后必须呈现相应的不等距布局。",
+      "最高数据点上方预留风机叶片和数值牌的完整空间，标题与最高风机之间保留明确间隔。必要时统一缩小全部风机或调整绘图区，不单独缩小某一台。",
+      "远山、云层、落日和水面保持静态，图表区域的背景对比低于地形顶缘与刻度；任何静态山脊不得伪装成数据轮廓。",
+      "小尺寸画布优先增加整体画布高度或将数值牌分布在相邻空白位置，保留全部年份、数值、纵轴刻度与来源；不得为适应版面而改变数值比例。"
+    ]
+  },
+  "usage": {
+    "total_tokens": 9855
+  },
+  "returned_model": "codex/gpt-6.1-sol",
+  "latency_s": 107.829
+}

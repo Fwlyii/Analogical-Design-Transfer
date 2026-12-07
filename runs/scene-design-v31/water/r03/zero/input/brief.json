@@ -1,0 +1,87 @@
+{
+  "brief_id": "b-water",
+  "data": "b-water.csv",
+  "kind": "category",
+  "unit": "升/每千克食物",
+  "message": "不同食物生产时消耗的淡水差距极大",
+  "plain_message": "不同食物生产时消耗的淡水差距极大",
+  "audience": "大众",
+  "tone": "清醒克制，引发思考",
+  "precision_required": "ordinal",
+  "topic_domain": "食物系统与水资源",
+  "cliches": [
+    "干裂的土地",
+    "滴水的水龙头",
+    "哭泣的地球",
+    "水滴形状的地球",
+    "干涸的河床"
+  ],
+  "source": {
+    "dataset": "Our World in Data (Poore & Nemecek (2018) / Our World in Data)",
+    "local_copy": "data/chart-sources/owid-water-withdrawals-per-kg-poore.csv",
+    "processing": "取六种食物数值（牛肉为肉牛），保留一位小数"
+  },
+  "metric": "生产每千克食物所需的淡水取用量",
+  "source_short": "Poore & Nemecek (2018) / Our World in Data",
+  "allowed_numbers": [
+    "2018"
+  ],
+  "context": "数据来源为 Poore & Nemecek (2018)",
+  "labels": [
+    "奶酪",
+    "坚果",
+    "养殖鱼",
+    "大米",
+    "牛肉",
+    "土豆"
+  ],
+  "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "x": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "id": "water",
+  "family": "fill",
+  "title": "食物背后的水",
+  "scene": "六个等尺寸透明储水容器的液面高度表示不同食物用水量；水本身就是数据，食物名称与容器对应。",
+  "style": "自然科学杂志视觉；陶土色、清澈青蓝、米白纸；玻璃轮廓与细腻水纹，精致标本式排版。",
+  "reference": {
+    "pattern_id": "filled-container",
+    "name": "容器填充图",
+    "visual_form": "容器填充",
+    "rule": "为每个类别设置相同或可解释的容器，把重复单元、填充区段或液面放入容器中，使容器成为主题框架而非额外的数据变量。",
+    "how_to_encode": "填充高度、长度或固定单元数量编码数值，容器位置编码类别。容器应等尺寸或明确区分容量与占比，使用数字标签和统一基线避免把容器大小误认为数据。",
+    "why_beautiful": "容器与主题之间有直接语义联系，内部填充让抽象比例变得可见。多个容器并置能形成稳定节奏，透明材质、纹理或边界也能增加生活感和触觉感。",
+    "suitable_data": [
+      "part-to-whole",
+      "count",
+      "category",
+      "ranking"
+    ],
+    "pitfalls": "容器形状、透视、容量和遮挡会干扰填充量判断；不同容器的宽度可能让面积看起来像数量。应统一容器尺度，并明确填充代表绝对值还是百分比。",
+    "exemplar_ids": [
+      "iib-596",
+      "iib-3674",
+      "iib-4030",
+      "iib-5284"
+    ]
+  },
+  "display_source": "合成变化｜非真实统计",
+  "scale_max": 5605.2,
+  "input_provenance": {
+    "/home/wenli/science/Analogy-Based/data/chart-briefs/b-water.json": "a9b3b463e3926505c7734dee387fc688b01fb5ccb472fe76a8bb225a660be544",
+    "/home/wenli/science/Analogy-Based/data/chart-briefs/b-water.csv": "a6a17c609179e360d306d16fc6b315eb674184ad709fa90c25785042bf90b0e1",
+    "/home/wenli/science/Analogy-Based/library/reference-v2/patterns.json": "13eeab811e7c55f41a0aef27d78f23e8f1f34087af5fa6e5599d0a900bcbabbd"
+  }
+}

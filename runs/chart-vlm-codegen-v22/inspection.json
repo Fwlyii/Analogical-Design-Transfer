@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-30",
+  "observer": "executing_assistant_nonblind_development_inspection",
+  "independent_evaluation": false,
+  "samples": [
+    {
+      "job": "b-landuse-directlib1-r1",
+      "selected": "refined",
+      "design_retention": "Original sheep, cows, trees, foods, signs, perspective and scenery remain recognizable; much less design loss than v21 C.",
+      "defects": ["Local texture repair seams remain", "Front-fence length encoding conflicts with likely ground-area reading", "Tiny pork/tofu carriers are hard to see; food objects moved away from plots"],
+      "accuracy_conclusion": "not_established_by_self_reported_geometry",
+      "counterfactual": "Changing sheep to184.9 changes shapes but leaves label369.8; enlarged beef plot extends beyond canvas. Input sensitivity only."
+    },
+    {
+      "job": "b-wind-directlib1-r1",
+      "selected": "refined",
+      "design_retention": "Original sky, sun, mountains, foreground, title, textured profile and turbines remain, unlike v21 redraw.",
+      "defects": ["Turbine ghosts and fragments remain", "Background warping and seams are visible", "Text extraction creates fragments and displaces early labels", "Measured lower boundary is estimated and partly obscured by grass"],
+      "accuracy_conclusion": "not_established_by_self_reported_geometry",
+      "counterfactual": "Shapes respond to modified data, but source numeric label pixels are reused unchanged. Not a general new-data renderer."
+    }
+  ],
+  "overall": "Prompt and original-canvas constraints induce real pixel reuse on both development cases. They do not ensure clean semantic segmentation, connected composition or perceptual numerical accuracy."
+}

@@ -1,0 +1,967 @@
+{
+  "date": "2026-12-04",
+  "scope": "development_with_recorded_interruptions_and_parser_amendments",
+  "rows": [
+    {
+      "task": "electricity",
+      "title": "电力抵达的高度",
+      "family": "length",
+      "arms": {
+        "direct": {
+          "data_pass": false,
+          "design_pass": true,
+          "joint_pass": false,
+          "design_mean": 4.4,
+          "scene_expression": 4.1,
+          "mae_pp": 2.483333333333336,
+          "max_error_pp": 7.676320939334646,
+          "errors": [
+            "wrong_encoding"
+          ],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        },
+        "free": null,
+        "contract": {
+          "data_pass": true,
+          "design_pass": true,
+          "joint_pass": true,
+          "design_mean": 4.199999999999999,
+          "scene_expression": 4.1,
+          "mae_pp": 0.11161137440758317,
+          "max_error_pp": 0.2872037914691934,
+          "errors": [],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        }
+      },
+      "execution_failures": [
+        {
+          "stage": "free",
+          "error": "vision_previous_attempt: free-code; inspect before retry"
+        },
+        {
+          "stage": "contract",
+          "error": "vision_invalid_response: contract-code; no automatic retry"
+        },
+        {
+          "stage": "final-direct",
+          "error": "vision_invalid_response: final-direct; no automatic retry"
+        },
+        {
+          "stage": "free",
+          "error": "previous_request_without_saved_answer_no_retry:free-code"
+        },
+        {
+          "stage": "contract-first-code",
+          "error": "saved_first_answer_truncated_or_invalid; use the single planned revision"
+        }
+      ],
+      "direct_candidates_scored": 2,
+      "replays": {
+        "free": null,
+        "contract": {
+          "same_png": true,
+          "program_unchanged": true
+        }
+      }
+    },
+    {
+      "task": "wealth",
+      "title": "财富的高度",
+      "family": "length",
+      "arms": {
+        "direct": {
+          "data_pass": false,
+          "design_pass": true,
+          "joint_pass": false,
+          "design_mean": 4.25,
+          "scene_expression": 4.5,
+          "mae_pp": 3.128487661653814,
+          "max_error_pp": 5.087305633342187,
+          "errors": [
+            "wrong_encoding"
+          ],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        },
+        "free": null,
+        "contract": null
+      },
+      "execution_failures": [
+        {
+          "stage": "direct0",
+          "error": "vision_invalid_response: direct-internal-0; no automatic retry"
+        },
+        {
+          "stage": "direct1",
+          "error": "vision_invalid_response: direct-internal-1; no automatic retry"
+        },
+        {
+          "stage": "assets",
+          "error": "previous_attempt_exists: inspect request.json; automatic paid retry is disabled"
+        }
+      ],
+      "direct_candidates_scored": 2,
+      "replays": {
+        "free": null,
+        "contract": null
+      }
+    },
+    {
+      "task": "water",
+      "title": "食物背后的水",
+      "family": "fill",
+      "arms": {
+        "direct": {
+          "data_pass": false,
+          "design_pass": true,
+          "joint_pass": false,
+          "design_mean": 4.5,
+          "scene_expression": 4.5,
+          "mae_pp": 3.7083155534389554,
+          "max_error_pp": 7.543141426983979,
+          "errors": [
+            "wrong_encoding"
+          ],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        },
+        "free": {
+          "data_pass": true,
+          "design_pass": true,
+          "joint_pass": true,
+          "design_mean": 4.0,
+          "scene_expression": 4.0,
+          "mae_pp": 0.048098043980258735,
+          "max_error_pp": 0.10501098889186995,
+          "errors": [],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        },
+        "contract": {
+          "data_pass": true,
+          "design_pass": true,
+          "joint_pass": true,
+          "design_mean": 4.0,
+          "scene_expression": 4.0,
+          "mae_pp": 0.2578806531106655,
+          "max_error_pp": 0.5629900167328561,
+          "errors": [],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        }
+      },
+      "execution_failures": [
+        {
+          "stage": "direct0",
+          "error": "vision_invalid_response: direct-internal-0; no automatic retry"
+        },
+        {
+          "stage": "direct1",
+          "error": "previous_attempt_exists: inspect request.json; automatic paid retry is disabled"
+        }
+      ],
+      "direct_candidates_scored": 1,
+      "replays": {
+        "free": {
+          "same_png": true,
+          "program_unchanged": true
+        },
+        "contract": {
+          "same_png": true,
+          "program_unchanged": true
+        }
+      }
+    },
+    {
+      "task": "renewables",
+      "title": "电力中的可再生份额",
+      "family": "fill",
+      "arms": {
+        "direct": {
+          "data_pass": true,
+          "design_pass": true,
+          "joint_pass": true,
+          "design_mean": 4.5,
+          "scene_expression": 4.5,
+          "mae_pp": 1.0852110852110837,
+          "max_error_pp": 2.7972027972027966,
+          "errors": [],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        },
+        "free": {
+          "data_pass": true,
+          "design_pass": true,
+          "joint_pass": true,
+          "design_mean": 4.25,
+          "scene_expression": 4.5,
+          "mae_pp": 0.1253831850846743,
+          "max_error_pp": 0.41007085783204555,
+          "errors": [],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        },
+        "contract": {
+          "data_pass": true,
+          "design_pass": true,
+          "joint_pass": true,
+          "design_mean": 4.25,
+          "scene_expression": 4.5,
+          "mae_pp": 0.46657046657046375,
+          "max_error_pp": 0.9523809523809521,
+          "errors": [],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        }
+      },
+      "execution_failures": [
+        {
+          "stage": "direct0",
+          "error": "vision_invalid_response: direct-internal-0; no automatic retry"
+        },
+        {
+          "stage": "direct1",
+          "error": "previous_attempt_exists: inspect request.json; automatic paid retry is disabled"
+        }
+      ],
+      "direct_candidates_scored": 1,
+      "replays": {
+        "free": {
+          "same_png": true,
+          "program_unchanged": true
+        },
+        "contract": {
+          "same_png": true,
+          "program_unchanged": true
+        }
+      }
+    },
+    {
+      "task": "wind",
+      "title": "风电的二十年",
+      "family": "trend",
+      "arms": {
+        "direct": {
+          "data_pass": false,
+          "design_pass": true,
+          "joint_pass": false,
+          "design_mean": 4.525,
+          "scene_expression": 4.4,
+          "mae_pp": 0.5664104810074113,
+          "max_error_pp": 1.556987181298447,
+          "errors": [
+            "wrong_encoding"
+          ],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        },
+        "free": {
+          "data_pass": true,
+          "design_pass": false,
+          "joint_pass": false,
+          "design_mean": 3.875,
+          "scene_expression": 4.0,
+          "mae_pp": 0.1314867648051854,
+          "max_error_pp": 0.2287460328178781,
+          "errors": [],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        },
+        "contract": {
+          "data_pass": true,
+          "design_pass": false,
+          "joint_pass": false,
+          "design_mean": 3.625,
+          "scene_expression": 3.0,
+          "mae_pp": 0.1123093831570277,
+          "max_error_pp": 0.22015386728946318,
+          "errors": [],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        }
+      },
+      "execution_failures": [
+        {
+          "stage": "free-first-code",
+          "error": "saved_first_answer_truncated_or_invalid; use the single planned revision"
+        }
+      ],
+      "direct_candidates_scored": 2,
+      "replays": {
+        "free": {
+          "same_png": true,
+          "program_unchanged": true
+        },
+        "contract": {
+          "same_png": true,
+          "program_unchanged": true
+        }
+      }
+    },
+    {
+      "task": "plastic",
+      "title": "塑料产量的轨迹",
+      "family": "trend",
+      "arms": {
+        "direct": {
+          "data_pass": false,
+          "design_pass": true,
+          "joint_pass": false,
+          "design_mean": 4.125,
+          "scene_expression": 4.0,
+          "mae_pp": 5.238898619410674,
+          "max_error_pp": 8.479291160107149,
+          "errors": [
+            "visible_proportion_error",
+            "wrong_encoding"
+          ],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        },
+        "free": {
+          "data_pass": false,
+          "design_pass": false,
+          "joint_pass": false,
+          "design_mean": 3.875,
+          "scene_expression": 3.5,
+          "mae_pp": 0.06641960098561346,
+          "max_error_pp": 0.12717590016692037,
+          "errors": [
+            "wrong_encoding"
+          ],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        },
+        "contract": {
+          "data_pass": true,
+          "design_pass": false,
+          "joint_pass": false,
+          "design_mean": 4.0,
+          "scene_expression": 3.6,
+          "mae_pp": 0.06628515212592258,
+          "max_error_pp": 0.2274690469334869,
+          "errors": [],
+          "missing_text": [],
+          "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+        }
+      },
+      "execution_failures": [
+        {
+          "stage": "contract-first-code",
+          "error": "saved_first_answer_truncated_or_invalid; use the single planned revision"
+        }
+      ],
+      "direct_candidates_scored": 2,
+      "replays": {
+        "free": {
+          "same_png": true,
+          "program_unchanged": true
+        },
+        "contract": {
+          "same_png": true,
+          "program_unchanged": true
+        }
+      }
+    }
+  ],
+  "statistics": {
+    "direct": {
+      "planned_tasks": 6,
+      "evaluated": 6,
+      "unknown_or_missing": 0,
+      "data_pass": 1,
+      "joint_pass": 1,
+      "design_mean_evaluated_only": 4.383333333333333
+    },
+    "free": {
+      "planned_tasks": 6,
+      "evaluated": 4,
+      "unknown_or_missing": 2,
+      "data_pass": 3,
+      "joint_pass": 2,
+      "design_mean_evaluated_only": 4.0
+    },
+    "contract": {
+      "planned_tasks": 6,
+      "evaluated": 5,
+      "unknown_or_missing": 1,
+      "data_pass": 5,
+      "joint_pass": 3,
+      "design_mean_evaluated_only": 4.015
+    }
+  },
+  "paired_free_contract": [
+    {
+      "task": "water",
+      "joint_difference": 0,
+      "design_difference": 0.0,
+      "data_difference": 0
+    },
+    {
+      "task": "renewables",
+      "joint_difference": 0,
+      "design_difference": 0.0,
+      "data_difference": 0
+    },
+    {
+      "task": "wind",
+      "joint_difference": 0,
+      "design_difference": -0.25,
+      "data_difference": 0
+    },
+    {
+      "task": "plastic",
+      "joint_difference": 0,
+      "design_difference": 0.125,
+      "data_difference": 1
+    }
+  ],
+  "paired_direct_code": {
+    "free": {
+      "tasks": [
+        "water",
+        "renewables",
+        "wind",
+        "plastic"
+      ],
+      "direct": {
+        "evaluated": 4,
+        "data_pass": 1,
+        "joint_pass": 1,
+        "design_mean": 4.4125
+      },
+      "code": {
+        "evaluated": 4,
+        "data_pass": 3,
+        "joint_pass": 2,
+        "design_mean": 4.0
+      }
+    },
+    "contract": {
+      "tasks": [
+        "electricity",
+        "water",
+        "renewables",
+        "wind",
+        "plastic"
+      ],
+      "direct": {
+        "evaluated": 5,
+        "data_pass": 1,
+        "joint_pass": 1,
+        "design_mean": 4.41
+      },
+      "code": {
+        "evaluated": 5,
+        "data_pass": 5,
+        "joint_pass": 3,
+        "design_mean": 4.015
+      }
+    }
+  },
+  "common_all_arms": {
+    "tasks": [
+      "water",
+      "renewables",
+      "wind",
+      "plastic"
+    ],
+    "statistics": {
+      "direct": {
+        "evaluated": 4,
+        "data_pass": 1,
+        "joint_pass": 1,
+        "design_mean": 4.4125
+      },
+      "free": {
+        "evaluated": 4,
+        "data_pass": 3,
+        "joint_pass": 2,
+        "design_mean": 4.0
+      },
+      "contract": {
+        "evaluated": 4,
+        "data_pass": 4,
+        "joint_pass": 2,
+        "design_mean": 3.96875
+      }
+    }
+  },
+  "encoding_only_rejections": [
+    {
+      "task": "electricity",
+      "arm": "direct",
+      "mae_pp": 2.483333333333336,
+      "max_error_pp": 7.676320939334646
+    },
+    {
+      "task": "wealth",
+      "arm": "direct",
+      "mae_pp": 3.128487661653814,
+      "max_error_pp": 5.087305633342187
+    },
+    {
+      "task": "water",
+      "arm": "direct",
+      "mae_pp": 3.7083155534389554,
+      "max_error_pp": 7.543141426983979
+    },
+    {
+      "task": "wind",
+      "arm": "direct",
+      "mae_pp": 0.5664104810074113,
+      "max_error_pp": 1.556987181298447
+    },
+    {
+      "task": "plastic",
+      "arm": "free",
+      "mae_pp": 0.06641960098561346,
+      "max_error_pp": 0.12717590016692037
+    }
+  ],
+  "variants": [
+    {
+      "task": "electricity",
+      "arm": "free",
+      "variant": "half_max",
+      "score": null
+    },
+    {
+      "task": "electricity",
+      "arm": "free",
+      "variant": "rotate",
+      "score": null
+    },
+    {
+      "task": "electricity",
+      "arm": "contract",
+      "variant": "half_max",
+      "score": {
+        "data_pass": false,
+        "design_pass": true,
+        "joint_pass": false,
+        "design_mean": 4.375,
+        "scene_expression": 4.1,
+        "mae_pp": 2.5352604384862434,
+        "max_error_pp": 9.40930037704231,
+        "errors": [
+          "wrong_encoding"
+        ],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "electricity",
+      "arm": "contract",
+      "variant": "rotate",
+      "score": {
+        "data_pass": true,
+        "design_pass": false,
+        "joint_pass": false,
+        "design_mean": 4.075,
+        "scene_expression": 3.6,
+        "mae_pp": 0.1313586097946278,
+        "max_error_pp": 0.2872037914691934,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "wealth",
+      "arm": "free",
+      "variant": "half_max",
+      "score": null
+    },
+    {
+      "task": "wealth",
+      "arm": "free",
+      "variant": "rotate",
+      "score": null
+    },
+    {
+      "task": "wealth",
+      "arm": "contract",
+      "variant": "half_max",
+      "score": null
+    },
+    {
+      "task": "wealth",
+      "arm": "contract",
+      "variant": "rotate",
+      "score": null
+    },
+    {
+      "task": "water",
+      "arm": "free",
+      "variant": "half_max",
+      "score": {
+        "data_pass": true,
+        "design_pass": true,
+        "joint_pass": true,
+        "design_mean": 4.35,
+        "scene_expression": 4.6,
+        "mae_pp": 0.1597701380939223,
+        "max_error_pp": 0.5166037255519618,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "water",
+      "arm": "free",
+      "variant": "rotate",
+      "score": {
+        "data_pass": true,
+        "design_pass": true,
+        "joint_pass": true,
+        "design_mean": 4.375,
+        "scene_expression": 4.5,
+        "mae_pp": 0.10498754557842843,
+        "max_error_pp": 0.17595905842534565,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "water",
+      "arm": "contract",
+      "variant": "half_max",
+      "score": {
+        "data_pass": true,
+        "design_pass": false,
+        "joint_pass": false,
+        "design_mean": 3.875,
+        "scene_expression": 4.0,
+        "mae_pp": 0.3667706378114624,
+        "max_error_pp": 0.5701627498936102,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "water",
+      "arm": "contract",
+      "variant": "rotate",
+      "score": {
+        "data_pass": true,
+        "design_pass": true,
+        "joint_pass": true,
+        "design_mean": 4.0,
+        "scene_expression": 4.5,
+        "mae_pp": 0.2578806531106655,
+        "max_error_pp": 0.5629900167328561,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "renewables",
+      "arm": "free",
+      "variant": "half_max",
+      "score": {
+        "data_pass": true,
+        "design_pass": true,
+        "joint_pass": true,
+        "design_mean": 4.0,
+        "scene_expression": 4.0,
+        "mae_pp": 0.4376993291542918,
+        "max_error_pp": 0.8980534477070146,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "renewables",
+      "arm": "free",
+      "variant": "rotate",
+      "score": {
+        "data_pass": true,
+        "design_pass": true,
+        "joint_pass": true,
+        "design_mean": 4.275,
+        "scene_expression": 4.5,
+        "mae_pp": 0.2883621695502873,
+        "max_error_pp": 0.8740874087408756,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "renewables",
+      "arm": "contract",
+      "variant": "half_max",
+      "score": {
+        "data_pass": false,
+        "design_pass": true,
+        "joint_pass": false,
+        "design_mean": 4.0,
+        "scene_expression": 4.0,
+        "mae_pp": null,
+        "max_error_pp": null,
+        "errors": [
+          "unmeasurable:沙特阿拉伯",
+          "incomplete_geometry",
+          "wrong_encoding",
+          "occlusion_or_missing"
+        ],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "renewables",
+      "arm": "contract",
+      "variant": "rotate",
+      "score": {
+        "data_pass": true,
+        "design_pass": true,
+        "joint_pass": true,
+        "design_mean": 4.15,
+        "scene_expression": 4.4,
+        "mae_pp": 0.42895622895622804,
+        "max_error_pp": 1.1030303030302946,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "wind",
+      "arm": "free",
+      "variant": "half_max",
+      "score": {
+        "data_pass": true,
+        "design_pass": false,
+        "joint_pass": false,
+        "design_mean": 3.875,
+        "scene_expression": 4.0,
+        "mae_pp": 0.055311947072850254,
+        "max_error_pp": 0.16139703054081078,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "wind",
+      "arm": "free",
+      "variant": "rotate",
+      "score": {
+        "data_pass": true,
+        "design_pass": false,
+        "joint_pass": false,
+        "design_mean": 3.975,
+        "scene_expression": 4.2,
+        "mae_pp": 0.09821180394700255,
+        "max_error_pp": 0.19970856531590364,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "wind",
+      "arm": "contract",
+      "variant": "half_max",
+      "score": {
+        "data_pass": true,
+        "design_pass": false,
+        "joint_pass": false,
+        "design_mean": 3.875,
+        "scene_expression": 3.5,
+        "mae_pp": 0.13439092810359157,
+        "max_error_pp": 0.39605014339206684,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "wind",
+      "arm": "contract",
+      "variant": "rotate",
+      "score": {
+        "data_pass": true,
+        "design_pass": true,
+        "joint_pass": true,
+        "design_mean": 4.175,
+        "scene_expression": 4.1,
+        "mae_pp": 0.03159405389196014,
+        "max_error_pp": 0.07753930514501142,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "plastic",
+      "arm": "free",
+      "variant": "half_max",
+      "score": {
+        "data_pass": true,
+        "design_pass": false,
+        "joint_pass": false,
+        "design_mean": 3.9749999999999996,
+        "scene_expression": 3.8,
+        "mae_pp": 0.09586811639011958,
+        "max_error_pp": 0.1674739771204782,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "plastic",
+      "arm": "free",
+      "variant": "rotate",
+      "score": {
+        "data_pass": false,
+        "design_pass": false,
+        "joint_pass": false,
+        "design_mean": 4.125,
+        "scene_expression": 3.5,
+        "mae_pp": 0.24356800957319338,
+        "max_error_pp": 0.45273234942161955,
+        "errors": [
+          "wrong_encoding",
+          "occlusion_or_missing"
+        ],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "plastic",
+      "arm": "contract",
+      "variant": "half_max",
+      "score": {
+        "data_pass": true,
+        "design_pass": false,
+        "joint_pass": false,
+        "design_mean": 3.825,
+        "scene_expression": 3.5,
+        "mae_pp": 0.14807476868179736,
+        "max_error_pp": 0.3630554748765613,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    },
+    {
+      "task": "plastic",
+      "arm": "contract",
+      "variant": "rotate",
+      "score": {
+        "data_pass": true,
+        "design_pass": true,
+        "joint_pass": true,
+        "design_mean": 4.5,
+        "scene_expression": 4.5,
+        "mae_pp": 0.13586956521739046,
+        "max_error_pp": 0.45410628019323673,
+        "errors": [],
+        "missing_text": [],
+        "evidence": "unmasked_single_model_endpoint_observation_not_human_or_pixel_ground_truth"
+      }
+    }
+  ],
+  "variant_statistics": {
+    "free": {
+      "evaluated": 8,
+      "data_pass": 7,
+      "joint_pass": 4,
+      "design_mean": 4.11875,
+      "planned": 12,
+      "unknown_or_missing": 4
+    },
+    "contract": {
+      "evaluated": 10,
+      "data_pass": 8,
+      "joint_pass": 4,
+      "design_mean": 4.085,
+      "planned": 12,
+      "unknown_or_missing": 2
+    }
+  },
+  "replay_statistics": {
+    "free": {
+      "checked": 4,
+      "same_png": 4,
+      "program_unchanged": 4
+    },
+    "contract": {
+      "checked": 5,
+      "same_png": 5,
+      "program_unchanged": 5
+    }
+  },
+  "uncertain_requests": [
+    "electricity/calls/free-code.json",
+    "water/direct/1/request.json",
+    "renewables/direct/1/request.json",
+    "electricity/calls/contract-internal.json",
+    "wealth/assets/1/request.json"
+  ],
+  "failed_records": [
+    {
+      "path": "electricity/calls/contract-code.json",
+      "state": "outcome_uncertain",
+      "offline_recovered": false
+    },
+    {
+      "path": "wealth/calls/direct-internal-0.json",
+      "state": "outcome_uncertain",
+      "offline_recovered": true
+    },
+    {
+      "path": "electricity/calls/final-direct.json",
+      "state": "outcome_uncertain",
+      "offline_recovered": true
+    },
+    {
+      "path": "wealth/calls/direct-internal-1.json",
+      "state": "outcome_uncertain",
+      "offline_recovered": true
+    },
+    {
+      "path": "water/calls/direct-internal-0.json",
+      "state": "outcome_uncertain",
+      "offline_recovered": true
+    },
+    {
+      "path": "renewables/calls/direct-internal-0.json",
+      "state": "outcome_uncertain",
+      "offline_recovered": true
+    },
+    {
+      "path": "wind/calls/free-code.json",
+      "state": "outcome_uncertain",
+      "offline_recovered": false
+    },
+    {
+      "path": "plastic/calls/contract-code.json",
+      "state": "outcome_uncertain",
+      "offline_recovered": false
+    }
+  ],
+  "finished_tasks": [
+    "electricity",
+    "wealth",
+    "water",
+    "renewables",
+    "wind",
+    "plastic"
+  ],
+  "human_blind_review": "not_run",
+  "model_evaluation": "same_model_alias; labels visible; endpoint estimates not independent pixel truth"
+}

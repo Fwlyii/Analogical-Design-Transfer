@@ -1,0 +1,123 @@
+{
+  "protocol_id": "chart-image-code-synergy-v25",
+  "date": "2026-11-30",
+  "status": "design_only_not_run",
+  "implementation_frozen": false,
+  "test_values_materialized": false,
+  "data_scope": "synthetic_controlled_mechanism_pilot_not_real_world_generalization",
+  "public_reference_images": [],
+  "development_file": "development-cases.json",
+  "image_policy": {
+    "generation_size": [1024, 1536],
+    "preview_long_edge_px": 960,
+    "preview_max_bytes": 204800,
+    "attachments_per_call": 1,
+    "original_images_immutable": true
+  },
+  "models": {
+    "source": "config.thuvis.toml",
+    "image_candidate": "codex/gpt-image-2",
+    "vlm_candidate": "codex/gpt-6.1-sol",
+    "availability": "requires_development_preflight",
+    "independent_model_review": "optional_model_must_be_fixed_before_test"
+  },
+  "development": {
+    "task_count": 6,
+    "designs_per_task": 1,
+    "families": {"length_height": 2, "area_fill": 2, "unit_count": 2},
+    "conditions": ["G1", "M", "C0"],
+    "max_rounds": 2,
+    "gate": {"M_joint_pass_min": 5, "family_pass_min": 1, "unresolved_critical_errors_max": 0}
+  },
+  "test": {
+    "independent_tasks": 12,
+    "designs_per_task": 2,
+    "design_instances_per_condition": 24,
+    "conditions": ["G1", "G3", "M", "C0"],
+    "slots": [
+      {"task_id": "T-L1", "family": "length_height", "encoding": "length", "profile": "moderate", "topic": "虚构社区的步道建设长度"},
+      {"task_id": "T-L2", "family": "length_height", "encoding": "height", "profile": "zero_tie", "topic": "虚构仓库的材料消耗"},
+      {"task_id": "T-L3", "family": "length_height", "encoding": "length", "profile": "near_values", "topic": "虚构车间的生产时长"},
+      {"task_id": "T-L4", "family": "length_height", "encoding": "height", "profile": "wide_range", "topic": "虚构设施的能量回收"},
+      {"task_id": "T-A1", "family": "area_fill", "encoding": "area", "profile": "moderate", "topic": "虚构展馆的空间分配"},
+      {"task_id": "T-A2", "family": "area_fill", "encoding": "fill", "profile": "zero_tie", "topic": "虚构蓄水设施的容量比例"},
+      {"task_id": "T-A3", "family": "area_fill", "encoding": "area", "profile": "near_values", "topic": "虚构校园的遮阴面积"},
+      {"task_id": "T-A4", "family": "area_fill", "encoding": "fill", "profile": "wide_range", "topic": "虚构回收站的容器填充率"},
+      {"task_id": "T-N1", "family": "unit_count", "encoding": "count", "profile": "moderate", "topic": "虚构维修点的工具套数"},
+      {"task_id": "T-N2", "family": "unit_count", "encoding": "count", "profile": "zero_tie", "topic": "虚构社团的活动套件"},
+      {"task_id": "T-N3", "family": "unit_count", "encoding": "count", "profile": "near_values", "topic": "虚构图书修复室的材料用量"},
+      {"task_id": "T-N4", "family": "unit_count", "encoding": "count", "profile": "wide_range", "topic": "虚构露营服务站的补给箱当量"}
+    ],
+    "sampling_rules": {
+      "freeze_before_sampling": true,
+      "one_materialization_no_rejection_sampling": true,
+      "random_seed": null,
+      "shuffle_category_value_order": true,
+      "integer_draws": "uniform_inclusive_independent_unless_specified",
+      "continuous_families": {
+        "moderate": "[a,b,c,100], a integer 20..30, b 45..55, c 70..80",
+        "zero_tie": "[0,a,a,b,100], a integer 20..40, b 60..80",
+        "near_values": "[a,a+1,a+2,75,90,100], a integer 40..60; six distinct category labels of 6..10 Chinese characters",
+        "wide_range": "[r,4,30,100], r uniformly from [0.5,0.6,...,2.0]; fill capacity 100; representation failure stays in denominator"
+      },
+      "unit_count": {
+        "unit_value": 1,
+        "fraction_rule": "halves_only_left_half_filled_legend_required",
+        "moderate": "[a,b,c,d], a integer 2..4, b 5..7, c 8..10, d 11..12",
+        "zero_tie": "[0,a,a,b,12], a integer 2..4, b 7..9",
+        "near_values": "[a,a+0.5,a+1,a+1.5,a+2,a+2.5], a integer 2..4; six distinct category labels of 6..10 Chinese characters",
+        "wide_range": "[0.5,a,b,12], a integer 1..2, b 4..6"
+      }
+    }
+  },
+  "accounting": {
+    "automatic_retries": 0,
+    "shared_vlm_per_design": 1,
+    "conditions": {
+      "G1": {"additional_image": 1, "additional_vlm": 0, "standalone_image": 1, "standalone_vlm": 1},
+      "G3": {"additional_image": 2, "additional_vlm": 5, "standalone_image": 3, "standalone_vlm": 6, "shares": "G1"},
+      "M": {"additional_image": 2, "additional_vlm": 5, "standalone_image": 3, "standalone_vlm": 6, "shares": "G1"},
+      "C0": {"additional_image": 0, "additional_vlm": 2, "standalone_image": 0, "standalone_vlm": 3}
+    },
+    "development_per_round": {"image": 18, "vlm": 48, "output_slots": 18, "optional_external_review_vlm": 36},
+    "main_test": {"image": 120, "vlm": 312, "output_slots": 96, "optional_external_review_vlm": 192},
+    "repair_extension": {"image": 0, "vlm": 96, "output_slots": 48, "optional_external_review_vlm": 96},
+    "optional_model_edit": {"image_edit": 24, "vlm": 0, "output_slots": 24, "optional_external_review_vlm": 48},
+    "ablation_flat": {"image": 48, "vlm": 120, "output_slots": 24, "optional_external_review_vlm": 48},
+    "ablation_unprotected": {"image": 0, "vlm": 48, "output_slots": 24, "optional_external_review_vlm": 48},
+    "counterfactuals": {"new_generation_requests": 0, "new_model_review_requests": 0, "evaluation": "offline_and_human"},
+    "claim": "matched_request_caps_for_G3_and_M_not_equal_dollar_cost"
+  },
+  "evaluation": {
+    "primary_contrast": ["M", "G3"],
+    "primary_metric": "geometry_and_text_and_visual_joint_pass_all_slots",
+    "unknown_is_pass": false,
+    "self_report_masks_are_ground_truth": false,
+    "geometry_max_absolute_error_pp": 2,
+    "positive_value_max_relative_error": 0.1,
+    "count_requires_exact_declared_half_units": true,
+    "measurement_input": "native_final_png_without_generator_masks",
+    "human_gate_reviewers": 2,
+    "disagreement_policy": "third_reviewer_else_unknown",
+    "pairwise_aesthetic_reviewers": 3,
+    "aesthetic_noninferiority_margin_1_to_5": -0.3,
+    "critical_defect_increase_margin": 0.05,
+    "cluster_unit": "independent_data_task",
+    "bootstrap_replicates": 10000,
+    "analysis_seed": 20261130,
+    "engineering_target_M_pass": 22,
+    "engineering_target_gain_pp": 15,
+    "targets_are_not_results": true
+  },
+  "counterfactuals": [
+    {"id": "half_original_max", "rule": "halve_first_original_argmax_keep_labels_and_scale"},
+    {"id": "rotate_values", "rule": "rotate_values_right_once_keep_labels_layout_and_scale"}
+  ],
+  "freeze_requirements": [
+    "development_gate_passed", "asset_and_codegen_pipeline_implemented",
+    "independent_pixel_measurement_calibrated", "test_sampler_implemented",
+    "prompts_and_code_and_evaluation_hashed", "reviewer_configuration_fixed",
+    "service_preflight_recorded", "ledger_and_preview_limits_enforced"
+  ],
+  "remote_requests_made": 0
+}

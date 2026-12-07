@@ -1,0 +1,50 @@
+{
+  "design_analysis": "原稿的主要数据载体是下半部连续上升的绿—青色地形剖面，八个年份通过细竖缝分段，白色坡顶把各段连成一个整体。风机、日落、远山和近景草地构成能源景观，并非独立数据载体。原剖面没有共同的可读基准，早期各段还包含较大的基础厚度，因而不能用现有可见高度准确比较数值。本次以原图副本为画布，只调整剖面坡顶与内部纹理的垂直映射，采用统一隐藏基准上的垂直高度表达数据。保留连续地形隐喻、原有色带、风机、标题和草地，不另画普通图表。element_inventory、protected_elements、local_edit_plan列于下方；代码按这三个步骤确定的范围实施。",
+  "rendering_strategy": "运行时读取brief.json中的labels和values，以原图的八处分段右边界作为实际测量位置。最大高度使用原稿右端坡顶至隐藏基准的距离，其余高度由数值比例计算。用单调三次插值连接测量位置，保留连续坡面，并在每个测量位置严格通过计算高度。先在原载体内部局部清除旧标签，再逐列映射原载体纹理到新边界；原边界附近使用局部背景的连续映射补足腾出的区域，避免矩形覆盖。前五组标签移至相邻坡顶上方，后三组留在载体内部，文字不参与几何压缩。最后从原图恢复受保护的日轮和风机上部像素。保留原图前景草地与来源。",
+  "asset_reuse": "直接使用完整原图作为基础。实际复用日轮、右上大型风机的叶片与机舱、中部风机的叶片与机舱、较低风机的叶片与机舱等可辨认语义区域；这些区域在最终合成后恢复原始矩形像素，并逐一写入reuse.json。原剖面的八段颜色、光照和颗粒纹理经过逐列垂直映射复用，复杂变换不冒充矩形保真复用。标题、来源和近景草地保留原像素。所有复用矩形均以1199×1312原尺寸记录，右下端不含。",
+  "code": "import json\nimport math\nimport random\nfrom pathlib import Path\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFont, ImageFilter\n\nrandom.seed(41)\nnp.random.seed(41)\nout = Path('/output')\nout.mkdir(parents=True, exist_ok=True)\nsource = Image.open('/input/design.png').convert('RGB')\nW, H = source.size\nif (W, H) != (1199, 1312):\n    raise ValueError('Expected source dimensions 1199x1312')\nbrief = json.loads(Path('/input/brief.json').read_text(encoding='utf-8'))\nif 'labels' not in brief and isinstance(brief.get('data'), dict):\n    brief = brief['data']\nlabels = [str(v) for v in brief['labels']]\nvalues = np.asarray(brief['values'], dtype=float)\nif len(labels) != 8 or len(values) != 8 or np.any(values <= 0):\n    raise ValueError('Expected eight positive values')\nfont_path = '/fonts/NotoSansCJKsc-Regular.otf'\na = np.asarray(source).copy()\nclean = a.copy()\nlabel_boxes = [(49,1051,105,1139),(137,1030,204,1137),(235,1006,311,1122),(347,976,424,1099),(467,930,561,1084),(601,869,714,1061),(765,792,917,1002),(964,744,1177,983)]\nfor x0,y0,x1,y1 in label_boxes:\n    block_h = y1-y0\n    left = clean[y0:y1,max(0,x0-6):x0].astype(float).mean(axis=1)\n    right = clean[y0:y1,x1:min(W,x1+6)].astype(float).mean(axis=1)\n    t = np.linspace(0,1,x1-x0)[None,:,None]\n    fill = left[:,None,:]*(1-t)+right[:,None,:]*t\n    yy,xx = np.mgrid[y0:y1,x0:x1]\n    noise = np.random.normal(0,0.7,(block_h,x1-x0,1))\n    fill = np.clip(fill+noise,0,255)\n    edge = np.minimum.reduce([xx-x0+1,x1-xx,yy-y0+1,y1-yy]).astype(float)\n    alpha = np.clip(edge/3,0,1)[...,None]\n    clean[y0:y1,x0:x1] = np.uint8(clean[y0:y1,x0:x1]*(1-alpha)+fill*alpha)\n\nknots = np.array([0,122,217,323,440,574,735,927,1198],dtype=float)\nold_y = np.array([1067,1035,1017,985,945,881,778,584,405],dtype=float)\nbaseline = 1158.0\nmax_height = baseline-old_y[-1]\nheights = values/values.max()*max_height\nnew_y = np.r_[baseline,baseline-heights]\n\ndef pchip(x,y,q):\n    h=np.diff(x)\n    d=np.diff(y)/h\n    m=np.zeros(len(x),dtype=float)\n    m[0]=d[0]\n    m[-1]=d[-1]\n    for i in range(1,len(x)-1):\n        if d[i-1]*d[i] > 0:\n            w1=2*h[i]+h[i-1]\n            w2=h[i]+2*h[i-1]\n            m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i])\n    j=np.clip(np.searchsorted(x,q,side='right')-1,0,len(x)-2)\n    t=(q-x[j])/h[j]\n    return (2*t**3-3*t**2+1)*y[j]+(t**3-2*t**2+t)*h[j]*m[j]+(-2*t**3+3*t**2)*y[j+1]+(t**3-t**2)*h[j]*m[j+1]\n\nxs=np.arange(W,dtype=float)\nold_top=pchip(knots,old_y,xs)\nnew_top=pchip(knots,new_y,xs)\nresult=clean.copy()\nys=np.arange(H,dtype=float)\nfor x in range(W):\n    ot=float(old_top[x])\n    nt=float(new_top[x])\n    start=min(ot,nt)-36.0\n    sy=ys.copy()\n    upper=(ys>=start)&(ys<nt)\n    sy[upper]=start+(ys[upper]-start)*(ot-start)/max(1e-8,nt-start)\n    body=(ys>=nt)&(ys<baseline)\n    sy[body]=ot+(ys[body]-nt)*(baseline-ot)/max(1e-8,baseline-nt)\n    sy=np.clip(sy,0,H-1)\n    i0=np.floor(sy).astype(int)\n    i1=np.minimum(i0+1,H-1)\n    f=(sy-i0)[:,None]\n    result[:,x]=np.uint8(np.clip(clean[i0,x]*(1-f)+clean[i1,x]*f,0,255))\ncanvas=Image.fromarray(result,'RGB')\nscale=3\nedge_layer=Image.new('RGBA',(W*scale,H*scale),(0,0,0,0))\ned=ImageDraw.Draw(edge_layer)\npoints=[(int(x*scale),int(round(new_top[x]*scale))) for x in range(W)]\ned.line(points,fill=(255,252,231,255),width=4*scale,joint='curve')\nedge_layer=edge_layer.resize((W,H),Image.Resampling.LANCZOS)\ncanvas=Image.alpha_composite(canvas.convert('RGBA'),edge_layer).convert('RGB')\n\nassets=[]\nprotected=[('右上风机叶片与机舱',(897,20,1199,367)),('中部风机叶片与机舱',(787,455,929,640)),('较低风机叶片与机舱',(650,665,739,765)),('落日',(165,819,270,875))]\nfor name,box in protected:\n    canvas.paste(source.crop(box),(box[0],box[1]))\n    assets.append({'name':name,'role':'semantic_object','source_box':list(box),'output_box':list(box),'mask':None})\n\nforeground_mask=Image.new('L',(W,H),0)\nmd=ImageDraw.Draw(foreground_mask)\nfront_points=[(0,1138),(122,1150),(217,1157),(323,1162),(440,1174),(574,1180),(735,1169),(927,1141),(1198,1089)]\nmd.polygon(front_points+[(W,H),(0,H)],fill=255)\nforeground_mask=foreground_mask.filter(ImageFilter.GaussianBlur(1.4))\ncanvas.paste(source,(0,0),foreground_mask)\n\ntext_layer=Image.new('RGBA',(W*scale,H*scale),(0,0,0,0))\ntd=ImageDraw.Draw(text_layer)\ncenters=[81,172,274,386,513,657,837,1069]\nfonts=[]\nfor i in range(8):\n    if i<3:\n        fonts.append((17,24,14))\n    elif i<5:\n        fonts.append((20,31,17))\n    elif i==5:\n        fonts.append((29,47,23))\n    elif i==6:\n        fonts.append((35,61,28))\n    else:\n        fonts.append((43,84,34))\n\ndef put_center(text,cx,y,size,color):\n    f=ImageFont.truetype(font_path,size*scale)\n    bb=td.textbbox((0,0),text,font=f)\n    tx=cx*scale-(bb[2]-bb[0])/2-bb[0]\n    ty=y*scale-bb[1]\n    td.text((int(round(tx)),int(round(ty))),text,font=f,fill=color)\n    return (bb[3]-bb[1])/scale\n\nfor i,(label,val,cx) in enumerate(zip(labels,values,centers)):\n    fy,fv,fu=fonts[i]\n    if i<5:\n        local_top=float(new_top[cx])\n        total=fy+fv+fu+20\n        y=local_top-total-18\n        color=(14,66,68,255)\n    else:\n        y=[0,0,0,0,0,881,800,750][i]\n        color=(255,251,231,255)\n    hy=put_center(label,cx,y,fy,color)\n    line_y=y+hy+9\n    half=10 if i<5 else 20\n    td.line(((cx-half)*scale,int(line_y*scale),(cx+half)*scale,int(line_y*scale)),fill=color,width=scale*2)\n    number=str(int(val)) if float(val).is_integer() else format(float(val),'g')\n    hn=put_center(number,cx,line_y+10,fv,color)\n    put_center('太瓦时',cx,line_y+10+hn+8,fu,color)\ntext_layer=text_layer.resize((W,H),Image.Resampling.LANCZOS)\ncanvas=Image.alpha_composite(canvas.convert('RGBA'),text_layer).convert('RGB')\n\nfooter_box=(0,1223,W,H)\ncanvas.paste(source.crop(footer_box),(0,1223))\nassets.append({'name':'原始来源及前景草叶','role':'typography','source_box':list(footer_box),'output_box':list(footer_box),'mask':None})\nheader_box=(0,0,870,520)\ncanvas.paste(source.crop(header_box),(0,0))\nassets.append({'name':'原始标题副标题与装饰曲线','role':'typography','source_box':list(header_box),'output_box':list(header_box),'mask':None})\n\nitems=[]\nfor i,(label,val) in enumerate(zip(labels,values)):\n    mx=int(knots[i+1])\n    actual_top=float(new_top[mx])\n    actual_measure=baseline-actual_top\n    items.append({'label':label,'value':float(val),'encoding':'同一隐藏基准上的垂直高度（像素）','measure':round(actual_measure,6),'description':f'第{i+1}段，横向范围[{int(knots[i])},{mx}]；在x={mx}测量，坡顶中心y={actual_top:.6f}，共同基准y={baseline:.6f}；白色边缘中心为实际载体边界。'})\ncanvas.save(out/'render.png')\n(out/'geometry.json').write_text(json.dumps({'items':items},ensure_ascii=False,indent=2),encoding='utf-8')\n(out/'reuse.json').write_text(json.dumps({'assets':assets},ensure_ascii=False,indent=2),encoding='utf-8')\n",
+  "limitations": [
+    "当前对话没有可调用的文件读取或Python执行工具，因此代码尚未实际运行，未声称已生成或验收输出文件；原图位置依据附件按1199×1312换算。",
+    "原图是合成后的单层位图，没有独立的风机、文字、地形和背景图层。局部背景映射可能拉长早期风机的塔身末端及紧邻坡顶的远山纹理；受保护的叶片与机舱保持原像素。",
+    "早期数据高度严格按比例缩小后无法容纳原来的整组文字，因此前五组标签局部移到坡顶上方。标签位置改变，但没有压缩字体或为小值增加不真实的最低高度。",
+    "原图草地遮挡了载体的共同基准；本方案遵守禁止新增坐标轴的要求，保留草地。比例在实际坡顶几何中成立，但读者对早期高度的直接比较仍受原构图遮挡限制。",
+    "旧文字采用相邻纹理插补清除，复杂光照与颗粒细节不能保证无痕；需要运行后检查是否存在修补痕迹或标签与风机相邻过近的问题。",
+    "新白色边缘有抗锯齿宽度，geometry.json测量的是边缘中心坐标；最早阶段的局部边缘厚度会影响视觉读数，但没有对数据高度进行截断。"
+  ],
+  "revision_notes": [
+    "保留地形剖面、能源景观、原有颜色材质和文字层级，仅修改数据边界及必要关联区域。",
+    "所有年份与数值均从brief.json运行时读取，没有在程序中硬编码真实数据。",
+    "采用连续、单调的坡面曲线，八个测量位置的高度分别由输入值计算；geometry.json中的measure取自实际用于渲染的边界坐标。",
+    "不新增坐标轴、刻度、比例尺、倍数、百分比或总结性数字。",
+    "reuse.json列出四处可矩形核验的语义元素；经过非线性映射的载体纹理不虚报为矩形原像素保留。"
+  ],
+  "element_inventory": [
+    "主体：自左下向右上隆起的连续地形剖面，左侧浅绿色逐渐过渡到右侧深青色，具有原图的颗粒材质和体积光照。",
+    "数据几何：八个按年份排列的剖面分段、相邻段的竖向接缝，以及共同的白色坡顶；需要修正的是各段测量位置相对于统一基准的高度。",
+    "标签：各段中的年份、短横线、发电量和“太瓦时”；这些是文字层，不应随数据载体变形。",
+    "语义物件：沿坡排列的多架白色风机，叶片、机舱和塔身共同指向风电主题；风机本身不编码发电量。",
+    "背景：浅蓝天空、暖色晚霞、左侧日轮和多层远山，形成景深与光照方向，不编码数据。",
+    "前景：底部草坡、近景虚化草叶和暖色草尖，遮住剖面的下缘并承载来源文字。",
+    "排版及装饰：左上两行深色标题、标题下的细曲线色带、绿色短线和说明文字，均为原设计保护对象。",
+    "连接关系：风机塔身落在坡顶附近；白色坡顶串联八个阶段；细竖缝分开相邻年份；草地覆盖载体下边缘。"
+  ],
+  "protected_elements": [
+    "标题、副标题、标题下装饰及上半部天空：保留原像素，不重新排版。",
+    "右上大型风机叶片与机舱区域[897,20,1199,367]：最终恢复原始像素，保留白色叶片的光照、轮廓与材质。",
+    "中部风机叶片与机舱区域[787,455,929,640]：最终恢复原始像素，不随地形压缩。",
+    "较低风机叶片与机舱区域[650,665,739,765]：最终恢复原始像素，不随地形压缩。",
+    "左侧日轮内部及上缘区域[165,819,270,875]：最终恢复原始像素，保留日落语义与真实光晕。",
+    "底部前景草地及来源文字：从原图恢复，保护近景草叶、景深和原来源排版。",
+    "八段剖面的原有颜色和颗粒材质：作为载体纹理重新映射，而非换成统一纯色。"
+  ],
+  "local_edit_plan": [
+    "将原坡顶识别为通过原图分段边界的连续曲线；只在坡顶以下及其上方36像素的必要过渡带内修改像素。",
+    "以y=1158为隐藏测量基准，以原图右端坡顶为最大高度位置；按运行时读取的数值计算八处目标高度，同组统一编码为垂直高度。",
+    "在原标签包围盒内用左右邻接的原载体纹理插补清除旧文字，并用柔和边缘限制修补范围，避免旧标签随纹理变形后留下第二套字。",
+    "把清理后的原载体逐列映射到新坡顶与隐藏基准之间；映射对原图每列保持连续，保留原配色、竖缝与纹理。",
+    "旧坡顶到新坡顶之间的腾空区域用紧邻坡顶上方的原背景连续拉伸补足；该操作只作用于窄带，不使用大面积纯色矩形。",
+    "恢复受保护的风机上部和日轮；坡顶附近塔身随局部背景延展，保持风机与坡顶的连接关系。",
+    "前五组标签在原有横向分段内移到坡顶上方，后三组标签放回载体内部；重新绘制时保持文字正常比例，并清除旧位置。",
+    "最后恢复底部草地与来源区域，输出完整RGB海报、实际绘制高度记录和可核验的复用清单。"
+  ]
+}

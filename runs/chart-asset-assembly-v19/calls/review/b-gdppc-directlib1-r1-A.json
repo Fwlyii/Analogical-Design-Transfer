@@ -1,0 +1,65 @@
+{
+  "state": "completed",
+  "request": {
+    "model": "deepseek/deepseek-v4-pro",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "图中数字已故意遮住。只观察最终成图的数据形状，按最大类别为100估读各类别相对比例。金币只看金币堆，不含顶部地标；水位只看液体高度，不看食物和容器总高；灯杆从各自底部到杆顶，不把光晕计入高度。说明透视、遮挡或极小形状造成的不确定性。能估读就填visual_percent；无法找到边界才填null。缺少印出的数字不是无法估读的理由。不得用常识猜真实数据。number_mask_leak仅指还能看到数据数值；年份不算。类别：[\"卢森堡\", \"美国\", \"中国\", \"巴西\", \"印度\", \"布隆迪\"]\n只输出一个 JSON 对象，不要 Markdown，不要解释。字段与下面的示例完全相同，把示例中的值换成你的判断：\n{\"encoding\": \"说明实际编码\", \"readings\": [{\"label\": \"卢森堡\", \"visual_percent\": null}, {\"label\": \"美国\", \"visual_percent\": null}, {\"label\": \"中国\", \"visual_percent\": null}, {\"label\": \"巴西\", \"visual_percent\": null}, {\"label\": \"印度\", \"visual_percent\": null}, {\"label\": \"布隆迪\", \"visual_percent\": null}], \"number_mask_leak\": false, \"note\": \"填写判断依据\"}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/chart-asset-assembly-v19/samples/b-gdppc-directlib1-r1/A/evaluation/masked.review.png",
+        "sha256": "4c5f39ccdaae36a41838bc4100c4c9cf84ba078e9234e70de0d23140773a5833"
+      }
+    ],
+    "max_tokens": 12000
+  },
+  "request_sha256": "29cbe5ab10340ced445f4f3608ad3ceca087f3751d1725c2b6831df7a652920a",
+  "http_status": 200,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "model",
+    "object",
+    "system_fingerprint",
+    "usage"
+  ],
+  "finish_reason": "stop",
+  "answer": "{\"encoding\":\"金币堆高度（不含顶部地标）按线性高度估读，以卢森堡最高为100\",\"readings\":[{\"label\":\"卢森堡\",\"visual_percent\":100},{\"label\":\"美国\",\"visual_percent\":55},{\"label\":\"中国\",\"visual_percent\":14},{\"label\":\"巴西\",\"visual_percent\":13},{\"label\":\"印度\",\"visual_percent\":6},{\"label\":\"布隆迪\",\"visual_percent\":1}],\"number_mask_leak\":false,\"note\":\"根据最终成图中金币堆相对高度估读，不含顶部地标；较小堆如印度、布隆迪受透视和遮挡影响，边界存在一定不确定性。\"}",
+  "response_json": {
+    "encoding": "金币堆高度（不含顶部地标）按线性高度估读，以卢森堡最高为100",
+    "readings": [
+      {
+        "label": "卢森堡",
+        "visual_percent": 100.0
+      },
+      {
+        "label": "美国",
+        "visual_percent": 55.0
+      },
+      {
+        "label": "中国",
+        "visual_percent": 14.0
+      },
+      {
+        "label": "巴西",
+        "visual_percent": 13.0
+      },
+      {
+        "label": "印度",
+        "visual_percent": 6.0
+      },
+      {
+        "label": "布隆迪",
+        "visual_percent": 1.0
+      }
+    ],
+    "number_mask_leak": false,
+    "note": "根据最终成图中金币堆相对高度估读，不含顶部地标；较小堆如印度、布隆迪受透视和遮挡影响，边界存在一定不确定性。"
+  },
+  "usage": {
+    "total_tokens": 9439
+  },
+  "returned_model": "deepseek/deepseek-v4-pro",
+  "latency_s": 170.952
+}

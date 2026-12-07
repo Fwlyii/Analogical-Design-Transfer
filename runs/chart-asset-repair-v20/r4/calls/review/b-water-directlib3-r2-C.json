@@ -1,0 +1,63 @@
+{
+  "state": "completed",
+  "request": {
+    "model": "deepseek/deepseek-v4-pro",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "图中数字已故意遮住。只观察最终成图的数据形状，按最大类别为100估读各类别相对比例。金币只看金币堆，不含顶部地标；水位只看液体高度，不看食物和容器总高；灯杆从各自底部到杆顶，不把光晕计入高度。说明透视、遮挡或极小形状造成的不确定性。能估读就填visual_percent；无法找到边界才填null。缺少印出的数字不是无法估读的理由。不得用常识猜真实数据。number_mask_leak仅指还能看到数据数值；年份不算。类别：[\"奶酪\", \"坚果\", \"养殖鱼\", \"大米\", \"牛肉\", \"土豆\"]\n只输出一个 JSON 对象，不要 Markdown，不要解释。字段与下面的示例完全相同，把示例中的值换成你的判断：\n{\"encoding\": \"说明实际编码\", \"readings\": [{\"label\": \"奶酪\", \"visual_percent\": null}, {\"label\": \"坚果\", \"visual_percent\": null}, {\"label\": \"养殖鱼\", \"visual_percent\": null}, {\"label\": \"大米\", \"visual_percent\": null}, {\"label\": \"牛肉\", \"visual_percent\": null}, {\"label\": \"土豆\", \"visual_percent\": null}], \"number_mask_leak\": false, \"note\": \"填写判断依据\"}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/chart-asset-repair-v20/r4/samples/b-water-directlib3-r2/C/evaluation/masked.review.png",
+        "sha256": "741748434f4ba839a62b1a969f230a0deeb89989e6cb3b6d4e09a70800d14354"
+      }
+    ],
+    "max_tokens": 12000
+  },
+  "request_sha256": "26d527dea62c1fc05bd38e07ecec1c50a5416ff7dc09776e8eaddb40b1dec769",
+  "http_status": 200,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "model",
+    "object",
+    "system_fingerprint",
+    "usage"
+  ],
+  "finish_reason": "stop",
+  "answer": "{\"encoding\": \"水位高度相对百分比，最高柱奶酪设为100\", \"readings\": [{\"label\": \"奶酪\", \"visual_percent\": 100}, {\"label\": \"坚果\", \"visual_percent\": 75}, {\"label\": \"养殖鱼\", \"visual_percent\": 65}, {\"label\": \"大米\", \"visual_percent\": 40}, {\"label\": \"牛肉\", \"visual_percent\": 25}, {\"label\": \"土豆\", \"visual_percent\": 5}], \"number_mask_leak\": false, \"note\": \"依据液体高度目测估读，奶酪最高设为100；数字被遮，不按真实数据猜测；透视和柱体粗细略有不一致，估读误差约±5个百分点。\"}",
+  "latency_s": 225.414,
+  "response_json": {
+    "encoding": "水位高度相对百分比，最高柱奶酪设为100",
+    "readings": [
+      {
+        "label": "奶酪",
+        "visual_percent": 100.0
+      },
+      {
+        "label": "坚果",
+        "visual_percent": 75.0
+      },
+      {
+        "label": "养殖鱼",
+        "visual_percent": 65.0
+      },
+      {
+        "label": "大米",
+        "visual_percent": 40.0
+      },
+      {
+        "label": "牛肉",
+        "visual_percent": 25.0
+      },
+      {
+        "label": "土豆",
+        "visual_percent": 5.0
+      }
+    ],
+    "number_mask_leak": false,
+    "note": "依据液体高度目测估读，奶酪最高设为100；数字被遮，不按真实数据猜测；透视和柱体粗细略有不一致，估读误差约±5个百分点。"
+  },
+  "recovery": "offline validation after registering imported schema module; no additional API call",
+  "usage_unavailable_reason": "Original namespace exception occurred before usage was recorded."
+}

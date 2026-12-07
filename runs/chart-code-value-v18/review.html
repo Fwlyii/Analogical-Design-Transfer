@@ -1,0 +1,572 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>v18 匿名人工评审</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px auto;max-width:1450px;padding:0 20px;background:#f4f5f7;color:#20252a}
+header{background:white;padding:20px;position:sticky;top:0;z-index:2;border-bottom:1px solid #ccd}
+section{background:white;padding:20px;margin:24px 0;border-radius:10px}.grid{display:flex;gap:20px;flex-wrap:wrap}
+.panel{flex:1;min-width:280px}.panel img{width:100%;height:auto}label{display:block;margin:10px 0}select,input{font-size:16px;padding:5px}
+.reference{max-width:600px;width:100%}button{padding:10px 20px;font-size:16px}details{margin-top:20px}h2{font-size:21px}</style>
+<header><strong>v18 匿名人工评审 · 24 张原稿对应的可用输出</strong>
+<p>图片顺序已随机化。先评美观、图像瑕疵和数据表达，再展开原稿判断保真；不要打开 blind-key.json。
+当前 B 组图片编辑接口不可用，本页不表示三组实验已完成。点击图片可放大；无法判断时请选“无法判断”。</p>
+<button onclick="downloadRatings()">导出人工评分 JSON</button><span id="progress"></span></header>
+<section><h2>样例 01 · 各国用电普及程度（2024）</h2>
+<p>真实数据（每100人中能用上电的人数）：中国：100；肯尼亚：77；尼日利亚：62.5；埃塞俄比亚：56.6；乍得：13.4；南苏丹：5.4</p><div class="grid"><div class="panel"><h3>S01-1</h3>
+<a href="preview/S01-1.jpg" target="_blank"><img loading="lazy" src="preview/S01-1.jpg"></a>
+<label>美观程度 <select data-id="S01-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S01-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S01-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S01-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S01-1" data-field="notes"></div><div class="panel"><h3>S01-2</h3>
+<a href="preview/S01-2.jpg" target="_blank"><img loading="lazy" src="preview/S01-2.jpg"></a>
+<label>美观程度 <select data-id="S01-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S01-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S01-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S01-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S01-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-elecaccess-directlib2-r2/A/raw.png"></details></section><section><h2>样例 02 · 各国用电普及程度（2024）</h2>
+<p>真实数据（每100人中能用上电的人数）：中国：100；肯尼亚：77；尼日利亚：62.5；埃塞俄比亚：56.6；乍得：13.4；南苏丹：5.4</p><div class="grid"><div class="panel"><h3>S02-1</h3>
+<a href="preview/S02-1.jpg" target="_blank"><img loading="lazy" src="preview/S02-1.jpg"></a>
+<label>美观程度 <select data-id="S02-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S02-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S02-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S02-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S02-1" data-field="notes"></div><div class="panel"><h3>S02-2</h3>
+<a href="preview/S02-2.jpg" target="_blank"><img loading="lazy" src="preview/S02-2.jpg"></a>
+<label>美观程度 <select data-id="S02-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S02-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S02-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S02-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S02-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-elecaccess-directlib1-r2/A/raw.png"></details></section><section><h2>样例 03 · 各国出生时预期寿命（2023）</h2>
+<p>真实数据（岁）：日本：84.7；瑞士：84；中国：78；巴西：75.8；印度：72；尼日利亚：54.5</p><div class="grid"><div class="panel"><h3>S03-1</h3>
+<a href="preview/S03-1.jpg" target="_blank"><img loading="lazy" src="preview/S03-1.jpg"></a>
+<label>美观程度 <select data-id="S03-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S03-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S03-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S03-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S03-1" data-field="notes"></div><div class="panel"><h3>S03-2</h3>
+<a href="preview/S03-2.jpg" target="_blank"><img loading="lazy" src="preview/S03-2.jpg"></a>
+<label>美观程度 <select data-id="S03-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S03-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S03-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S03-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S03-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-lifeexp-directlib1-r1/A/raw.png"></details></section><section><h2>样例 04 · 各国出生时预期寿命（2023）</h2>
+<p>真实数据（岁）：日本：84.7；瑞士：84；中国：78；巴西：75.8；印度：72；尼日利亚：54.5</p><div class="grid"><div class="panel"><h3>S04-1</h3>
+<a href="preview/S04-1.jpg" target="_blank"><img loading="lazy" src="preview/S04-1.jpg"></a>
+<label>美观程度 <select data-id="S04-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S04-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S04-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S04-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S04-1" data-field="notes"></div><div class="panel"><h3>S04-2</h3>
+<a href="preview/S04-2.jpg" target="_blank"><img loading="lazy" src="preview/S04-2.jpg"></a>
+<label>美观程度 <select data-id="S04-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S04-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S04-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S04-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S04-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-lifeexp-directlib1-r2/A/raw.png"></details></section><section><h2>样例 05 · 各国互联网普及程度</h2>
+<p>真实数据（每100人中的互联网用户数）：韩国：97.9；美国：94.7；巴西：84.5；印度：70；埃塞俄比亚：21.9；尼日尔：15.6</p><div class="grid"><div class="panel"><h3>S05-1</h3>
+<a href="preview/S05-1.jpg" target="_blank"><img loading="lazy" src="preview/S05-1.jpg"></a>
+<label>美观程度 <select data-id="S05-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S05-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S05-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S05-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S05-1" data-field="notes"></div><div class="panel"><h3>S05-2</h3>
+<a href="preview/S05-2.jpg" target="_blank"><img loading="lazy" src="preview/S05-2.jpg"></a>
+<label>美观程度 <select data-id="S05-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S05-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S05-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S05-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S05-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-internet-directlib2-r2/A/raw.png"></details></section><section><h2>样例 06 · 各国互联网普及程度</h2>
+<p>真实数据（每100人中的互联网用户数）：韩国：97.9；美国：94.7；巴西：84.5；印度：70；埃塞俄比亚：21.9；尼日尔：15.6</p><div class="grid"><div class="panel"><h3>S06-1</h3>
+<a href="preview/S06-1.jpg" target="_blank"><img loading="lazy" src="preview/S06-1.jpg"></a>
+<label>美观程度 <select data-id="S06-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S06-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S06-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S06-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S06-1" data-field="notes"></div><div class="panel"><h3>S06-2</h3>
+<a href="preview/S06-2.jpg" target="_blank"><img loading="lazy" src="preview/S06-2.jpg"></a>
+<label>美观程度 <select data-id="S06-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S06-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S06-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S06-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S06-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-internet-directlib3-r1/A/raw.png"></details></section><section><h2>样例 07 · 各国森林覆盖程度（2025）</h2>
+<p>真实数据（每100公顷土地中的森林面积（公顷））：苏里南：91.4；芬兰：74.2；日本：68.3；巴西：58.2；中国：24.2；英国：13.5</p><div class="grid"><div class="panel"><h3>S07-1</h3>
+<a href="preview/S07-1.jpg" target="_blank"><img loading="lazy" src="preview/S07-1.jpg"></a>
+<label>美观程度 <select data-id="S07-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S07-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S07-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S07-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S07-1" data-field="notes"></div><div class="panel"><h3>S07-2</h3>
+<a href="preview/S07-2.jpg" target="_blank"><img loading="lazy" src="preview/S07-2.jpg"></a>
+<label>美观程度 <select data-id="S07-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S07-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S07-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S07-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S07-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-forest-directlib3-r1/A/raw.png"></details></section><section><h2>样例 08 · 各国森林覆盖程度（2025）</h2>
+<p>真实数据（每100公顷土地中的森林面积（公顷））：苏里南：91.4；芬兰：74.2；日本：68.3；巴西：58.2；中国：24.2；英国：13.5</p><div class="grid"><div class="panel"><h3>S08-1</h3>
+<a href="preview/S08-1.jpg" target="_blank"><img loading="lazy" src="preview/S08-1.jpg"></a>
+<label>美观程度 <select data-id="S08-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S08-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S08-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S08-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S08-1" data-field="notes"></div><div class="panel"><h3>S08-2</h3>
+<a href="preview/S08-2.jpg" target="_blank"><img loading="lazy" src="preview/S08-2.jpg"></a>
+<label>美观程度 <select data-id="S08-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S08-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S08-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S08-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S08-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-forest-directlib1-r1/A/raw.png"></details></section><section><h2>样例 09 · 生产每千克食物所需的淡水取用量</h2>
+<p>真实数据（升/每千克食物）：奶酪：5605.2；坚果：4133.8；养殖鱼：3691.3；大米：2248.4；牛肉：1451.2；土豆：59.1</p><div class="grid"><div class="panel"><h3>S09-1</h3>
+<a href="preview/S09-1.jpg" target="_blank"><img loading="lazy" src="preview/S09-1.jpg"></a>
+<label>美观程度 <select data-id="S09-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S09-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S09-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S09-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S09-1" data-field="notes"></div><div class="panel"><h3>S09-2</h3>
+<a href="preview/S09-2.jpg" target="_blank"><img loading="lazy" src="preview/S09-2.jpg"></a>
+<label>美观程度 <select data-id="S09-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S09-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S09-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S09-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S09-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-water-directlib3-r2/A/raw.png"></details></section><section><h2>样例 10 · 生产每千克食物所需的淡水取用量</h2>
+<p>真实数据（升/每千克食物）：奶酪：5605.2；坚果：4133.8；养殖鱼：3691.3；大米：2248.4；牛肉：1451.2；土豆：59.1</p><div class="grid"><div class="panel"><h3>S10-1</h3>
+<a href="preview/S10-1.jpg" target="_blank"><img loading="lazy" src="preview/S10-1.jpg"></a>
+<label>美观程度 <select data-id="S10-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S10-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S10-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S10-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S10-1" data-field="notes"></div><div class="panel"><h3>S10-2</h3>
+<a href="preview/S10-2.jpg" target="_blank"><img loading="lazy" src="preview/S10-2.jpg"></a>
+<label>美观程度 <select data-id="S10-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S10-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S10-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S10-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S10-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-water-directlib2-r2/A/raw.png"></details></section><section><h2>样例 11 · 各国人均国内生产总值（2025）</h2>
+<p>真实数据（国际元/人（2021年价格））：卢森堡：127421；美国：76931；中国：25067；巴西：20025；印度：10039；布隆迪：1067</p><div class="grid"><div class="panel"><h3>S11-1</h3>
+<a href="preview/S11-1.jpg" target="_blank"><img loading="lazy" src="preview/S11-1.jpg"></a>
+<label>美观程度 <select data-id="S11-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S11-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S11-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S11-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S11-1" data-field="notes"></div><div class="panel"><h3>S11-2</h3>
+<a href="preview/S11-2.jpg" target="_blank"><img loading="lazy" src="preview/S11-2.jpg"></a>
+<label>美观程度 <select data-id="S11-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S11-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S11-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S11-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S11-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-gdppc-directlib3-r1/A/raw.png"></details></section><section><h2>样例 12 · 各国人均国内生产总值（2025）</h2>
+<p>真实数据（国际元/人（2021年价格））：卢森堡：127421；美国：76931；中国：25067；巴西：20025；印度：10039；布隆迪：1067</p><div class="grid"><div class="panel"><h3>S12-1</h3>
+<a href="preview/S12-1.jpg" target="_blank"><img loading="lazy" src="preview/S12-1.jpg"></a>
+<label>美观程度 <select data-id="S12-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S12-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S12-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S12-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S12-1" data-field="notes"></div><div class="panel"><h3>S12-2</h3>
+<a href="preview/S12-2.jpg" target="_blank"><img loading="lazy" src="preview/S12-2.jpg"></a>
+<label>美观程度 <select data-id="S12-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S12-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S12-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S12-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S12-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-gdppc-directlib1-r1/A/raw.png"></details></section><section><h2>样例 13 · 全球成人识字率</h2>
+<p>真实数据（每100名成年人中识字的人数）：1985：70.7；1990：74.6；1995：76.9；2000：81.1；2005：82.6；2010：84.4；2015：86；2020：87</p><div class="grid"><div class="panel"><h3>S13-1</h3>
+<a href="preview/S13-1.jpg" target="_blank"><img loading="lazy" src="preview/S13-1.jpg"></a>
+<label>美观程度 <select data-id="S13-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S13-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S13-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S13-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S13-1" data-field="notes"></div><div class="panel"><h3>S13-2</h3>
+<a href="preview/S13-2.jpg" target="_blank"><img loading="lazy" src="preview/S13-2.jpg"></a>
+<label>美观程度 <select data-id="S13-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S13-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S13-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S13-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S13-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-literacy-directlib3-r1/A/raw.png"></details></section><section><h2>样例 14 · 全球成人识字率</h2>
+<p>真实数据（每100名成年人中识字的人数）：1985：70.7；1990：74.6；1995：76.9；2000：81.1；2005：82.6；2010：84.4；2015：86；2020：87</p><div class="grid"><div class="panel"><h3>S14-1</h3>
+<a href="preview/S14-1.jpg" target="_blank"><img loading="lazy" src="preview/S14-1.jpg"></a>
+<label>美观程度 <select data-id="S14-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S14-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S14-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S14-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S14-1" data-field="notes"></div><div class="panel"><h3>S14-2</h3>
+<a href="preview/S14-2.jpg" target="_blank"><img loading="lazy" src="preview/S14-2.jpg"></a>
+<label>美观程度 <select data-id="S14-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S14-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S14-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S14-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S14-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-literacy-directlib3-r2/A/raw.png"></details></section><section><h2>样例 15 · 全球城镇人口占比</h2>
+<p>真实数据（每100人中的城镇人口）：1950：28.8；1960：34.3；1970：36.5；1980：39.5；1990：42.8；2000：46.8；2010：51.8；2020：56.5</p><div class="grid"><div class="panel"><h3>S15-1</h3>
+<a href="preview/S15-1.jpg" target="_blank"><img loading="lazy" src="preview/S15-1.jpg"></a>
+<label>美观程度 <select data-id="S15-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S15-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S15-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S15-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S15-1" data-field="notes"></div><div class="panel"><h3>S15-2</h3>
+<a href="preview/S15-2.jpg" target="_blank"><img loading="lazy" src="preview/S15-2.jpg"></a>
+<label>美观程度 <select data-id="S15-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S15-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S15-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S15-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S15-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-urban-directlib3-r1/A/raw.png"></details></section><section><h2>样例 16 · 全球城镇人口占比</h2>
+<p>真实数据（每100人中的城镇人口）：1950：28.8；1960：34.3；1970：36.5；1980：39.5；1990：42.8；2000：46.8；2010：51.8；2020：56.5</p><div class="grid"><div class="panel"><h3>S16-1</h3>
+<a href="preview/S16-1.jpg" target="_blank"><img loading="lazy" src="preview/S16-1.jpg"></a>
+<label>美观程度 <select data-id="S16-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S16-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S16-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S16-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S16-1" data-field="notes"></div><div class="panel"><h3>S16-2</h3>
+<a href="preview/S16-2.jpg" target="_blank"><img loading="lazy" src="preview/S16-2.jpg"></a>
+<label>美观程度 <select data-id="S16-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S16-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S16-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S16-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S16-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-urban-directlib1-r1/A/raw.png"></details></section><section><h2>样例 17 · 全球电动汽车年销量</h2>
+<p>真实数据（万辆）：2010：0.7；2012：11.9；2014：33；2016：78；2018：205；2020：298；2022：1020；2024：1750</p><div class="grid"><div class="panel"><h3>S17-1</h3>
+<a href="preview/S17-1.jpg" target="_blank"><img loading="lazy" src="preview/S17-1.jpg"></a>
+<label>美观程度 <select data-id="S17-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S17-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S17-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S17-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S17-1" data-field="notes"></div><div class="panel"><h3>S17-2</h3>
+<a href="preview/S17-2.jpg" target="_blank"><img loading="lazy" src="preview/S17-2.jpg"></a>
+<label>美观程度 <select data-id="S17-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S17-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S17-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S17-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S17-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-ev-directlib1-r2/A/raw.png"></details></section><section><h2>样例 18 · 全球电动汽车年销量</h2>
+<p>真实数据（万辆）：2010：0.7；2012：11.9；2014：33；2016：78；2018：205；2020：298；2022：1020；2024：1750</p><div class="grid"><div class="panel"><h3>S18-1</h3>
+<a href="preview/S18-1.jpg" target="_blank"><img loading="lazy" src="preview/S18-1.jpg"></a>
+<label>美观程度 <select data-id="S18-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S18-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S18-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S18-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S18-1" data-field="notes"></div><div class="panel"><h3>S18-2</h3>
+<a href="preview/S18-2.jpg" target="_blank"><img loading="lazy" src="preview/S18-2.jpg"></a>
+<label>美观程度 <select data-id="S18-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S18-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S18-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S18-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S18-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-ev-directlib3-r1/A/raw.png"></details></section><section><h2>样例 19 · 全球出生时预期寿命</h2>
+<p>真实数据（岁）：1950：46.4；1960：47.8；1970：56.3；1980：60.5；1990：64；2000：66.4；2010：70.1；2020：71.9</p><div class="grid"><div class="panel"><h3>S19-1</h3>
+<a href="preview/S19-1.jpg" target="_blank"><img loading="lazy" src="preview/S19-1.jpg"></a>
+<label>美观程度 <select data-id="S19-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S19-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S19-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S19-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S19-1" data-field="notes"></div><div class="panel"><h3>S19-2</h3>
+<a href="preview/S19-2.jpg" target="_blank"><img loading="lazy" src="preview/S19-2.jpg"></a>
+<label>美观程度 <select data-id="S19-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S19-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S19-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S19-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S19-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-lifeworld-directlib2-r2/A/raw.png"></details></section><section><h2>样例 20 · 全球出生时预期寿命</h2>
+<p>真实数据（岁）：1950：46.4；1960：47.8；1970：56.3；1980：60.5；1990：64；2000：66.4；2010：70.1；2020：71.9</p><div class="grid"><div class="panel"><h3>S20-1</h3>
+<a href="preview/S20-1.jpg" target="_blank"><img loading="lazy" src="preview/S20-1.jpg"></a>
+<label>美观程度 <select data-id="S20-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S20-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S20-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S20-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S20-1" data-field="notes"></div><div class="panel"><h3>S20-2</h3>
+<a href="preview/S20-2.jpg" target="_blank"><img loading="lazy" src="preview/S20-2.jpg"></a>
+<label>美观程度 <select data-id="S20-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S20-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S20-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S20-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S20-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-lifeworld-directlib1-r1/A/raw.png"></details></section><section><h2>样例 21 · 全球五岁以下儿童死亡率</h2>
+<p>真实数据（每100名活产儿中五岁前死亡的人数）：1950：24.7；1960：20.2；1970：14.2；1980：11.9；1990：9.4；2000：7.7；2010：5.1；2020：3.9</p><div class="grid"><div class="panel"><h3>S21-1</h3>
+<a href="preview/S21-1.jpg" target="_blank"><img loading="lazy" src="preview/S21-1.jpg"></a>
+<label>美观程度 <select data-id="S21-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S21-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S21-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S21-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S21-1" data-field="notes"></div><div class="panel"><h3>S21-2</h3>
+<a href="preview/S21-2.jpg" target="_blank"><img loading="lazy" src="preview/S21-2.jpg"></a>
+<label>美观程度 <select data-id="S21-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S21-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S21-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S21-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S21-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-child-directlib1-r2/A/raw.png"></details></section><section><h2>样例 22 · 全球五岁以下儿童死亡率</h2>
+<p>真实数据（每100名活产儿中五岁前死亡的人数）：1950：24.7；1960：20.2；1970：14.2；1980：11.9；1990：9.4；2000：7.7；2010：5.1；2020：3.9</p><div class="grid"><div class="panel"><h3>S22-1</h3>
+<a href="preview/S22-1.jpg" target="_blank"><img loading="lazy" src="preview/S22-1.jpg"></a>
+<label>美观程度 <select data-id="S22-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S22-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S22-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S22-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S22-1" data-field="notes"></div><div class="panel"><h3>S22-2</h3>
+<a href="preview/S22-2.jpg" target="_blank"><img loading="lazy" src="preview/S22-2.jpg"></a>
+<label>美观程度 <select data-id="S22-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S22-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S22-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S22-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S22-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-child-directlib2-r2/A/raw.png"></details></section><section><h2>样例 23 · 全球化石能源二氧化碳年排放量</h2>
+<p>真实数据（亿吨）：1950：59；1960：94；1970：147；1980：192；1990：228；2000：255；2010：333；2020：351</p><div class="grid"><div class="panel"><h3>S23-1</h3>
+<a href="preview/S23-1.jpg" target="_blank"><img loading="lazy" src="preview/S23-1.jpg"></a>
+<label>美观程度 <select data-id="S23-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S23-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S23-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S23-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S23-1" data-field="notes"></div><div class="panel"><h3>S23-2</h3>
+<a href="preview/S23-2.jpg" target="_blank"><img loading="lazy" src="preview/S23-2.jpg"></a>
+<label>美观程度 <select data-id="S23-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S23-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S23-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S23-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S23-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-co2world-directlib3-r2/A/raw.png"></details></section><section><h2>样例 24 · 全球化石能源二氧化碳年排放量</h2>
+<p>真实数据（亿吨）：1950：59；1960：94；1970：147；1980：192；1990：228；2000：255；2010：333；2020：351</p><div class="grid"><div class="panel"><h3>S24-1</h3>
+<a href="preview/S24-1.jpg" target="_blank"><img loading="lazy" src="preview/S24-1.jpg"></a>
+<label>美观程度 <select data-id="S24-1" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S24-1" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S24-1" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S24-1" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S24-1" data-field="notes"></div><div class="panel"><h3>S24-2</h3>
+<a href="preview/S24-2.jpg" target="_blank"><img loading="lazy" src="preview/S24-2.jpg"></a>
+<label>美观程度 <select data-id="S24-2" data-field="aesthetic"><option value="">未评</option>
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>明显变形或拼接 <select data-id="S24-2" data-field="artifact"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<label>数据表达正确 <select data-id="S24-2" data-field="accuracy"><option value="">未评</option>
+<option value="yes">正确</option><option value="no">错误</option><option value="uncertain">无法判断</option></select></label>
+<label>相对原稿明显损伤 <select data-id="S24-2" data-field="damage"><option value="">未评</option>
+<option value="no">无</option><option value="yes">有</option><option value="uncertain">无法判断</option></select></label>
+<input placeholder="备注" data-id="S24-2" data-field="notes"></div></div>
+<details><summary>完成独立美观评分后，展开原稿判断设计保留</summary>
+<img class="reference" loading="lazy" src="samples/b-co2world-directlib2-r2/A/raw.png"></details></section><script>
+const storageKey='chart-code-value-v18-human';let ratings={};
+try{ratings=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(error){}
+function progress(){document.getElementById('progress').textContent=' 已记录 '+Object.keys(ratings).length+' 张图的评分';}
+document.querySelectorAll('[data-id]').forEach(input=>{input.value=ratings[input.dataset.id]?.[input.dataset.field]||'';
+input.addEventListener('change',()=>{const id=input.dataset.id;ratings[id]??={};ratings[id][input.dataset.field]=input.value;
+try{localStorage.setItem(storageKey,JSON.stringify(ratings))}catch(error){}progress();});});
+function downloadRatings(){const blob=new Blob([JSON.stringify({experiment:'v18',kind:'human',ratings},null,2)],{type:'application/json'});
+const anchor=document.createElement('a');anchor.href=URL.createObjectURL(blob);anchor.download='v18-human-ratings.json';anchor.click();URL.revokeObjectURL(anchor.href);}
+progress();</script></html>

@@ -67,6 +67,23 @@
 | [43](43-ablation-protocol.md)、[44](44-ablation-results.md) | 补充“原始直接生图”，拆分三部分贡献 |
 | [45](45-工作汇报.md)、[46](46-实验流程详解.md) | 汇报稿、流程详解 |
 
+### 阶段 7：设计稿代码修正（2026-11-27 起）
+
+| 文档 | 内容 |
+| --- | --- |
+| [57](57-code-correction-protocol.md) | 方案：生图模型负责设计，代码测量并修正数据元素（运行前写定） |
+| [58](58-code-value-pilot-protocol.md) | v18：原图、模型编辑与代码修正的价值验证 |
+| [59](59-asset-assembly-pilot.md) | v19：保留素材、分层组装的三张开发对比；含结果入口 |
+| [60](60-asset-repair-development.md) | v20：水位边界、灯杆连接与挂牌归属修订；保留所有开发版本 |
+| [61](61-vlm-codegen-pilot.md) | v21：VLM逐例生成绘图程序，比较无参考图与有生图参考；两例可行性验证 |
+| [62](62-design-preserving-codegen.md) | v22：约束VLM局部编辑并复用原图语义元素；两例开发跟进 |
+| [63](63-image-code-quality-route.md) | 生图与代码协同的保质机制调研；设计保留、数据约束与下一轮验证方案 |
+| [64](64-design-compile-pilot.md) | v23：VLM规划资产、通用分割修复、动态代码合成与双重验收；[结果：两例均未通过](../runs/chart-vlm-codegen-v23/report.md) |
+| [65](65-preservation-first-repair-protocol.md) | 生图与代码协同：生成可修补部件、局部对齐、独立成图验证；含历史候选审计，未运行新实验 |
+| [66](66-image-code-synergy-experiment.md) | v25实验设计：6个合成开发输入、12个保留测试槽位；强纯生图/资产+代码/纯代码对照，另列同图修补；实现尚未冻结，未运行 |
+| [67](67-chartgalaxy-small-reproduction.md) | v26：ChartGalaxy思路两例机制复现完成；代码比例与换数值重绘通过，尚未证明设计优势；[结果报告](../runs/chartgalaxy-v26/report.md) |
+| [68](68-editable-visual-design-small-reproduction.md) | v27：Editable Visual Design单例机制复现完成；纯文字生成两类素材、模型代码拼装、换数据及图层编辑通过；[结果报告](../runs/editable-design-v27/report.md) |
+
 ### 其他
 
 - [references.md](references.md)：参考文献（DOI 已核实）

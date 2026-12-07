@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/scene-data-v29-resume.py", line 128, in <module>
+    main()
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/scene-data-v29-resume.py", line 111, in main
+    recovered_complete(folder, request.stem, '', DecimalObservation, BASE.OBS_EXAMPLE)
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/scene-data-v29-resume.py", line 40, in recovered_complete
+    BASE.save_record(recovery, {'original_record': str(path.relative_to(BASE.OUT)), 'original_record_sha256': BASE.sha(path), 'operation': 'accept_existing_fractional_scores_without_rounding', 'remote_calls_added': 0, 'response_json': response})
+  File "/home/wenli/science/Analogical-Design-Transfer/src/chartmeta/image_api.py", line 24, in save_record
+    temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+  File "/usr/lib/python3.10/pathlib.py", line 1154, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+  File "/usr/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/home/wenli/science/Analogical-Design-Transfer/runs/scene-data-v29/electricity/offline-recovery/final-direct.tmp'

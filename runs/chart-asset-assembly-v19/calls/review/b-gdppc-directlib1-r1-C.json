@@ -1,0 +1,65 @@
+{
+  "state": "completed",
+  "request": {
+    "model": "deepseek/deepseek-v4-pro",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "图中数字已故意遮住。只观察最终成图的数据形状，按最大类别为100估读各类别相对比例。金币只看金币堆，不含顶部地标；水位只看液体高度，不看食物和容器总高；灯杆从各自底部到杆顶，不把光晕计入高度。说明透视、遮挡或极小形状造成的不确定性。能估读就填visual_percent；无法找到边界才填null。缺少印出的数字不是无法估读的理由。不得用常识猜真实数据。number_mask_leak仅指还能看到数据数值；年份不算。类别：[\"卢森堡\", \"美国\", \"中国\", \"巴西\", \"印度\", \"布隆迪\"]\n只输出一个 JSON 对象，不要 Markdown，不要解释。字段与下面的示例完全相同，把示例中的值换成你的判断：\n{\"encoding\": \"说明实际编码\", \"readings\": [{\"label\": \"卢森堡\", \"visual_percent\": null}, {\"label\": \"美国\", \"visual_percent\": null}, {\"label\": \"中国\", \"visual_percent\": null}, {\"label\": \"巴西\", \"visual_percent\": null}, {\"label\": \"印度\", \"visual_percent\": null}, {\"label\": \"布隆迪\", \"visual_percent\": null}], \"number_mask_leak\": false, \"note\": \"填写判断依据\"}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/chart-asset-assembly-v19/samples/b-gdppc-directlib1-r1/C/evaluation/masked.review.png",
+        "sha256": "efb67e17397f085bb9fdcb01b4f405912c2ff9efebdadd4b67a7df17ec8f4d32"
+      }
+    ],
+    "max_tokens": 12000
+  },
+  "request_sha256": "a316c441da32bcafa57691a1b715b638b771a3d41dbd8be8ecfbd449c80a4011",
+  "http_status": 200,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "model",
+    "object",
+    "system_fingerprint",
+    "usage"
+  ],
+  "finish_reason": "stop",
+  "answer": "{\"encoding\":\"实际编码：柱高按金币堆高度（不含顶部地标）线性编码，最大卢森堡柱高为100\",\"readings\":[{\"label\":\"卢森堡\",\"visual_percent\":100},{\"label\":\"美国\",\"visual_percent\":70},{\"label\":\"中国\",\"visual_percent\":25},{\"label\":\"巴西\",\"visual_percent\":20},{\"label\":\"印度\",\"visual_percent\":10},{\"label\":\"布隆迪\",\"visual_percent\":3}],\"number_mask_leak\":false,\"note\":\"柱高从左到右递减。卢森堡最高；美国约为其七成；中国、巴西分别约四分之一和五分之一；印度约一成；布隆迪为极小金币堆，估读误差较大。顶部地标未计入，透视对短柱影响更大。\"}",
+  "response_json": {
+    "encoding": "实际编码：柱高按金币堆高度（不含顶部地标）线性编码，最大卢森堡柱高为100",
+    "readings": [
+      {
+        "label": "卢森堡",
+        "visual_percent": 100.0
+      },
+      {
+        "label": "美国",
+        "visual_percent": 70.0
+      },
+      {
+        "label": "中国",
+        "visual_percent": 25.0
+      },
+      {
+        "label": "巴西",
+        "visual_percent": 20.0
+      },
+      {
+        "label": "印度",
+        "visual_percent": 10.0
+      },
+      {
+        "label": "布隆迪",
+        "visual_percent": 3.0
+      }
+    ],
+    "number_mask_leak": false,
+    "note": "柱高从左到右递减。卢森堡最高；美国约为其七成；中国、巴西分别约四分之一和五分之一；印度约一成；布隆迪为极小金币堆，估读误差较大。顶部地标未计入，透视对短柱影响更大。"
+  },
+  "usage": {
+    "total_tokens": 6258
+  },
+  "returned_model": "deepseek/deepseek-v4-pro",
+  "latency_s": 119.449
+}

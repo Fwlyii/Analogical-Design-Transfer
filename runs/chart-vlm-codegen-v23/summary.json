@@ -1,0 +1,916 @@
+{
+  "jobs": [
+    {
+      "job": "b-landuse-directlib1-r1",
+      "candidate": "refined",
+      "engineering_qualified": [
+        "first"
+      ],
+      "accepted": null,
+      "visual_review": {
+        "first": {
+          "visual_pass": false,
+          "notes": [
+            "工程比例和文字检查通过，但成图丢失羊、牛、奶酪、巧克力等原图核心主体，不能接受。"
+          ],
+          "review_mode": "assistant_single_observation_from_bounded_thumbnail",
+          "image_path": "samples/b-landuse-directlib1-r1/comparison.jpg"
+        },
+        "refined": {
+          "visual_pass": null,
+          "notes": [
+            "缩图中主体和原构图大体保留；细节未作独立验收。工程导出遮罩比例最大误差23.30个百分点，整体结果不合格；该误差不是从缩图测得。"
+          ],
+          "review_mode": "assistant_single_observation_from_bounded_thumbnail",
+          "image_path": "samples/b-landuse-directlib1-r1/comparison.jpg"
+        }
+      },
+      "statuses": {
+        "first": {
+          "state": "completed",
+          "code_sha256": "bcf62aa6469965aa088527f2538111beb581b6c4e177ef2833ebfdc5315c2233",
+          "network": "isolated_namespace",
+          "credentials": "not_inherited",
+          "returncode": 0,
+          "seconds": 1.775,
+          "stderr_tail": "",
+          "image_valid": true,
+          "size": [
+            1024,
+            1536
+          ],
+          "expected_size": [
+            1024,
+            1536
+          ],
+          "image_sha256": "0d61ed4cbefec42603dba6b54e7adc7a86f7a99789d588774a3f0979f9a54016",
+          "geometry": {
+            "valid": true,
+            "mae_pp": 0.05261594925909377,
+            "max_error_pp": 0.13273888710724213,
+            "evidence": "model_self_report_not_pixel_validation"
+          },
+          "render_success": true
+        },
+        "refined": {
+          "state": "completed",
+          "code_sha256": "97ea8f212d851d857305abe066dfa9b02aa1eeb6dfca69b19d84137828f443a7",
+          "network": "isolated_namespace",
+          "credentials": "not_inherited",
+          "returncode": 0,
+          "seconds": 1.224,
+          "stderr_tail": "/input/program.py:128: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  canvas = Image.fromarray(working, 'RGB')\n/input/program.py:160: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  Image.fromarray(final_array,'RGB').save(OUT / 'render.png')\n",
+          "image_valid": true,
+          "size": [
+            1024,
+            1536
+          ],
+          "expected_size": [
+            1024,
+            1536
+          ],
+          "image_sha256": "2a19101fb8bbdb469eaedd6a07d610cd0ee23ef66b71f5ca1268186cb6c746fe",
+          "geometry": {
+            "valid": false,
+            "mae_pp": 8.56681741744411,
+            "max_error_pp": 23.29885730668404,
+            "evidence": "model_self_report_not_pixel_validation"
+          },
+          "render_success": true
+        }
+      },
+      "stages": {
+        "first": {
+          "audit": {
+            "unauthorized_changed_pixels": 0,
+            "unchanged_pixel_fraction": 0.4091784159342448,
+            "errors": [],
+            "mask_evidence": "model_exported_raster_masks_not_independent_image_segmentation",
+            "raster_max_error_pp": 0.13273888710724213,
+            "raster_measurements": [
+              {
+                "label": "羊肉",
+                "value": 369.8,
+                "measure": 152832.0,
+                "bbox": [
+                  216,
+                  422,
+                  813,
+                  678
+                ]
+              },
+              {
+                "label": "牛肉",
+                "value": 326.2,
+                "measure": 134610.0,
+                "bbox": [
+                  192,
+                  850,
+                  833,
+                  1060
+                ]
+              },
+              {
+                "label": "奶酪",
+                "value": 87.8,
+                "measure": 36408.0,
+                "bbox": [
+                  77,
+                  1216,
+                  323,
+                  1364
+                ]
+              },
+              {
+                "label": "黑巧克力",
+                "value": 69.0,
+                "measure": 28600.0,
+                "bbox": [
+                  414,
+                  1233,
+                  634,
+                  1363
+                ]
+              },
+              {
+                "label": "猪肉",
+                "value": 17.4,
+                "measure": 7245.0,
+                "bbox": [
+                  710,
+                  1270,
+                  815,
+                  1339
+                ]
+              },
+              {
+                "label": "豆腐",
+                "value": 3.5,
+                "measure": 1426.0,
+                "bbox": [
+                  897,
+                  1286,
+                  943,
+                  1317
+                ]
+              }
+            ],
+            "text_declarations_valid": true,
+            "structural_pass": true,
+            "visual_quality_pass": null
+          },
+          "verification": {
+            "replay_identical": true,
+            "cases": {
+              "half_max": {
+                "execution": {
+                  "state": "completed",
+                  "code_sha256": "bcf62aa6469965aa088527f2538111beb581b6c4e177ef2833ebfdc5315c2233",
+                  "network": "isolated_namespace",
+                  "credentials": "not_inherited",
+                  "returncode": 0,
+                  "seconds": 1.674,
+                  "stderr_tail": "",
+                  "image_valid": true,
+                  "size": [
+                    1024,
+                    1536
+                  ],
+                  "expected_size": [
+                    1024,
+                    1536
+                  ],
+                  "image_sha256": "4cc6a37dad14f0b1af02b9ff897fd2d627b89911d83d823adad3397388aa7b03",
+                  "geometry": {
+                    "valid": true,
+                    "mae_pp": 0.05779266527292957,
+                    "max_error_pp": 0.13102228564924046,
+                    "evidence": "model_self_report_not_pixel_validation"
+                  },
+                  "render_success": true
+                },
+                "audit": {
+                  "unauthorized_changed_pixels": 0,
+                  "unchanged_pixel_fraction": 0.4091784159342448,
+                  "errors": [],
+                  "mask_evidence": "model_exported_raster_masks_not_independent_image_segmentation",
+                  "raster_max_error_pp": 0.13102228564924046,
+                  "raster_measurements": [
+                    {
+                      "label": "羊肉",
+                      "value": 184.9,
+                      "measure": 76382.0,
+                      "bbox": [
+                        304,
+                        460,
+                        726,
+                        641
+                      ]
+                    },
+                    {
+                      "label": "牛肉",
+                      "value": 326.2,
+                      "measure": 134610.0,
+                      "bbox": [
+                        192,
+                        850,
+                        833,
+                        1060
+                      ]
+                    },
+                    {
+                      "label": "奶酪",
+                      "value": 87.8,
+                      "measure": 36408.0,
+                      "bbox": [
+                        77,
+                        1216,
+                        323,
+                        1364
+                      ]
+                    },
+                    {
+                      "label": "黑巧克力",
+                      "value": 69.0,
+                      "measure": 28600.0,
+                      "bbox": [
+                        414,
+                        1233,
+                        634,
+                        1363
+                      ]
+                    },
+                    {
+                      "label": "猪肉",
+                      "value": 17.4,
+                      "measure": 7245.0,
+                      "bbox": [
+                        710,
+                        1270,
+                        815,
+                        1339
+                      ]
+                    },
+                    {
+                      "label": "豆腐",
+                      "value": 3.5,
+                      "measure": 1426.0,
+                      "bbox": [
+                        897,
+                        1286,
+                        943,
+                        1317
+                      ]
+                    }
+                  ],
+                  "text_declarations_valid": true,
+                  "structural_pass": true,
+                  "visual_quality_pass": null
+                }
+              },
+              "reversed": {
+                "execution": {
+                  "state": "completed",
+                  "code_sha256": "bcf62aa6469965aa088527f2538111beb581b6c4e177ef2833ebfdc5315c2233",
+                  "network": "isolated_namespace",
+                  "credentials": "not_inherited",
+                  "returncode": 0,
+                  "seconds": 1.674,
+                  "stderr_tail": "",
+                  "image_valid": true,
+                  "size": [
+                    1024,
+                    1536
+                  ],
+                  "expected_size": [
+                    1024,
+                    1536
+                  ],
+                  "image_sha256": "a983c45528a95bc9f885656b7f51aed4220145c1f39f20aa34c65fa7611c9d2b",
+                  "geometry": {
+                    "valid": false,
+                    "mae_pp": 0.33304152171433876,
+                    "max_error_pp": 0.9542435288424689,
+                    "evidence": "model_self_report_not_pixel_validation"
+                  },
+                  "render_success": true
+                },
+                "audit": {
+                  "unauthorized_changed_pixels": 0,
+                  "unchanged_pixel_fraction": 0.4091784159342448,
+                  "errors": [],
+                  "mask_evidence": "model_exported_raster_masks_not_independent_image_segmentation",
+                  "raster_max_error_pp": 0.9542435288424689,
+                  "raster_measurements": [
+                    {
+                      "label": "羊肉",
+                      "value": 3.5,
+                      "measure": 40.0,
+                      "bbox": [
+                        510,
+                        548,
+                        520,
+                        552
+                      ]
+                    },
+                    {
+                      "label": "牛肉",
+                      "value": 17.4,
+                      "measure": 192.0,
+                      "bbox": [
+                        500,
+                        951,
+                        524,
+                        959
+                      ]
+                    },
+                    {
+                      "label": "奶酪",
+                      "value": 69.0,
+                      "measure": 735.0,
+                      "bbox": [
+                        182,
+                        1280,
+                        217,
+                        1301
+                      ]
+                    },
+                    {
+                      "label": "黑巧克力",
+                      "value": 87.8,
+                      "measure": 936.0,
+                      "bbox": [
+                        504,
+                        1286,
+                        543,
+                        1310
+                      ]
+                    },
+                    {
+                      "label": "猪肉",
+                      "value": 326.2,
+                      "measure": 3456.0,
+                      "bbox": [
+                        726,
+                        1280,
+                        798,
+                        1328
+                      ]
+                    },
+                    {
+                      "label": "豆腐",
+                      "value": 369.8,
+                      "measure": 3876.0,
+                      "bbox": [
+                        882,
+                        1276,
+                        958,
+                        1327
+                      ]
+                    }
+                  ],
+                  "text_declarations_valid": true,
+                  "structural_pass": true,
+                  "visual_quality_pass": null
+                }
+              }
+            },
+            "engineering_pass": true
+          }
+        },
+        "refined": {
+          "audit": {
+            "unauthorized_changed_pixels": 0,
+            "unchanged_pixel_fraction": 0.9866714477539062,
+            "errors": [
+              "raster_ratio_error_above_1pp"
+            ],
+            "mask_evidence": "model_exported_raster_masks_not_independent_image_segmentation",
+            "raster_max_error_pp": 23.29885730668404,
+            "raster_measurements": [
+              {
+                "label": "羊肉",
+                "value": 369.8,
+                "measure": 168007.0,
+                "bbox": [
+                  42,
+                  349,
+                  992,
+                  739
+                ]
+              },
+              {
+                "label": "牛肉",
+                "value": 326.2,
+                "measure": 109055.0,
+                "bbox": [
+                  54,
+                  813,
+                  971,
+                  1089
+                ]
+              },
+              {
+                "label": "奶酪",
+                "value": 87.8,
+                "measure": 23625.0,
+                "bbox": [
+                  67,
+                  1216,
+                  340,
+                  1359
+                ]
+              },
+              {
+                "label": "黑巧克力",
+                "value": 69.0,
+                "measure": 7313.0,
+                "bbox": [
+                  425,
+                  1248,
+                  626,
+                  1352
+                ]
+              },
+              {
+                "label": "猪肉",
+                "value": 17.4,
+                "measure": 1953.0,
+                "bbox": [
+                  711,
+                  1276,
+                  814,
+                  1335
+                ]
+              },
+              {
+                "label": "豆腐",
+                "value": 3.5,
+                "measure": 628.0,
+                "bbox": [
+                  892,
+                  1287,
+                  948,
+                  1318
+                ]
+              }
+            ],
+            "text_declarations_valid": true,
+            "structural_pass": false,
+            "visual_quality_pass": null
+          },
+          "verification": {
+            "replay_identical": true,
+            "cases": {
+              "half_max": {
+                "execution": {
+                  "state": "completed",
+                  "code_sha256": "97ea8f212d851d857305abe066dfa9b02aa1eeb6dfca69b19d84137828f443a7",
+                  "network": "isolated_namespace",
+                  "credentials": "not_inherited",
+                  "returncode": 0,
+                  "seconds": 1.174,
+                  "stderr_tail": "/input/program.py:128: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  canvas = Image.fromarray(working, 'RGB')\n/input/program.py:160: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  Image.fromarray(final_array,'RGB').save(OUT / 'render.png')\n",
+                  "image_valid": true,
+                  "size": [
+                    1024,
+                    1536
+                  ],
+                  "expected_size": [
+                    1024,
+                    1536
+                  ],
+                  "image_sha256": "04025dd81950ad27d78d576f8dcf8744ca5e44a7a5e1de473f6beae60f3dd2cf",
+                  "geometry": {
+                    "valid": false,
+                    "mae_pp": 18.821804149740235,
+                    "max_error_pp": 43.31698344573881,
+                    "evidence": "model_self_report_not_pixel_validation"
+                  },
+                  "render_success": true
+                },
+                "audit": {
+                  "unauthorized_changed_pixels": 0,
+                  "unchanged_pixel_fraction": 0.9866243998209635,
+                  "errors": [
+                    "raster_ratio_error_above_1pp"
+                  ],
+                  "mask_evidence": "model_exported_raster_masks_not_independent_image_segmentation",
+                  "raster_max_error_pp": 43.31698344573881,
+                  "raster_measurements": [
+                    {
+                      "label": "羊肉",
+                      "value": 184.9,
+                      "measure": 168007.0,
+                      "bbox": [
+                        42,
+                        349,
+                        992,
+                        739
+                      ]
+                    },
+                    {
+                      "label": "牛肉",
+                      "value": 326.2,
+                      "measure": 109055.0,
+                      "bbox": [
+                        54,
+                        813,
+                        971,
+                        1089
+                      ]
+                    },
+                    {
+                      "label": "奶酪",
+                      "value": 87.8,
+                      "measure": 23625.0,
+                      "bbox": [
+                        67,
+                        1216,
+                        340,
+                        1359
+                      ]
+                    },
+                    {
+                      "label": "黑巧克力",
+                      "value": 69.0,
+                      "measure": 7313.0,
+                      "bbox": [
+                        425,
+                        1248,
+                        626,
+                        1352
+                      ]
+                    },
+                    {
+                      "label": "猪肉",
+                      "value": 17.4,
+                      "measure": 1953.0,
+                      "bbox": [
+                        711,
+                        1276,
+                        814,
+                        1335
+                      ]
+                    },
+                    {
+                      "label": "豆腐",
+                      "value": 3.5,
+                      "measure": 628.0,
+                      "bbox": [
+                        892,
+                        1287,
+                        948,
+                        1318
+                      ]
+                    }
+                  ],
+                  "text_declarations_valid": true,
+                  "structural_pass": false,
+                  "visual_quality_pass": null
+                }
+              },
+              "reversed": {
+                "execution": {
+                  "state": "completed",
+                  "code_sha256": "97ea8f212d851d857305abe066dfa9b02aa1eeb6dfca69b19d84137828f443a7",
+                  "network": "isolated_namespace",
+                  "credentials": "not_inherited",
+                  "returncode": 0,
+                  "seconds": 1.174,
+                  "stderr_tail": "/input/program.py:128: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  canvas = Image.fromarray(working, 'RGB')\n/input/program.py:160: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  Image.fromarray(final_array,'RGB').save(OUT / 'render.png')\n",
+                  "image_valid": true,
+                  "size": [
+                    1024,
+                    1536
+                  ],
+                  "expected_size": [
+                    1024,
+                    1536
+                  ],
+                  "image_sha256": "edfb56aa81244bab58d8364a32573a71799cd2d8fd51b78c1587ae62511951da",
+                  "geometry": {
+                    "valid": false,
+                    "mae_pp": 61.653244826844,
+                    "max_error_pp": 99.62620605093835,
+                    "evidence": "model_self_report_not_pixel_validation"
+                  },
+                  "render_success": true
+                },
+                "audit": {
+                  "unauthorized_changed_pixels": 0,
+                  "unchanged_pixel_fraction": 0.986120859781901,
+                  "errors": [
+                    "raster_ratio_error_above_1pp"
+                  ],
+                  "mask_evidence": "model_exported_raster_masks_not_independent_image_segmentation",
+                  "raster_max_error_pp": 99.62620605093835,
+                  "raster_measurements": [
+                    {
+                      "label": "羊肉",
+                      "value": 3.5,
+                      "measure": 168007.0,
+                      "bbox": [
+                        42,
+                        349,
+                        992,
+                        739
+                      ]
+                    },
+                    {
+                      "label": "牛肉",
+                      "value": 17.4,
+                      "measure": 109055.0,
+                      "bbox": [
+                        54,
+                        813,
+                        971,
+                        1089
+                      ]
+                    },
+                    {
+                      "label": "奶酪",
+                      "value": 69.0,
+                      "measure": 23625.0,
+                      "bbox": [
+                        67,
+                        1216,
+                        340,
+                        1359
+                      ]
+                    },
+                    {
+                      "label": "黑巧克力",
+                      "value": 87.8,
+                      "measure": 7313.0,
+                      "bbox": [
+                        425,
+                        1248,
+                        626,
+                        1352
+                      ]
+                    },
+                    {
+                      "label": "猪肉",
+                      "value": 326.2,
+                      "measure": 1953.0,
+                      "bbox": [
+                        711,
+                        1276,
+                        814,
+                        1335
+                      ]
+                    },
+                    {
+                      "label": "豆腐",
+                      "value": 369.8,
+                      "measure": 628.0,
+                      "bbox": [
+                        892,
+                        1287,
+                        948,
+                        1318
+                      ]
+                    }
+                  ],
+                  "text_declarations_valid": true,
+                  "structural_pass": false,
+                  "visual_quality_pass": null
+                }
+              }
+            },
+            "engineering_pass": false
+          }
+        }
+      },
+      "asset_acceptance_eligible": false
+    },
+    {
+      "job": "b-wind-directlib1-r1",
+      "candidate": "first",
+      "engineering_qualified": [],
+      "accepted": null,
+      "visual_review": {
+        "first": {
+          "visual_pass": false,
+          "notes": [
+            "初稿几乎清空原有阶梯数据载体与数值，无法视为保留设计的有效编译结果。"
+          ],
+          "review_mode": "assistant_single_observation_from_bounded_thumbnail",
+          "image_path": "samples/b-wind-directlib1-r1/comparison.jpg"
+        },
+        "refined": {
+          "visual_pass": false,
+          "notes": [
+            "修订程序因只读数组赋值错误未成图，不能接受。"
+          ],
+          "review_mode": "runtime_failure_record",
+          "image_path": null
+        }
+      },
+      "statuses": {
+        "first": {
+          "state": "completed",
+          "code_sha256": "8cfa5028a3489eb90c12552a2677e826bc2b69b4782e6b2659bd4a90f2ea3018",
+          "network": "isolated_namespace",
+          "credentials": "not_inherited",
+          "returncode": 0,
+          "seconds": 1.177,
+          "stderr_tail": "/input/program.py:76: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  render = Image.fromarray(result, 'RGB')\n",
+          "image_valid": true,
+          "size": [
+            1199,
+            1312
+          ],
+          "expected_size": [
+            1199,
+            1312
+          ],
+          "image_sha256": "a5cb810ba11d03e50c3634bc8f323438d283336084a8fe64fbf7f8acf3a0fca9",
+          "geometry": {
+            "valid": false,
+            "reason": "invalid_measures",
+            "evidence": "model_self_report"
+          },
+          "render_success": true
+        },
+        "refined": {
+          "state": "failed",
+          "code_sha256": "a374eb676f0cba30279e8314a69b8b07e1a9b20e96a564f1e90c2cb17bd8c874",
+          "network": "isolated_namespace",
+          "credentials": "not_inherited",
+          "returncode": 1,
+          "seconds": 0.372,
+          "stderr_tail": "Traceback (most recent call last):\n  File \"/input/program.py\", line 103, in <module>\n    carrier_arr[protected & (np.indices((H, W))[1] < 870)] = 0\nValueError: assignment destination is read-only\n",
+          "image_valid": false,
+          "geometry": {
+            "valid": false,
+            "reason": "missing_geometry",
+            "evidence": "model_self_report"
+          },
+          "render_success": false
+        }
+      },
+      "stages": {
+        "first": {
+          "audit": {
+            "unauthorized_changed_pixels": 0,
+            "unchanged_pixel_fraction": 0.6738796558107366,
+            "errors": [
+              "raster:carrier_empty",
+              "text:text_labels_missing_or_duplicated"
+            ],
+            "mask_evidence": "model_exported_raster_masks_not_independent_image_segmentation",
+            "structural_pass": false,
+            "visual_quality_pass": null
+          },
+          "verification": {
+            "replay_identical": true,
+            "cases": {
+              "half_max": {
+                "execution": {
+                  "state": "completed",
+                  "code_sha256": "8cfa5028a3489eb90c12552a2677e826bc2b69b4782e6b2659bd4a90f2ea3018",
+                  "network": "isolated_namespace",
+                  "credentials": "not_inherited",
+                  "returncode": 0,
+                  "seconds": 1.176,
+                  "stderr_tail": "/input/program.py:76: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  render = Image.fromarray(result, 'RGB')\n",
+                  "image_valid": true,
+                  "size": [
+                    1199,
+                    1312
+                  ],
+                  "expected_size": [
+                    1199,
+                    1312
+                  ],
+                  "image_sha256": "a5cb810ba11d03e50c3634bc8f323438d283336084a8fe64fbf7f8acf3a0fca9",
+                  "geometry": {
+                    "valid": false,
+                    "reason": "invalid_measures",
+                    "evidence": "model_self_report"
+                  },
+                  "render_success": true
+                },
+                "audit": {
+                  "unauthorized_changed_pixels": 0,
+                  "unchanged_pixel_fraction": 0.6738796558107366,
+                  "errors": [
+                    "raster:carrier_empty",
+                    "text:text_labels_missing_or_duplicated"
+                  ],
+                  "mask_evidence": "model_exported_raster_masks_not_independent_image_segmentation",
+                  "structural_pass": false,
+                  "visual_quality_pass": null
+                }
+              },
+              "reversed": {
+                "execution": {
+                  "state": "completed",
+                  "code_sha256": "8cfa5028a3489eb90c12552a2677e826bc2b69b4782e6b2659bd4a90f2ea3018",
+                  "network": "isolated_namespace",
+                  "credentials": "not_inherited",
+                  "returncode": 0,
+                  "seconds": 1.175,
+                  "stderr_tail": "/input/program.py:76: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  render = Image.fromarray(result, 'RGB')\n",
+                  "image_valid": true,
+                  "size": [
+                    1199,
+                    1312
+                  ],
+                  "expected_size": [
+                    1199,
+                    1312
+                  ],
+                  "image_sha256": "a5cb810ba11d03e50c3634bc8f323438d283336084a8fe64fbf7f8acf3a0fca9",
+                  "geometry": {
+                    "valid": false,
+                    "reason": "invalid_measures",
+                    "evidence": "model_self_report"
+                  },
+                  "render_success": true
+                },
+                "audit": {
+                  "unauthorized_changed_pixels": 0,
+                  "unchanged_pixel_fraction": 0.6738796558107366,
+                  "errors": [
+                    "raster:carrier_empty",
+                    "text:text_labels_missing_or_duplicated"
+                  ],
+                  "mask_evidence": "model_exported_raster_masks_not_independent_image_segmentation",
+                  "structural_pass": false,
+                  "visual_quality_pass": null
+                }
+              }
+            },
+            "engineering_pass": false
+          }
+        }
+      },
+      "asset_acceptance_eligible": false
+    }
+  ],
+  "calls": [
+    {
+      "name": "b-landuse-directlib1-r1-plan-first",
+      "state": "outcome_uncertain",
+      "usage": null,
+      "latency_s": 149.287
+    },
+    {
+      "name": "b-landuse-directlib1-r1-plan-revised",
+      "state": "completed",
+      "usage": {
+        "total_tokens": 24957
+      },
+      "latency_s": 150.627
+    },
+    {
+      "name": "b-wind-directlib1-r1-plan-first",
+      "state": "completed",
+      "usage": {
+        "total_tokens": 12215
+      },
+      "latency_s": 114.303
+    },
+    {
+      "name": "b-wind-directlib1-r1-plan-revised",
+      "state": "completed",
+      "usage": {
+        "total_tokens": 19338
+      },
+      "latency_s": 144.695
+    },
+    {
+      "name": "b-landuse-directlib1-r1-code-first",
+      "state": "outcome_uncertain",
+      "usage": null,
+      "latency_s": 212.701
+    },
+    {
+      "name": "b-landuse-directlib1-r1-code-refined",
+      "state": "completed",
+      "usage": {
+        "total_tokens": 24155
+      },
+      "latency_s": 138.796
+    },
+    {
+      "name": "b-wind-directlib1-r1-code-first",
+      "state": "completed",
+      "usage": {
+        "total_tokens": 19445
+      },
+      "latency_s": 85.326
+    },
+    {
+      "name": "b-wind-directlib1-r1-code-refined",
+      "state": "completed",
+      "usage": {
+        "total_tokens": 24999
+      },
+      "latency_s": 187.483
+    }
+  ]
+}

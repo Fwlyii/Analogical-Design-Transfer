@@ -1,0 +1,30 @@
+{
+  "state": "outcome_uncertain",
+  "request": {
+    "model": "codex/gpt-6.1-sol",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "观察这张信息设计图片。只根据可见画面，先逐项定位真实数据载体的零点与终点，再转录印刷数字。不得根据印刷数字反推端点。\n类别顺序：[\"挪威\", \"巴西\", \"德国\", \"中国\", \"美国\", \"沙特阿拉伯\"]。目标表达：六个等尺寸储能容器的有色填充高度表示可再生电力百分比；0到100统一量程，保持容器身份与清楚液面。。目标风格：当代能源设计；奶油白、深蓝、橘红能源材质；轻微丝网印刷颗粒、漂亮留白与鲜明层次。。\n坐标统一为0到1000：图片左上(0,0)，右下(1000,1000)。每个类别start是杆身/柱身/液体/台阶从共同水平零点开始的位置；end是该项可见定量上边界。端头、灯头、阴影、风机不算高度。液体从容器内底至液面，台阶从共同零点至台面。无法可靠区分写null且identifiable=false，不猜测。数值如12,345允许转录为12345；小数要准确。所有类别都要有一行，不能把装饰当类别。\n转录标题、来源、类别和值等实际文字。检查编码是否按要求清楚可比，是否有遮挡/缺项/误导轮廓、断裂接缝、主体变形。各设计项按1很差至5优秀，允许小数差异通过均分体现；不要因为数据规整就给美观满分。scene_expression衡量物件本身承载数据、主题隐喻是否完整。给出具体缺陷和不确定性。这不是让你修图。\n只输出一个 JSON 对象，不要 Markdown，不要解释。字段与下面的示例完全相同，把示例中的值换成你的判断：\n{\"rows\": [{\"label\": \"实际类别\", \"start\": [100, 800], \"end\": [100, 400], \"printed_value\": 25, \"identifiable\": true, \"evidence\": \"实际可见端点，不按数字推算\"}], \"readable_text\": [\"实际文字\"], \"correct_encoding\": true, \"severe_occlusion_or_missing\": false, \"severe_visual_damage\": false, \"composition\": 4, \"texture_quality\": 4, \"integration\": 4, \"visual_appeal\": 4, \"scene_expression\": 4, \"defects\": [], \"uncertainty\": []}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/scene-data-v29/renewables/direct/0/preview.jpg",
+        "sha256": "f8013e14fdaf70ba8e912e2f562bbb901c2b79bad887f1a5abcca90e0c6add23"
+      }
+    ],
+    "max_tokens": 5000
+  },
+  "request_sha256": "4fbe2a2c23e95dbe9a67e8eda53e0a91b11052940a4112322ce6df578e48ad64",
+  "http_status": 200,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "model",
+    "object",
+    "usage"
+  ],
+  "finish_reason": "stop",
+  "answer": "{\"rows\":[{\"label\":\"挪威\",\"start\":[109,724],\"end\":[109,487],\"printed_value\":99.0,\"identifiable\":true,\"evidence\":\"橘色液体从容器内底约像素651处开始，液面约像素438处结束；按可见液面定位，未根据数字反推端点\"},{\"label\":\"巴西\",\"start\":[271,724],\"end\":[271,518],\"printed_value\":86.6,\"identifiable\":true,\"evidence\":\"橘色液体从容器内底约像素651处开始，液面约像素466处结束；按可见液面定位，未根据数字反推端点\"},{\"label\":\"德国\",\"start\":[436,724],\"end\":[436,578],\"printed_value\":59.1,\"identifiable\":true,\"evidence\":\"橘色液体从容器内底约像素651处开始，液面约像素520处结束；按可见液面定位，未根据数字反推端点\"},{\"label\":\"中国\",\"start\":[599,724],\"end\":[599,629],\"printed_value\":37.0,\"identifiable\":true,\"evidence\":\"橘色液体从容器内底约像素651处开始，液面约像素566处结束；按可见液面定位，未根据数字反推端点\"},{\"label\":\"美国\",\"start\":[762,724],\"end\":[762,664],\"printed_value\":25.6,\"identifiable\":true,\"evidence\":\"橘色液体从容器内底约像素651处开始，液面约像素598处结束；按可见液面定位，未根据数字反推端点\"},{\"label\":\"沙特阿拉伯\",\"start\":[926,724],\"end\":[926,717],\"printed_value\":2.2,\"identifiable\":true,\"evidence\":\"橘色液体从容器内底约像素651处开始，液面约像素645处结束；按可见液面定位，未根据数字反推端点\"}],\"readable_text\":[\"电力中的\",\"可再生份额\",\"每100度电中来自可再生能源的电量（度）\",\"99.0\",\"86.6\",\"59.1\",\"37.0\",\"25.6\",\"2.2\",\"挪威\",\"巴西\",\"德国\",\"中国\",\"美国\",\"沙特阿拉伯\",\"历史数据快照 | 开发实验\"],\"correct_encoding\":true,\"severe_occlusion_or_missing\":false,\"severe_visual_damage\":false,\"composition\":4.6,\"texture_quality\":4.7,\"integration\":4.5,\"visual_appeal\":4.7,\"scene_expression\":4.6,\"defects\":[\"液面边缘带有轻微印刷颗粒和不规则波纹，精确端点存在约数像素的不确定性\",\"各容器底部的共同零点被边框和台阶结构部分包围，主要依据可见内底判断\",\"百分比由容器液体高度表达，数字与液面基本一致，但数字位于液体内部，视觉上略削弱液面读数的直接性\"],\"uncertainty\":[\"液体内底与容器底部边框的交界线较粗，start位置约有3至5像素误差\",\"最右侧2.2的液体高度很低，液面受底部高光和边框影响，end位置约有3至5像素误差\"]}",
+  "error": "transport_or_schema_error",
+  "latency_s": 57.914
+}

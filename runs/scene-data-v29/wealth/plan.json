@@ -1,0 +1,35 @@
+{
+  "shared_style": "Retro financial magazine illustration with a restrained dark emerald, antique gold, and warm ivory palette; finely engraved copperplate linework, subtle aged paper grain, elegant classical serif typography added only at runtime, solid tactile materials, crisp ornamental edges, balanced front-facing editorial composition, consistent scale across all countries, and restrained shadows that support depth without changing the measured dimension.",
+  "visual_intent": "Preserve the visual metaphor of wealth as physically stacked gold coins: equal-width stacks stand on one shared baseline, and only the vertical height of each stack carries the value. Keep the dignified vintage financial poster mood, strong contrast between the tallest and shortest stacks, readable country labels and exact numeric annotations, and a coherent sense of weight and material continuity.",
+  "material_prompt": "Front-facing orthographic seamless material sample, no perspective, no text, no numbers, no symbols, no objects, no chart, no hard-coded geometry, the entire square image filled edge to edge with a continuous repeatable antique gold coin-edge surface for vertical tiling. Show dense horizontal coin ridges, fine engraved milling, subtle irregular mint marks without readable symbols, warm metallic highlights, dark brown and ochre patina, delicate copperplate texture, realistic brushed metal grain, softly aged finish, uniform lighting, no isolated coin, no background, no empty margin, designed as a practical texture map for a data visualization carrier.",
+  "object_prompt": "One complete independent terminal coin object for a retro financial magazine illustration, isolated on a perfectly flat pure #00FF00 green background for clean removal. A single thick antique gold coin shown front-facing with a strictly orthographic view, circular top face and a short visible rim, finely engraved classical wreath and restrained ornamental relief with no letters, no numbers, no readable symbols, no green on the object, no shadow, no ground plane, no pedestal, no extra objects, no duplicate parts. Use dark emerald reflected accents only as tiny patina tones within the gold, warm antique-gold metal, copperplate engraving, crisp tactile edges, subtle age marks, solid believable weight, and a clean complete silhouette suitable as the top terminal of a vertically stacked coin column.",
+  "material_use": "Tile the seamless coin-edge material vertically to form the measurable body of every coin stack; repeat lengthwise along the stack while keeping the rendered stack width identical for all categories, with the texture grain and horizontal ridges aligned across repeated sections.",
+  "object_use": "Place the single terminal coin at the top of each stack to provide the finished upper rim and ornamental identity of the stack; use the same object for every category so decoration does not affect the measured height.",
+  "data_role": "The value is represented by the vertical position of the topmost outer edge of the terminal coin, measured from the shared baseline to that upper edge; stack width, coin diameter, texture ridge spacing, and decorative relief carry no data.",
+  "transform_rules": [
+    "The tiled material may be vertically repeated or clipped to the runtime height and may be cropped at the top or bottom while preserving its horizontal scale and ridge continuity.",
+    "The terminal coin may be rigidly translated vertically with the stack and may be uniformly scaled only if the entire scene requires a global size adjustment; do not non-uniformly stretch it.",
+    "Country plaques, numeric plaques, and their ornamental frames remain rigid objects with fixed proportions; they may move as units and receive runtime text without changing the data height.",
+    "All stacks use the same width and the same material scale; do not change coin width, ridge spacing, perspective, or decorative end geometry to encode values."
+  ],
+  "attachment_rules": [
+    "The stack body is anchored to the common baseline at its lower center and extends upward to the terminal coin.",
+    "The terminal coin is rigidly attached to the stack body's top center; its lower rim overlaps the final tiled material section consistently, and its upper outer edge is the measurement boundary.",
+    "The country plaque is centered below each stack and follows the stack's baseline anchor horizontally.",
+    "The numeric plaque is attached above the terminal coin with a fixed visual gap and follows the terminal coin's top anchor vertically, while its own size remains independent of the value."
+  ],
+  "label_rules": [
+    "Country labels are bound to the category label array and rendered as runtime text in the warm-ivory ornamental plaques below the stacks.",
+    "Numeric labels are bound to the value array and rendered as exact runtime values with the specified unit and formatting; never bake sample values into the generated assets.",
+    "Keep label text horizontally centered with its corresponding stack, and update label content whenever the data changes without altering stack geometry.",
+    "Use the same label style, plaque proportions, and typographic hierarchy for every category; allow only the plaque position to follow the associated stack."
+  ],
+  "layout_rules": [
+    "Arrange all categories in data order along one shared horizontal baseline with equal stack widths and consistent spacing, recalculating the full group layout when the category count changes.",
+    "Set stack heights from the values by one common linear scale derived from the current dataset or declared scale maximum; preserve the same measurement boundary and baseline for every stack.",
+    "For zero or extremely small values, retain a minimal visible terminal coin or thin carrier footprint for identification, but keep its measured height at zero or the defined minimum and avoid implying a larger value.",
+    "When values or categories change, recompute the maximum, available vertical range, stack heights, plaque positions, and group spacing while preserving order and keeping all labels within the canvas.",
+    "If the range is too large for the available canvas, resize the shared plotting area or apply a clearly declared common linear compression; never shorten only selected stacks, alter widths, or use perspective to fit the composition.",
+    "Keep the terminal coin, numeric plaque, and country plaque connected as a single vertical annotation assembly that follows each stack without collisions; adjust gaps and horizontal spacing before allowing overlaps."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "shared_style": "精致手工黏土与磨砂金属结合的编辑插画风格：暖奶油纸质版面、午夜蓝夜景、深古铜灯杆和柔和琥珀灯光。物件采用正面正交视图，轮廓清楚，细微颗粒与克制高光呈现触感；统一光源来自左上方。六盏路灯使用完全一致的宽度、灯头尺寸与材质，仅可见直杆高度随数据变化，保留夜色街景的连续节奏。",
+  "visual_intent": "保留“电力抵达的高度”的叙事，让六盏完整连接的路灯形成可比较的夜间天际线。以同一基线以上的直杆净高度准确表示每100人中能用上电的人数，灯头只承担路灯身份识别和温暖光感。背景以运行时绘制的午夜蓝色面、远景剪影及奶油纸边框烘托街景，所有装饰避开数据边界，不额外请求生图素材。",
+  "material_prompt": "A square, edge-to-edge seamless material swatch of finely textured dark antique bronze with a muted midnight-blue undertone, designed for the surface of miniature streetlamp shafts. Straight-on orthographic surface view, no perspective. Refined handcrafted clay-like micrograin blended with satin matte metal, subtle warm bronze flecks, restrained low-contrast amber highlights, evenly distributed texture at a consistent scale. Flat and uniform illumination with no directional brightness gradient, no large stains, no strong seams. The entire square is filled with one continuous material, tileable horizontally and vertically and suitable for arbitrary cropping. Material surface only: no lamp, no pole silhouette, no cylindrical edge shading, no object outline, no border, no scenery, no text, no letters, no numbers, no chart, no encoded geometry.",
+  "object_prompt": "One complete standalone vintage streetlamp lantern head, centered and fully visible on a perfectly solid pure #00FF00 background. Strict frontal orthographic view with no perspective or foreshortening. A single connected assembly: a small rounded bronze finial, a broad shallow domed metal roof, a compact enclosed lantern chamber with warm amber glass and three slender connected bronze support ribs, and a short integrated cylindrical mounting socket at the bottom. The socket ends in a clean horizontal lower edge and is designed to attach directly to a separate straight vertical shaft. Balanced symmetrical silhouette, refined handcrafted clay microtexture, satin matte dark antique bronze with midnight-blue undertones, subtle warm highlights from the upper left. The amber glass is softly luminous, with a contained cream-colored core and clearly readable bronze frame; all luminous effects stay inside the lantern silhouette. The entire head, including the finial and bottom socket, must be intact with generous green margin around it. Opaque amber glazing, no open holes. No green anywhere on the subject. Exactly one connected object, no separate accessories, no pole, no pedestal, no ground, no cast shadow, no external glow, no scenery, no text, no letters, no numbers, no labels.",
+  "material_use": "将材质裁剪在运行时生成的等宽竖直杆形遮罩内，形成真正承载数值的直杆。保持颗粒尺寸一致，通过裁剪或纵向平铺适应杆高，不随高度拉伸纹理；圆柱感由运行时一致、克制的横向明暗补足，杆的上下测量边界保持清楚。",
+  "object_use": "去除纯绿背景后，用作每根数据杆顶部的完整灯头，六个类别复用同一部件。灯头包含连接套筒，不含整根杆或底座；其尺寸与亮度保持一致，不承担第二种数值编码。",
+  "data_role": "数值由共同零基线到灯头底部套筒下沿之间的可见直杆净高度表示。高度按数值除以统一量程上限线性映射；当前统一量程为100。灯头、套筒及其上方所有装饰均不计入数据高度，标题附近应简短注明“直杆高度表示用电比例，灯头不计入”。",
+  "transform_rules": [
+    "直杆遮罩只能沿竖直方向改变高度，所有类别保持相同杆宽、正面视角与零基线；不得用粗细、倾斜、面积或灯光强弱表示数值。",
+    "材质允许裁剪和无缝重复，不得纵向拉伸材质颗粒；极短杆也沿用同一纹理尺度。",
+    "完整灯头只能刚性平移或整体等比缩放，不得单独拉伸灯罩、玻璃、支架或套筒；同一画面内所有灯头必须采用同一缩放比例。",
+    "响应式缩放如需改变物件尺寸，应对全部灯头和杆宽采用统一比例，并重新计算可用数据高度，不得对某个类别单独缩放。"
+  ],
+  "attachment_rules": [
+    "灯头底部套筒下沿的中心锚点始终对齐直杆顶边中心，套筒下沿随数据高度同步升降。",
+    "直杆顶端与套筒下沿采用无缝接合，杆宽与套筒接口宽度匹配；去底后清理绿色边缘，避免露底、悬空或接缝光圈。",
+    "如渲染需要消除像素缝隙，只在套筒内部设置不可见的接合余量，不改变可见直杆的测量终点。",
+    "直杆底边始终锁定共同基线，不使用额外底座垫高零点；街道路面与背景装饰位于数据物件后方。"
+  ],
+  "label_rules": [
+    "国家名称与数值通过同一数据项绑定，按当前数据自动更新；当前顺序为中国、肯尼亚、尼日利亚、埃塞俄比亚、乍得、南苏丹。",
+    "数值统一显示一位小数，单位在副标题集中写为“每100人中能用上电的人数”；文字由运行时排版，不写入任何生成素材。",
+    "数值标签优先置于对应灯头上方，并保持一致间距，不覆盖灯头套筒下沿或直杆；出现碰撞时移入统一的标签区域，并用细引线对应测量终点。",
+    "国家标签位于共同基线下方的独立排版区，长名称可换行，不改变杆的位置或宽度。",
+    "标题使用“电力抵达的高度”，来源标注使用“历史数据快照｜开发实验”；替换数据时同步更新相关标题、单位与来源字段。"
+  ],
+  "layout_rules": [
+    "按输入类别顺序等距排列全部路灯，共用同一零基线和线性比例尺；当前量程固定为0至100，完整灯头及标签所需空间另行预留。",
+    "布局根据类别数量、最长国家名称和灯头宽度计算间距，优先保证灯头互不重叠；窄屏采用横向滚动或统一缩小物件，不压缩个别类别的杆高。",
+    "零值的直杆高度为零，隐藏该项灯头，并在零基线显示运行时绘制的细短横标记及0.0标签；该标记不具有数据高度。",
+    "正的极小值仍保留真实比例的短杆，灯头底部贴合其真实顶端，不设最小杆高。若杆高低于屏幕可辨阈值，保留精确小数布局，并用数值标签和指向真实端点的细引线辅助识别。",
+    "换数据时重算杆高、灯头锚点、标签位置与碰撞关系；动画过程中杆顶与灯头同步移动，杆底固定，标签内容与当前展示数值一致。",
+    "缺失值显示“暂无数据”并隐藏对应杆和灯头，不按零值处理；超出当前量程的数据需统一调整量程并明确标注，不静默截断。",
+    "背景建筑、树影与纸质边缘仅作低对比装饰，不遮挡杆体，不制造额外高亮竖线，也不随各类别数值改变形状。"
+  ]
+}

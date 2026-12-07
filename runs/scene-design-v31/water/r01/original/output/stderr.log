@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/input/program.py", line 224, in <module>
+    finish(canvas, {'encoding': 'water_back_meniscus_at_center', 'baseline': baseline, 'max_depth': depth, 'scale_max': maximum, 'container_width': jar_width, 'surface_perspective': 'back edge center is exact height; surface extends downward inside true fill'})
+  File "/input/program.py", line 120, in finish
+    (OUTPUT / 'scene.json').write_text(json.dumps({'items': items, 'asset_uses': asset_uses, 'relations': relations, 'text': text_boxes, 'geometry': geometry}, ensure_ascii=False, indent=2))
+  File "/usr/lib/python3.10/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+  File "/usr/lib/python3.10/json/encoder.py", line 201, in encode
+    chunks = list(chunks)
+  File "/usr/lib/python3.10/json/encoder.py", line 431, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.10/json/encoder.py", line 325, in _iterencode_list
+    yield from chunks
+  File "/usr/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.10/json/encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "/usr/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable

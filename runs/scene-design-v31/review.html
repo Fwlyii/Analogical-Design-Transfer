@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两题设计打磨 · v31</title>
+<style>
+body{margin:0;background:#f3efe6;color:#244239;font:16px/1.6 system-ui,sans-serif}main{max-width:960px;margin:30px auto;padding:0 20px}h1{font-size:27px;margin-bottom:4px}p{margin:6px 0 18px;color:#56675e}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}select,button{padding:10px 14px;border:1px solid #b6c3b5;border-radius:7px;background:#fffdf7;color:#244239;font:inherit}select{flex:1;min-width:240px}figure{margin:0;background:#ede7db;min-height:300px;border-radius:10px;overflow:hidden}img{display:block;width:100%;height:auto;max-width:900px;margin:auto}figcaption{padding:12px 18px;font-size:14px}a{color:#286f62}footer{padding:18px 0;font-size:14px}
+</style><main><h1>代码合成，能做得多好看？</h1><p>同样两题、同样生成素材。切换本轮成品、直接图与上轮代码；一次只加载一张压缩图。</p>
+<div class="controls"><button id="previous">上一张</button><select id="choice" aria-label="选择图片"></select><button id="next">下一张</button></div>
+<figure><img id="picture" alt=""><figcaption id="caption"></figcaption></figure>
+<footer>图像长边不超过900像素，每张不超过200KiB。<a href="conclusions.md">实验记录与分数</a> · <a href="results.json">结构化结果</a></footer></main>
+<script>
+const entries=[{"label": "食物用水 · 本轮最终代码", "src": "water/r03/original/output/preview.jpg", "note": "生成素材 + 代码材质与排版打磨。"}, {"label": "食物用水 · 直接生图参考", "src": "../scene-design-v30/water/concept/preview.jpg", "note": "沿用同一张直接生图，未重新挑选。"}, {"label": "食物用水 · 上轮代码", "src": "../scene-design-v30/water/c/first/output/preview.jpg", "note": "v30-C，原图原样保留。"}, {"label": "食物用水 · 最大值减半", "src": "water/r03/half_max/output/preview.jpg", "note": "合成数据测试；素材、源码和量程不变。"}, {"label": "食物用水 · 数值轮换", "src": "water/r03/rotate/output/preview.jpg", "note": "合成数据测试；素材、源码和量程不变。"}, {"label": "食物用水 · 全零压力检查", "src": "water/r03/zero/output/preview.jpg", "note": "合成数据测试；素材、源码和量程不变。"}, {"label": "风电 · 本轮最终代码", "src": "wind/r05/original/output/preview.jpg", "note": "生成素材 + 代码材质与排版打磨。"}, {"label": "风电 · 直接生图参考", "src": "../scene-design-v30/wind/concept/preview.jpg", "note": "沿用同一张直接生图，未重新挑选。"}, {"label": "风电 · 上轮代码", "src": "../scene-design-v30/wind/c/first/output/preview.jpg", "note": "v30-C，原图原样保留。"}, {"label": "风电 · 最大值减半", "src": "wind/r05/half_max/output/preview.jpg", "note": "合成数据测试；素材、源码和量程不变。"}, {"label": "风电 · 数值轮换", "src": "wind/r05/rotate/output/preview.jpg", "note": "合成数据测试；素材、源码和量程不变。"}, {"label": "风电 · 全零压力检查", "src": "wind/r05/zero/output/preview.jpg", "note": "合成数据测试；素材、源码和量程不变。"}];
+const choice=document.getElementById('choice');
+for(const [index,entry] of entries.entries()){const option=document.createElement('option');option.value=index;option.textContent=entry.label;choice.append(option);}
+function display(index){choice.value=String((index+entries.length)%entries.length);const entry=entries[Number(choice.value)];const picture=document.getElementById('picture');picture.alt=entry.label;picture.src=entry.src;document.getElementById('caption').textContent=entry.label+'。'+entry.note;}
+choice.addEventListener('change',()=>display(Number(choice.value)));
+document.getElementById('previous').addEventListener('click',()=>display(Number(choice.value)-1));
+document.getElementById('next').addEventListener('click',()=>display(Number(choice.value)+1));
+display(0);
+</script></html>

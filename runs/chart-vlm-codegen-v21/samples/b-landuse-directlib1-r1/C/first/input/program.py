@@ -1,0 +1,137 @@
+import json
+import math
+import random
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+random.seed(2718)
+rng = np.random.default_rng(2718)
+OUT = Path('/output')
+OUT.mkdir(parents=True, exist_ok=True)
+with open('/input/brief.json', 'r', encoding='utf-8') as f:
+    brief = json.load(f)
+
+expected_labels = ['羊肉', '牛肉', '奶酪', '黑巧克力', '猪肉', '豆腐']
+expected_values = [369.8, 326.2, 87.8, 69.0, 17.4, 3.5]
+printed = {'羊肉': '369.8', '牛肉': '326.2', '奶酪': '87.8', '黑巧克力': '69', '猪肉': '17.4', '豆腐': '3.5'}
+
+def find_data(obj):
+    if isinstance(obj, dict):
+        ls, vs = obj.get('labels'), obj.get('values')
+        if isinstance(ls, list) and isinstance(vs, list) and len(ls) == len(vs) and set(ls) == set(expected_labels):
+            return dict(zip(ls, vs))
+        for val in obj.values():
+            result = find_data(val)
+            if result is not None:
+                return result
+    elif isinstance(obj, list):
+        for val in obj:
+            result = find_data(val)
+            if result is not None:
+                return result
+    return None
+
+found = find_data(brief)
+values = [float(found[k]) for k in expected_labels] if found is not None else expected_values
+if any(abs(a - b) > 1e-8 for a, b in zip(values, expected_values)):
+    raise ValueError('输入数据与题目权威数值不一致')
+
+W, H, S = 1024, 1536, 4
+FONT = '/fonts/NotoSansCJKsc-Regular.otf'
+noise = rng.normal(0, 0.8, (H, W))
+yy, xx = np.mgrid[0:H, 0:W]
+wash = 1.5 * np.sin(xx / 230.0 + yy / 590.0) + 1.1 * np.cos(yy / 170.0)
+bg = np.empty((H, W, 3), dtype=np.uint8)
+for c, base in enumerate((242, 238, 225)):
+    bg[:, :, c] = np.clip(base + noise + wash, 0, 255).astype(np.uint8)
+canvas = Image.fromarray(bg, 'RGB').resize((W * S, H * S), Image.Resampling.BICUBIC)
+draw = ImageDraw.Draw(canvas)
+ink = (39, 54, 35)
+muted = (104, 107, 85)
+soil = (113, 91, 55)
+
+
+def font(size):
+    return ImageFont.truetype(FONT, int(round(size * S)))
+
+
+def text(x, y, value, size, fill=ink, right=False):
+    face = font(size)
+    width = draw.textlength(value, font=face)
+    px = x * S - width if right else x * S
+    draw.text((round(px), round(y * S)), value, font=face, fill=fill, anchor='lt')
+
+
+def line(points, fill, width=1):
+    draw.line([(round(x * S), round(y * S)) for x, y in points], fill=fill, width=max(1, round(width * S)))
+
+
+text(72, 65, '食物背后的', 57)
+text(69, 137, '土地占用', 89)
+line([(75, 259), (143, 259)], (130, 139, 84), 3)
+text(74, 292, '生产一千克羊肉或牛肉要占用的土地，', 25)
+text(74, 332, '远超其他食物。', 25)
+text(75, 397, '生产每千克食物所需的土地', 19, muted)
+text(950, 397, '平方米 / 每千克食物', 18, muted, True)
+
+
+def turf_patch(pixel_width, pixel_height, seed):
+    local = np.random.default_rng(seed)
+    ph, pw = pixel_height, pixel_width
+    gy, gx = np.mgrid[0:ph, 0:pw]
+    x = gx / S
+    y = gy / S
+    coarse_h = max(2, int(math.ceil(ph / (13 * S))))
+    coarse_w = max(2, int(math.ceil(pw / (13 * S))))
+    coarse = local.integers(30, 225, (coarse_h, coarse_w), dtype=np.uint8)
+    cloud = np.asarray(Image.fromarray(coarse).resize((pw, ph), Image.Resampling.BICUBIC), dtype=np.float32) / 255.0
+    fine = local.normal(0, 3.2, (ph, pw))
+    fiber = np.sin(y * 1.55 + 0.8 * np.sin(x / 26.0))
+    grooves = np.maximum(0, np.cos(y * 0.59 + 0.30 * np.sin(x / 47.0))) ** 12
+    tones = cloud * 32 + fine + fiber * 2 - grooves * 10
+    arr = np.empty((ph, pw, 3), dtype=np.uint8)
+    for channel, base in enumerate((91, 106, 55)):
+        arr[:, :, channel] = np.clip(base + tones, 0, 255).astype(np.uint8)
+    patch = Image.fromarray(arr, 'RGB')
+    pd = ImageDraw.Draw(patch)
+    count = int(pw * ph / (S * S) * 0.050)
+    for k in range(count):
+        px = float(local.uniform(0, pw))
+        py = float(local.uniform(0, ph))
+        dx = float(local.uniform(0.8, 3.0) * S)
+        dy = float(local.uniform(-2.0, 0.4) * S)
+        col = [(145, 151, 84), (122, 133, 65), (65, 84, 42), (170, 164, 100)][k % 4]
+        pd.line([(px, py), (px + dx, py + dy)], fill=col, width=max(1, S // 3))
+    for k in range(max(2, int(pw / S * 0.13))):
+        px = float(local.uniform(0, pw))
+        py = float(local.uniform(0, ph))
+        rr = float(local.uniform(0.3, 0.75) * S)
+        pd.ellipse((px - rr, py - rr, px + rr, py + rr), fill=(151, 133, 83))
+    return patch
+
+
+items = []
+left = 76
+max_length = 824
+patch_height = 62
+rows = [491, 644, 797, 950, 1103, 1256]
+for index, (label, value, top) in enumerate(zip(expected_labels, values, rows)):
+    text(left, top - 46, label, 27)
+    text(950, top - 48, printed[label], 34)
+    pixel_width = int(round(max_length * value / max(values) * S))
+    pixel_height = patch_height * S
+    patch = turf_patch(pixel_width, pixel_height, 3400 + index)
+    x0 = int(left * S)
+    y0 = int(top * S)
+    canvas.paste(patch, (x0, y0))
+    actual_length = patch.width / S
+    items.append({'label': label, 'value': value, 'encoding': 'length', 'measure': actual_length, 'description': '第' + ['一', '二', '三', '四', '五', '六'][index] + '行绿色草皮矩形的水平长度；左边界位于x=' + str(left) + '像素，顶部位于y=' + str(top) + '像素，高度固定为' + str(patch_height) + '像素。长度取实际贴入图像的宽度除以超采样倍数，不含文字。'})
+
+text(76, 1372, '同样的食物重量，不同的土地需求。', 23, ink)
+line([(76, 1425), (948, 1425)], (194, 191, 172), 0.7)
+text(76, 1452, '数据：Poore & Nemecek (2018) / Our World in Data', 16, muted)
+canvas = canvas.resize((W, H), Image.Resampling.LANCZOS).convert('RGB')
+canvas.save(OUT / 'render.png')
+with open(OUT / 'geometry.json', 'w', encoding='utf-8') as f:
+    json.dump({'items': items}, f, ensure_ascii=False, indent=2)

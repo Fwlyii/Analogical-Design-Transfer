@@ -1,0 +1,20 @@
+{
+  "state": "rejected",
+  "request": {
+    "model": "deepseek/deepseek-v4-pro",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "图中数字已故意遮住。只观察最终成图的数据形状，按最大类别为100估读各类别相对比例。金币只看金币堆，不含顶部地标；水位只看液体高度，不看食物和容器总高；灯杆从各自底部到杆顶，不把光晕计入高度。说明透视、遮挡或极小形状造成的不确定性。能估读就填visual_percent；无法找到边界才填null。缺少印出的数字不是无法估读的理由。不得用常识猜真实数据。number_mask_leak仅指还能看到数据数值；年份不算。类别：[\"奶酪\", \"坚果\", \"养殖鱼\", \"大米\", \"牛肉\", \"土豆\"]\n只输出一个 JSON 对象，不要 Markdown，不要解释。字段与下面的示例完全相同，把示例中的值换成你的判断：\n{\"encoding\": \"说明实际编码\", \"readings\": [{\"label\": \"奶酪\", \"visual_percent\": null}, {\"label\": \"坚果\", \"visual_percent\": null}, {\"label\": \"养殖鱼\", \"visual_percent\": null}, {\"label\": \"大米\", \"visual_percent\": null}, {\"label\": \"牛肉\", \"visual_percent\": null}, {\"label\": \"土豆\", \"visual_percent\": null}], \"number_mask_leak\": false, \"note\": \"填写判断依据\"}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/chart-asset-assembly-v19/samples/b-water-directlib3-r2/A/evaluation/masked.review.png",
+        "sha256": "ef8a7693712790bd072d273c409b1a9f072e34a3e4c425b024899ab13a4cee01"
+      }
+    ],
+    "max_tokens": 12000
+  },
+  "request_sha256": "92ccdcad1c065626209f0647aca99573648724e3167d4c08c5e4216b9fe37024",
+  "http_status": 502,
+  "provider_error": "{\"error\":{\"code\":null,\"message\":\"DeepSeek: an empty reply (the model answered nothing; try again) — cut at its length, the whole output spent on reasoning (the request's limit was 12000 tokens: raise max_tokens in the agent, or ask for less reasoning)\",\"param\":null,\"type\":\"api_error\"}}\n",
+  "latency_s": 229.18
+}

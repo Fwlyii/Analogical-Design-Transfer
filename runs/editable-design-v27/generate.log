@@ -1,0 +1,20 @@
+v27-concept generated
+v27-solar generated
+usage: remove-chroma-key.py [-h] --input INPUT --out OUT
+                            [--key-color KEY_COLOR]
+                            [--auto-key {none,corners,border}] [--soft-matte]
+                            [--transparent-threshold TRANSPARENT_THRESHOLD]
+                            [--opaque-threshold OPAQUE_THRESHOLD] [--despill]
+                            [--edge-contract EDGE_CONTRACT]
+                            [--edge-feather EDGE_FEATHER] [--force]
+remove-chroma-key.py: error: the following arguments are required: --input
+Traceback (most recent call last):
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/editable-design-v27.py", line 185, in <module>
+    main()
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/editable-design-v27.py", line 181, in main
+    globals()[args.stage]()
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/editable-design-v27.py", line 116, in generate
+    subprocess.run([str(PYTHON), str(UPSTREAM / 'scripts/remove-chroma-key.py'), str(folder / 'raw.png'), '--out', str(asset), '--key-color', '#00ff00', '--despill'], check=True)
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/wenli/science/Analogy-Based/.venv/bin/python', '/home/wenli/science/Analogical-Design-Transfer/runs/editable-design-v27/upstream/skills/editable-design/scripts/remove-chroma-key.py', '/home/wenli/science/Analogical-Design-Transfer/runs/editable-design-v27/assets/solar/raw.png', '--out', '/home/wenli/science/Analogical-Design-Transfer/runs/editable-design-v27/assets/solar/transparent.png', '--key-color', '#00ff00', '--despill']' returned non-zero exit status 2.

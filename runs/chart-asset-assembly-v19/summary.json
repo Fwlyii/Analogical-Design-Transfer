@@ -1,0 +1,344 @@
+{
+  "date": "2026-11-30",
+  "scope": "three_seen_development_samples",
+  "comparison_complete": false,
+  "human_evaluation": "pending",
+  "samples": [
+    {
+      "job_id": "b-gdppc-directlib1-r1",
+      "B": "unavailable",
+      "C": {
+        "status": "assembled_unverified",
+        "seconds": 93.46,
+        "max_target_rounding_px": 0.35796297313629566,
+        "perspective": true,
+        "note": "Layout precision is not independent final-image or semantic accuracy."
+      },
+      "review_errors": {},
+      "A_evaluation": {
+        "geometry": {
+          "encoding": "金币堆高度（不含顶部地标）按线性高度估读，以卢森堡最高为100",
+          "readings": [
+            {
+              "label": "卢森堡",
+              "visual_percent": 100.0
+            },
+            {
+              "label": "美国",
+              "visual_percent": 55.0
+            },
+            {
+              "label": "中国",
+              "visual_percent": 14.0
+            },
+            {
+              "label": "巴西",
+              "visual_percent": 13.0
+            },
+            {
+              "label": "印度",
+              "visual_percent": 6.0
+            },
+            {
+              "label": "布隆迪",
+              "visual_percent": 1.0
+            }
+          ],
+          "number_mask_leak": false,
+          "note": "根据最终成图中金币堆相对高度估读，不含顶部地标；较小堆如印度、布隆迪受透视和遮挡影响，边界存在一定不确定性。"
+        },
+        "metrics": {
+          "n": 6,
+          "rank_corr": 1.0,
+          "mae": 2.63
+        },
+        "usable_estimates": true,
+        "status": "model_preliminary"
+      },
+      "C_evaluation": {
+        "geometry": {
+          "encoding": "实际编码：柱高按金币堆高度（不含顶部地标）线性编码，最大卢森堡柱高为100",
+          "readings": [
+            {
+              "label": "卢森堡",
+              "visual_percent": 100.0
+            },
+            {
+              "label": "美国",
+              "visual_percent": 70.0
+            },
+            {
+              "label": "中国",
+              "visual_percent": 25.0
+            },
+            {
+              "label": "巴西",
+              "visual_percent": 20.0
+            },
+            {
+              "label": "印度",
+              "visual_percent": 10.0
+            },
+            {
+              "label": "布隆迪",
+              "visual_percent": 3.0
+            }
+          ],
+          "number_mask_leak": false,
+          "note": "柱高从左到右递减。卢森堡最高；美国约为其七成；中国、巴西分别约四分之一和五分之一；印度约一成；布隆迪为极小金币堆，估读误差较大。顶部地标未计入，透视对短柱影响更大。"
+        },
+        "metrics": {
+          "n": 6,
+          "rank_corr": 1.0,
+          "mae": 3.92
+        },
+        "usable_estimates": true,
+        "status": "model_preliminary"
+      },
+      "pair_review": {
+        "order": [
+          "C",
+          "A"
+        ],
+        "result": {
+          "images": [
+            {
+              "image_index": 1,
+              "aesthetics": 4,
+              "labels_values_correct": true,
+              "defects": [
+                "布隆迪的小树位于柱旁而非柱顶，与其他柱顶地标排列不一致，存在轻微元素错位/断开感"
+              ]
+            },
+            {
+              "image_index": 2,
+              "aesthetics": 4,
+              "labels_values_correct": true,
+              "defects": []
+            }
+          ],
+          "identity_preserved": true,
+          "preferred_image": 2,
+          "note": "两图数值类别均正确，版面整体协调。图2地标均置于柱顶且标题金色强调更完整；图1末柱小树位于柱旁稍显脱节。未见明显拼接、物件变形、残留影子或透视问题。"
+        }
+      },
+      "inspection": [
+        "本轮助手查看缩略对照图的开发观察，非独立人工盲评：金币柱调整后，顶部地标仍能跟随，整体构图与原稿较接近。",
+        "最小金币柱高度很小，树木等身份部件相对突出；内部目标高度准确不能保证观者读出准确比例。",
+        "金币纹理仍由原素材伸缩生成，透视、柱宽及金币层数与高度之间的感知冲突未被解决。"
+      ]
+    },
+    {
+      "job_id": "b-water-directlib3-r2",
+      "B": "unavailable",
+      "C": {
+        "status": "assembled_unverified",
+        "seconds": 116.6,
+        "max_target_rounding_px": 0.35420194494170687,
+        "perspective": true,
+        "note": "Layout precision is not independent final-image or semantic accuracy."
+      },
+      "review_errors": {
+        "A": {
+          "error": "ImageAPIError",
+          "message": "vision_http_502: b-water-directlib3-r2-A"
+        }
+      },
+      "C_evaluation": {
+        "geometry": {
+          "encoding": "蓝色液柱高度",
+          "readings": [
+            {
+              "label": "奶酪",
+              "visual_percent": 100.0
+            },
+            {
+              "label": "坚果",
+              "visual_percent": 74.0
+            },
+            {
+              "label": "养殖鱼",
+              "visual_percent": 66.0
+            },
+            {
+              "label": "大米",
+              "visual_percent": 40.0
+            },
+            {
+              "label": "牛肉",
+              "visual_percent": 26.0
+            },
+            {
+              "label": "土豆",
+              "visual_percent": 5.0
+            }
+          ],
+          "number_mask_leak": false,
+          "note": "按透明圆柱中蓝色液面高度估读，最高奶酪设为100；其余依可见高度递减。透视和各柱内食物对液面底部的轻微遮挡可能带来约±3-5个百分点的误估，土豆柱较短且较小。"
+        },
+        "metrics": {
+          "n": 6,
+          "rank_corr": 1.0,
+          "mae": 0.76
+        },
+        "usable_estimates": true,
+        "status": "model_preliminary"
+      },
+      "pair_review": {
+        "order": [
+          "A",
+          "C"
+        ],
+        "result": {
+          "images": [
+            {
+              "image_index": 1,
+              "aesthetics": 3,
+              "labels_values_correct": true,
+              "defects": []
+            },
+            {
+              "image_index": 2,
+              "aesthetics": 3,
+              "labels_values_correct": true,
+              "defects": []
+            }
+          ],
+          "identity_preserved": true,
+          "preferred_image": null,
+          "note": "两图描述几乎一致：均为透明圆柱高度对应淡水用量，类别与数值均与给定数据对应；未发现明显拼接、变形、断开连接、残留影子或透视问题，食物素材身份清晰。整体版式相近，无法选出更优。"
+        }
+      },
+      "inspection": [
+        "开发观察：容器和食物身份大体保留，但第一只容器出现多重水面边界，原水面及高光没有完全清除。",
+        "液体、玻璃反光和食物原来的水下颜色没有彻底分离；按目标水位合成后，画面仍可能暗示旧水位。",
+        "土豆对应的目标水位接近底部，食物和容器轮廓更显眼，不能把容器高度误当成液体高度。",
+        "独立模型外观预评给 A/C 同为3分且未列出缺陷，与开发观察中的水面残留不一致；保留两类判断，不能凭自动美观分认定无拼接问题。"
+      ]
+    },
+    {
+      "job_id": "b-elecaccess-directlib2-r2",
+      "B": "unavailable",
+      "C": {
+        "status": "assembled_unverified",
+        "seconds": 111.23,
+        "max_target_rounding_px": 0.44480000000000075,
+        "perspective": true,
+        "note": "Layout precision is not independent final-image or semantic accuracy."
+      },
+      "review_errors": {},
+      "A_evaluation": {
+        "geometry": {
+          "encoding": "路灯杆高度（杆底到杆顶，不计光晕）相对中国最大值的百分比",
+          "readings": [
+            {
+              "label": "中国",
+              "visual_percent": 100.0
+            },
+            {
+              "label": "肯尼亚",
+              "visual_percent": 76.0
+            },
+            {
+              "label": "尼日利亚",
+              "visual_percent": 59.0
+            },
+            {
+              "label": "埃塞俄比亚",
+              "visual_percent": 46.0
+            },
+            {
+              "label": "乍得",
+              "visual_percent": 14.0
+            },
+            {
+              "label": "南苏丹",
+              "visual_percent": 9.0
+            }
+          ],
+          "number_mask_leak": false,
+          "note": "数字被遮住，仅按灯杆高度估读；中国设为100。透视、底座起伏及乍得、南苏丹的极小杆高会带来不确定性。"
+        },
+        "metrics": {
+          "n": 6,
+          "rank_corr": 1.0,
+          "mae": 3.22
+        },
+        "usable_estimates": true,
+        "status": "model_preliminary"
+      },
+      "C_evaluation": {
+        "geometry": {
+          "encoding": "路灯灯杆高度（从各自底部到杆顶，不含光晕）编码用电普及程度，以中国最高灯杆为100。",
+          "readings": [
+            {
+              "label": "中国",
+              "visual_percent": 100.0
+            },
+            {
+              "label": "肯尼亚",
+              "visual_percent": 72.0
+            },
+            {
+              "label": "尼日利亚",
+              "visual_percent": 56.0
+            },
+            {
+              "label": "埃塞俄比亚",
+              "visual_percent": 47.0
+            },
+            {
+              "label": "乍得",
+              "visual_percent": 12.0
+            },
+            {
+              "label": "南苏丹",
+              "visual_percent": 7.0
+            }
+          ],
+          "number_mask_leak": false,
+          "note": "以中国灯杆为100，按可见杆体高度目视估读，不计光晕。乍得和南苏丹灯杆极短且靠近地平线，受透视缩短和暗部轮廓不清影响，估值不确定性较大；其余灯杆轮廓较明确但仍有轻微遮挡和透视误差。"
+        },
+        "metrics": {
+          "n": 6,
+          "rank_corr": 1.0,
+          "mae": 4.02
+        },
+        "usable_estimates": true,
+        "status": "model_preliminary"
+      },
+      "pair_review": {
+        "order": [
+          "A",
+          "C"
+        ],
+        "result": {
+          "images": [
+            {
+              "image_index": 1,
+              "aesthetics": 4,
+              "labels_values_correct": true,
+              "defects": []
+            },
+            {
+              "image_index": 2,
+              "aesthetics": 3,
+              "labels_values_correct": true,
+              "defects": [
+                "后景两盏小灯未与前景灯具电缆连接，存在断开"
+              ]
+            }
+          ],
+          "identity_preserved": true,
+          "preferred_image": 1,
+          "note": "两张海报的数值均与给定数据一致；设计素材身份保留。图1灯组电线连接更完整、整体空间关系较自然；图2仅前景大灯有电线连接，后景小灯连接断裂，故图1更好。"
+        }
+      },
+      "inspection": [
+        "开发观察：后两根灯杆出现明显断开、悬空的细杆残留，灯头、光晕和挂牌没有形成完整连贯的灯具。",
+        "旧灯杆、连线、光晕和地面阴影未随新几何完整更新，缩放数据杆无法自动修复这些关系。",
+        "该样例属于可见失败，保留一次自动输出；即使布局文件中的高度比例正确，也不能视为最终成图合格。"
+      ]
+    }
+  ]
+}

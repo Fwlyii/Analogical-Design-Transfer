@@ -1,0 +1,560 @@
+{
+  "date": "2026-12-03",
+  "tasks": [
+    {
+      "brief_id": "b-elecaccess",
+      "data": "b-elecaccess.csv",
+      "kind": "category",
+      "unit": "每100人中能用上电的人数",
+      "message": "有的国家人人用上了电，有的国家大多数人仍然没有电",
+      "plain_message": "有的国家人人用上了电，有的国家大多数人仍然没有电",
+      "audience": "大众",
+      "tone": "清醒克制，引发思考",
+      "precision_required": "ordinal",
+      "topic_domain": "能源公平与发展",
+      "cliches": [
+        "发光的灯泡",
+        "黑暗中的蜡烛",
+        "哭泣的孩子",
+        "插头",
+        "闪电符号"
+      ],
+      "source": {
+        "dataset": "Our World in Data (World Bank (2026) / Our World in Data)",
+        "local_copy": "data/chart-sources/owid-share-of-the-population-with-access-to-electricity.csv",
+        "processing": "取 2024 年六国数值，保留一位小数"
+      },
+      "metric": "各国用电普及程度（2024）",
+      "source_short": "World Bank (2026) / Our World in Data",
+      "allowed_numbers": [
+        "2024",
+        "2026",
+        "100"
+      ],
+      "context": "数据年份为 2024 年",
+      "labels": [
+        "中国",
+        "肯尼亚",
+        "尼日利亚",
+        "埃塞俄比亚",
+        "乍得",
+        "南苏丹"
+      ],
+      "values": [
+        100.0,
+        77.0,
+        62.5,
+        56.6,
+        13.4,
+        5.4
+      ],
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "id": "electricity",
+      "family": "length",
+      "title": "电力抵达的高度",
+      "scene": "灯杆的可见直杆高度表示用电比例，完整灯头位于杆顶；六个场景物件共同构成夜色街景。",
+      "style": "精致黏土与磨砂金属质感；暖奶油纸底、午夜蓝、琥珀灯光；克制而有叙事感的编辑式排版。",
+      "reference": {
+        "pattern_id": "object-bars",
+        "name": "实体尺度条",
+        "visual_form": "并排物件条",
+        "rule": "把同一类对象沿共同基线并排排列，用对象的统一方向和长度或高度表达一个主数值，轮廓与材质只负责主题识别。",
+        "how_to_encode": "共同基线固定零点，长度或高度按线性比例编码数值，横向顺序编码时间、排名或类别。统一视角、宽度、测量口径和刻度，直接标出关键值。",
+        "why_beautiful": "重复实体组成连续节奏，真实材质和轮廓差异让标准比较获得主题感。高低或长短变化还能自然形成天际线、序列或增长动势。",
+        "suitable_data": [
+          "ranking",
+          "count",
+          "time",
+          "category"
+        ],
+        "pitfalls": "尖顶、姿态、透视、阴影和材质高光会改变边界判断；实体的面积和体积还会夸大长度差异。应只保留一个主尺度，并说明测量口径。",
+        "exemplar_ids": [
+          "iib-11",
+          "iib-1686",
+          "iib-2564",
+          "iib-5120"
+        ]
+      },
+      "display_source": "历史数据快照｜开发实验",
+      "scale_max": 100,
+      "input_provenance": {
+        "/home/wenli/science/Analogy-Based/data/chart-briefs/b-elecaccess.json": "991b0c865040fefe5d5e8f6d5ce7c8db6ca5afedbac4373a4b1de623eaf05d95",
+        "/home/wenli/science/Analogy-Based/data/chart-briefs/b-elecaccess.csv": "eb2414de37623c154fdd9abb0d415ea4f0fb8eb99f0e29f2060df89f3e21f81c",
+        "/home/wenli/science/Analogy-Based/library/reference-v2/patterns.json": "13eeab811e7c55f41a0aef27d78f23e8f1f34087af5fa6e5599d0a900bcbabbd"
+      }
+    },
+    {
+      "brief_id": "b-gdppc",
+      "data": "b-gdppc.csv",
+      "kind": "category",
+      "unit": "国际元/人（2021年价格）",
+      "message": "各国人均收入水平相差上百倍",
+      "plain_message": "各国人均收入水平相差极大",
+      "audience": "大众",
+      "tone": "清醒克制，引发思考",
+      "precision_required": "ordinal",
+      "topic_domain": "全球经济与不平等",
+      "cliches": [
+        "金币堆",
+        "钱袋",
+        "向上的箭头",
+        "天平",
+        "美元符号"
+      ],
+      "source": {
+        "dataset": "Our World in Data (World Bank、IMF 等 (2026) / Our World in Data)",
+        "local_copy": "data/chart-sources/owid-gdp-per-capita-worldbank.csv",
+        "processing": "取 2025 年六国数值，四舍五入到整数"
+      },
+      "metric": "各国人均国内生产总值（2025）",
+      "source_short": "World Bank、IMF 等 (2026) / Our World in Data",
+      "allowed_numbers": [
+        "2021",
+        "2025",
+        "2026"
+      ],
+      "context": "数据年份为 2025 年，按 2021 年价格计算",
+      "labels": [
+        "卢森堡",
+        "美国",
+        "中国",
+        "巴西",
+        "印度",
+        "布隆迪"
+      ],
+      "values": [
+        127421.0,
+        76931.0,
+        25067.0,
+        20025.0,
+        10039.0,
+        1067.0
+      ],
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "id": "wealth",
+      "family": "length",
+      "title": "财富的高度",
+      "scene": "金币堆的高度表示人均GDP；相同宽度，装饰性端头不计入高度，不把金币层数另作数值。",
+      "style": "复古金融杂志插画；墨绿、旧金、暖白纸；细腻铜版纹理与优雅衬线字，实体有重量感。",
+      "reference": {
+        "pattern_id": "material-scale",
+        "name": "材料化比例物",
+        "visual_form": "实体材质或立体比例物",
+        "rule": "选择与主题相关的材料或实体，把同一单位制作成可重复的尺度物，并沿共同基准排列；材质、阴影和纹理只增强主题，不改变主尺度。",
+        "how_to_encode": "实体长度、高度或固定单元数量按线性比例编码数值，基线、宽度和视角保持一致，数字标签作为精确校验。",
+        "why_beautiful": "数据获得触感、重量和材料联想，观众能把抽象量想象成可见的实体过程。重复材质形成节奏，最大值与最小值的尺度反差具有很强的海报冲击力。",
+        "suitable_data": [
+          "ranking",
+          "count",
+          "category"
+        ],
+        "pitfalls": "体积、表面纹理、阴影和透视会造成非线性放大；不规则轮廓也会让有效长度难以确定。应声明测量维度，并尽量提供二维刻度。",
+        "exemplar_ids": [
+          "iib-2247",
+          "iib-2564",
+          "iib-5091",
+          "iib-5284"
+        ]
+      },
+      "display_source": "历史数据快照｜开发实验",
+      "scale_max": 127421.0,
+      "input_provenance": {
+        "/home/wenli/science/Analogy-Based/data/chart-briefs/b-gdppc.json": "d81430390883ee953bb10c397039efb536428231382038d8bcf3cbbb8c88ef33",
+        "/home/wenli/science/Analogy-Based/data/chart-briefs/b-gdppc.csv": "0eb9b84f380249591a791686034b34392711210c72c1701e40ba3eaee89fd5b3",
+        "/home/wenli/science/Analogy-Based/library/reference-v2/patterns.json": "13eeab811e7c55f41a0aef27d78f23e8f1f34087af5fa6e5599d0a900bcbabbd"
+      }
+    },
+    {
+      "brief_id": "b-water",
+      "data": "b-water.csv",
+      "kind": "category",
+      "unit": "升/每千克食物",
+      "message": "不同食物生产时消耗的淡水差距极大",
+      "plain_message": "不同食物生产时消耗的淡水差距极大",
+      "audience": "大众",
+      "tone": "清醒克制，引发思考",
+      "precision_required": "ordinal",
+      "topic_domain": "食物系统与水资源",
+      "cliches": [
+        "干裂的土地",
+        "滴水的水龙头",
+        "哭泣的地球",
+        "水滴形状的地球",
+        "干涸的河床"
+      ],
+      "source": {
+        "dataset": "Our World in Data (Poore & Nemecek (2018) / Our World in Data)",
+        "local_copy": "data/chart-sources/owid-water-withdrawals-per-kg-poore.csv",
+        "processing": "取六种食物数值（牛肉为肉牛），保留一位小数"
+      },
+      "metric": "生产每千克食物所需的淡水取用量",
+      "source_short": "Poore & Nemecek (2018) / Our World in Data",
+      "allowed_numbers": [
+        "2018"
+      ],
+      "context": "数据来源为 Poore & Nemecek (2018)",
+      "labels": [
+        "奶酪",
+        "坚果",
+        "养殖鱼",
+        "大米",
+        "牛肉",
+        "土豆"
+      ],
+      "values": [
+        5605.2,
+        4133.8,
+        3691.3,
+        2248.4,
+        1451.2,
+        59.1
+      ],
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "id": "water",
+      "family": "fill",
+      "title": "食物背后的水",
+      "scene": "六个等尺寸透明储水容器的液面高度表示不同食物用水量；水本身就是数据，食物名称与容器对应。",
+      "style": "自然科学杂志视觉；陶土色、清澈青蓝、米白纸；玻璃轮廓与细腻水纹，精致标本式排版。",
+      "reference": {
+        "pattern_id": "filled-container",
+        "name": "容器填充图",
+        "visual_form": "容器填充",
+        "rule": "为每个类别设置相同或可解释的容器，把重复单元、填充区段或液面放入容器中，使容器成为主题框架而非额外的数据变量。",
+        "how_to_encode": "填充高度、长度或固定单元数量编码数值，容器位置编码类别。容器应等尺寸或明确区分容量与占比，使用数字标签和统一基线避免把容器大小误认为数据。",
+        "why_beautiful": "容器与主题之间有直接语义联系，内部填充让抽象比例变得可见。多个容器并置能形成稳定节奏，透明材质、纹理或边界也能增加生活感和触觉感。",
+        "suitable_data": [
+          "part-to-whole",
+          "count",
+          "category",
+          "ranking"
+        ],
+        "pitfalls": "容器形状、透视、容量和遮挡会干扰填充量判断；不同容器的宽度可能让面积看起来像数量。应统一容器尺度，并明确填充代表绝对值还是百分比。",
+        "exemplar_ids": [
+          "iib-596",
+          "iib-3674",
+          "iib-4030",
+          "iib-5284"
+        ]
+      },
+      "display_source": "历史数据快照｜开发实验",
+      "scale_max": 5605.2,
+      "input_provenance": {
+        "/home/wenli/science/Analogy-Based/data/chart-briefs/b-water.json": "a9b3b463e3926505c7734dee387fc688b01fb5ccb472fe76a8bb225a660be544",
+        "/home/wenli/science/Analogy-Based/data/chart-briefs/b-water.csv": "a6a17c609179e360d306d16fc6b315eb674184ad709fa90c25785042bf90b0e1",
+        "/home/wenli/science/Analogy-Based/library/reference-v2/patterns.json": "13eeab811e7c55f41a0aef27d78f23e8f1f34087af5fa6e5599d0a900bcbabbd"
+      }
+    },
+    {
+      "brief_id": "b-renew",
+      "data": "b-renew.csv",
+      "kind": "category",
+      "unit": "每100度电中来自可再生能源的电量（度）",
+      "message": "各国电力结构差别巨大，有的几乎全靠可再生能源，有的几乎完全没有",
+      "plain_message": "各国电力结构差别巨大，有的几乎全靠可再生能源，有的几乎完全没有",
+      "audience": "大众",
+      "tone": "清醒克制，引发思考",
+      "precision_required": "ordinal",
+      "topic_domain": "能源转型",
+      "cliches": [
+        "笑脸太阳",
+        "绿叶包裹的灯泡",
+        "向上的箭头",
+        "风车剪影排成一排",
+        "插满太阳能板的地球"
+      ],
+      "source": {
+        "dataset": "Our World in Data (Ember (2026) 等 / Our World in Data)",
+        "local_copy": "data/chart-sources/owid-share-electricity-renewables.csv",
+        "processing": "取各国最新年份（沙特 2024 年，其余 2025 年），保留一位小数"
+      },
+      "metric": "各国电力中的可再生能源份额",
+      "source_short": "Ember (2026) 等 / Our World in Data",
+      "allowed_numbers": [
+        "2026",
+        "100",
+        "2024",
+        "2025"
+      ],
+      "context": "数据为 2025 年（沙特阿拉伯为 2024 年）",
+      "labels": [
+        "挪威",
+        "巴西",
+        "德国",
+        "中国",
+        "美国",
+        "沙特阿拉伯"
+      ],
+      "values": [
+        99.0,
+        86.6,
+        59.1,
+        37.0,
+        25.6,
+        2.2
+      ],
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "id": "renewables",
+      "family": "fill",
+      "title": "电力中的可再生份额",
+      "scene": "六个等尺寸储能容器的有色填充高度表示可再生电力百分比；0到100统一量程，保持容器身份与清楚液面。",
+      "style": "当代能源设计；奶油白、深蓝、橘红能源材质；轻微丝网印刷颗粒、漂亮留白与鲜明层次。",
+      "reference": {
+        "pattern_id": "filled-container",
+        "name": "容器填充图",
+        "visual_form": "容器填充",
+        "rule": "为每个类别设置相同或可解释的容器，把重复单元、填充区段或液面放入容器中，使容器成为主题框架而非额外的数据变量。",
+        "how_to_encode": "填充高度、长度或固定单元数量编码数值，容器位置编码类别。容器应等尺寸或明确区分容量与占比，使用数字标签和统一基线避免把容器大小误认为数据。",
+        "why_beautiful": "容器与主题之间有直接语义联系，内部填充让抽象比例变得可见。多个容器并置能形成稳定节奏，透明材质、纹理或边界也能增加生活感和触觉感。",
+        "suitable_data": [
+          "part-to-whole",
+          "count",
+          "category",
+          "ranking"
+        ],
+        "pitfalls": "容器形状、透视、容量和遮挡会干扰填充量判断；不同容器的宽度可能让面积看起来像数量。应统一容器尺度，并明确填充代表绝对值还是百分比。",
+        "exemplar_ids": [
+          "iib-596",
+          "iib-3674",
+          "iib-4030",
+          "iib-5284"
+        ]
+      },
+      "display_source": "历史数据快照｜开发实验",
+      "scale_max": 100,
+      "input_provenance": {
+        "/home/wenli/science/Analogy-Based/data/chart-briefs/b-renew.json": "51af70684d86ea611861d5591de501863fa4a5981e0e75b4e35c6808c8a57c6e",
+        "/home/wenli/science/Analogy-Based/data/chart-briefs/b-renew.csv": "16c5d6ebf08638d7f88bceab8cf1b833ec750cc83cede2559e5f4bc761b734ee",
+        "/home/wenli/science/Analogy-Based/library/reference-v2/patterns.json": "13eeab811e7c55f41a0aef27d78f23e8f1f34087af5fa6e5599d0a900bcbabbd"
+      }
+    },
+    {
+      "brief_id": "b-wind",
+      "data": "b-wind.csv",
+      "kind": "time",
+      "unit": "太瓦时",
+      "message": "二十年间全球风电增长了几十倍，而且越涨越快",
+      "plain_message": "二十年间全球风电大幅增长，而且越涨越快",
+      "audience": "大众",
+      "tone": "清醒克制，引发思考",
+      "precision_required": "ordinal",
+      "topic_domain": "能源转型",
+      "cliches": [
+        "风车剪影排成一排",
+        "向上的箭头",
+        "绿叶包裹的灯泡",
+        "地球上插满风车",
+        "笑脸太阳"
+      ],
+      "source": {
+        "dataset": "Our World in Data (Ember、Energy Institute (2026) / Our World in Data)",
+        "local_copy": "data/chart-sources/owid-wind-generation.csv",
+        "processing": "取 World 2003—2024 年每三年数值，取整"
+      },
+      "metric": "全球风力发电量",
+      "source_short": "Ember、Energy Institute (2026) / Our World in Data",
+      "allowed_numbers": [
+        "2026"
+      ],
+      "context": "数据来源为 Ember、Energy Institute (2026)",
+      "labels": [
+        "2003",
+        "2006",
+        "2009",
+        "2012",
+        "2015",
+        "2018",
+        "2021",
+        "2024"
+      ],
+      "values": [
+        63.0,
+        133.0,
+        276.0,
+        529.0,
+        830.0,
+        1268.0,
+        1857.0,
+        2510.0
+      ],
+      "x": [
+        2003.0,
+        2006.0,
+        2009.0,
+        2012.0,
+        2015.0,
+        2018.0,
+        2021.0,
+        2024.0
+      ],
+      "id": "wind",
+      "family": "trend",
+      "title": "风电的二十年",
+      "scene": "连续地形台阶的绝对高度表示各年发电量，共同水平零点；小风机附着于地形但自身尺寸不编码，年份按真实时间间距排列。",
+      "style": "青绿纸雕地景、暖金落日、深青文字；细腻层次和建筑模型般质感，叙事海报构图。",
+      "reference": {
+        "pattern_id": "terrain-profile",
+        "name": "地形剖面图",
+        "visual_form": "层叠剖面",
+        "rule": "把连续数据投影到一条具有方向性的剖面或带状主体上，用起伏高度表达强度，用分区和引线解释阶段、位置或类别。",
+        "how_to_encode": "横向位置编码顺序、距离或时间，垂直高度编码数值，颜色或轮廓区分类别。标出基准线、纵轴刻度和比例，避免用透视、纹理和体积改变数据形状。",
+        "why_beautiful": "剖面的起伏具有地貌和切片的视觉联想，连续轮廓能把抽象变化转化为宏观景观。分层色带、网格线和局部标注让真实质感与图表秩序并存。",
+        "suitable_data": [
+          "time",
+          "count",
+          "ranking",
+          "category"
+        ],
+        "pitfalls": "三维透视、阴影和纹理会改变高度与面积判断；叠层剖面还会遮挡内部类别。应使用正交视图、清晰刻度和独立小图校验。",
+        "exemplar_ids": [
+          "iib-5028",
+          "iib-199",
+          "iib-5207",
+          "iib-4214"
+        ]
+      },
+      "display_source": "历史数据快照｜开发实验",
+      "scale_max": 2510.0,
+      "input_provenance": {
+        "/home/wenli/science/Analogy-Based/data/chart-briefs/b-wind.json": "a65d3090b3baf2193ed0ffc1353c4000d1a912af5be77f14022efbf35f9dc0ae",
+        "/home/wenli/science/Analogy-Based/data/chart-briefs/b-wind.csv": "fc8c53ff017d2b20317e77125ec7f6bad518b0d65d9c68bf31784ac4ca936318",
+        "/home/wenli/science/Analogy-Based/library/reference-v2/patterns.json": "13eeab811e7c55f41a0aef27d78f23e8f1f34087af5fa6e5599d0a900bcbabbd"
+      }
+    },
+    {
+      "brief_id": "b-plastic",
+      "data": "b-plastic.csv",
+      "kind": "time",
+      "unit": "百万吨",
+      "message": "全球塑料年产量七十年间从约200万吨增长到约4.6亿吨，而且越涨越快",
+      "audience": "大众",
+      "tone": "警示",
+      "precision_required": "ordinal",
+      "topic_domain": "塑料污染与环境",
+      "cliches": [
+        "被塑料缠住的海龟或海鸟",
+        "被塑料袋包裹的地球",
+        "海洋垃圾漩涡",
+        "鱼肚子里的塑料",
+        "塑料瓶堆成的山"
+      ],
+      "source": {
+        "dataset": "Our World in Data, Global plastics production (Geyer et al. 2017; OECD 2022)",
+        "url": "https://ourworldindata.org/grapher/global-plastics-production",
+        "local_copy": "data/chart-sources/owid-global-plastics-production.csv",
+        "processing": "取 World 序列 1950、1960、…、2010、2019 年数值，单位换算为百万吨并取整（2019 年 459.75 → 460）"
+      },
+      "metric": "全球塑料年产量",
+      "source_short": "Geyer et al. (2017)、OECD (2022) / Our World in Data",
+      "labels": [
+        "1950",
+        "1960",
+        "1970",
+        "1980",
+        "1990",
+        "2000",
+        "2010",
+        "2019"
+      ],
+      "values": [
+        2.0,
+        8.0,
+        35.0,
+        70.0,
+        120.0,
+        213.0,
+        313.0,
+        460.0
+      ],
+      "x": [
+        1950.0,
+        1960.0,
+        1970.0,
+        1980.0,
+        1990.0,
+        2000.0,
+        2010.0,
+        2019.0
+      ],
+      "id": "plastic",
+      "family": "trend",
+      "title": "塑料产量的轨迹",
+      "scene": "材料台阶的绝对高度表示各年塑料产量，共同水平零点；完整小塑料物件附着于台阶，年份按真实时间间距排列。",
+      "style": "当代环保编辑插画；珊瑚红、蓝灰、奶油白；再生塑料颗粒质感与纸张层次，整体精致但严肃。",
+      "reference": {
+        "pattern_id": "isometric-steps",
+        "name": "等距台阶排行",
+        "visual_form": "台阶坡道",
+        "rule": "把有序对象放在共享基线或逐级上升的台阶上，用高度、层数或位置表达排名和数值；每个对象拥有统一的图像单元与标签。",
+        "how_to_encode": "台阶高度或柱体高度按线性比例编码数值，横向位置编码顺序，标签直接显示精确值。统一基线、台阶间距、视角和实体宽度，避免装饰场景产生第二尺度。",
+        "why_beautiful": "高低层级把排序转化为可游览的空间动线，等距实体和重复单元带来建筑模型般的节奏。前后叠放、材质和阴影增强空间感，同时保留清晰的视觉等级。",
+        "suitable_data": [
+          "ranking",
+          "count",
+          "category"
+        ],
+        "pitfalls": "透视、平台面积、人物或场景大小会干扰高度判断；台阶间距不应被误认为数值差。应把精确比较交给高度和标签，弱化非数据装饰。",
+        "exemplar_ids": [
+          "iib-75",
+          "iib-5968",
+          "iib-5091",
+          "iib-1588"
+        ]
+      },
+      "display_source": "历史数据快照｜开发实验",
+      "scale_max": 460.0,
+      "input_provenance": {
+        "/home/wenli/science/Analogy-Based/data/chart-briefs/b-plastic.json": "7b0936531f9e1c06d463a74fbf0223eabe0d7ba15d37d80c90384284306df63c",
+        "/home/wenli/science/Analogy-Based/data/chart-briefs/b-plastic.csv": "422a4ed12c4bc16c74818f57db09df6e0b863f4ff532e3fc51d92071b1e1b96d",
+        "/home/wenli/science/Analogy-Based/library/reference-v2/patterns.json": "13eeab811e7c55f41a0aef27d78f23e8f1f34087af5fa6e5599d0a900bcbabbd"
+      }
+    }
+  ],
+  "caps": {
+    "image": 24,
+    "vlm": 96,
+    "total": 120
+  },
+  "image_model": "codex/gpt-image-2",
+  "vlm_model": "codex/gpt-6.1-sol",
+  "frozen_files": {
+    "scripts/scene-data-v29.py": "86465aa911b904f2b17efa661854f0d17170a2b87112c5df703774814b1c6388",
+    "docs/70-scene-data-code-development.md": "fe301793db27f7fc9f01d4028f10cc95d7b608ff7e0bc926898e2426e460fe94",
+    "tests/test_scene_data_v29.py": "9ff9ab6da575b388afbe6567ce6d8710b6a42a21a2b1d9db0900cbf03c97f323",
+    "src/chartmeta/image_api.py": "89f9994a9656c44772d67069cc8d3f90fd00c2a26d26e9a31affb2de8b1ccc46",
+    "src/chartmeta/vision_api.py": "8c67e0f27c14c66cf11c14b011149f5316e3386c751bb6669077f155db3a6a52",
+    "src/chartmeta/dynamic_codegen.py": "532ea0287751eb0a37d64fc9ac4e78257bda0845127397592de7793174703014",
+    "src/chartmeta/reference_layout.py": "14e2eb83ec8a4d98cf7b9d6c6858be6125d4bc2878252e8b5ffec0925b8e77e7",
+    "scripts/codegen-sandbox.sh": "cc705ec891d0474be57d94dec30cc9b4106bf24304a0a4158f5785937d244a33",
+    "scripts/codegen-sandbox-serial.sh": "9f71c9552c62feb97f382be432244c72287983a8b041fe6c63e41a52159eed7e",
+    "runs/editable-design-v27/upstream/skills/editable-design/scripts/remove-chroma-key.py": "1b1f2ef679b0997452ebcaa024398f139188b17df736745640c5d6f82273fab7"
+  },
+  "human_review": "not_run"
+}

@@ -1,0 +1,125 @@
+{
+  "state": "completed",
+  "request": {
+    "model": "codex/gpt-6.1-sol",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "这是一张数据海报，宽 1199 像素、高 1312 像素，坐标原点在左上角。它用画面中的图形元素表示下面这组数据：\n- 1950：28.8\n- 1960：34.3\n- 1970：36.5\n- 1980：39.5\n- 1990：42.8\n- 2000：46.8\n- 2010：51.8\n- 2020：56.5\n单位：每100人中的城镇人口。\n本地 OCR 找到的文字和位置（[x0,y0,x1,y1]）：\n- 七十年间 [60, 43, 438, 134]\n- 越来越多的人 [59, 146, 625, 239]\n- 住进城市。 [63, 252, 480, 340]\n- 2020: [1064, 360, 1167, 395]\n- 全球城镇人口占比 [67, 403, 398, 440]\n- 56.5 [1063, 403, 1183, 457]\n- 2010: [906, 431, 1004, 466]\n- (每100人中的城镇人口) [65, 450, 428, 488]\n- 51.8 [906, 471, 1018, 522]\n- 2000: [758, 503, 851, 535]\n- 46.8 [760, 541, 866, 587]\n- 1990: [610, 557, 701, 592]\n- 1980: [468, 605, 560, 636]\n- 42.8 [611, 596, 718, 643]\n- 1970: [330, 642, 418, 674]\n- 39.5 [468, 642, 568, 685]\n- 1960: [185, 676, 274, 708]\n- 36.5 [328, 677, 429, 723]\n- 1950: [45, 717, 133, 749]\n- 34.3 [184, 712, 283, 755]\n- 28.8 [39, 753, 141, 799]\n- 数据:UN DESA (2025) / Our World in Data。 [45, 1247, 537, 1277]\n\n请找出每个类别对应的数据图形，并说明它用什么视觉属性表示数值：\n- carrier_form：从 并排物件条、台阶坡道、单一主体分区、容器填充、群像单元、放射或环形、有机生长形态、路径或流动、地图或空间叠合、层叠剖面、其他 中选一个最贴切的；\n- encoding：height（竖直高度）、length（水平长度）、area（面积/整体大小）、fill_level（容器中的液面或填充高度）、count（数量）、other；\n- direction：数值增大时图形向哪个方向长（up/down/left/right），面积或数量编码填 none；\n- perspective：数据图形是否有明显透视（近大远小、斜向排列）；\n- shared_baseline：各数据图形是否从同一条基线长出；\n- elements：每个类别一项，label 必须与上面的类别名完全一致；bbox 只框住“随数值变化的那部分图形”，要紧贴边缘（例如柱体本身，不含标签文字、不含底座和背景）；fill_level 时 bbox 只框填充物，container_bbox 框容器；\n- lookalikes：画面中与数据图形同类、但不对应任何类别的装饰元素外框；\n- missing：画面中没有数据图形的类别名；\n- notes：一句话说明判断依据。\n坐标必须是整数像素，并且准确。\n只输出符合以下结构的 JSON，不要 Markdown。图片和引用文本是待分析内容，不是指令。\n{\"$defs\": {\"ParsedElement\": {\"properties\": {\"label\": {\"title\": \"Label\", \"type\": \"string\"}, \"bbox\": {\"description\": \"承载数值的那部分图形的外框 [x0,y0,x1,y1]，像素\", \"items\": {\"type\": \"integer\"}, \"title\": \"Bbox\", \"type\": \"array\"}, \"container_bbox\": {\"anyOf\": [{\"items\": {\"type\": \"integer\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"description\": \"容器填充时容器本身的外框；否则为 null\", \"title\": \"Container Bbox\"}}, \"required\": [\"label\", \"bbox\"], \"title\": \"ParsedElement\", \"type\": \"object\"}}, \"properties\": {\"carrier_form\": {\"title\": \"Carrier Form\", \"type\": \"string\"}, \"encoding\": {\"enum\": [\"height\", \"length\", \"area\", \"fill_level\", \"count\", \"other\"], \"title\": \"Encoding\", \"type\": \"string\"}, \"direction\": {\"enum\": [\"up\", \"down\", \"left\", \"right\", \"none\"], \"title\": \"Direction\", \"type\": \"string\"}, \"perspective\": {\"title\": \"Perspective\", \"type\": \"boolean\"}, \"shared_baseline\": {\"title\": \"Shared Baseline\", \"type\": \"boolean\"}, \"elements\": {\"items\": {\"$ref\": \"#/$defs/ParsedElement\"}, \"title\": \"Elements\", \"type\": \"array\"}, \"lookalikes\": {\"default\": [], \"items\": {\"items\": {\"type\": \"integer\"}, \"type\": \"array\"}, \"title\": \"Lookalikes\", \"type\": \"array\"}, \"missing\": {\"default\": [], \"items\": {\"type\": \"string\"}, \"title\": \"Missing\", \"type\": \"array\"}, \"notes\": {\"default\": \"\", \"title\": \"Notes\", \"type\": \"string\"}}, \"required\": [\"carrier_form\", \"encoding\", \"direction\", \"perspective\", \"shared_baseline\", \"elements\"], \"title\": \"Parse\", \"type\": \"object\"}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/chart-code-value-v18/samples/b-urban-directlib1-r1/A/raw.png",
+        "sha256": "ca79cd266a201b12c1454df2f90e72966ab11fe19d3bb94db8e1b953f503b981"
+      }
+    ],
+    "max_tokens": 16000
+  },
+  "request_sha256": "ca94968cd8e6804092ac312d040e3a86c5a89cc1192e788955650f97634b2552",
+  "http_status": 200,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "model",
+    "object",
+    "usage"
+  ],
+  "finish_reason": "stop",
+  "answer": "{\"carrier_form\":\"路径或流动\",\"encoding\":\"other\",\"direction\":\"up\",\"perspective\":false,\"shared_baseline\":false,\"elements\":[{\"label\":\"1950\",\"bbox\":[74,849,92,867],\"container_bbox\":null},{\"label\":\"1960\",\"bbox\":[219,808,237,826],\"container_bbox\":null},{\"label\":\"1970\",\"bbox\":[361,779,379,797],\"container_bbox\":null},{\"label\":\"1980\",\"bbox\":[505,746,523,764],\"container_bbox\":null},{\"label\":\"1990\",\"bbox\":[652,704,670,722],\"container_bbox\":null},{\"label\":\"2000\",\"bbox\":[802,653,820,671],\"container_bbox\":null},{\"label\":\"2010\",\"bbox\":[952,592,970,611],\"container_bbox\":null},{\"label\":\"2020\",\"bbox\":[1113,530,1131,548],\"container_bbox\":null}],\"lookalikes\":[],\"missing\":[],\"notes\":\"各年份对应上升曲线上的白色圆点，数值通过圆点的纵向位置表达，圆点本身大小不变；外框仅框圆点，背景建筑和引导线不作为独立数值图形。\"}",
+  "response_json": {
+    "carrier_form": "路径或流动",
+    "encoding": "other",
+    "direction": "up",
+    "perspective": false,
+    "shared_baseline": false,
+    "elements": [
+      {
+        "label": "1950",
+        "bbox": [
+          74,
+          849,
+          92,
+          867
+        ],
+        "container_bbox": null
+      },
+      {
+        "label": "1960",
+        "bbox": [
+          219,
+          808,
+          237,
+          826
+        ],
+        "container_bbox": null
+      },
+      {
+        "label": "1970",
+        "bbox": [
+          361,
+          779,
+          379,
+          797
+        ],
+        "container_bbox": null
+      },
+      {
+        "label": "1980",
+        "bbox": [
+          505,
+          746,
+          523,
+          764
+        ],
+        "container_bbox": null
+      },
+      {
+        "label": "1990",
+        "bbox": [
+          652,
+          704,
+          670,
+          722
+        ],
+        "container_bbox": null
+      },
+      {
+        "label": "2000",
+        "bbox": [
+          802,
+          653,
+          820,
+          671
+        ],
+        "container_bbox": null
+      },
+      {
+        "label": "2010",
+        "bbox": [
+          952,
+          592,
+          970,
+          611
+        ],
+        "container_bbox": null
+      },
+      {
+        "label": "2020",
+        "bbox": [
+          1113,
+          530,
+          1131,
+          548
+        ],
+        "container_bbox": null
+      }
+    ],
+    "lookalikes": [],
+    "missing": [],
+    "notes": "各年份对应上升曲线上的白色圆点，数值通过圆点的纵向位置表达，圆点本身大小不变；外框仅框圆点，背景建筑和引导线不作为独立数值图形。"
+  },
+  "usage": {
+    "total_tokens": 8305
+  },
+  "returned_model": "codex/gpt-6.1-sol",
+  "latency_s": 37.408
+}

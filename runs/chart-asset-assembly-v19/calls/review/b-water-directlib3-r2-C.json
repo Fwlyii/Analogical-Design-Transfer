@@ -1,0 +1,65 @@
+{
+  "state": "completed",
+  "request": {
+    "model": "deepseek/deepseek-v4-pro",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "图中数字已故意遮住。只观察最终成图的数据形状，按最大类别为100估读各类别相对比例。金币只看金币堆，不含顶部地标；水位只看液体高度，不看食物和容器总高；灯杆从各自底部到杆顶，不把光晕计入高度。说明透视、遮挡或极小形状造成的不确定性。能估读就填visual_percent；无法找到边界才填null。缺少印出的数字不是无法估读的理由。不得用常识猜真实数据。number_mask_leak仅指还能看到数据数值；年份不算。类别：[\"奶酪\", \"坚果\", \"养殖鱼\", \"大米\", \"牛肉\", \"土豆\"]\n只输出一个 JSON 对象，不要 Markdown，不要解释。字段与下面的示例完全相同，把示例中的值换成你的判断：\n{\"encoding\": \"说明实际编码\", \"readings\": [{\"label\": \"奶酪\", \"visual_percent\": null}, {\"label\": \"坚果\", \"visual_percent\": null}, {\"label\": \"养殖鱼\", \"visual_percent\": null}, {\"label\": \"大米\", \"visual_percent\": null}, {\"label\": \"牛肉\", \"visual_percent\": null}, {\"label\": \"土豆\", \"visual_percent\": null}], \"number_mask_leak\": false, \"note\": \"填写判断依据\"}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/chart-asset-assembly-v19/samples/b-water-directlib3-r2/C/evaluation/masked.review.png",
+        "sha256": "04fd8ad206f27798c0f428f1a9d2828e7de63120e073efb856e6f2729ebfddc3"
+      }
+    ],
+    "max_tokens": 12000
+  },
+  "request_sha256": "42323442d859284c58010b446299fa8ee09c9c7aad090fa29ee9744d921ab18d",
+  "http_status": 200,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "model",
+    "object",
+    "system_fingerprint",
+    "usage"
+  ],
+  "finish_reason": "stop",
+  "answer": "{\"encoding\": \"蓝色液柱高度\", \"readings\": [{\"label\": \"奶酪\", \"visual_percent\": 100}, {\"label\": \"坚果\", \"visual_percent\": 74}, {\"label\": \"养殖鱼\", \"visual_percent\": 66}, {\"label\": \"大米\", \"visual_percent\": 40}, {\"label\": \"牛肉\", \"visual_percent\": 26}, {\"label\": \"土豆\", \"visual_percent\": 5}], \"number_mask_leak\": false, \"note\": \"按透明圆柱中蓝色液面高度估读，最高奶酪设为100；其余依可见高度递减。透视和各柱内食物对液面底部的轻微遮挡可能带来约±3-5个百分点的误估，土豆柱较短且较小。\"}",
+  "response_json": {
+    "encoding": "蓝色液柱高度",
+    "readings": [
+      {
+        "label": "奶酪",
+        "visual_percent": 100.0
+      },
+      {
+        "label": "坚果",
+        "visual_percent": 74.0
+      },
+      {
+        "label": "养殖鱼",
+        "visual_percent": 66.0
+      },
+      {
+        "label": "大米",
+        "visual_percent": 40.0
+      },
+      {
+        "label": "牛肉",
+        "visual_percent": 26.0
+      },
+      {
+        "label": "土豆",
+        "visual_percent": 5.0
+      }
+    ],
+    "number_mask_leak": false,
+    "note": "按透明圆柱中蓝色液面高度估读，最高奶酪设为100；其余依可见高度递减。透视和各柱内食物对液面底部的轻微遮挡可能带来约±3-5个百分点的误估，土豆柱较短且较小。"
+  },
+  "usage": {
+    "total_tokens": 4682
+  },
+  "returned_model": "deepseek/deepseek-v4-pro",
+  "latency_s": 75.736
+}

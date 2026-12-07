@@ -1,0 +1,65 @@
+{
+  "state": "completed",
+  "request": {
+    "model": "deepseek/deepseek-v4-pro",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "图中数字已故意遮住。只观察最终成图的数据形状，按最大类别为100估读各类别相对比例。金币只看金币堆，不含顶部地标；水位只看液体高度，不看食物和容器总高；灯杆从各自底部到杆顶，不把光晕计入高度。说明透视、遮挡或极小形状造成的不确定性。能估读就填visual_percent；无法找到边界才填null。缺少印出的数字不是无法估读的理由。不得用常识猜真实数据。number_mask_leak仅指还能看到数据数值；年份不算。类别：[\"中国\", \"肯尼亚\", \"尼日利亚\", \"埃塞俄比亚\", \"乍得\", \"南苏丹\"]\n只输出一个 JSON 对象，不要 Markdown，不要解释。字段与下面的示例完全相同，把示例中的值换成你的判断：\n{\"encoding\": \"说明实际编码\", \"readings\": [{\"label\": \"中国\", \"visual_percent\": null}, {\"label\": \"肯尼亚\", \"visual_percent\": null}, {\"label\": \"尼日利亚\", \"visual_percent\": null}, {\"label\": \"埃塞俄比亚\", \"visual_percent\": null}, {\"label\": \"乍得\", \"visual_percent\": null}, {\"label\": \"南苏丹\", \"visual_percent\": null}], \"number_mask_leak\": false, \"note\": \"填写判断依据\"}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/chart-asset-assembly-v19/samples/b-elecaccess-directlib2-r2/C/evaluation/masked.review.png",
+        "sha256": "e956bd3458da0d8f5297c8a76b34489532220e4229071f6c08ff911d539e5cc6"
+      }
+    ],
+    "max_tokens": 12000
+  },
+  "request_sha256": "fc5be66c15bb5af7f9540e5df2cddd18f8b2277e21cee5e3cacdcb188010e8ab",
+  "http_status": 200,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "model",
+    "object",
+    "system_fingerprint",
+    "usage"
+  ],
+  "finish_reason": "stop",
+  "answer": "{\"encoding\": \"路灯灯杆高度（从各自底部到杆顶，不含光晕）编码用电普及程度，以中国最高灯杆为100。\", \"readings\": [{\"label\": \"中国\", \"visual_percent\": 100}, {\"label\": \"肯尼亚\", \"visual_percent\": 72}, {\"label\": \"尼日利亚\", \"visual_percent\": 56}, {\"label\": \"埃塞俄比亚\", \"visual_percent\": 47}, {\"label\": \"乍得\", \"visual_percent\": 12}, {\"label\": \"南苏丹\", \"visual_percent\": 7}], \"number_mask_leak\": false, \"note\": \"以中国灯杆为100，按可见杆体高度目视估读，不计光晕。乍得和南苏丹灯杆极短且靠近地平线，受透视缩短和暗部轮廓不清影响，估值不确定性较大；其余灯杆轮廓较明确但仍有轻微遮挡和透视误差。\"}",
+  "response_json": {
+    "encoding": "路灯灯杆高度（从各自底部到杆顶，不含光晕）编码用电普及程度，以中国最高灯杆为100。",
+    "readings": [
+      {
+        "label": "中国",
+        "visual_percent": 100.0
+      },
+      {
+        "label": "肯尼亚",
+        "visual_percent": 72.0
+      },
+      {
+        "label": "尼日利亚",
+        "visual_percent": 56.0
+      },
+      {
+        "label": "埃塞俄比亚",
+        "visual_percent": 47.0
+      },
+      {
+        "label": "乍得",
+        "visual_percent": 12.0
+      },
+      {
+        "label": "南苏丹",
+        "visual_percent": 7.0
+      }
+    ],
+    "number_mask_leak": false,
+    "note": "以中国灯杆为100，按可见杆体高度目视估读，不计光晕。乍得和南苏丹灯杆极短且靠近地平线，受透视缩短和暗部轮廓不清影响，估值不确定性较大；其余灯杆轮廓较明确但仍有轻微遮挡和透视误差。"
+  },
+  "usage": {
+    "total_tokens": 7132
+  },
+  "returned_model": "deepseek/deepseek-v4-pro",
+  "latency_s": 111.182
+}

@@ -1,0 +1,93 @@
+{
+  "brief_id": "b-wind",
+  "data": "b-wind.csv",
+  "kind": "time",
+  "unit": "太瓦时",
+  "message": "二十年间全球风电增长了几十倍，而且越涨越快",
+  "plain_message": "二十年间全球风电大幅增长，而且越涨越快",
+  "audience": "大众",
+  "tone": "清醒克制，引发思考",
+  "precision_required": "ordinal",
+  "topic_domain": "能源转型",
+  "cliches": [
+    "风车剪影排成一排",
+    "向上的箭头",
+    "绿叶包裹的灯泡",
+    "地球上插满风车",
+    "笑脸太阳"
+  ],
+  "source": {
+    "dataset": "Our World in Data (Ember、Energy Institute (2026) / Our World in Data)",
+    "local_copy": "data/chart-sources/owid-wind-generation.csv",
+    "processing": "取 World 2003—2024 年每三年数值，取整"
+  },
+  "metric": "全球风力发电量",
+  "source_short": "Ember、Energy Institute (2026) / Our World in Data",
+  "allowed_numbers": [
+    "2026"
+  ],
+  "context": "数据来源为 Ember、Energy Institute (2026)",
+  "labels": [
+    "2003",
+    "2006",
+    "2009",
+    "2012",
+    "2015",
+    "2018",
+    "2021",
+    "2024"
+  ],
+  "values": [
+    63.0,
+    133.0,
+    276.0,
+    529.0,
+    830.0,
+    1268.0,
+    1857.0,
+    1255.0
+  ],
+  "x": [
+    2003.0,
+    2006.0,
+    2009.0,
+    2012.0,
+    2015.0,
+    2018.0,
+    2021.0,
+    2024.0
+  ],
+  "id": "wind",
+  "family": "trend",
+  "title": "风电的二十年",
+  "scene": "连续地形台阶的绝对高度表示各年发电量，共同水平零点；小风机附着于地形但自身尺寸不编码，年份按真实时间间距排列。",
+  "style": "青绿纸雕地景、暖金落日、深青文字；细腻层次和建筑模型般质感，叙事海报构图。",
+  "reference": {
+    "pattern_id": "terrain-profile",
+    "name": "地形剖面图",
+    "visual_form": "层叠剖面",
+    "rule": "把连续数据投影到一条具有方向性的剖面或带状主体上，用起伏高度表达强度，用分区和引线解释阶段、位置或类别。",
+    "how_to_encode": "横向位置编码顺序、距离或时间，垂直高度编码数值，颜色或轮廓区分类别。标出基准线、纵轴刻度和比例，避免用透视、纹理和体积改变数据形状。",
+    "why_beautiful": "剖面的起伏具有地貌和切片的视觉联想，连续轮廓能把抽象变化转化为宏观景观。分层色带、网格线和局部标注让真实质感与图表秩序并存。",
+    "suitable_data": [
+      "time",
+      "count",
+      "ranking",
+      "category"
+    ],
+    "pitfalls": "三维透视、阴影和纹理会改变高度与面积判断；叠层剖面还会遮挡内部类别。应使用正交视图、清晰刻度和独立小图校验。",
+    "exemplar_ids": [
+      "iib-5028",
+      "iib-199",
+      "iib-5207",
+      "iib-4214"
+    ]
+  },
+  "display_source": "合成变化｜非真实统计",
+  "scale_max": 2510.0,
+  "input_provenance": {
+    "/home/wenli/science/Analogy-Based/data/chart-briefs/b-wind.json": "a65d3090b3baf2193ed0ffc1353c4000d1a912af5be77f14022efbf35f9dc0ae",
+    "/home/wenli/science/Analogy-Based/data/chart-briefs/b-wind.csv": "fc8c53ff017d2b20317e77125ec7f6bad518b0d65d9c68bf31784ac4ca936318",
+    "/home/wenli/science/Analogy-Based/library/reference-v2/patterns.json": "13eeab811e7c55f41a0aef27d78f23e8f1f34087af5fa6e5599d0a900bcbabbd"
+  }
+}

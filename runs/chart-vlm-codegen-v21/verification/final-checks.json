@@ -1,0 +1,119 @@
+{
+  "completed": true,
+  "requests": {
+    "generation": {
+      "actual": 8,
+      "limit": 8
+    },
+    "review": {
+      "actual": 10,
+      "limit": 10
+    }
+  },
+  "returned_models_available": {
+    "generation": [
+      "codex/gpt-6.1-sol"
+    ],
+    "review": [
+      "deepseek/deepseek-v4-pro"
+    ]
+  },
+  "shared_input_checks": [
+    {
+      "sample": "b-landuse-directlib1-r1",
+      "shared_prompt_identical": true
+    },
+    {
+      "sample": "b-wind-directlib1-r1",
+      "shared_prompt_identical": true
+    }
+  ],
+  "programs_executed": 8,
+  "executions": [
+    {
+      "sample": "b-landuse-directlib1-r1",
+      "arm": "B",
+      "stage": "first",
+      "seconds": 0.624,
+      "geometry_self_report_valid": true
+    },
+    {
+      "sample": "b-landuse-directlib1-r1",
+      "arm": "B",
+      "stage": "refined",
+      "seconds": 0.575,
+      "geometry_self_report_valid": true
+    },
+    {
+      "sample": "b-landuse-directlib1-r1",
+      "arm": "C",
+      "stage": "first",
+      "seconds": 1.728,
+      "geometry_self_report_valid": true
+    },
+    {
+      "sample": "b-landuse-directlib1-r1",
+      "arm": "C",
+      "stage": "refined",
+      "seconds": 1.728,
+      "geometry_self_report_valid": true
+    },
+    {
+      "sample": "b-wind-directlib1-r1",
+      "arm": "B",
+      "stage": "first",
+      "seconds": 0.774,
+      "geometry_self_report_valid": true
+    },
+    {
+      "sample": "b-wind-directlib1-r1",
+      "arm": "B",
+      "stage": "refined",
+      "seconds": 0.878,
+      "geometry_self_report_valid": true
+    },
+    {
+      "sample": "b-wind-directlib1-r1",
+      "arm": "C",
+      "stage": "first",
+      "seconds": 2.38,
+      "geometry_self_report_valid": true
+    },
+    {
+      "sample": "b-wind-directlib1-r1",
+      "arm": "C",
+      "stage": "refined",
+      "seconds": 2.428,
+      "geometry_self_report_valid": true
+    }
+  ],
+  "final_replays": [
+    {
+      "sample": "b-landuse-directlib1-r1",
+      "arm": "B",
+      "same_image_hash": true
+    },
+    {
+      "sample": "b-landuse-directlib1-r1",
+      "arm": "C",
+      "same_image_hash": true
+    },
+    {
+      "sample": "b-wind-directlib1-r1",
+      "arm": "B",
+      "same_image_hash": true
+    },
+    {
+      "sample": "b-wind-directlib1-r1",
+      "arm": "C",
+      "same_image_hash": true
+    }
+  ],
+  "tests_passed": 16,
+  "tests_command": "python -m pytest -q tests/test_dynamic_codegen.py tests/test_vlm_codegen_recovery.py tests/test_vision_api.py",
+  "manual_program_edits": 0,
+  "offline_response_format_recoveries": 1,
+  "new_image_generation_calls": 0,
+  "all_final_outputs_selected_by_predeclared_rule": true,
+  "review_output_budget_adjustment": "remaining calls 12000 after explicit reasoning exhaustion; no repeated paid calls"
+}

@@ -1,0 +1,30 @@
+{
+  "state": "outcome_uncertain",
+  "request": {
+    "model": "codex/gpt-6.1-sol",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "观察这张信息设计图片。只根据可见画面，先逐项定位真实数据载体的零点与终点，再转录印刷数字。不得根据印刷数字反推端点。\n类别顺序：[\"中国\", \"肯尼亚\", \"尼日利亚\", \"埃塞俄比亚\", \"乍得\", \"南苏丹\"]。目标表达：灯杆的可见直杆高度表示用电比例，完整灯头位于杆顶；六个场景物件共同构成夜色街景。。目标风格：精致黏土与磨砂金属质感；暖奶油纸底、午夜蓝、琥珀灯光；克制而有叙事感的编辑式排版。。\n坐标统一为0到1000：图片左上(0,0)，右下(1000,1000)。每个类别start是杆身/柱身/液体/台阶从共同水平零点开始的位置；end是该项可见定量上边界。端头、灯头、阴影、风机不算高度。液体从容器内底至液面，台阶从共同零点至台面。无法可靠区分写null且identifiable=false，不猜测。数值如12,345允许转录为12345；小数要准确。所有类别都要有一行，不能把装饰当类别。\n转录标题、来源、类别和值等实际文字。检查编码是否按要求清楚可比，是否有遮挡/缺项/误导轮廓、断裂接缝、主体变形。各设计项按1很差至5优秀，允许小数差异通过均分体现；不要因为数据规整就给美观满分。scene_expression衡量物件本身承载数据、主题隐喻是否完整。给出具体缺陷和不确定性。这不是让你修图。\n只输出一个 JSON 对象，不要 Markdown，不要解释。字段与下面的示例完全相同，把示例中的值换成你的判断：\n{\"rows\": [{\"label\": \"实际类别\", \"start\": [100, 800], \"end\": [100, 400], \"printed_value\": 25, \"identifiable\": true, \"evidence\": \"实际可见端点，不按数字推算\"}], \"readable_text\": [\"实际文字\"], \"correct_encoding\": true, \"severe_occlusion_or_missing\": false, \"severe_visual_damage\": false, \"composition\": 4, \"texture_quality\": 4, \"integration\": 4, \"visual_appeal\": 4, \"scene_expression\": 4, \"defects\": [], \"uncertainty\": []}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/scene-data-v29/electricity/direct/0/preview.jpg",
+        "sha256": "57e05e3dbb3635e3c9bf23d4475346cb6c743146a5888c19c5faefda4392da4b"
+      }
+    ],
+    "max_tokens": 5000
+  },
+  "request_sha256": "7737465e7c11e818c417a215d980468bad545f6cff16c5991c7d205957200e84",
+  "http_status": 200,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "model",
+    "object",
+    "usage"
+  ],
+  "finish_reason": "stop",
+  "answer": "{\"rows\":[{\"label\":\"中国\",\"start\":[161,722],\"end\":[161,211],\"printed_value\":100.0,\"identifiable\":true,\"evidence\":\"可见直杆从共同基座上方的水平零点约722处开始，至灯头下缘约211处结束；灯头未计入高度\"},{\"label\":\"肯尼亚\",\"start\":[300,722],\"end\":[300,329],\"printed_value\":77.0,\"identifiable\":true,\"evidence\":\"可见直杆从共同基座上方的水平零点约722处开始，至灯头下缘约329处结束；灯头未计入高度\"},{\"label\":\"尼日利亚\",\"start\":[441,722],\"end\":[441,424],\"printed_value\":62.5,\"identifiable\":true,\"evidence\":\"可见直杆从共同基座上方的水平零点约722处开始，至灯头下缘约424处结束；灯头未计入高度\"},{\"label\":\"埃塞俄比亚\",\"start\":[581,722],\"end\":[581,472],\"printed_value\":56.6,\"identifiable\":true,\"evidence\":\"可见直杆从共同基座上方的水平零点约722处开始，至灯头下缘约472处结束；灯头未计入高度\"},{\"label\":\"乍得\",\"start\":[714,722],\"end\":[714,661],\"printed_value\":13.4,\"identifiable\":true,\"evidence\":\"可见直杆从共同基座上方的水平零点约722处开始，至灯头下缘约661处结束；灯头未计入高度\"},{\"label\":\"南苏丹\",\"start\":[843,722],\"end\":[843,702],\"printed_value\":5.4,\"identifiable\":true,\"evidence\":\"可见直杆从共同基座上方的水平零点约722处开始，至灯头下缘约702处结束；灯头未计入高度\"}],\"readable_text\":[\"电力抵达的高度\",\"每100人中能用上电的人数\",\"100.0\",\"77.0\",\"62.5\",\"56.6\",\"13.4\",\"5.4\",\"中国\",\"肯尼亚\",\"尼日利亚\",\"埃塞俄比亚\",\"乍得\",\"南苏丹\",\"历史数据快照｜开发实验\"],\"correct_encoding\":false,\"severe_occlusion_or_missing\":false,\"severe_visual_damage\":false,\"composition\":4.2,\"texture_quality\":4.6,\"integration\":4.3,\"visual_appeal\":4.5,\"scene_expression\":4.1,\"defects\":[\"直杆的可见高度与印刷数字存在明显不一致：第三、第四根尤其偏短，乍得和南苏丹的相对高度也低于数字所暗示的比例\",\"共同零点被厚重基座和台面分层干扰，严格端点位置存在少量视觉歧义\",\"标题与副标题清楚，但未提供具体数据来源；底部“历史数据快照｜开发实验”不能替代来源说明\",\"部分灯光晕染和灯头下方装饰会干扰直杆终点判断，但未遮挡主体\"],\"uncertainty\":[\"各杆共同零点按直杆与基座上缘的统一水平位置估计，约为图像高度722坐标；若按台面最上缘计，起点会整体下移约35至45坐标\",\"直杆终点按灯头下缘与杆身交界处估计，灯头、端饰和发光晕影均未计入\",\"图像未显示独立来源、单位或具体年份\"]}",
+  "error": "transport_or_schema_error",
+  "latency_s": 79.298
+}

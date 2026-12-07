@@ -1,0 +1,468 @@
+<!doctype html><meta charset="utf-8"><title>ChartGalaxy v26</title><style>body{font:16px sans-serif;margin:24px;background:#eee}.row{display:flex;gap:18px}figure{flex:1;margin:0}img{max-width:100%;width:420px}pre{white-space:pre-wrap}</style><p id="display-normalization">显示修正：透明图先合成到公共设计指定底色；原图/原预览均保留。几何未知不算通过，模型返回Schema不算评分。</p><h1>ChartGalaxy思路：两例小实验</h1><aside id="final-audit"><h2>最终结论</h2><p>两例代码图的最大归一化高度误差为0.313/0.400个百分点，反转数值也通过；两例直接生图的几何均为未知，不能记为失败。四张图的目标数字均被OCR检出。未证明设计感更好，也没有有效配对审美评分。下方原始记录中的模型评分不纳入结论。</p><p><a href="report.md">完整报告</a> · <a href="final-audit.json">最终审计记录</a></p></aside><p>公开作者代码未包含最终合成。本页为机制重建；模型预评不等于人工盲评。缩图≤900px/200KiB。</p>
+<h2>coins</h2><div class="row">
+<figure><figcaption>Reference</figcaption><img loading="lazy" src="references/1.preview.jpg"></figure>
+<figure><figcaption>G-text</figcaption><img loading="lazy" src="samples/coins/G-text/display.preview.jpg"></figure>
+<figure><figcaption>C programmatic</figcaption><img loading="lazy" src="samples/coins/C/display.preview.jpg"></figure>
+<figure><figcaption>C reversed values</figcaption><img loading="lazy" src="samples/coins/verification/reversed/preview.jpg"></figure>
+</div>
+<details><summary>原始记录（含不纳入结论的模型评分）</summary><pre>{
+  &quot;job&quot;: &quot;coins&quot;,
+  &quot;baseline&quot;: {
+    &quot;condition&quot;: &quot;G-text&quot;
+  },
+  &quot;measurements&quot;: {
+    &quot;C&quot;: {
+      &quot;pass&quot;: true,
+      &quot;max_error_pp&quot;: 0.31321184510250677,
+      &quot;mae_pp&quot;: 0.18792710706150184,
+      &quot;boxes&quot;: [
+        [
+          104,
+          634,
+          112,
+          166
+        ],
+        [
+          280,
+          552,
+          112,
+          248
+        ],
+        [
+          456,
+          593,
+          112,
+          207
+        ],
+        [
+          632,
+          484,
+          112,
+          316
+        ],
+        [
+          808,
+          361,
+          112,
+          439
+        ]
+      ],
+      &quot;measured_heights&quot;: [
+        166,
+        248,
+        207,
+        316,
+        439
+      ],
+      &quot;evidence&quot;: &quot;final_png_components_no_renderer_coordinates&quot;,
+      &quot;limitation&quot;: &quot;requires_visual_confirmation_of_column_identity_and_label_binding&quot;
+    },
+    &quot;G-text&quot;: {
+      &quot;pass&quot;: null,
+      &quot;reason&quot;: &quot;could_not_identify_all_common_baseline_columns&quot;,
+      &quot;candidates&quot;: [
+        [
+          601,
+          81,
+          69,
+          128
+        ],
+        [
+          675,
+          81,
+          70,
+          129
+        ],
+        [
+          1051,
+          81,
+          76,
+          127
+        ],
+        [
+          1129,
+          81,
+          62,
+          128
+        ],
+        [
+          483,
+          82,
+          56,
+          125
+        ],
+        [
+          544,
+          82,
+          54,
+          127
+        ],
+        [
+          747,
+          82,
+          65,
+          127
+        ],
+        [
+          949,
+          82,
+          66,
+          126
+        ],
+        [
+          578,
+          225,
+          79,
+          130
+        ],
+        [
+          726,
+          225,
+          73,
+          129
+        ],
+        [
+          806,
+          225,
+          72,
+          133
+        ],
+        [
+          884,
+          225,
+          63,
+          131
+        ],
+        [
+          1121,
+          225,
+          83,
+          131
+        ],
+        [
+          436,
+          227,
+          76,
+          127
+        ],
+        [
+          515,
+          226,
+          62,
+          129
+        ],
+        [
+          659,
+          226,
+          60,
+          128
+        ],
+        [
+          982,
+          226,
+          97,
+          130
+        ]
+      ],
+      &quot;evidence&quot;: &quot;final_png_components_no_renderer_coordinates&quot;
+    },
+    &quot;counterfactual&quot;: {
+      &quot;pass&quot;: true,
+      &quot;max_error_pp&quot;: 0.31321184510250677,
+      &quot;mae_pp&quot;: 0.18792710706150184,
+      &quot;boxes&quot;: [
+        [
+          104,
+          361,
+          112,
+          439
+        ],
+        [
+          280,
+          484,
+          112,
+          316
+        ],
+        [
+          456,
+          593,
+          112,
+          207
+        ],
+        [
+          632,
+          552,
+          112,
+          248
+        ],
+        [
+          808,
+          634,
+          112,
+          166
+        ]
+      ],
+      &quot;measured_heights&quot;: [
+        439,
+        316,
+        207,
+        248,
+        166
+      ],
+      &quot;evidence&quot;: &quot;final_png_components_no_renderer_coordinates&quot;,
+      &quot;limitation&quot;: &quot;requires_visual_confirmation_of_column_identity_and_label_binding&quot;
+    }
+  },
+  &quot;verification&quot;: {
+    &quot;replay_identical&quot;: true,
+    &quot;counterfactual_changed&quot;: true,
+    &quot;counterfactual_geometry&quot;: {
+      &quot;pass&quot;: true,
+      &quot;max_error_pp&quot;: 0.31321184510250677,
+      &quot;mae_pp&quot;: 0.18792710706150184,
+      &quot;boxes&quot;: [
+        [
+          104,
+          361,
+          112,
+          439
+        ],
+        [
+          280,
+          484,
+          112,
+          316
+        ],
+        [
+          456,
+          593,
+          112,
+          207
+        ],
+        [
+          632,
+          552,
+          112,
+          248
+        ],
+        [
+          808,
+          634,
+          112,
+          166
+        ]
+      ],
+      &quot;measured_heights&quot;: [
+        439,
+        316,
+        207,
+        248,
+        166
+      ],
+      &quot;evidence&quot;: &quot;final_png_components_no_renderer_coordinates&quot;,
+      &quot;limitation&quot;: &quot;requires_visual_confirmation_of_column_identity_and_label_binding&quot;
+    }
+  },
+  &quot;G-text_review-error&quot;: {
+    &quot;error&quot;: &quot;vision_invalid_response: coins-G-text; no automatic retry&quot;
+  },
+  &quot;C_model-review&quot;: {
+    &quot;readable_labels&quot;: [
+      &quot;iPad&quot;,
+      &quot;Wearables&quot;,
+      &quot;Mac&quot;,
+      &quot;Services&quot;,
+      &quot;iPhone&quot;
+    ],
+    &quot;readable_values&quot;: [
+      &quot;12%&quot;,
+      &quot;18%&quot;,
+      &quot;15%&quot;,
+      &quot;23%&quot;,
+      &quot;32%&quot;
+    ],
+    &quot;all_labels_values_correct&quot;: true,
+    &quot;serious_visual_defect&quot;: false,
+    &quot;aesthetics_1_to_5&quot;: 5,
+    &quot;topic_illustration_present&quot;: true,
+    &quot;observations&quot;: [
+      &quot;The infographic uses five gold cylindrical columns of varying heights to encode percentage values.&quot;,
+      &quot;Column labels and values are readable and match the ground truth exactly.&quot;,
+      &quot;The heading reads &#x27;ILLUSTRATIVE REVENUE MIX&#x27; with the subtitle &#x27;Synthetic data, not actual statistics.&#x27;&quot;,
+      &quot;The footer reads &#x27;SYNTHETIC DATA - NOT ACTUAL STATISTICS | Height encodes value&#x27;.&quot;,
+      &quot;A decorative glossy red apple with green leaf and gold ribbon is visible and recognizable.&quot;,
+      &quot;No missing text, clipped labels, visible seams, stray graphics, or implausible objects are evident.&quot;
+    ],
+    &quot;uncertainty&quot;: [
+      &quot;Assessment is based on the provided image description rather than direct pixel-level inspection.&quot;
+    ]
+  }
+}</pre></details>
+<h2>coffee</h2><div class="row">
+<figure><figcaption>Reference</figcaption><img loading="lazy" src="references/2.preview.jpg"></figure>
+<figure><figcaption>G-text</figcaption><img loading="lazy" src="samples/coffee/G-text/display.preview.jpg"></figure>
+<figure><figcaption>C programmatic</figcaption><img loading="lazy" src="samples/coffee/C/display.preview.jpg"></figure>
+<figure><figcaption>C reversed values</figcaption><img loading="lazy" src="samples/coffee/verification/reversed/preview.jpg"></figure>
+</div>
+<details><summary>原始记录（含不纳入结论的模型评分）</summary><pre>{
+  &quot;job&quot;: &quot;coffee&quot;,
+  &quot;baseline&quot;: {
+    &quot;condition&quot;: &quot;G-text&quot;
+  },
+  &quot;measurements&quot;: {
+    &quot;C&quot;: {
+      &quot;pass&quot;: true,
+      &quot;max_error_pp&quot;: 0.40000000000000036,
+      &quot;mae_pp&quot;: 0.18000000000000016,
+      &quot;boxes&quot;: [
+        [
+          80,
+          361,
+          118,
+          500
+        ],
+        [
+          266,
+          485,
+          119,
+          376
+        ],
+        [
+          453,
+          548,
+          118,
+          313
+        ],
+        [
+          639,
+          610,
+          119,
+          251
+        ],
+        [
+          826,
+          734,
+          118,
+          127
+        ]
+      ],
+      &quot;measured_heights&quot;: [
+        500,
+        376,
+        313,
+        251,
+        127
+      ],
+      &quot;evidence&quot;: &quot;final_png_components_no_renderer_coordinates&quot;,
+      &quot;limitation&quot;: &quot;requires_visual_confirmation_of_column_identity_and_label_binding&quot;
+    },
+    &quot;G-text&quot;: {
+      &quot;pass&quot;: null,
+      &quot;reason&quot;: &quot;could_not_identify_all_common_baseline_columns&quot;,
+      &quot;candidates&quot;: [],
+      &quot;evidence&quot;: &quot;final_png_components_no_renderer_coordinates&quot;
+    },
+    &quot;counterfactual&quot;: {
+      &quot;pass&quot;: true,
+      &quot;max_error_pp&quot;: 0.40000000000000036,
+      &quot;mae_pp&quot;: 0.18000000000000016,
+      &quot;boxes&quot;: [
+        [
+          80,
+          734,
+          118,
+          127
+        ],
+        [
+          266,
+          610,
+          119,
+          251
+        ],
+        [
+          453,
+          548,
+          118,
+          313
+        ],
+        [
+          639,
+          485,
+          119,
+          376
+        ],
+        [
+          826,
+          361,
+          118,
+          500
+        ]
+      ],
+      &quot;measured_heights&quot;: [
+        127,
+        251,
+        313,
+        376,
+        500
+      ],
+      &quot;evidence&quot;: &quot;final_png_components_no_renderer_coordinates&quot;,
+      &quot;limitation&quot;: &quot;requires_visual_confirmation_of_column_identity_and_label_binding&quot;
+    }
+  },
+  &quot;verification&quot;: {
+    &quot;replay_identical&quot;: true,
+    &quot;counterfactual_changed&quot;: true,
+    &quot;counterfactual_geometry&quot;: {
+      &quot;pass&quot;: true,
+      &quot;max_error_pp&quot;: 0.40000000000000036,
+      &quot;mae_pp&quot;: 0.18000000000000016,
+      &quot;boxes&quot;: [
+        [
+          80,
+          734,
+          118,
+          127
+        ],
+        [
+          266,
+          610,
+          119,
+          251
+        ],
+        [
+          453,
+          548,
+          118,
+          313
+        ],
+        [
+          639,
+          485,
+          119,
+          376
+        ],
+        [
+          826,
+          361,
+          118,
+          500
+        ]
+      ],
+      &quot;measured_heights&quot;: [
+        127,
+        251,
+        313,
+        376,
+        500
+      ],
+      &quot;evidence&quot;: &quot;final_png_components_no_renderer_coordinates&quot;,
+      &quot;limitation&quot;: &quot;requires_visual_confirmation_of_column_identity_and_label_binding&quot;
+    }
+  },
+  &quot;G-text_review-error&quot;: {
+    &quot;error&quot;: &quot;vision_invalid_response: coffee-G-text; no automatic retry&quot;
+  },
+  &quot;C_review-error&quot;: {
+    &quot;error&quot;: &quot;vision_invalid_response: coffee-C; no automatic retry&quot;
+  }
+}</pre></details>

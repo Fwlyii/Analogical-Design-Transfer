@@ -1,0 +1,30 @@
+{
+  "kind": "post_review_quality_audit_preserving_original_scores",
+  "issues": [
+    {
+      "review": "review/b-wind-directlib1-r1/pair-BC/result.json",
+      "issue": "评审称C写了三十年，并以此作为偏好B的重要理由。",
+      "evidence": [
+        "查看final-inspection.jpg中的C，标题为二十年，风起更劲。",
+        "C/refined/input/program.py第65行绘制二十年，风起更劲，第68行绘制二十年间大幅增长，而且越涨越快。"
+      ],
+      "assessment": "明确的文字误读，原始偏好与评分留档，不把这个偏好当作可靠的优劣证据。"
+    },
+    {
+      "review": "review/b-wind-directlib1-r1/B/result.json",
+      "issue": "评审以没有数值或纵轴为由，除最大项外全部拒绝估读。",
+      "assessment": "遮数估读本就不提供真实数值或刻度；该回答只覆盖1/8项，usable=false。其部分MAE=0不能作为准确性结果。"
+    },
+    {
+      "review": "review/b-landuse-directlib1-r1/pair-AC/result.json; review/b-landuse-directlib1-r1/pair-BC/result.json",
+      "issue": "评审将69与69.0的显示区别列作缺陷。",
+      "assessment": "两者数值相同，原始设计提示词要求显示69，不应计作数据错误；评分原文仍保留。"
+    },
+    {
+      "review": "review/b-wind-directlib1-r1/pair-BC/result.json",
+      "issue": "评审将没有坐标轴、刻度或网格线列作缺陷。",
+      "assessment": "共同的原始设计要求明确禁止这些元素；可以讨论可比性，但不能据此认定程序违反任务要求。"
+    }
+  ],
+  "human_blind_ratings_collected": false
+}

@@ -1,0 +1,631 @@
+{
+  "samples": [
+    {
+      "job_id": "b-landuse-directlib1-r1",
+      "arms": {
+        "A": {
+          "available": true,
+          "geometry_review": {
+            "state": "failed",
+            "error": "vision_invalid_response: b-landuse-directlib1-r1-A-geometry; no automatic retry"
+          }
+        },
+        "B": {
+          "available": true,
+          "selection": {
+            "selected": "refined",
+            "fallback_to_first": false,
+            "stages": {
+              "first": {
+                "state": "completed",
+                "code_sha256": "5fcf5cd597c80182be1f0881b48ed40269a627ae3c57f27eb9d0f09f4d8eb135",
+                "network": "isolated_namespace",
+                "credentials": "not_inherited",
+                "returncode": 0,
+                "seconds": 0.624,
+                "stderr_tail": "/input/program.py:76: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  texture = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), mode='RGB')\n",
+                "image_valid": true,
+                "size": [
+                  1024,
+                  1536
+                ],
+                "image_sha256": "5fc950e35f303f30c653f1275c1cf914de709e231b64d4992cfe622619d18c29",
+                "geometry": {
+                  "valid": true,
+                  "mae_pp": 0.01420813052100224,
+                  "max_error_pp": 0.028765548945378083,
+                  "evidence": "model_self_report_not_pixel_validation"
+                },
+                "render_success": true
+              },
+              "refined": {
+                "state": "completed",
+                "code_sha256": "0bc0e1c0dc727b85c4861d1eb991fb4e12fb0e457504a88f7668c61e185981bd",
+                "network": "isolated_namespace",
+                "credentials": "not_inherited",
+                "returncode": 0,
+                "seconds": 0.575,
+                "stderr_tail": "",
+                "image_valid": true,
+                "size": [
+                  1024,
+                  1536
+                ],
+                "image_sha256": "5fc950e35f303f30c653f1275c1cf914de709e231b64d4992cfe622619d18c29",
+                "geometry": {
+                  "valid": true,
+                  "mae_pp": 0.01420813052100224,
+                  "max_error_pp": 0.028765548945378083,
+                  "evidence": "model_self_report_not_pixel_validation"
+                },
+                "render_success": true
+              }
+            }
+          },
+          "geometry_review": {
+            "state": "completed",
+            "review": {
+              "encoding": "横向条形图长度编码，所有条形从同一左侧起点开始",
+              "readings": [
+                {
+                  "label": "羊肉",
+                  "visual_percent": 100.0
+                },
+                {
+                  "label": "牛肉",
+                  "visual_percent": 92.0
+                },
+                {
+                  "label": "奶酪",
+                  "visual_percent": 30.0
+                },
+                {
+                  "label": "黑巧克力",
+                  "visual_percent": 18.0
+                },
+                {
+                  "label": "猪肉",
+                  "visual_percent": 6.0
+                },
+                {
+                  "label": "豆腐",
+                  "visual_percent": 3.0
+                }
+              ],
+              "number_mask_leak": false,
+              "unreadable": false,
+              "note": "仅基于图中可见条长相对长度估读；图中无数字刻度，数值为粗略视觉百分比。"
+            },
+            "metrics": {
+              "n": 6,
+              "rank_corr": 1.0,
+              "mae": 2.34
+            },
+            "usable": true,
+            "evidence": "single_model_visual_estimate"
+          }
+        },
+        "C": {
+          "available": true,
+          "selection": {
+            "selected": "refined",
+            "fallback_to_first": false,
+            "stages": {
+              "first": {
+                "state": "completed",
+                "code_sha256": "32ba898c818af58c355af9e711c888d4b18892b133845a53bc8cd2e45021ba60",
+                "network": "isolated_namespace",
+                "credentials": "not_inherited",
+                "returncode": 0,
+                "seconds": 1.728,
+                "stderr_tail": "/input/program.py:48: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  canvas = Image.fromarray(bg, 'RGB').resize((W * S, H * S), Image.Resampling.BICUBIC)\n/input/program.py:96: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  patch = Image.fromarray(arr, 'RGB')\n",
+                "image_valid": true,
+                "size": [
+                  1024,
+                  1536
+                ],
+                "image_sha256": "c48a6a9ff06b2275de900e9d4cf709e6ded278643d1e13b42080891cf72e1fde",
+                "geometry": {
+                  "valid": true,
+                  "mae_pp": 0.005712984889933113,
+                  "max_error_pp": 0.013504413301337892,
+                  "evidence": "model_self_report_not_pixel_validation"
+                },
+                "render_success": true
+              },
+              "refined": {
+                "state": "completed",
+                "code_sha256": "1442f524330f17d49f8f0d679f1b9c86125dd9d13548ba1b5cf28e9400f44b4a",
+                "network": "isolated_namespace",
+                "credentials": "not_inherited",
+                "returncode": 0,
+                "seconds": 1.728,
+                "stderr_tail": "",
+                "image_valid": true,
+                "size": [
+                  1024,
+                  1536
+                ],
+                "image_sha256": "336b4d8e8975eab71aa9ecea57461d1f50da99d3784810bb77a73f81423907ce",
+                "geometry": {
+                  "valid": true,
+                  "mae_pp": 0.005712984889933113,
+                  "max_error_pp": 0.013504413301337892,
+                  "evidence": "model_self_report_not_pixel_validation"
+                },
+                "render_success": true
+              }
+            }
+          },
+          "geometry_review": {
+            "state": "failed",
+            "error": "vision_http_502: b-landuse-directlib1-r1-C-geometry"
+          }
+        }
+      },
+      "pairs": {
+        "AC": {
+          "state": "completed",
+          "order": [
+            "A",
+            "C"
+          ],
+          "review": {
+            "images": [
+              {
+                "image_index": 1,
+                "aesthetics": 5,
+                "metaphor_strength": 5,
+                "data_readability": 3,
+                "labels_values_correct": true,
+                "defects": [
+                  "地块形状与透视不规则，面积无法严格按数值比较；底部四项地块过小，彼此差异难以仅凭图形分辨。",
+                  "黑巧克力标注为69，未保留源数据中的69.0小数位（数值大小一致）。"
+                ]
+              },
+              {
+                "image_index": 2,
+                "aesthetics": 4,
+                "metaphor_strength": 2,
+                "data_readability": 5,
+                "labels_values_correct": true,
+                "defects": [
+                  "黑巧克力标注为69，未保留源数据中的69.0小数位（数值大小一致）；未发现数据载体遮挡、不完整或重复残留问题。"
+                ]
+              }
+            ],
+            "preferred_image": 2,
+            "design_relationship": "两图未保持同一种设计语言：图1是田园场景化围栏地块，以面积隐喻用地；图2是极简条形图，以长度抽象比较。图1损失了精确比较效率，图2损失了场景隐喻和情感表达，但不应假定二者理应相同。",
+            "note": "图2更适合传达该数据：条形长度与数值标签清晰，能直接突出羊肉和牛肉远超其他食物；图1虽有强隐喻与美观性，但图形面积比较不如条形图可靠。"
+          },
+          "preferred_arm": "C"
+        },
+        "BC": {
+          "state": "completed",
+          "order": [
+            "C",
+            "B"
+          ],
+          "review": {
+            "images": [
+              {
+                "image_index": 1,
+                "aesthetics": 4,
+                "metaphor_strength": 3,
+                "data_readability": 5,
+                "labels_values_correct": true,
+                "defects": [
+                  "豆腐 3.5 的条形非常短，在羊肉/牛肉长条主导下难以进行几何比较。",
+                  "黑巧克力标注为 69，而其他数值保留一位小数（69.0），格式不一致。",
+                  "所有柱体颜色相同，未在视觉上突出羊肉/牛肉与其他食物之间的关键差距。"
+                ]
+              },
+              {
+                "image_index": 2,
+                "aesthetics": 4,
+                "metaphor_strength": 4,
+                "data_readability": 4,
+                "labels_values_correct": true,
+                "defects": [
+                  "豆腐 3.5 的条形极短，几乎呈细条，几何上难以与猪肉等类别比较。",
+                  "黑巧克力标注为 69，与其余数值的一位小数格式不一致。",
+                  "柱体同色，未强调羊肉/牛肉远超其他食物的核心结论。",
+                  "“切片长度”的说法与水平条形图的映射不够直接，可能引入无关隐喻。"
+                ]
+              }
+            ],
+            "preferred_image": 1,
+            "design_relationship": "两图共享横向条形图、暖色背景、左侧食物名/右侧数值和底部来源的基本语言，但并非完全同一设计系统。图1偏说明性和数据清晰，图2偏诗意与质感。图1损失了情感化隐喻冲击；图2损失了对“羊肉/牛肉远超其他食物”这一核心结论的直接强调和视觉焦点。",
+            "note": "综合来看，图1的副标题明确点出牛肉/羊肉的土地占用远超其他食物，数值、单位和来源清晰，更适合传达该数据任务。图2隐喻感更强，但同色柱体未突出关键对比，且豆腐柱过短影响几何可读性。"
+          },
+          "preferred_arm": "C"
+        }
+      }
+    },
+    {
+      "job_id": "b-wind-directlib1-r1",
+      "arms": {
+        "A": {
+          "available": true,
+          "geometry_review": {
+            "state": "completed",
+            "review": {
+              "encoding": "height/position at each labeled year (area chart top line height from baseline); start: 2003 label's curve height; max visible carrier: 2024 height=100",
+              "readings": [
+                {
+                  "label": "2003",
+                  "visual_percent": 2.0
+                },
+                {
+                  "label": "2006",
+                  "visual_percent": 4.0
+                },
+                {
+                  "label": "2009",
+                  "visual_percent": 8.0
+                },
+                {
+                  "label": "2012",
+                  "visual_percent": 14.0
+                },
+                {
+                  "label": "2015",
+                  "visual_percent": 23.0
+                },
+                {
+                  "label": "2018",
+                  "visual_percent": 37.0
+                },
+                {
+                  "label": "2021",
+                  "visual_percent": 61.0
+                },
+                {
+                  "label": "2024",
+                  "visual_percent": 100.0
+                }
+              ],
+              "number_mask_leak": false,
+              "unreadable": false,
+              "note": "无可见数值刻度，百分比为目测可见曲线高度的相对近似；单位“太瓦时”不是数据数值。"
+            },
+            "metrics": {
+              "n": 8,
+              "rank_corr": 1.0,
+              "mae": 6.06
+            },
+            "usable": true,
+            "evidence": "single_model_visual_estimate"
+          }
+        },
+        "B": {
+          "available": true,
+          "selection": {
+            "selected": "refined",
+            "fallback_to_first": false,
+            "stages": {
+              "first": {
+                "state": "completed",
+                "code_sha256": "d89ff870be2bd29e0259668b49dea21ffd423478c6d262846498a6360a6cf0b1",
+                "network": "isolated_namespace",
+                "credentials": "not_inherited",
+                "returncode": 0,
+                "seconds": 0.774,
+                "stderr_tail": "/input/program.py:45: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  img = Image.fromarray(arr, 'RGB')\n",
+                "image_valid": true,
+                "size": [
+                  1024,
+                  1536
+                ],
+                "image_sha256": "faf4c4a8c3757755adc0d4f2f7571a92c7b1b83dba03bc6401ec8512374cc0f9",
+                "geometry": {
+                  "valid": true,
+                  "mae_pp": 3.4860557768245926e-05,
+                  "max_error_pp": 8.317606765839702e-05,
+                  "evidence": "model_self_report_not_pixel_validation"
+                },
+                "render_success": true,
+                "response_recovery": "schema_value_extraction_no_code_edits_no_new_request"
+              },
+              "refined": {
+                "state": "completed",
+                "code_sha256": "f9fffe3bf5e8c8ea2a5566e6b7f14f966bac34ec103e367f1e97b98e182682b6",
+                "network": "isolated_namespace",
+                "credentials": "not_inherited",
+                "returncode": 0,
+                "seconds": 0.878,
+                "stderr_tail": "",
+                "image_valid": true,
+                "size": [
+                  1024,
+                  1536
+                ],
+                "image_sha256": "246a4a7fe33874b060c0aa22a59e0333c4f66583e4686552147ad2d7c511bafc",
+                "geometry": {
+                  "valid": true,
+                  "mae_pp": 0.005641496513945432,
+                  "max_error_pp": 0.012346447543160749,
+                  "evidence": "model_self_report_not_pixel_validation"
+                },
+                "render_success": true
+              }
+            }
+          },
+          "geometry_review": {
+            "state": "completed",
+            "review": {
+              "encoding": "Vertical bar height from a common bottom baseline; 2024 tallest bar is set as 100.",
+              "readings": [
+                {
+                  "label": "2003",
+                  "visual_percent": null
+                },
+                {
+                  "label": "2006",
+                  "visual_percent": null
+                },
+                {
+                  "label": "2009",
+                  "visual_percent": null
+                },
+                {
+                  "label": "2012",
+                  "visual_percent": null
+                },
+                {
+                  "label": "2015",
+                  "visual_percent": null
+                },
+                {
+                  "label": "2018",
+                  "visual_percent": null
+                },
+                {
+                  "label": "2021",
+                  "visual_percent": null
+                },
+                {
+                  "label": "2024",
+                  "visual_percent": 100.0
+                }
+              ],
+              "number_mask_leak": false,
+              "unreadable": false,
+              "note": "Bars read by height from a common baseline; the tallest visible bar is 2024=100. No numeric data labels or y-axis scale are visible in the final graphic, so the other heights cannot be reliably quantified from the visible rendering and are left null rather than guessed."
+            },
+            "metrics": {
+              "n": 1,
+              "rank_corr": null,
+              "mae": 0.0
+            },
+            "usable": false,
+            "evidence": "single_model_visual_estimate"
+          }
+        },
+        "C": {
+          "available": true,
+          "selection": {
+            "selected": "refined",
+            "fallback_to_first": false,
+            "stages": {
+              "first": {
+                "state": "completed",
+                "code_sha256": "5382a8d9be594d81f3f75f7791f31ed983c9e07e78fd37aa53aacd3394969d05",
+                "network": "isolated_namespace",
+                "credentials": "not_inherited",
+                "returncode": 0,
+                "seconds": 2.38,
+                "stderr_tail": "/input/program.py:46: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  image = Image.fromarray(bg, 'RGB').resize((W*S, H*S), Image.Resampling.BICUBIC)\n/input/program.py:99: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  layer = Image.fromarray(np.clip(tint, 0, 255).astype(np.uint8), 'RGB').resize(image.size, Image.Resampling.BICUBIC)\n",
+                "image_valid": true,
+                "size": [
+                  1024,
+                  1536
+                ],
+                "image_sha256": "26cbfb736805b5fb819c40d417049169f8960b78dd4677faa4a14000fa948bce",
+                "geometry": {
+                  "valid": true,
+                  "mae_pp": 4.727121472036799e-15,
+                  "max_error_pp": 1.1102230246251565e-14,
+                  "evidence": "model_self_report_not_pixel_validation"
+                },
+                "render_success": true
+              },
+              "refined": {
+                "state": "completed",
+                "code_sha256": "9989e2d679e5396d34eb078ca1fb151b187a2aa0cb7cc672e828b0454d7ee0de",
+                "network": "isolated_namespace",
+                "credentials": "not_inherited",
+                "returncode": 0,
+                "seconds": 2.428,
+                "stderr_tail": "",
+                "image_valid": true,
+                "size": [
+                  1024,
+                  1536
+                ],
+                "image_sha256": "0dafacf27ace32a216c0f4ca4765af9301ed02117b614c16610205b2bd5da1a0",
+                "geometry": {
+                  "valid": true,
+                  "mae_pp": 4.727121472036799e-15,
+                  "max_error_pp": 1.1102230246251565e-14,
+                  "evidence": "model_self_report_not_pixel_validation"
+                },
+                "render_success": true
+              }
+            }
+          },
+          "geometry_review": {
+            "state": "completed",
+            "review": {
+              "encoding": "按每个年份段右端曲线顶部到基线的垂直高度（长度）估读，不是面积或半径；以基线为0，最高可见右端2024为100。",
+              "readings": [
+                {
+                  "label": "2003",
+                  "visual_percent": 3.0
+                },
+                {
+                  "label": "2006",
+                  "visual_percent": 5.0
+                },
+                {
+                  "label": "2009",
+                  "visual_percent": 11.0
+                },
+                {
+                  "label": "2012",
+                  "visual_percent": 22.0
+                },
+                {
+                  "label": "2015",
+                  "visual_percent": 34.0
+                },
+                {
+                  "label": "2018",
+                  "visual_percent": 52.0
+                },
+                {
+                  "label": "2021",
+                  "visual_percent": 75.0
+                },
+                {
+                  "label": "2024",
+                  "visual_percent": 100.0
+                }
+              ],
+              "number_mask_leak": false,
+              "unreadable": false,
+              "note": "图中无可见纵轴、刻度或数值标签；百分比为目测各年标签对应段右端高度的相对值，低值段误差可能较大。"
+            },
+            "metrics": {
+              "n": 8,
+              "rank_corr": 1.0,
+              "mae": 0.64
+            },
+            "usable": true,
+            "evidence": "single_model_visual_estimate"
+          }
+        }
+      },
+      "pairs": {
+        "AC": {
+          "state": "completed",
+          "order": [
+            "C",
+            "A"
+          ],
+          "review": {
+            "images": [
+              {
+                "image_index": 1,
+                "aesthetics": 4,
+                "metaphor_strength": 2,
+                "data_readability": 4,
+                "labels_values_correct": true,
+                "defects": [
+                  "缺少可见坐标轴与网格线，精确几何比较较弱",
+                  "背景装饰曲线对主图有轻微干扰",
+                  "分段面积图依赖右端高度和标签读数，跨段比较不够直接"
+                ]
+              },
+              {
+                "image_index": 2,
+                "aesthetics": 5,
+                "metaphor_strength": 5,
+                "data_readability": 3,
+                "labels_values_correct": true,
+                "defects": [
+                  "背景山景、草地与装饰风机与面积图融合，数据区域边界不够清晰",
+                  "右上大涡轮及沿线小涡轮可能干扰最高数据段的边界读取",
+                  "白色标签在浅绿区段和亮背景处对比度较弱"
+                ]
+              }
+            ],
+            "preferred_image": 1,
+            "design_relationship": "两图共享同一标题文案、浅绿到深青的分段面积图语言和相同年份数值；但图1偏简洁平面信息图，图2偏具象风电场插画。两者并未完全保持同一种设计语言。图1损失了风电主题的场景隐喻与视觉冲击，图2损失了数据载体的清晰边界和读数优先性。",
+            "note": "两图标注数值均与真实数据一致。图1更适合核心数据传达，画面干扰较少；图2隐喻更强但装饰元素与数据区域竞争注意力，因此整体偏好图1。"
+          },
+          "preferred_arm": "C"
+        },
+        "BC": {
+          "state": "completed",
+          "order": [
+            "B",
+            "C"
+          ],
+          "review": {
+            "images": [
+              {
+                "image_index": 1,
+                "aesthetics": 4,
+                "metaphor_strength": 2,
+                "data_readability": 4,
+                "labels_values_correct": true,
+                "defects": [
+                  "缺少可见纵轴或网格线，柱高几何比较主要依赖数值标签",
+                  "标题“二十年间”与2003–2024的21年跨度略有出入，但可视为约略表述"
+                ]
+              },
+              {
+                "image_index": 2,
+                "aesthetics": 5,
+                "metaphor_strength": 4,
+                "data_readability": 3,
+                "labels_values_correct": true,
+                "defects": [
+                  "主标题/文案写“三十年”，但数据仅覆盖2003–2024约21年，时间叙述错误",
+                  "面积图无坐标轴、刻度或网格线，几何高度较难精确核对",
+                  "单年数据仅对应每段右端高度，连续填色区段容易被误读为区间累计或组成",
+                  "装饰曲线和背景渐变可能分散对数据区域的注意"
+                ]
+              }
+            ],
+            "preferred_image": 1,
+            "design_relationship": "两图未保持同一种设计语言：图1为深色阶梯柱状图，偏向数据报表和直接比较；图2为浅色渐变面积图，偏向海报叙事和氛围。图1损失了图2的流动感与诗意隐喻，图2损失了图1的精确柱高比较和克制清晰。",
+            "note": "两图数值标签均与真实数据一致；图2的“三十年”文案和面积图可比性问题是主要缺陷，因此更适合传达该数据的是图1。"
+          },
+          "preferred_arm": "B"
+        }
+      }
+    }
+  ],
+  "request_counts": {
+    "generation": {
+      "total": 8,
+      "completed": 8,
+      "states": [
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "offline_recovered": 1,
+      "calls_with_usage": 7,
+      "latency_s": 893.9,
+      "reported_total_tokens": 90721
+    },
+    "review": {
+      "total": 10,
+      "completed": 8,
+      "states": [
+        "outcome_uncertain",
+        "completed",
+        "completed",
+        "completed",
+        "rejected",
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "offline_recovered": 0,
+      "calls_with_usage": 8,
+      "latency_s": 1615.66,
+      "reported_total_tokens": 56257
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "replay_identical": true,
+  "cases": {
+    "half_max": {
+      "execution": {
+        "state": "completed",
+        "code_sha256": "97ea8f212d851d857305abe066dfa9b02aa1eeb6dfca69b19d84137828f443a7",
+        "network": "isolated_namespace",
+        "credentials": "not_inherited",
+        "returncode": 0,
+        "seconds": 1.174,
+        "stderr_tail": "/input/program.py:128: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  canvas = Image.fromarray(working, 'RGB')\n/input/program.py:160: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  Image.fromarray(final_array,'RGB').save(OUT / 'render.png')\n",
+        "image_valid": true,
+        "size": [
+          1024,
+          1536
+        ],
+        "expected_size": [
+          1024,
+          1536
+        ],
+        "image_sha256": "04025dd81950ad27d78d576f8dcf8744ca5e44a7a5e1de473f6beae60f3dd2cf",
+        "geometry": {
+          "valid": false,
+          "mae_pp": 18.821804149740235,
+          "max_error_pp": 43.31698344573881,
+          "evidence": "model_self_report_not_pixel_validation"
+        },
+        "render_success": true
+      },
+      "audit": {
+        "unauthorized_changed_pixels": 0,
+        "unchanged_pixel_fraction": 0.9866243998209635,
+        "errors": [
+          "raster_ratio_error_above_1pp"
+        ],
+        "mask_evidence": "model_exported_raster_masks_not_independent_image_segmentation",
+        "raster_max_error_pp": 43.31698344573881,
+        "raster_measurements": [
+          {
+            "label": "羊肉",
+            "value": 184.9,
+            "measure": 168007.0,
+            "bbox": [
+              42,
+              349,
+              992,
+              739
+            ]
+          },
+          {
+            "label": "牛肉",
+            "value": 326.2,
+            "measure": 109055.0,
+            "bbox": [
+              54,
+              813,
+              971,
+              1089
+            ]
+          },
+          {
+            "label": "奶酪",
+            "value": 87.8,
+            "measure": 23625.0,
+            "bbox": [
+              67,
+              1216,
+              340,
+              1359
+            ]
+          },
+          {
+            "label": "黑巧克力",
+            "value": 69.0,
+            "measure": 7313.0,
+            "bbox": [
+              425,
+              1248,
+              626,
+              1352
+            ]
+          },
+          {
+            "label": "猪肉",
+            "value": 17.4,
+            "measure": 1953.0,
+            "bbox": [
+              711,
+              1276,
+              814,
+              1335
+            ]
+          },
+          {
+            "label": "豆腐",
+            "value": 3.5,
+            "measure": 628.0,
+            "bbox": [
+              892,
+              1287,
+              948,
+              1318
+            ]
+          }
+        ],
+        "text_declarations_valid": true,
+        "structural_pass": false,
+        "visual_quality_pass": null
+      }
+    },
+    "reversed": {
+      "execution": {
+        "state": "completed",
+        "code_sha256": "97ea8f212d851d857305abe066dfa9b02aa1eeb6dfca69b19d84137828f443a7",
+        "network": "isolated_namespace",
+        "credentials": "not_inherited",
+        "returncode": 0,
+        "seconds": 1.174,
+        "stderr_tail": "/input/program.py:128: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  canvas = Image.fromarray(working, 'RGB')\n/input/program.py:160: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)\n  Image.fromarray(final_array,'RGB').save(OUT / 'render.png')\n",
+        "image_valid": true,
+        "size": [
+          1024,
+          1536
+        ],
+        "expected_size": [
+          1024,
+          1536
+        ],
+        "image_sha256": "edfb56aa81244bab58d8364a32573a71799cd2d8fd51b78c1587ae62511951da",
+        "geometry": {
+          "valid": false,
+          "mae_pp": 61.653244826844,
+          "max_error_pp": 99.62620605093835,
+          "evidence": "model_self_report_not_pixel_validation"
+        },
+        "render_success": true
+      },
+      "audit": {
+        "unauthorized_changed_pixels": 0,
+        "unchanged_pixel_fraction": 0.986120859781901,
+        "errors": [
+          "raster_ratio_error_above_1pp"
+        ],
+        "mask_evidence": "model_exported_raster_masks_not_independent_image_segmentation",
+        "raster_max_error_pp": 99.62620605093835,
+        "raster_measurements": [
+          {
+            "label": "羊肉",
+            "value": 3.5,
+            "measure": 168007.0,
+            "bbox": [
+              42,
+              349,
+              992,
+              739
+            ]
+          },
+          {
+            "label": "牛肉",
+            "value": 17.4,
+            "measure": 109055.0,
+            "bbox": [
+              54,
+              813,
+              971,
+              1089
+            ]
+          },
+          {
+            "label": "奶酪",
+            "value": 69.0,
+            "measure": 23625.0,
+            "bbox": [
+              67,
+              1216,
+              340,
+              1359
+            ]
+          },
+          {
+            "label": "黑巧克力",
+            "value": 87.8,
+            "measure": 7313.0,
+            "bbox": [
+              425,
+              1248,
+              626,
+              1352
+            ]
+          },
+          {
+            "label": "猪肉",
+            "value": 326.2,
+            "measure": 1953.0,
+            "bbox": [
+              711,
+              1276,
+              814,
+              1335
+            ]
+          },
+          {
+            "label": "豆腐",
+            "value": 369.8,
+            "measure": 628.0,
+            "bbox": [
+              892,
+              1287,
+              948,
+              1318
+            ]
+          }
+        ],
+        "text_declarations_valid": true,
+        "structural_pass": false,
+        "visual_quality_pass": null
+      }
+    }
+  },
+  "engineering_pass": false
+}

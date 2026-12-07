@@ -1,0 +1,153 @@
+{
+  "status": "blocked",
+  "render_state": "minimal_background_cleanup_without_data_carrier",
+  "ready_for_codegen": false,
+  "data_encoding_complete": false,
+  "proportional_error_check_passed": false,
+  "canvas": [
+    1199,
+    1312
+  ],
+  "protected_pixels_unchanged": true,
+  "blocked_cleanup_pixels": 0,
+  "runtime_data": [
+    {
+      "label": "2003",
+      "value": 63.0,
+      "formatted_value": "63"
+    },
+    {
+      "label": "2006",
+      "value": 133.0,
+      "formatted_value": "133"
+    },
+    {
+      "label": "2009",
+      "value": 276.0,
+      "formatted_value": "276"
+    },
+    {
+      "label": "2012",
+      "value": 529.0,
+      "formatted_value": "529"
+    },
+    {
+      "label": "2015",
+      "value": 830.0,
+      "formatted_value": "830"
+    },
+    {
+      "label": "2018",
+      "value": 1268.0,
+      "formatted_value": "1268"
+    },
+    {
+      "label": "2021",
+      "value": 1857.0,
+      "formatted_value": "1857"
+    },
+    {
+      "label": "2024",
+      "value": 2510.0,
+      "formatted_value": "2510"
+    }
+  ],
+  "unit": "太瓦时",
+  "texture_clean_size": [
+    1199,
+    1312
+  ],
+  "assets": [
+    {
+      "id": "carrier_texture",
+      "existing_files": [
+        "assets/carrier_texture-clean.png",
+        "assets/carrier_texture.png"
+      ],
+      "used_for_composition": false
+    },
+    {
+      "id": "foreground_grass",
+      "existing_files": [
+        "assets/foreground_grass-clean.png",
+        "assets/foreground_grass.png"
+      ],
+      "used_for_composition": false
+    },
+    {
+      "id": "turbine_2003",
+      "existing_files": [
+        "assets/turbine_2003-clean.png",
+        "assets/turbine_2003.png"
+      ],
+      "used_for_composition": false
+    },
+    {
+      "id": "turbine_2006",
+      "existing_files": [
+        "assets/turbine_2006-clean.png",
+        "assets/turbine_2006.png"
+      ],
+      "used_for_composition": false
+    },
+    {
+      "id": "turbine_2009",
+      "existing_files": [
+        "assets/turbine_2009-clean.png",
+        "assets/turbine_2009.png"
+      ],
+      "used_for_composition": false
+    },
+    {
+      "id": "turbine_2012",
+      "existing_files": [
+        "assets/turbine_2012-clean.png",
+        "assets/turbine_2012.png"
+      ],
+      "used_for_composition": false
+    },
+    {
+      "id": "turbine_2015",
+      "existing_files": [
+        "assets/turbine_2015-clean.png",
+        "assets/turbine_2015.png"
+      ],
+      "used_for_composition": false
+    },
+    {
+      "id": "turbine_2018",
+      "existing_files": [
+        "assets/turbine_2018-clean.png",
+        "assets/turbine_2018.png"
+      ],
+      "used_for_composition": false
+    },
+    {
+      "id": "turbine_2021",
+      "existing_files": [
+        "assets/turbine_2021-clean.png",
+        "assets/turbine_2021.png"
+      ],
+      "used_for_composition": false
+    },
+    {
+      "id": "turbine_2024",
+      "existing_files": [],
+      "used_for_composition": false
+    }
+  ],
+  "limitations": [
+    "当前资产计划明确未通过代码重组验收，不能将其自动升级为ready_for_codegen=true。",
+    "固定线性绘图区与保护区域在values逆序运行时冲突；不能移动、遮掉或裁短高值后仍声称比例成立。",
+    "现有草地遮挡与固定零基线的连续可见性尚未同时成立。",
+    "2024风机资产边界被裁切，缺少可自由移动的完整主体。",
+    "本输出未绘制新数据载体，也未通过比例误差检查；空遮罩和零measure准确表示没有实际可见载体。",
+    "text.json没有标签记录，因为本输出未实际绘制动态数值；运行时数据仅记录在notes.json。"
+  ],
+  "required_resolution": [
+    "提供与三组运行数据均兼容的绘图许可，或允许在同一许可区域内重新确定所有年份共用的绘图区。",
+    "提供已验收的载体纹理、草地透明遮挡层和背景修复结果。",
+    "明确允许省略裁切大风机，或提供完整源资产。",
+    "允许为统一可见零基线局部调整草地遮挡关系。"
+  ]
+}

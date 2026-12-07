@@ -1,0 +1,57 @@
+IMAGE electricity direct0
+IMAGE wealth direct0
+VLM electricity direct-internal-0
+IMAGE electricity direct1
+VLM electricity direct-internal-1
+VLM electricity plan
+IMAGE electricity asset0
+IMAGE electricity asset1
+VLM electricity free-code
+FAILED electricity free vision_previous_attempt: free-code; inspect before retry
+VLM electricity contract-code
+VLM wealth direct-internal-0
+FAILED wealth direct0 vision_invalid_response: direct-internal-0; no automatic retry
+IMAGE wealth direct1
+FAILED electricity contract vision_invalid_response: contract-code; no automatic retry
+VLM electricity final-direct
+FAILED electricity final-direct vision_invalid_response: final-direct; no automatic retry
+FINISHED electricity
+IMAGE water direct0
+{"direct": {"data": 0, "joint": 0, "denominator": 6}, "free": {"data": 0, "joint": 0, "denominator": 6}, "contract": {"data": 0, "joint": 0, "denominator": 6}}
+VLM wealth direct-internal-1
+FAILED wealth direct1 vision_invalid_response: direct-internal-1; no automatic retry
+IMAGE renewables direct0
+{"direct": {"data": 0, "joint": 0, "denominator": 6}, "free": {"data": 0, "joint": 0, "denominator": 6}, "contract": {"data": 0, "joint": 0, "denominator": 6}}
+Traceback (most recent call last):
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/scene-data-v29.py", line 595, in main
+    for future in as_completed(pending):
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 245, in as_completed
+    waiter.event.wait(wait_timeout)
+  File "/usr/lib/python3.10/threading.py", line 607, in wait
+    signaled = self._cond.wait(timeout)
+  File "/usr/lib/python3.10/threading.py", line 320, in wait
+    waiter.acquire()
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/scene-data-v29.py", line 607, in <module>
+    main()
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/scene-data-v29.py", line 593, in main
+    with ThreadPoolExecutor(max_workers=max(1, min(args.workers, 2))) as pool:
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 649, in __exit__
+    self.shutdown(wait=True)
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 235, in shutdown
+    t.join()
+  File "/usr/lib/python3.10/threading.py", line 1096, in join
+    self._wait_for_tstate_lock()
+  File "/usr/lib/python3.10/threading.py", line 1116, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+KeyboardInterrupt
+VLM water direct-internal-0
+VLM renewables direct-internal-0
+FAILED water direct0 vision_invalid_response: direct-internal-0; no automatic retry
+IMAGE water direct1
+FAILED renewables direct0 vision_invalid_response: direct-internal-0; no automatic retry
+IMAGE renewables direct1

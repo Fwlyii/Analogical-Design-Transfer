@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/asset-assembly-v19.py", line 197, in <module>
+    main()
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/asset-assembly-v19.py", line 191, in main
+    (parse if args.stage == 'parse' else edit)(job)
+  File "/home/wenli/science/Analogical-Design-Transfer/scripts/asset-assembly-v19.py", line 112, in parse
+    result = client.complete(job, prompt, Plan, images=[folder / 'A/raw.png'], max_tokens=16000,
+  File "/home/wenli/science/Analogical-Design-Transfer/src/chartmeta/vision_api.py", line 80, in complete
+    raise ImageAPIError(f"vision_invalid_response: {name}; no automatic retry") from None
+chartmeta.image_api.ImageAPIError: vision_invalid_response: b-gdppc-directlib1-r1; no automatic retry

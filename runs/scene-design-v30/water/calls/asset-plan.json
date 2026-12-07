@@ -1,0 +1,122 @@
+{
+  "state": "completed",
+  "request": {
+    "model": "codex/gpt-6.1-sol",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "把附件设计转成可换数据的完整场景。任务：{\"title\": \"食物背后的水\", \"labels\": [\"奶酪\", \"坚果\", \"养殖鱼\", \"大米\", \"牛肉\", \"土豆\"], \"values\": [5605.2, 4133.8, 3691.3, 2248.4, 1451.2, 59.1], \"x\": [0, 1, 2, 3, 4, 5], \"unit\": \"升/每千克食物\", \"family\": \"fill\", \"scene\": \"六个等尺寸透明储水容器的液面高度表示不同食物用水量；水本身就是数据，食物名称与容器对应。\", \"style\": \"自然科学杂志视觉；陶土色、清澈青蓝、米白纸；玻璃轮廓与细腻水纹，精致标本式排版。\", \"reference\": {\"pattern_id\": \"filled-container\", \"name\": \"容器填充图\", \"visual_form\": \"容器填充\", \"rule\": \"为每个类别设置相同或可解释的容器，把重复单元、填充区段或液面放入容器中，使容器成为主题框架而非额外的数据变量。\", \"how_to_encode\": \"填充高度、长度或固定单元数量编码数值，容器位置编码类别。容器应等尺寸或明确区分容量与占比，使用数字标签和统一基线避免把容器大小误认为数据。\", \"why_beautiful\": \"容器与主题之间有直接语义联系，内部填充让抽象比例变得可见。多个容器并置能形成稳定节奏，透明材质、纹理或边界也能增加生活感和触觉感。\", \"suitable_data\": [\"part-to-whole\", \"count\", \"category\", \"ranking\"], \"pitfalls\": \"容器形状、透视、容量和遮挡会干扰填充量判断；不同容器的宽度可能让面积看起来像数量。应统一容器尺度，并明确填充代表绝对值还是百分比。\", \"exemplar_ids\": [\"iib-596\", \"iib-3674\", \"iib-4030\", \"iib-5284\"]}, \"scale_max\": 5605.2, \"display_source\": \"历史数据快照｜开发实验\"}。\n先明确必须保留的主题、物件、前后景、质感、标题层次。规划3到5张纯文字生图素材，identifier依次asset0等。\nmaterial为无字连续材质，cutout为统一纯#FF00FF底的完整主体或有明确顺序的一组主体，主体不能有品红色；backdrop为完整连续静态场景。\n只拆开确实需要随数据变化或移动的内容。静态的光照、场景与物件组合尽可能一起生成，避免一堆风格不一致的小碎片。\n每条英文prompt要独立完整、含共同视角光照色彩与构图位置，不写“参考附件”，生图模型只能收到文字。\n所有图不含文字数字、不画固定数据高度。背景不能预画后续要变的数据物件；主体区域要留足对比与空间。\n填充任务需要等高且内腔足够高的完整容器，可将外壳与水纹分开，保留全部食物类别，可把按类别顺序的食物摆台作为一组素材。\n地形任务保留纸雕远近景和完整风机，数据轮廓由代码裁剪材质，风机只移动不拉伸。\n每个must_preserve项必须出现在assets.covered_elements中。写清楚放置意图和数据边界、连接、标签规则；不提供绘图源码。\nassets必须3—5项，覆盖列表中的名称逐字复用must_preserve，不只写近义词。\n只输出一个 JSON 对象，不要 Markdown，不要解释。字段与下面的示例完全相同，把示例中的值换成你的判断：\n{\"shared_style\": \"共同美术方向\", \"visual_intent\": \"必须保留的设计意图\", \"must_preserve\": [\"视觉元素名称，须逐字出现在covered_elements中\"], \"assets\": [{\"identifier\": \"asset0\", \"kind\": \"backdrop\", \"purpose\": \"用途\", \"prompt\": \"完整英文生图提示\", \"covered_elements\": [\"与must_preserve逐字相同的元素名称\"], \"placement\": \"画布位置及构图关系\"}], \"data_role\": \"实际定量边界\", \"transform_rules\": [\"变形规则\"], \"attachment_rules\": [\"连接规则\"], \"label_rules\": [\"文字规则\"], \"layout_rules\": [\"布局规则\"]}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/scene-design-v30/water/concept/preview.jpg",
+        "sha256": "f53f337099e7b65c9927e9bfea63a4f1803da3d2fa02fc2a1992a65ba44c1f1a"
+      }
+    ],
+    "max_tokens": 6500
+  },
+  "request_sha256": "dc16cb55871ad440cbec6da883aa9dd00ecc997dab6bd301a4f84e07b1978554",
+  "http_status": 200,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "model",
+    "object",
+    "usage"
+  ],
+  "finish_reason": "stop",
+  "answer": "{\n  \"shared_style\": \"自然科学杂志式标本插画，米白纤维纸底、陶土棕与清澈青蓝主色，细腻水彩结合写实玻璃与食物质感。全图采用正面平视、轻微俯见容器口沿和台面的统一视角，柔和左上方日光，低饱和暖色环境与冷色水体形成对比；线条精细，阴影轻柔，避免夸张透视。\",\n  \"visual_intent\": \"保留以六个等尺寸透明玻璃储水罐承载食物用水量的核心叙事，让水体本身成为可替换的定量图形。保留上方大标题与单位层次、中景完整玻璃罐、前景六类食物标本、陶土石台与自然水岸背景。背景和静态环境合并生成，容器、食物摆台和连续水纹分别成组生成，标题、数值、类别与来源全部由后续排版添加。\",\n  \"must_preserve\": [\n    \"米白纸张与陶土色自然科学杂志质感\",\n    \"上方大标题、单位与底部来源的排版留白\",\n    \"远景山水与右上稻穗植物\",\n    \"前景陶土石台、左下绿叶与右下溪水\",\n    \"六个等尺寸且内腔足够高的完整透明带盖玻璃储水罐\",\n    \"清澈青蓝水体与细腻水纹\",\n    \"按奶酪、坚果、养殖鱼、大米、牛肉、土豆顺序排列的食物标本\"\n  ],\n  \"assets\": [\n    {\n      \"identifier\": \"asset0\",\n      \"kind\": \"backdrop\",\n      \"purpose\": \"一次生成连续静态环境、自然光照、石台及装饰植物，并保留后续标题、容器、标签和来源的清晰排版空间。\",\n      \"prompt\": \"Create a square editorial natural-history illustration on warm ivory fibrous paper, combining delicate watercolor landscapes with finely rendered tactile surfaces. Use a straight-on camera with a slight view down onto a horizontal display ledge, gentle daylight from the upper left, warm terracotta and pale sage colors, and subtle soft shadows. A continuous pale terracotta stone display ledge spans the image at about 76 percent of the image height; its broad top is empty, level, and evenly lit. Below it, show a weathered terracotta stone face, a small cluster of green leaves confined to the lower-left corner, and a shallow blue-green stream with a few rounded rocks confined to the lower-right corner. Place a very faint distant mountain and river landscape along the upper-left edge and delicate rice panicles with slender leaves at the upper-right edge. Keep the upper central 28 percent largely blank ivory for a large editorial title and a smaller unit line. Keep the entire central display area from 29 to 74 percent of image height pale, quiet, and unobstructed, with enough contrast for six later-added transparent jars. Reserve a clean pale strip below the stream near the bottom center for a source caption. All scenery must form one coherent continuous composition. No jars, vessels, food specimens, water columns, charts, label plaques, lettering, numbers, symbols, or watermarks.\",\n      \"covered_elements\": [\n        \"米白纸张与陶土色自然科学杂志质感\",\n        \"上方大标题、单位与底部来源的排版留白\",\n        \"远景山水与右上稻穗植物\",\n        \"前景陶土石台、左下绿叶与右下溪水\"\n      ],\n      \"placement\": \"铺满正方形画布。中央约x=4%—96%、y=29%—73%用于玻璃罐；石台承托面位于y=74%左右。上方标题与单位区、底部来源区均保持低对比留白，植物和溪水不得进入容器内腔对应区域。\"\n    },\n    {\n      \"identifier\": \"asset1\",\n      \"kind\": \"cutout\",\n      \"purpose\": \"提供完整、等尺度的空玻璃容器组，作为统一容量框架；后续在各罐内腔独立裁剪水体。\",\n      \"prompt\": \"Create an isolated ordered group of exactly six identical complete empty transparent cylindrical glass storage jars with matching fitted glass lids and small round glass knobs. Arrange them in one perfectly level horizontal row, with equal spacing, identical width and height, parallel vertical sides, identical flat bottom elevations, and tall straight inner chambers. Each inner chamber must be at least three times as tall as its width, with the lid, neck, and base clearly distinguishable from the usable chamber. Show every jar completely from the top of its knob to the bottom of its base, with generous outer margins and visible gaps between jars. Use a straight-on view with a subtle view of the elliptical rims, gentle daylight from the upper left, delicate fine contour lines, restrained pale ivory highlights, and a natural-history magazine illustration style combining precise glass rendering and soft watercolor detail. The glass must be colorless and optically quiet, with very sparse edge reflections, no internal scenery, and no reflected background color. All six jars are entirely empty, with no liquid, no waterline, no bubbles, and no food. Place the complete group on one perfectly uniform solid #FF00FF background, including the space visible through the empty jars. The background is a removable segmentation field, not reflected or refracted into the glass; use no magenta pigments, magenta rim lights, or magenta details on any subject. No cast floor shadows, pedestals, labels, text, numbers, symbols, or watermarks.\",\n      \"covered_elements\": [\n        \"六个等尺寸且内腔足够高的完整透明带盖玻璃储水罐\"\n      ],\n      \"placement\": \"整组等比缩放后置于x=4%—96%、y=30%—72%的中景，六罐中心对应六个等宽类别列。各罐外底对齐石台，内腔底线统一；处理时将品红分割区转换为透明，保留玻璃边缘与中性高光，不能把品红保留为玻璃底色。\"\n    },\n    {\n      \"identifier\": \"asset2\",\n      \"kind\": \"material\",\n      \"purpose\": \"提供无字、无固定液位的连续青蓝水体材质，供代码按各类别数值裁剪并生成动态液面。\",\n      \"prompt\": \"Create a full-frame seamless continuous material texture representing clear cyan-blue water for a refined natural-history magazine illustration. Use a straight-on optical view through water, gentle illumination from the upper left, a restrained palette of transparent pale aqua, clear turquoise, and subtle ivory highlights, matching warm ivory paper and terracotta surroundings. Fill the entire image edge to edge with an evenly distributed translucent-looking water texture, very fine soft refraction streaks, faint dispersed caustic details, and a few tiny understated bubbles. Keep the texture readable at narrow column sizes and calm enough to support accurate quantitative graphics. Maintain uniform average color and density across the tile, without a directional depth gradient or any distinct upper or lower edge. The image is a continuous water material only: no water surface, no waterline, no horizon, no meniscus, no vessel, no glass outline, no food, no scenery, no text, no numbers, no symbols, and no watermark.\",\n      \"covered_elements\": [\n        \"清澈青蓝水体与细腻水纹\"\n      ],\n      \"placement\": \"仅铺入六罐各自的有效内腔蒙版，位于玻璃前缘之下、空罐背部细节之上。材质不直接显示矩形边界，不覆盖瓶盖、瓶颈、食物和标签；液面位置和细线由数据驱动生成。\"\n    },\n    {\n      \"identifier\": \"asset3\",\n      \"kind\": \"cutout\",\n      \"purpose\": \"将六类食物作为一组完整标本摆台生成，统一视角、光照、接触阴影与类别顺序。\",\n      \"prompt\": \"Create one isolated horizontal group of six complete food specimen arrangements in exactly this left-to-right order: first a pale golden cheese wedge with a small separate slice; second a compact assortment of walnuts, almonds, and hazelnuts with a few natural leaves; third one whole silver farmed fish resting on a small tidy patch of crushed ice with a tiny herb sprig; fourth a small low terracotta bowl filled with white rice accompanied by a few rice grains and one short rice ear; fifth one raw red beef steak with delicate pale marbling and a small rosemary sprig; sixth two golden potatoes, one whole and one cut to reveal its pale interior. Arrange the six specimens in equal-width columns on one common baseline, leaving clear gaps so no specimen or garnish overlaps another column. Keep the fish fully visible with its head on the left and tail on the right. Keep every specimen low and compact, with comparable visual weight and ample margins around the complete group. Use a straight-on camera with a slight view down onto the food, gentle daylight from the upper left, soft warm contact shadows, precise natural-history specimen rendering, delicate watercolor surface detail, and an ivory, terracotta, sage, and natural food palette. Place all specimens against one perfectly uniform solid #FF00FF background. Do not paint magenta on any food, garnish, ice, reflection, or shadow. No continuous table, no jars, no vessels except the single rice bowl, no water columns, no labels, no plaques, no lettering, no numbers, no symbols, and no watermarks.\",\n      \"covered_elements\": [\n        \"按奶酪、坚果、养殖鱼、大米、牛肉、土豆顺序排列的食物标本\"\n      ],\n      \"placement\": \"去除品红背景后整组置于石台前沿，约x=4%—96%、y=67%—77%；各食物中心与对应罐中心一致。仅允许食物轻微遮挡罐底外缘，不能遮住最低有效液面及其比较区域，类别标签放在食物下方。\"\n    }\n  ],\n  \"data_role\": \"values是唯一控制水体高度的定量输入，labels与x决定类别对应及排列。当前顺序为奶酪5605.2、坚果4133.8、养殖鱼3691.3、大米2248.4、牛肉1451.2、土豆59.1，单位为升/每千克食物。六罐使用完全相同的有效内腔高度H和共同内腔底线y0，线性映射h=H×value/scale_max，液面位置为y0-h；当前scale_max=5605.2。有效高度上界位于瓶肩下方，最大值到达该上界而不进入瓶颈。容器外形、食物体积、装饰纹理和标签位置均不编码数值。透明水体上边界是实际定量边界，任何装饰性弧线都不得改变该边界。\",\n  \"transform_rules\": [\n    \"背景仅允许整体等比缩放和外围裁切；完整容器与食物组只允许等比缩放、平移，禁止改变单个容器的宽高比、内腔容量或食物形态。\",\n    \"先从完整空罐建立相同的有效内腔蒙版，再按各类别液面高度与内腔蒙版求交集裁剪水材质；水纹采用固定纹理尺度铺设，禁止随数值整体拉伸。\",\n    \"液面使用代码生成的细微椭圆弧或高光线，中心标高严格等于y0-h；弧线仅表现玻璃透视，振幅保持很小，不作为额外填充值。\",\n    \"零值不绘制水体；非零极小值保留真实高度并使用准确数字标注，不人为设置最低可见填充高度。当前土豆约占有效高度的1.05%。\",\n    \"数据更新时默认保留固定scale_max=5605.2以支持跨版本比较；出现超出上界的值时，统一提高所有容器的scale_max并更新比例说明，禁止逐罐独立归一化或静默截断。\",\n    \"六类别完整保留，按x升序绑定标签、数值、玻璃罐和食物标本，不因数值变化自动调整排序。\"\n  ],\n  \"attachment_rules\": [\n    \"绘制层级为连续背景、玻璃背部细节、水体裁剪层、数据液面、玻璃前缘和高光、食物标本、文字标签；玻璃与水体在同一容器坐标系内绑定。\",\n    \"六个容器共享相同内腔底线和有效高度；各水体左右边界紧贴对应内壁，水体下边界贴合内腔底面，不得悬空或越过玻璃轮廓。\",\n    \"容器口沿、瓶盖和玻璃前缘保持完整，玻璃反光不得遮蔽液面或形成另一个明显的假液面。\",\n    \"食品标本与类别列中心绑定，位置不随水位变化；当前极低水位的土豆罐前方需保留可见内腔底部，必要时将整组食物统一下移少量距离。\",\n    \"每个类别标签固定连接对应食物与容器列；若数值标签无法靠近液面而保持清晰，可使用短细引线指向真实液面，引线不能跨列。\"\n  ],\n  \"label_rules\": [\n    \"所有文字由后续排版生成，生成素材内不得包含文字、数字或伪文字。\",\n    \"顶部主标题使用“食物背后的水”，深陶土棕色、醒目的中文宋体或具有自然笔意的衬线字体；其下以明显较小字号显示“升/每千克食物”，形成主标题、单位、数据标注的清楚层次。\",\n    \"类别标签逐字使用“奶酪”“坚果”“养殖鱼”“大米”“牛肉”“土豆”，置于对应食物下方的统一基线上，可由代码添加细陶土色边框的米白标签底。\",\n    \"数值统一保留一位小数，当前显示5605.2、4133.8、3691.3、2248.4、1451.2、59.1。默认置于各自液面上方的透明内腔区域，使用深棕色并保证与水纹和玻璃高光有足够对比。\",\n    \"数值标签不得覆盖液面；水位接近顶部时将标签移至罐上方预留区，并以短引线连接液面。极低水位的数值置于液面上方，避免与食品重叠。\",\n    \"底部居中显示“历史数据快照｜开发实验”；在来源上方或旁侧以小字号注明“统一线性尺度：0—5605.2 升/每千克食物”，scale_max变化时同步更新。\"\n  ],\n  \"layout_rules\": [\n    \"优先采用1:1方形画布，保持上部标题约占28%、中部容器比较区约占44%、食物与类别标签约占15%、下部环境与来源约占13%的层次。\",\n    \"六列等宽且等间距，容器外形等高等宽，所有罐底共线，全部类别使用同一比例尺；不得通过透视远近或上下错位制造大小差别。\",\n    \"中央比较区保持明亮米白背景；远山、稻穗与植物分布在外围，不穿过数值标签或形成与水位相似的横向边界。\",\n    \"食品可以与容器形成少量前后遮挡以保留标本陈列感，但有效水体底部和最低液面必须可辨识；石台前沿类别标签不得覆盖容器。\",\n    \"标题、单位、数值、类别和来源各自保留独立空间；缩小画布时优先减小装饰占比并保持六列同尺度，避免裁断完整瓶盖、玻璃罐底或任何食物类别。\"\n  ]\n}",
+  "response_json": {
+    "shared_style": "自然科学杂志式标本插画，米白纤维纸底、陶土棕与清澈青蓝主色，细腻水彩结合写实玻璃与食物质感。全图采用正面平视、轻微俯见容器口沿和台面的统一视角，柔和左上方日光，低饱和暖色环境与冷色水体形成对比；线条精细，阴影轻柔，避免夸张透视。",
+    "visual_intent": "保留以六个等尺寸透明玻璃储水罐承载食物用水量的核心叙事，让水体本身成为可替换的定量图形。保留上方大标题与单位层次、中景完整玻璃罐、前景六类食物标本、陶土石台与自然水岸背景。背景和静态环境合并生成，容器、食物摆台和连续水纹分别成组生成，标题、数值、类别与来源全部由后续排版添加。",
+    "must_preserve": [
+      "米白纸张与陶土色自然科学杂志质感",
+      "上方大标题、单位与底部来源的排版留白",
+      "远景山水与右上稻穗植物",
+      "前景陶土石台、左下绿叶与右下溪水",
+      "六个等尺寸且内腔足够高的完整透明带盖玻璃储水罐",
+      "清澈青蓝水体与细腻水纹",
+      "按奶酪、坚果、养殖鱼、大米、牛肉、土豆顺序排列的食物标本"
+    ],
+    "assets": [
+      {
+        "identifier": "asset0",
+        "kind": "backdrop",
+        "purpose": "一次生成连续静态环境、自然光照、石台及装饰植物，并保留后续标题、容器、标签和来源的清晰排版空间。",
+        "prompt": "Create a square editorial natural-history illustration on warm ivory fibrous paper, combining delicate watercolor landscapes with finely rendered tactile surfaces. Use a straight-on camera with a slight view down onto a horizontal display ledge, gentle daylight from the upper left, warm terracotta and pale sage colors, and subtle soft shadows. A continuous pale terracotta stone display ledge spans the image at about 76 percent of the image height; its broad top is empty, level, and evenly lit. Below it, show a weathered terracotta stone face, a small cluster of green leaves confined to the lower-left corner, and a shallow blue-green stream with a few rounded rocks confined to the lower-right corner. Place a very faint distant mountain and river landscape along the upper-left edge and delicate rice panicles with slender leaves at the upper-right edge. Keep the upper central 28 percent largely blank ivory for a large editorial title and a smaller unit line. Keep the entire central display area from 29 to 74 percent of image height pale, quiet, and unobstructed, with enough contrast for six later-added transparent jars. Reserve a clean pale strip below the stream near the bottom center for a source caption. All scenery must form one coherent continuous composition. No jars, vessels, food specimens, water columns, charts, label plaques, lettering, numbers, symbols, or watermarks.",
+        "covered_elements": [
+          "米白纸张与陶土色自然科学杂志质感",
+          "上方大标题、单位与底部来源的排版留白",
+          "远景山水与右上稻穗植物",
+          "前景陶土石台、左下绿叶与右下溪水"
+        ],
+        "placement": "铺满正方形画布。中央约x=4%—96%、y=29%—73%用于玻璃罐；石台承托面位于y=74%左右。上方标题与单位区、底部来源区均保持低对比留白，植物和溪水不得进入容器内腔对应区域。"
+      },
+      {
+        "identifier": "asset1",
+        "kind": "cutout",
+        "purpose": "提供完整、等尺度的空玻璃容器组，作为统一容量框架；后续在各罐内腔独立裁剪水体。",
+        "prompt": "Create an isolated ordered group of exactly six identical complete empty transparent cylindrical glass storage jars with matching fitted glass lids and small round glass knobs. Arrange them in one perfectly level horizontal row, with equal spacing, identical width and height, parallel vertical sides, identical flat bottom elevations, and tall straight inner chambers. Each inner chamber must be at least three times as tall as its width, with the lid, neck, and base clearly distinguishable from the usable chamber. Show every jar completely from the top of its knob to the bottom of its base, with generous outer margins and visible gaps between jars. Use a straight-on view with a subtle view of the elliptical rims, gentle daylight from the upper left, delicate fine contour lines, restrained pale ivory highlights, and a natural-history magazine illustration style combining precise glass rendering and soft watercolor detail. The glass must be colorless and optically quiet, with very sparse edge reflections, no internal scenery, and no reflected background color. All six jars are entirely empty, with no liquid, no waterline, no bubbles, and no food. Place the complete group on one perfectly uniform solid #FF00FF background, including the space visible through the empty jars. The background is a removable segmentation field, not reflected or refracted into the glass; use no magenta pigments, magenta rim lights, or magenta details on any subject. No cast floor shadows, pedestals, labels, text, numbers, symbols, or watermarks.",
+        "covered_elements": [
+          "六个等尺寸且内腔足够高的完整透明带盖玻璃储水罐"
+        ],
+        "placement": "整组等比缩放后置于x=4%—96%、y=30%—72%的中景，六罐中心对应六个等宽类别列。各罐外底对齐石台，内腔底线统一；处理时将品红分割区转换为透明，保留玻璃边缘与中性高光，不能把品红保留为玻璃底色。"
+      },
+      {
+        "identifier": "asset2",
+        "kind": "material",
+        "purpose": "提供无字、无固定液位的连续青蓝水体材质，供代码按各类别数值裁剪并生成动态液面。",
+        "prompt": "Create a full-frame seamless continuous material texture representing clear cyan-blue water for a refined natural-history magazine illustration. Use a straight-on optical view through water, gentle illumination from the upper left, a restrained palette of transparent pale aqua, clear turquoise, and subtle ivory highlights, matching warm ivory paper and terracotta surroundings. Fill the entire image edge to edge with an evenly distributed translucent-looking water texture, very fine soft refraction streaks, faint dispersed caustic details, and a few tiny understated bubbles. Keep the texture readable at narrow column sizes and calm enough to support accurate quantitative graphics. Maintain uniform average color and density across the tile, without a directional depth gradient or any distinct upper or lower edge. The image is a continuous water material only: no water surface, no waterline, no horizon, no meniscus, no vessel, no glass outline, no food, no scenery, no text, no numbers, no symbols, and no watermark.",
+        "covered_elements": [
+          "清澈青蓝水体与细腻水纹"
+        ],
+        "placement": "仅铺入六罐各自的有效内腔蒙版，位于玻璃前缘之下、空罐背部细节之上。材质不直接显示矩形边界，不覆盖瓶盖、瓶颈、食物和标签；液面位置和细线由数据驱动生成。"
+      },
+      {
+        "identifier": "asset3",
+        "kind": "cutout",
+        "purpose": "将六类食物作为一组完整标本摆台生成，统一视角、光照、接触阴影与类别顺序。",
+        "prompt": "Create one isolated horizontal group of six complete food specimen arrangements in exactly this left-to-right order: first a pale golden cheese wedge with a small separate slice; second a compact assortment of walnuts, almonds, and hazelnuts with a few natural leaves; third one whole silver farmed fish resting on a small tidy patch of crushed ice with a tiny herb sprig; fourth a small low terracotta bowl filled with white rice accompanied by a few rice grains and one short rice ear; fifth one raw red beef steak with delicate pale marbling and a small rosemary sprig; sixth two golden potatoes, one whole and one cut to reveal its pale interior. Arrange the six specimens in equal-width columns on one common baseline, leaving clear gaps so no specimen or garnish overlaps another column. Keep the fish fully visible with its head on the left and tail on the right. Keep every specimen low and compact, with comparable visual weight and ample margins around the complete group. Use a straight-on camera with a slight view down onto the food, gentle daylight from the upper left, soft warm contact shadows, precise natural-history specimen rendering, delicate watercolor surface detail, and an ivory, terracotta, sage, and natural food palette. Place all specimens against one perfectly uniform solid #FF00FF background. Do not paint magenta on any food, garnish, ice, reflection, or shadow. No continuous table, no jars, no vessels except the single rice bowl, no water columns, no labels, no plaques, no lettering, no numbers, no symbols, and no watermarks.",
+        "covered_elements": [
+          "按奶酪、坚果、养殖鱼、大米、牛肉、土豆顺序排列的食物标本"
+        ],
+        "placement": "去除品红背景后整组置于石台前沿，约x=4%—96%、y=67%—77%；各食物中心与对应罐中心一致。仅允许食物轻微遮挡罐底外缘，不能遮住最低有效液面及其比较区域，类别标签放在食物下方。"
+      }
+    ],
+    "data_role": "values是唯一控制水体高度的定量输入，labels与x决定类别对应及排列。当前顺序为奶酪5605.2、坚果4133.8、养殖鱼3691.3、大米2248.4、牛肉1451.2、土豆59.1，单位为升/每千克食物。六罐使用完全相同的有效内腔高度H和共同内腔底线y0，线性映射h=H×value/scale_max，液面位置为y0-h；当前scale_max=5605.2。有效高度上界位于瓶肩下方，最大值到达该上界而不进入瓶颈。容器外形、食物体积、装饰纹理和标签位置均不编码数值。透明水体上边界是实际定量边界，任何装饰性弧线都不得改变该边界。",
+    "transform_rules": [
+      "背景仅允许整体等比缩放和外围裁切；完整容器与食物组只允许等比缩放、平移，禁止改变单个容器的宽高比、内腔容量或食物形态。",
+      "先从完整空罐建立相同的有效内腔蒙版，再按各类别液面高度与内腔蒙版求交集裁剪水材质；水纹采用固定纹理尺度铺设，禁止随数值整体拉伸。",
+      "液面使用代码生成的细微椭圆弧或高光线，中心标高严格等于y0-h；弧线仅表现玻璃透视，振幅保持很小，不作为额外填充值。",
+      "零值不绘制水体；非零极小值保留真实高度并使用准确数字标注，不人为设置最低可见填充高度。当前土豆约占有效高度的1.05%。",
+      "数据更新时默认保留固定scale_max=5605.2以支持跨版本比较；出现超出上界的值时，统一提高所有容器的scale_max并更新比例说明，禁止逐罐独立归一化或静默截断。",
+      "六类别完整保留，按x升序绑定标签、数值、玻璃罐和食物标本，不因数值变化自动调整排序。"
+    ],
+    "attachment_rules": [
+      "绘制层级为连续背景、玻璃背部细节、水体裁剪层、数据液面、玻璃前缘和高光、食物标本、文字标签；玻璃与水体在同一容器坐标系内绑定。",
+      "六个容器共享相同内腔底线和有效高度；各水体左右边界紧贴对应内壁，水体下边界贴合内腔底面，不得悬空或越过玻璃轮廓。",
+      "容器口沿、瓶盖和玻璃前缘保持完整，玻璃反光不得遮蔽液面或形成另一个明显的假液面。",
+      "食品标本与类别列中心绑定，位置不随水位变化；当前极低水位的土豆罐前方需保留可见内腔底部，必要时将整组食物统一下移少量距离。",
+      "每个类别标签固定连接对应食物与容器列；若数值标签无法靠近液面而保持清晰，可使用短细引线指向真实液面，引线不能跨列。"
+    ],
+    "label_rules": [
+      "所有文字由后续排版生成，生成素材内不得包含文字、数字或伪文字。",
+      "顶部主标题使用“食物背后的水”，深陶土棕色、醒目的中文宋体或具有自然笔意的衬线字体；其下以明显较小字号显示“升/每千克食物”，形成主标题、单位、数据标注的清楚层次。",
+      "类别标签逐字使用“奶酪”“坚果”“养殖鱼”“大米”“牛肉”“土豆”，置于对应食物下方的统一基线上，可由代码添加细陶土色边框的米白标签底。",
+      "数值统一保留一位小数，当前显示5605.2、4133.8、3691.3、2248.4、1451.2、59.1。默认置于各自液面上方的透明内腔区域，使用深棕色并保证与水纹和玻璃高光有足够对比。",
+      "数值标签不得覆盖液面；水位接近顶部时将标签移至罐上方预留区，并以短引线连接液面。极低水位的数值置于液面上方，避免与食品重叠。",
+      "底部居中显示“历史数据快照｜开发实验”；在来源上方或旁侧以小字号注明“统一线性尺度：0—5605.2 升/每千克食物”，scale_max变化时同步更新。"
+    ],
+    "layout_rules": [
+      "优先采用1:1方形画布，保持上部标题约占28%、中部容器比较区约占44%、食物与类别标签约占15%、下部环境与来源约占13%的层次。",
+      "六列等宽且等间距，容器外形等高等宽，所有罐底共线，全部类别使用同一比例尺；不得通过透视远近或上下错位制造大小差别。",
+      "中央比较区保持明亮米白背景；远山、稻穗与植物分布在外围，不穿过数值标签或形成与水位相似的横向边界。",
+      "食品可以与容器形成少量前后遮挡以保留标本陈列感，但有效水体底部和最低液面必须可辨识；石台前沿类别标签不得覆盖容器。",
+      "标题、单位、数值、类别和来源各自保留独立空间；缩小画布时优先减小装饰占比并保持六列同尺度，避免裁断完整瓶盖、玻璃罐底或任何食物类别。"
+    ]
+  },
+  "usage": {
+    "total_tokens": 9960
+  },
+  "returned_model": "codex/gpt-6.1-sol",
+  "latency_s": 109.752
+}

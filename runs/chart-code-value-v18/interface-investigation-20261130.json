@@ -1,0 +1,33 @@
+{
+  "purpose": "Catalog read and empty-body route validation; no image or prompt submitted; no generation requested.",
+  "records": [
+    {
+      "kind": "catalog",
+      "endpoint": "/models",
+      "method": "GET",
+      "date": "2026-11-30",
+      "http_status": 200,
+      "image_models": [
+        {
+          "id": "agy-cli/gemini-3.1-flash-image",
+          "owned_by": "agy-cli"
+        }
+      ]
+    },
+    {
+      "kind": "responses_validation",
+      "endpoint": "/responses",
+      "method": "POST",
+      "date": "2026-11-30",
+      "http_status": 400,
+      "response": {
+        "error": {
+          "code": null,
+          "message": "invalid request: model must be a nonempty string",
+          "param": null,
+          "type": "invalid_request_error"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "job_id": "b-elecaccess-directlib2-r2-B",
+  "requested_model": "codex/gpt-image-2",
+  "returned_model": null,
+  "request_sha256": "98fd53f4b35b07faec231dc5223fe074c966380f149b7166e66d9f3bf35f2c52",
+  "state": "failed",
+  "request": {
+    "model": "codex/gpt-image-2",
+    "prompt": "编辑输入的设计稿，把数据表达校准到以下真实数据，同时尽量保持原图的构图、视觉隐喻、素材、颜色和质感。请输出修正后的完整海报。可以修正数据载体、标签和相关阴影，但不要换成普通统计图。\n指标：各国用电普及程度（2024）；单位：每100人中能用上电的人数\n真实数据：\n中国: 100\n肯尼亚: 77\n尼日利亚: 62.5\n埃塞俄比亚: 56.6\n乍得: 13.4\n南苏丹: 5.4\n目标视觉比例（最大者=100，仅供绘图，不额外印在海报上）：\n中国: 100.0000%\n肯尼亚: 77.0000%\n尼日利亚: 62.5000%\n埃塞俄比亚: 56.6000%\n乍得: 13.4000%\n南苏丹: 5.4000%\n高度或长度编码须按长度成比例，面积编码须按面积成比例，填充编码修正填充部分，保留容器；不要把图形上的正确数字当成形状已经准确的证据。保持年份顺序、类别对应和物件身份，避免拉坏文字。若原图已准确，不作无必要的重设计；不要添加无来源的数字。\n与代码处理组共享的视觉解析（可能有误，以实际图像为准）：\n{\"carrier_form\": \"并排物件条\", \"encoding\": \"height\", \"direction\": \"up\", \"perspective\": true, \"shared_baseline\": false, \"elements\": [{\"label\": \"中国\", \"bbox\": [35, 292, 263, 1151], \"container_bbox\": null}, {\"label\": \"肯尼亚\", \"bbox\": [249, 509, 419, 1192], \"container_bbox\": null}, {\"label\": \"尼日利亚\", \"bbox\": [424, 671, 569, 1219], \"container_bbox\": null}, {\"label\": \"埃塞俄比亚\", \"bbox\": [603, 769, 726, 1243], \"container_bbox\": null}, {\"label\": \"乍得\", \"bbox\": [762, 1057, 830, 1266], \"container_bbox\": null}, {\"label\": \"南苏丹\", \"bbox\": [920, 1125, 966, 1289], \"container_bbox\": null}], \"lookalikes\": [], \"missing\": [], \"notes\": \"六根路灯以从底座上方到灯臂顶部的竖直高度表示用电普及程度，数值越大路灯越高；路灯沿斜向地面排列并呈近大远小的透视，外框包含灯杆和灯头，排除标牌、底座及光晕。\"}",
+    "size": "1024x1536",
+    "n": 1
+  },
+  "started_at_unix": 1795967861.9111671,
+  "base_url": "https://work.thuvis.org/inference/v1",
+  "endpoint": "/images/edits",
+  "reference_images": [
+    {
+      "path": "/home/wenli/science/Analogical-Design-Transfer/runs/chart-code-value-v18/samples/b-elecaccess-directlib2-r2/A/raw.png",
+      "sha256": "f7a70ac24f9bd8cc407f71432d54975a026a2ce13ca2fac726ded462ea6b18e8"
+    }
+  ],
+  "http_status": 404,
+  "provider_request_id": null,
+  "provider_error": {},
+  "error": "http_404",
+  "latency_s": 0.593
+}

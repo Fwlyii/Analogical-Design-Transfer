@@ -1,0 +1,404 @@
+{
+  "source_sha256": "79b6ac010d04cdea7832b8b5d75b0a9c59654e3683594606cdaa9a6e6f7ea3ff",
+  "assets": [
+    {
+      "id": "carrier_texture",
+      "name": "连续面积载体内部渐变纹理",
+      "role": "texture",
+      "method": "polygon",
+      "box": [
+        0,
+        405,
+        1199,
+        1189
+      ],
+      "polygon": [
+        [
+          0,
+          1068
+        ],
+        [
+          122,
+          1037
+        ],
+        [
+          219,
+          1010
+        ],
+        [
+          322,
+          979
+        ],
+        [
+          441,
+          938
+        ],
+        [
+          575,
+          876
+        ],
+        [
+          736,
+          769
+        ],
+        [
+          830,
+          675
+        ],
+        [
+          927,
+          580
+        ],
+        [
+          995,
+          478
+        ],
+        [
+          1060,
+          431
+        ],
+        [
+          1130,
+          413
+        ],
+        [
+          1198,
+          405
+        ],
+        [
+          1198,
+          1110
+        ],
+        [
+          1080,
+          1142
+        ],
+        [
+          930,
+          1165
+        ],
+        [
+          740,
+          1181
+        ],
+        [
+          570,
+          1188
+        ],
+        [
+          380,
+          1172
+        ],
+        [
+          210,
+          1155
+        ],
+        [
+          0,
+          1137
+        ]
+      ],
+      "remove_from_scene": false,
+      "relation": "只提供载体内部的渐变与颗粒纹理。当前carrier_texture预览仍含旧标签和竖向分隔线，必须重新生成同一遮罩内的clean版本；运行时按新数据几何裁切，不把整块位图直接拉伸为数据主体。底部草地不属于该纹理。",
+      "actual_box": [
+        0,
+        405,
+        1199,
+        1189
+      ],
+      "path": "carrier_texture.png",
+      "mask_path": "carrier_texture-mask.png",
+      "mask_pixels": 443820,
+      "sha256": "da68d638d17f85d6bee5298311458de2c48033f77fb433a9a4de9f4c22c18068",
+      "clean_path": "carrier_texture-clean.png"
+    },
+    {
+      "id": "turbine_2003",
+      "name": "2003附近完整小风机",
+      "role": "object",
+      "method": "sam",
+      "box": [
+        66,
+        1013,
+        96,
+        1050
+      ],
+      "polygon": [],
+      "remove_from_scene": true,
+      "relation": "叶片、轮毂、机舱和塔筒作为一个主体整体保留，塔脚接触对应曲线锚点；只允许整体平移，保持比例，不复制。正式使用前检查叶片尖端和塔脚透明边缘。",
+      "actual_box": [
+        65,
+        1013,
+        95,
+        1050
+      ],
+      "path": "turbine_2003.png",
+      "mask_path": "turbine_2003-mask.png",
+      "mask_pixels": 220,
+      "sha256": "70c4c47c6975c89178bd325b4b2784d5d0a16dde80c81ffed6de69d2c5e19950",
+      "clean_path": "turbine_2003-clean.png"
+    },
+    {
+      "id": "turbine_2006",
+      "name": "2006附近完整小风机",
+      "role": "object",
+      "method": "sam",
+      "box": [
+        162,
+        981,
+        197,
+        1028
+      ],
+      "polygon": [],
+      "remove_from_scene": true,
+      "relation": "完整风机作为单一主体移动，塔脚接触对应年份曲线；不得拆分叶片与塔筒，不复制。正式使用前检查透明边缘。",
+      "actual_box": [
+        163,
+        981,
+        196,
+        1028
+      ],
+      "path": "turbine_2006.png",
+      "mask_path": "turbine_2006-mask.png",
+      "mask_pixels": 317,
+      "sha256": "c4268b1b32be8176974e90a6983c490f03fcaab2abb8616177881c2312d59e11",
+      "clean_path": "turbine_2006-clean.png"
+    },
+    {
+      "id": "turbine_2009",
+      "name": "2009附近完整风机",
+      "role": "object",
+      "method": "sam",
+      "box": [
+        283,
+        936,
+        315,
+        998
+      ],
+      "polygon": [],
+      "remove_from_scene": true,
+      "relation": "完整风机整体保护并移动至对应曲线，背景山脊不得随主体提取；正式使用前检查叶片、机舱和塔筒边缘。",
+      "actual_box": [
+        284,
+        936,
+        315,
+        998
+      ],
+      "path": "turbine_2009.png",
+      "mask_path": "turbine_2009-mask.png",
+      "mask_pixels": 395,
+      "sha256": "7582ced24b8c0d181f3e329735f5c386da60f0da8fc7f70ae0a31fdbff8391c7",
+      "clean_path": "turbine_2009-clean.png"
+    },
+    {
+      "id": "turbine_2012",
+      "name": "2012附近完整风机",
+      "role": "object",
+      "method": "sam",
+      "box": [
+        401,
+        873,
+        441,
+        955
+      ],
+      "polygon": [],
+      "remove_from_scene": true,
+      "relation": "叶片与塔筒共同作为一个主体，保持原透视和比例，塔脚定位于新曲线；不得把背景山景带入主体。",
+      "actual_box": [
+        401,
+        873,
+        441,
+        954
+      ],
+      "path": "turbine_2012.png",
+      "mask_path": "turbine_2012-mask.png",
+      "mask_pixels": 546,
+      "sha256": "84e2ffad9d234db913b518cf57db45f0eb144b3bad22145348ba403a1f65e905",
+      "clean_path": "turbine_2012-clean.png"
+    },
+    {
+      "id": "turbine_2015",
+      "name": "2015附近完整风机",
+      "role": "object",
+      "method": "sam",
+      "box": [
+        514,
+        798,
+        566,
+        899
+      ],
+      "polygon": [],
+      "remove_from_scene": true,
+      "relation": "作为单一主体整体移动，保持叶片间隙透明和塔脚接触关系，不拉伸、不拆分、不复制。",
+      "actual_box": [
+        514,
+        798,
+        566,
+        898
+      ],
+      "path": "turbine_2015.png",
+      "mask_path": "turbine_2015-mask.png",
+      "mask_pixels": 822,
+      "sha256": "a11f8c67064d1b262589a0a7717723ea2f2c53bb94b6192f89b245b5e2d0b809",
+      "clean_path": "turbine_2015-clean.png"
+    },
+    {
+      "id": "turbine_2018",
+      "name": "2018附近完整风机",
+      "role": "object",
+      "method": "sam",
+      "box": [
+        656,
+        668,
+        732,
+        813
+      ],
+      "polygon": [],
+      "remove_from_scene": true,
+      "relation": "三片叶片、轮毂、机舱和塔筒作为完整主体移动；新曲线在合成时遮挡塔脚，不拉长塔筒迁就曲线。",
+      "actual_box": [
+        656,
+        668,
+        732,
+        811
+      ],
+      "path": "turbine_2018.png",
+      "mask_path": "turbine_2018-mask.png",
+      "mask_pixels": 1752,
+      "sha256": "3b41f6f6ce175ecfcae3f246ee591bad26cfd66a1fd9c9c912b61221a5513c1b",
+      "clean_path": "turbine_2018-clean.png"
+    },
+    {
+      "id": "turbine_2021",
+      "name": "2021附近完整风机",
+      "role": "object",
+      "method": "sam",
+      "box": [
+        791,
+        458,
+        925,
+        683
+      ],
+      "polygon": [],
+      "remove_from_scene": true,
+      "relation": "细长叶片、轮毂、机舱和塔筒作为完整主体整体移动；不得把叶片当作背景清除，塔脚由新曲线上边缘遮挡。",
+      "actual_box": [
+        791,
+        458,
+        925,
+        681
+      ],
+      "path": "turbine_2021.png",
+      "mask_path": "turbine_2021-mask.png",
+      "mask_pixels": 3855,
+      "sha256": "0e5708d276bf57913993962d308f6340c20158bd72662d40ea54dcff92eac302",
+      "clean_path": "turbine_2021-clean.png"
+    },
+    {
+      "id": "turbine_2024_visible",
+      "name": "2024附近画幅裁切的大风机可见部分",
+      "role": "object",
+      "method": "sam",
+      "box": [
+        898,
+        28,
+        1198,
+        431
+      ],
+      "polygon": [],
+      "remove_from_scene": true,
+      "relation": "仅保留原画幅内可见的叶片、轮毂、机舱和塔筒作为受限资产。右侧叶片缺失完整边缘，不能移动到暴露缺失边缘的位置，不能镜像、复制或补齐；取得完整源资产前不得用于运行时重组。",
+      "actual_box": [
+        898,
+        27,
+        1198,
+        431
+      ],
+      "path": "turbine_2024_visible.png",
+      "mask_path": "turbine_2024_visible-mask.png",
+      "mask_pixels": 12790,
+      "sha256": "a338a343d626d40949fdd4e0b9406d4e385a91e92e2363735ce44ac74f2a1193",
+      "clean_path": "turbine_2024_visible-clean.png"
+    },
+    {
+      "id": "foreground_grass",
+      "name": "底部连续草地与草梢遮挡层",
+      "role": "texture",
+      "method": "polygon",
+      "box": [
+        0,
+        1076,
+        1199,
+        1312
+      ],
+      "polygon": [
+        [
+          0,
+          1134
+        ],
+        [
+          125,
+          1148
+        ],
+        [
+          265,
+          1157
+        ],
+        [
+          405,
+          1172
+        ],
+        [
+          544,
+          1179
+        ],
+        [
+          675,
+          1174
+        ],
+        [
+          814,
+          1166
+        ],
+        [
+          929,
+          1148
+        ],
+        [
+          1033,
+          1125
+        ],
+        [
+          1120,
+          1105
+        ],
+        [
+          1198,
+          1076
+        ],
+        [
+          1198,
+          1311
+        ],
+        [
+          0,
+          1311
+        ]
+      ],
+      "remove_from_scene": false,
+      "relation": "作为整体前景纹理和遮挡层保留，不逐根分割、拉伸或复制。当前提取结果仍带有来源文字，必须在同一草地遮罩内清除并复核草梢透明度；覆盖新载体底缘时不得遮住可见零基线和低值标签。",
+      "actual_box": [
+        0,
+        1076,
+        1199,
+        1312
+      ],
+      "path": "foreground_grass.png",
+      "mask_path": "foreground_grass-mask.png",
+      "mask_pixels": 190990,
+      "sha256": "e8f1ce5c86c7c8662e75789676e0e3733f84f6e8e2d5c8cbb134d0d6fbcbc4a1",
+      "clean_path": "foreground_grass-clean.png"
+    }
+  ],
+  "failures": []
+}

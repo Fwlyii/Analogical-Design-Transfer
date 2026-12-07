@@ -1,0 +1,68 @@
+{
+  "state": "completed",
+  "request": {
+    "model": "codex/gpt-6.1-sol",
+    "base_url": "https://work.thuvis.org/inference/v1",
+    "endpoint": "/chat/completions",
+    "prompt": "你是视觉素材规划师。附件是选中的设计草稿。共同任务：{\"title\": \"塑料产量的轨迹\", \"labels\": [\"1950\", \"1960\", \"1970\", \"1980\", \"1990\", \"2000\", \"2010\", \"2019\"], \"values\": [2.0, 8.0, 35.0, 70.0, 120.0, 213.0, 313.0, 460.0], \"x\": [1950.0, 1960.0, 1970.0, 1980.0, 1990.0, 2000.0, 2010.0, 2019.0], \"unit\": \"百万吨\", \"family\": \"trend\", \"scene\": \"材料台阶的绝对高度表示各年塑料产量，共同水平零点；完整小塑料物件附着于台阶，年份按真实时间间距排列。\", \"style\": \"当代环保编辑插画；珊瑚红、蓝灰、奶油白；再生塑料颗粒质感与纸张层次，整体精致但严肃。\", \"reference\": {\"pattern_id\": \"isometric-steps\", \"name\": \"等距台阶排行\", \"visual_form\": \"台阶坡道\", \"rule\": \"把有序对象放在共享基线或逐级上升的台阶上，用高度、层数或位置表达排名和数值；每个对象拥有统一的图像单元与标签。\", \"how_to_encode\": \"台阶高度或柱体高度按线性比例编码数值，横向位置编码顺序，标签直接显示精确值。统一基线、台阶间距、视角和实体宽度，避免装饰场景产生第二尺度。\", \"why_beautiful\": \"高低层级把排序转化为可游览的空间动线，等距实体和重复单元带来建筑模型般的节奏。前后叠放、材质和阴影增强空间感，同时保留清晰的视觉等级。\", \"suitable_data\": [\"ranking\", \"count\", \"category\"], \"pitfalls\": \"透视、平台面积、人物或场景大小会干扰高度判断；台阶间距不应被误认为数值差。应把精确比较交给高度和标签，弱化非数据装饰。\", \"exemplar_ids\": [\"iib-75\", \"iib-5968\", \"iib-5091\", \"iib-1588\"]}, \"scale_max\": 460.0, \"display_source\": \"历史数据快照｜开发实验\"}。\n把这张设计转成可随数据变化的场景：计划恰好两份文字生图素材，所有生成请求只能看到文字，不能看到参考图。\nmaterial_prompt：正视、无透视、无字无数字的材质样本，整个方形画面填满连续可裁剪/平铺材质。它要实际用于数据载体，不画整张图表，不包含硬编码的数据几何。\nobject_prompt：一个完整独立的身份部件/端头/物件，纯#00FF00背景，主体没有绿色，不带投影/地面/文字，不生成多个独立物件。用共同风格详细描述。填充任务可选一个完整容器轮廓，空腔用同样绿底便于去底，透明区域不能画成白色实心。\n写明材质与物件用途。另写一份简短而具体的部件约定：数据由哪一可见边界表示；哪些部件只能刚性移动/等比缩放；哪部分能裁剪/重复；连接锚点如何随动；标签如何随运行时数值更新；零/极小值与换数据时的布局如何处理。不提供硬编码坐标或绘图源码。造型可比、连接完整、场景质感都要考虑。\n只输出一个 JSON 对象，不要 Markdown，不要解释。字段与下面的示例完全相同，把示例中的值换成你的判断：\n{\"shared_style\": \"具体的共同风格\", \"visual_intent\": \"设计保留目标\", \"material_prompt\": \"英文纯文字材质生成提示\", \"object_prompt\": \"英文纯文字完整物件生成提示\", \"material_use\": \"材质用途\", \"object_use\": \"物件用途\", \"data_role\": \"哪个可见边界表示数值\", \"transform_rules\": [\"哪些可变形\"], \"attachment_rules\": [\"对象跟随什么\"], \"label_rules\": [\"标签绑定\"], \"layout_rules\": [\"动态布局要求\"]}",
+    "images": [
+      {
+        "path": "/home/wenli/science/Analogical-Design-Transfer/runs/scene-data-v29/plastic/direct/0/preview.jpg",
+        "sha256": "5451e622ccc52494eb4c1fb22c7710f57bd6e7c2edb583721bba6d21de5e1738"
+      }
+    ],
+    "max_tokens": 4000
+  },
+  "request_sha256": "ed82746d39dd95d0e31c99d4e4fa0ce2ae69bf301c240b5d6004c84d6cd85016",
+  "http_status": 200,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "model",
+    "object",
+    "usage"
+  ],
+  "finish_reason": "stop",
+  "answer": "{\n  \"shared_style\": \"当代环保主题编辑插画，采用珊瑚红、蓝灰、奶油白的克制配色。数据载体呈再生塑料颗粒压制板质感，细小不规则碎屑嵌入哑光基体；独立物件采用珊瑚红塑料与奶油白细节。以细腻纸纤维、轻微磨砂和柔和明暗表现触感，边缘完整清晰，整体精致、严肃。数据主体使用正视平面构成，纸张层次仅用于非数据背景，不以透视或立体厚度改变读数。\",\n  \"visual_intent\": \"保留塑料产量随时间攀升的材料台阶意象，以及再生塑料颗粒与塑料日用品之间的材质关联。将台阶转为共享水平零线的相邻柱段，各段顶部绝对高度线性表示产量，年份按真实时间间隔定位。统一的小塑料壶作为身份物件附着在各段顶部，避免物件尺寸、平台面积或透视成为额外尺度。\",\n  \"material_prompt\": \"A front-facing orthographic material swatch of finely compressed recycled plastic, filling the entire square image edge to edge. Warm cream and pale blue-gray matte polymer matrix densely embedded with tiny irregular coral-red, muted slate-blue, off-white and translucent-looking plastic chips. Subtle paper-fiber softness in the surface finish, delicate granular detail, restrained tactile contrast, sophisticated contemporary environmental editorial illustration, serious and carefully crafted. Uniform fine grain and consistent chip size throughout. Flat even diffuse illumination, no directional shading or gradient. A continuous seamless tileable and crop-ready surface, with matching opposite edges and no visible tile boundaries. Surface texture only: no slab outline, no edges, no thickness, no perspective, no steps, no columns, no chart, no objects, no symbols, no text, no letters, no numbers, no border.\",\n  \"object_prompt\": \"One complete standalone compact household plastic detergent jug, centered and fully visible with generous clean margin, shown straight on in an orthographic front view. A squat coral-red molded plastic body with gently rounded shoulders, a short neck, one attached cream-white ribbed screw cap, and one integrated oval carry-handle opening in the upper right of the body. The handle opening must show the same pure #00FF00 background through it. The jug is closed, opaque, intact and unlabeled, with a clean flat bottom suitable for precise attachment to a platform. Contemporary environmental editorial illustration with a serious refined mood, muted coral red and warm cream palette, fine recycled-polymer speckles, subtle matte paper-grain finish, restrained soft internal shading and crisp continuous silhouette. Exactly one connected assembled object, with no detached components or additional items. Uniform pure #00FF00 background across the whole canvas and through the handle opening; no green anywhere on the jug. No cast shadow, no ground, no pedestal, no surrounding scene, no text, no letters, no numbers, no logos. Do not crop any part of the jug.\",\n  \"material_use\": \"将材质样本平铺或裁剪进运行时生成的各年份柱段正面遮罩，形成连续的颗粒塑料台阶。纹理颗粒保持一致的视觉尺度，柱段变高时增加可见材质面积，不拉长颗粒。柱段外轮廓、顶部边界及高度均由运行时数据生成。\",\n  \"object_use\": \"将去除绿底后的完整塑料壶作为统一身份物件，重复附着于有足够显示空间的柱段顶部。各年份使用相同造型、朝向与显示尺寸，只承担塑料主题识别，不承担数值编码；把手空腔一并去底。\",\n  \"data_role\": \"每个年份柱段的水平顶部边界到共同水平零线的垂直距离表示该年产量，采用统一线性比例。塑料壶、标签、纹理碎屑及背景均不计入高度。所有柱段底边严格落在同一零线上，不将相邻年份差值作为柱段高度。\",\n  \"transform_rules\": [\n    \"数据载体使用运行时矢量遮罩改变高度；其内部材质允许裁剪、平铺与整体平移，禁止沿高度方向拉伸纹理。\",\n    \"塑料壶必须作为包含壶身、瓶盖和把手的完整部件刚性移动，只允许全组统一等比缩放；禁止逐年份按数值缩放、局部拉伸或裁掉底部。\",\n    \"柱段采用统一宽度和正视轮廓，不增加会影响顶部读数的透视顶面或侧面；柱段高度是唯一的纵向数值尺度。\",\n    \"背景纸层可裁剪和重复，但须保持低对比并避开关键顶部边界，不使用背景层的高度或面积编码数据。\"\n  ],\n  \"attachment_rules\": [\n    \"每个塑料壶以壶底中心为连接锚点，贴合所属柱段顶部中心；柱段高度或年份位置改变时，锚点与完整物件同步移动，不出现悬空或穿插。\",\n    \"物件始终绘制在柱段顶部边界以上，不遮盖用于读数的主体轮廓；必要时显示细小的顶部定位标记，位置仍绑定真实高度。\",\n    \"数值标签使用独立连接线绑定所属柱段顶部的可见位置；标签因避让移动时，连接线端点仍跟随原始数据锚点，不连接到物件顶部。\",\n    \"空间不足时统一缩小所有物件或隐藏冲突位置的物件，保留数据边界与标签；禁止单独改变某个物件比例来暗示数值差异。\"\n  ],\n  \"label_rules\": [\n    \"年份标签绑定运行时年份并对齐各自时间位置，放在共同零线下方的独立标签带内，不依赖柱段是否足够高。\",\n    \"数值标签绑定原始数值，当前数据统一保留一位小数；单位显示为“百万吨”，更换数据时同步更新数值格式和单位。\",\n    \"标题与来源作为独立文字层，分别绑定“塑料产量的轨迹”和“历史数据快照｜开发实验”，不烘焙进任何生成素材。\",\n    \"数值标签优先放在所属柱段上方的空白区，自动避让相邻标签和物件；拥挤时分层排列并保留清晰连接线，不改变对应的数据高度。\"\n  ],\n  \"layout_rules\": [\n    \"按年份数值排序，横向位置采用真实时间比例；2010至2019的间距应为相邻十年间距的九成，不强制所有年份等距。\",\n    \"所有柱段统一宽度，宽度受当前最小年份间距约束；相邻柱段可用低对比非数据接缝衔接，不能通过改变时间位置来消除间隔。\",\n    \"当前纵轴以0为共同起点、460为上限，顶部另留物件与标签空间；换数据时依据有效数据统一更新纵轴上限和全部柱段，禁止逐柱归一化。\",\n    \"零值柱段保持零高度，仅显示零线定位标记及数值标签，不加最小高度，也不放置会被误读为柱体的悬浮物件；极小正值保留真实比例，可隐藏物件并外置标签。\",\n    \"更换数据或调整画布时，重新计算时间位置、统一柱宽、纵向比例、物件锚点和标签避让。时间点过密时优先扩展横向画布或采用横向滚动，保持时间比例与完整标签。\",\n    \"背景装饰与来源文字放在独立留白区；禁止颗粒堆、地面厚度或纸层遮挡共同零线。数据若不再单调增长，保留各年的真实高低变化，不强行生成递增台阶。\"\n  ]\n}",
+  "response_json": {
+    "shared_style": "当代环保主题编辑插画，采用珊瑚红、蓝灰、奶油白的克制配色。数据载体呈再生塑料颗粒压制板质感，细小不规则碎屑嵌入哑光基体；独立物件采用珊瑚红塑料与奶油白细节。以细腻纸纤维、轻微磨砂和柔和明暗表现触感，边缘完整清晰，整体精致、严肃。数据主体使用正视平面构成，纸张层次仅用于非数据背景，不以透视或立体厚度改变读数。",
+    "visual_intent": "保留塑料产量随时间攀升的材料台阶意象，以及再生塑料颗粒与塑料日用品之间的材质关联。将台阶转为共享水平零线的相邻柱段，各段顶部绝对高度线性表示产量，年份按真实时间间隔定位。统一的小塑料壶作为身份物件附着在各段顶部，避免物件尺寸、平台面积或透视成为额外尺度。",
+    "material_prompt": "A front-facing orthographic material swatch of finely compressed recycled plastic, filling the entire square image edge to edge. Warm cream and pale blue-gray matte polymer matrix densely embedded with tiny irregular coral-red, muted slate-blue, off-white and translucent-looking plastic chips. Subtle paper-fiber softness in the surface finish, delicate granular detail, restrained tactile contrast, sophisticated contemporary environmental editorial illustration, serious and carefully crafted. Uniform fine grain and consistent chip size throughout. Flat even diffuse illumination, no directional shading or gradient. A continuous seamless tileable and crop-ready surface, with matching opposite edges and no visible tile boundaries. Surface texture only: no slab outline, no edges, no thickness, no perspective, no steps, no columns, no chart, no objects, no symbols, no text, no letters, no numbers, no border.",
+    "object_prompt": "One complete standalone compact household plastic detergent jug, centered and fully visible with generous clean margin, shown straight on in an orthographic front view. A squat coral-red molded plastic body with gently rounded shoulders, a short neck, one attached cream-white ribbed screw cap, and one integrated oval carry-handle opening in the upper right of the body. The handle opening must show the same pure #00FF00 background through it. The jug is closed, opaque, intact and unlabeled, with a clean flat bottom suitable for precise attachment to a platform. Contemporary environmental editorial illustration with a serious refined mood, muted coral red and warm cream palette, fine recycled-polymer speckles, subtle matte paper-grain finish, restrained soft internal shading and crisp continuous silhouette. Exactly one connected assembled object, with no detached components or additional items. Uniform pure #00FF00 background across the whole canvas and through the handle opening; no green anywhere on the jug. No cast shadow, no ground, no pedestal, no surrounding scene, no text, no letters, no numbers, no logos. Do not crop any part of the jug.",
+    "material_use": "将材质样本平铺或裁剪进运行时生成的各年份柱段正面遮罩，形成连续的颗粒塑料台阶。纹理颗粒保持一致的视觉尺度，柱段变高时增加可见材质面积，不拉长颗粒。柱段外轮廓、顶部边界及高度均由运行时数据生成。",
+    "object_use": "将去除绿底后的完整塑料壶作为统一身份物件，重复附着于有足够显示空间的柱段顶部。各年份使用相同造型、朝向与显示尺寸，只承担塑料主题识别，不承担数值编码；把手空腔一并去底。",
+    "data_role": "每个年份柱段的水平顶部边界到共同水平零线的垂直距离表示该年产量，采用统一线性比例。塑料壶、标签、纹理碎屑及背景均不计入高度。所有柱段底边严格落在同一零线上，不将相邻年份差值作为柱段高度。",
+    "transform_rules": [
+      "数据载体使用运行时矢量遮罩改变高度；其内部材质允许裁剪、平铺与整体平移，禁止沿高度方向拉伸纹理。",
+      "塑料壶必须作为包含壶身、瓶盖和把手的完整部件刚性移动，只允许全组统一等比缩放；禁止逐年份按数值缩放、局部拉伸或裁掉底部。",
+      "柱段采用统一宽度和正视轮廓，不增加会影响顶部读数的透视顶面或侧面；柱段高度是唯一的纵向数值尺度。",
+      "背景纸层可裁剪和重复，但须保持低对比并避开关键顶部边界，不使用背景层的高度或面积编码数据。"
+    ],
+    "attachment_rules": [
+      "每个塑料壶以壶底中心为连接锚点，贴合所属柱段顶部中心；柱段高度或年份位置改变时，锚点与完整物件同步移动，不出现悬空或穿插。",
+      "物件始终绘制在柱段顶部边界以上，不遮盖用于读数的主体轮廓；必要时显示细小的顶部定位标记，位置仍绑定真实高度。",
+      "数值标签使用独立连接线绑定所属柱段顶部的可见位置；标签因避让移动时，连接线端点仍跟随原始数据锚点，不连接到物件顶部。",
+      "空间不足时统一缩小所有物件或隐藏冲突位置的物件，保留数据边界与标签；禁止单独改变某个物件比例来暗示数值差异。"
+    ],
+    "label_rules": [
+      "年份标签绑定运行时年份并对齐各自时间位置，放在共同零线下方的独立标签带内，不依赖柱段是否足够高。",
+      "数值标签绑定原始数值，当前数据统一保留一位小数；单位显示为“百万吨”，更换数据时同步更新数值格式和单位。",
+      "标题与来源作为独立文字层，分别绑定“塑料产量的轨迹”和“历史数据快照｜开发实验”，不烘焙进任何生成素材。",
+      "数值标签优先放在所属柱段上方的空白区，自动避让相邻标签和物件；拥挤时分层排列并保留清晰连接线，不改变对应的数据高度。"
+    ],
+    "layout_rules": [
+      "按年份数值排序，横向位置采用真实时间比例；2010至2019的间距应为相邻十年间距的九成，不强制所有年份等距。",
+      "所有柱段统一宽度，宽度受当前最小年份间距约束；相邻柱段可用低对比非数据接缝衔接，不能通过改变时间位置来消除间隔。",
+      "当前纵轴以0为共同起点、460为上限，顶部另留物件与标签空间；换数据时依据有效数据统一更新纵轴上限和全部柱段，禁止逐柱归一化。",
+      "零值柱段保持零高度，仅显示零线定位标记及数值标签，不加最小高度，也不放置会被误读为柱体的悬浮物件；极小正值保留真实比例，可隐藏物件并外置标签。",
+      "更换数据或调整画布时，重新计算时间位置、统一柱宽、纵向比例、物件锚点和标签避让。时间点过密时优先扩展横向画布或采用横向滚动，保持时间比例与完整标签。",
+      "背景装饰与来源文字放在独立留白区；禁止颗粒堆、地面厚度或纸层遮挡共同零线。数据若不再单调增长，保留各年的真实高低变化，不强行生成递增台阶。"
+    ]
+  },
+  "usage": {
+    "total_tokens": 8050
+  },
+  "returned_model": "codex/gpt-6.1-sol",
+  "latency_s": 53.923
+}

@@ -1,0 +1,38 @@
+{
+  "b-landuse-directlib1-r1": {
+    "first": {
+      "visual_pass": false,
+      "notes": [
+        "工程比例和文字检查通过，但成图丢失羊、牛、奶酪、巧克力等原图核心主体，不能接受。"
+      ],
+      "review_mode": "assistant_single_observation_from_bounded_thumbnail",
+      "image_path": "samples/b-landuse-directlib1-r1/comparison.jpg"
+    },
+    "refined": {
+      "visual_pass": null,
+      "notes": [
+        "缩图中主体和原构图大体保留；细节未作独立验收。工程导出遮罩比例最大误差23.30个百分点，整体结果不合格；该误差不是从缩图测得。"
+      ],
+      "review_mode": "assistant_single_observation_from_bounded_thumbnail",
+      "image_path": "samples/b-landuse-directlib1-r1/comparison.jpg"
+    }
+  },
+  "b-wind-directlib1-r1": {
+    "first": {
+      "visual_pass": false,
+      "notes": [
+        "初稿几乎清空原有阶梯数据载体与数值，无法视为保留设计的有效编译结果。"
+      ],
+      "review_mode": "assistant_single_observation_from_bounded_thumbnail",
+      "image_path": "samples/b-wind-directlib1-r1/comparison.jpg"
+    },
+    "refined": {
+      "visual_pass": false,
+      "notes": [
+        "修订程序因只读数组赋值错误未成图，不能接受。"
+      ],
+      "review_mode": "runtime_failure_record",
+      "image_path": null
+    }
+  }
+}

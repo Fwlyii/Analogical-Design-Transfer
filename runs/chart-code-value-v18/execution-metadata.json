@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-29",
+  "runner_sha256": {
+    "scripts/code-value-v18.py": "7e13a5e7102d4fd1dbfb0a78f76608a5b8bb31f949fa0c0da16bba45c23f730d",
+    "scripts/code-value-v18-review.py": "5e737c9e4ff2ccc524dbb093bb91f0e0013ea05daf3cf3f3b7e103a5c4bb02b3",
+    "scripts/code-value-v18-report.py": "95f16ac15b8a3111c26519ac8fa9c4b9c5a27f9e9645008b6e44582f2eb7f3cd"
+  },
+  "source_root": "/home/wenli/science/Analogy-Based",
+  "prior_60_result_sha256": "fb1171e593c1115fa921e715ccbdcf59c65223fdbd0895acb4865a20fb9cb30b",
+  "human_review": "pending",
+  "B": "blocked: existing image-edit endpoint returned HTTP 404; no image returned; no text-to-image substitution",
+  "infrastructure_fix": "Cache imported v17 module before threaded parsing; two requests had failed locally before network call and were resumed; code algorithm unchanged.",
+  "validation": "36 existing tests passed; 24-input integrity, 12x2 sample counts, unchanged-output pixel identity and 48 anonymous panels verified.",
+  "updated_date": "2026-11-30",
+  "review_status": "27/27 unique available images reviewed; A and C each 24/24 after exact-image deduplication; human review pending",
+  "evaluation_caveat": "Original verdicts preserved. Separately labeled post-hoc counts remove the ambiguous readable gate; not treated as preregistered confirmation.",
+  "review_retries": {
+    "schema_echo": 4,
+    "transport_timeout": 1,
+    "max_retry_per_failed_request": 1
+  },
+  "vlm_request_states": {
+    "completed": 78,
+    "outcome_uncertain": 5
+  },
+  "vlm_requests_by_stage": {
+    "review-format-retry": 4,
+    "parse": 24,
+    "review": 54,
+    "review-transport-retry": 1
+  }
+}

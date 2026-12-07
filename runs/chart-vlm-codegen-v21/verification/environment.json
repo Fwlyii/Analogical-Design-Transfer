@@ -1,0 +1,26 @@
+{
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "executable": "/home/wenli/science/Analogy-Based/.venv/bin/python",
+  "platform": "Linux-5.15.0-202-generic-x86_64-with-glibc2.35",
+  "packages": {
+    "Pillow": "11.3.0",
+    "numpy": "2.2.6",
+    "pydantic": "2.14.3",
+    "httpx": "0.28.1",
+    "cairosvg": "2.9.1",
+    "matplotlib": "3.10.9",
+    "rapidocr-onnxruntime": "1.4.4"
+  },
+  "tests": {
+    "command": "python -m pytest -q tests/test_dynamic_codegen.py tests/test_vision_api.py",
+    "passed": 14
+  },
+  "permissions": {
+    "network": "unshare --net",
+    "filesystem": "chroot with read-only runtime/input and writable output/tmp",
+    "credentials": "explicit environment allowlist",
+    "cpu_seconds": 100,
+    "wall_seconds": 120,
+    "address_space_gib": 4
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "scope": "Assistant nonblind inspection of bounded previews; not human evaluation and not a replacement for frozen model scores.",
+  "images": [
+    {
+      "task": "forest",
+      "condition": "hybrid",
+      "path": "forest/first/output/preview.jpg",
+      "visible_counts": {"Foxes": 4, "Owls": 9},
+      "spatial_evidence": "Foxes 4; Owls 5+4; printed totals 4 and 9.",
+      "required_text_readable": true,
+      "notes": "Original data correctly rendered; generated animal illustrations remain attractive. Background botanical flourishes, watercolor paper texture and heading are noticeably simpler than direct0."
+    },
+    {
+      "task": "forest",
+      "condition": "counterfactual",
+      "path": "forest/counterfactual/output/preview.jpg",
+      "visible_counts": {"Foxes": null, "Owls": 4},
+      "spatial_evidence": "Nine fox instances arranged 5+4, but lower four overlap the Owls label and owl subjects; not all foxes are fully visible. Printed totals are 9 and 4.",
+      "required_text_readable": false,
+      "visual_pass": false,
+      "notes": "FAIL: fixed vertical category position does not adapt to extra fox row. DOM audit passes because partially exposed images still count; this is a documented false negative of the DOM diagnostic. Do not count this as a successful counterfactual or repair it after final evaluation."
+    },
+    {
+      "task": "reading",
+      "condition": "hybrid",
+      "path": "reading/first/output/preview.jpg",
+      "visible_counts": {"Books": 5, "Cups": 8},
+      "spatial_evidence": "Books 5; Cups 4+4; printed totals 5 and 8.",
+      "required_text_readable": true,
+      "notes": "Clear serif hierarchy and coherent burgundy/ochre palette. Compared with direct0, heading loses curved/distressed letterforms and assets look more polished than screen-printed; this is a visible style tradeoff despite correct data."
+    },
+    {
+      "task": "reading",
+      "condition": "counterfactual",
+      "path": "reading/counterfactual/output/preview.jpg",
+      "visible_counts": {"Books": 8, "Cups": 5},
+      "spatial_evidence": "Books 4+4; Cups 3+2; printed totals 8 and 5.",
+      "required_text_readable": true,
+      "notes": "Layout adapts to swapped values with full subjects and unchanged text style."
+    },
+    {
+      "task": "reading",
+      "condition": "direct0",
+      "path": "reading/direct/0/preview.jpg",
+      "visible_counts": {"Books": 5, "Cups": 8},
+      "spatial_evidence": "Books 5; Cups 4+4; printed totals 5 and 8.",
+      "required_text_readable": true,
+      "notes": "Strong distressed burgundy/ochre print treatment, expressive curved headline and clear counting groups."
+    },
+    {
+      "task": "forest",
+      "condition": "direct0",
+      "path": "forest/direct/0/preview.jpg",
+      "visible_counts": {"Foxes": 4, "Owls": 9},
+      "spatial_evidence": "Foxes 4; Owls 5+4; printed totals 4 and 9.",
+      "required_text_readable": true,
+      "notes": "Detailed watercolor animals, botanical corner ornaments and coherent natural-history typography; all data subjects complete."
+    },
+    {
+      "task": "commute",
+      "condition": "hybrid",
+      "path": "commute/revised/output/preview.jpg",
+      "visible_counts": {"Bikes": 7, "Buses": 3},
+      "spatial_evidence": "Bikes 4+3; Buses 3; printed totals 7 and 3.",
+      "required_text_readable": true,
+      "notes": "Clear full subjects and preserved energetic coral/cobalt palette; paper-banner shadows and texture are flatter than direct0. The original browser failure concerned decorative shapes outside canvas, not wrong counts."
+    },
+    {
+      "task": "commute",
+      "condition": "counterfactual",
+      "path": "commute/counterfactual/output/preview.jpg",
+      "visible_counts": {"Bikes": 3, "Buses": 7},
+      "spatial_evidence": "Bikes 3; Buses 4+3; printed totals 3 and 7.",
+      "required_text_readable": true,
+      "notes": "Counts and numeric text update together; no clipping or overlap seen."
+    },
+    {
+      "task": "energy",
+      "condition": "hybrid",
+      "path": "energy/first/output/preview.jpg",
+      "visible_counts": {"Solar": 9, "Wind": 5},
+      "spatial_evidence": "Solar 5+4; Wind 5.",
+      "required_text_readable": true,
+      "notes": "Retains cream textured background, serif heading, dimensional label pills and clay assets. More uniform front-facing repeated panels than direct image. No obvious clipping."
+    },
+    {
+      "task": "energy",
+      "condition": "counterfactual",
+      "path": "energy/counterfactual/output/preview.jpg",
+      "visible_counts": {"Solar": 5, "Wind": 9},
+      "spatial_evidence": "Solar 5; Wind 5+4; printed totals 5 and 9.",
+      "required_text_readable": true,
+      "notes": "Dynamic rows and category positions changed cleanly, complete turbines."
+    },
+    {
+      "task": "energy",
+      "condition": "direct1",
+      "path": "energy/direct/1/preview.jpg",
+      "visible_counts": {"Solar": 9, "Wind": 5},
+      "spatial_evidence": "Solar 5+4; Wind 5.",
+      "required_text_readable": true,
+      "notes": "Complete subjects and coherent clay aesthetic."
+    },
+    {
+      "task": "energy",
+      "condition": "direct2",
+      "path": "energy/direct/2/preview.jpg",
+      "visible_counts": {"Solar": 9, "Wind": 5},
+      "spatial_evidence": "Solar 5+4; Wind 5.",
+      "required_text_readable": true,
+      "notes": "Complete subjects and coherent clay aesthetic."
+    },
+    {
+      "task": "energy",
+      "condition": "direct0",
+      "path": "energy/direct/0/preview.jpg",
+      "visible_counts": {"Solar": 9, "Wind": 5},
+      "spatial_evidence": "Solar rows 5+4; Wind one row of 5.",
+      "required_text_readable": true,
+      "notes": "Coherent clay illustration and serif hierarchy; separate complete subjects."
+    },
+    {
+      "task": "commute",
+      "condition": "direct0",
+      "path": "commute/direct/0/preview.jpg",
+      "visible_counts": {"Bikes": 7, "Buses": 3},
+      "spatial_evidence": "Bikes rows 4+3; Buses one row of 3.",
+      "required_text_readable": true,
+      "notes": "Strong coral/cobalt paper-cut composition, all subjects distinct and whole."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "shared_style": "自然科学杂志标本视觉，陶土棕与米白纸张为环境色，清澈青蓝水体为核心色彩，精致透明玻璃、细腻水纹、微小气泡、柔和自然光和轻微手工质感；造型克制、比例统一、正面平视、边缘清晰，适合多个同尺寸容器并置形成稳定节奏。",
+  "visual_intent": "保留“食物背后的水”的直接隐喻：六个相同尺度的透明储水容器对应六类食物，水的液面高度直接呈现用水量，容器是统一的主题框架，食物名称、数值和单位由运行时排版叠加。",
+  "material_prompt": "Front-facing orthographic seamless material sample, no perspective, no text, no numbers, no objects, no diagram, no chart geometry. Fill the entire square frame with a continuous clear aqua-blue water material for data visualization, subtle horizontal ripples, delicate translucent wave bands, tiny suspended bubbles, soft natural refraction, gentle tonal variation from pale turquoise to clear blue, fine scientific specimen texture, realistic glassy surface quality, even lighting, clean edges, tileable and crop-friendly, no hardcoded shapes or measurements.",
+  "object_prompt": "A single complete independent transparent glass storage jar with a simple cylindrical body, rounded shoulder, thick glass rim, flat closed lid and small glass knob, shown front-facing in strict orthographic view with no perspective. The jar must have a consistent elegant silhouette, equal-width body, clearly readable outer glass contour, thin glass highlights, subtle condensation droplets and refined natural-science specimen craftsmanship. Use a pure #00FF00 chroma key background covering the entire image; the jar cavity and all transparent openings must also show the same pure green background for clean removal, never white or opaque. The subject contains no green, no shadow, no ground, no surface, no food, no liquid fill, no text, no numbers, no labels, and no additional objects. Keep the whole jar, lid, rim, knob, and base visible with complete connected geometry and generous separation from the frame edges.",
+  "material_use": "作为容器内部的数据载体，裁剪或纵向重复后形成连续的青蓝水体；通过运行时遮罩改变可见高度，水纹和气泡保留材质感而不承担额外数据变量。",
+  "object_use": "作为六类食物共用的透明储水容器外壳与端头部件，去除纯绿色背景后固定叠加在水体和标签之上，提供统一的玻璃轮廓、瓶口和底部边界。",
+  "data_role": "数据由每个容器内青蓝水体的上边缘，即清晰可见的液面线高度表示；所有容器使用相同的顶部、底部和宽度基准，液面高度按统一最大值比例映射绝对用水量。",
+  "transform_rules": [
+    "容器外壳、瓶口、瓶盖、旋钮和底部轮廓只能整体刚性移动，或按相同比例等比缩放，不能单独拉伸或改变宽高比例。",
+    "水体材质可以沿容器纵向裁剪、遮罩和重复，以适配不同液面高度；水体宽度始终服从容器内腔，不能超出玻璃轮廓。",
+    "液面边缘可以随数据改变高度并保持轻微自然波纹，但波纹幅度、颜色和材质细节不作为额外编码。",
+    "容器之间保持相同视觉尺度和相同内腔容量语义；不得通过改变容器大小、宽度、透视或玻璃厚度表达数值。"
+  ],
+  "attachment_rules": [
+    "水体的左右边界和底部锚定到容器内腔的内侧轮廓，顶部液面锚定到由当前数据计算出的高度。",
+    "玻璃外壳、容器内水体、食物图标和标签作为同一类别组件绑定移动，组件移动时保持相对位置和连接关系。",
+    "食物图标锚定在对应容器底部中央或其前方基线，标签锚定在对应容器下方的统一标签基线。",
+    "容器排列使用统一的底部基线和等距节奏；当容器整体缩放或重新排布时，所有附属部件同步移动并保持相对比例。"
+  ],
+  "label_rules": [
+    "每个标签绑定对应容器的类别字段，运行时更新为食物名称；不得把名称写入生成素材。",
+    "每个数值标签绑定同一类别的数据值，运行时更新为当前数值并使用统一的小数位、字体层级和对齐方式；单位作为全局字段单独显示。",
+    "数值标签放在液面上方或容器内的清晰留白区域，始终避开液面、玻璃高光和食物图标；标签位置随液面变化但不改变数据映射。",
+    "标签文字、数字和单位均由排版系统生成，生成的材质和物件中不得出现任何文字或数字。"
+  ],
+  "layout_rules": [
+    "按当前类别数量自动横向排列同尺寸容器，并保持统一底部基线、间距和可读的标签区域；类别顺序遵循输入数据顺序或明确的排序规则。",
+    "零值或极小值显示为贴近容器底部的极薄水层或清晰的零液面线，同时保留完整玻璃轮廓、标签和食物对应关系。",
+    "换数据时只重新计算液面高度、数值标签和必要的标签位置，容器尺度、内腔容量语义、材质风格和类别绑定保持一致。",
+    "若液面接近顶部或底部，数值标签自动移到容器内的安全留白区或容器上方，避免被裁切、遮挡或与玻璃边界重合。",
+    "类别数量变化时，组件以统一网格重新分配可用宽度；空间不足时整体等比缩小并保持最小标签可读性，不通过压扁容器或改变容器宽高比来适配。"
+  ]
+}
