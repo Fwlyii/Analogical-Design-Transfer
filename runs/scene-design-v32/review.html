@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v32 · 从设计稿到三维海报</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152b2a;font:16px/1.5 system-ui,"Microsoft Yahei",sans-serif}main{margin:auto;max-width:1570px;padding:2.5vw 3vw}
+header,nav,section{display:flex;gap:1.7vw;align-items:center}header{justify-content:space-between;flex-wrap:wrap}
+h1{margin:0;font:600 clamp(23px,2.4vw,43px) "Noto Serif CJK SC",serif}small{font-size:12px;letter-spacing:2px;color:#286655}nav{flex-wrap:wrap;gap:5px}button,select{font:inherit;padding:9px 14px;background:transparent;border:1px solid #b4c3be;border-radius:6px;color:inherit}button,select{cursor:pointer}button[aria-pressed=true]{background:#12483e;color:white;border-color:#12483e}section{align-items:start;margin-top:1.6em}article{min-width:0;flex:1}img{display:block;width:100%;margin-top:12px;aspect-ratio:1}select{width:100%;background:#fff}p{color:#425450}a{color:#225e4b}footer{margin-top:1em;font-size:14px} @media(max-width:700px){section{display:block}article+article{margin-top:20px}main{padding:18px}header{gap:15px}}
+</style><main>
+<header><div><small>ANALOGICAL DESIGN TRANSFER　/　32</small><h1>从设计稿到三维海报</h1></div><nav><button>食物用水</button><button>路灯</button><button>风电</button></nav></header>
+<section><article><select aria-label="左图"></select><a><img alt="左图"></a></article><article><select aria-label="右图"></select><a><img alt="右图"></a></article></section>
+<p id="note"></p>
+<footer>点击图片查看原尺寸。换数值的图仅用于测试。场景文件包含可编辑的三维主体，合成时另加背景和文字。　<a id="file">Blender 场景</a>　<a id="type">文字层</a>　<a href="checks.json">检查记录</a></footer></main>
+<script>
+const topics=['water','electricity','wind'], notes=['水位由淡水取用量控制。对比最右侧土豆的低水位和容器底边。食物照片属于背景层。','用电比例控制从地面到灯座上端的总杆高，灯头不计。对比低值地区的灯杆和底座。','台面高度对应发电量，风机尺寸固定。观察早期年份的微小级差和共同基线。'];
+const choices={'A.png':'A　生图模型原稿','B.jpg':'B　文字驱动三维','C.jpg':'C　参考设计稿 · 二维','D.jpg':'D　参考设计稿 · 三维初稿','E.jpg':'E　三维修订稿','E-geometry.png':'E　透明三维主体','plate.png':'独立背景层','half.jpg':'最大值减半','rotate.jpg':'数值轮换','tiny.jpg':'最小值改为量程的千分之一','zero.jpg':'全部归零','object.jpg':'修改第二个物件','material.jpg':'更换材质','camera.jpg':'相机偏转 9°'};
+let current=0;
+const buttons=[...document.querySelectorAll('button')];
+function show(){
+ const prefix=topics[current]+'/';
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===current));
+ document.querySelectorAll('article').forEach(a=>{let value=a.querySelector('select').value;let file=prefix+value; a.querySelector('img').src=file;a.querySelector('img').alt=notes[current].split('。')[0]+' '+choices[value];a.querySelector('a').href=file});
+ document.getElementById('file').href=prefix+'scene.blend';
+ document.getElementById('type').href=prefix+'lettering.svg';
+ document.getElementById('note').textContent=notes[current]
+}
+buttons.forEach((b,i)=>b.onclick=()=>{current=i;show()});
+document.querySelectorAll('select').forEach((s,i)=>{Object.entries(choices).forEach(([v,l])=>s.add(new Option(l,v)));s.value=i?'E.jpg':'A.png';s.onchange=show});
+show()
+</script></html>

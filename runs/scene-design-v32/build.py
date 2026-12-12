@@ -14,7 +14,9 @@ def jar(p,x,h,colors,edited,refined):
     fluid=mat(colors[0],.24,.22,alpha=.91,name='Liquid')
     # Thin transparent wall, open at both ends with a separate solid bottom.
     height=4.1 if refined else 4.46
-    if refined: glass=mat('E6FBFF',.1,.13,alpha=.32)
+    if refined:
+        glass=mat('E6FBFF',.1,.13,alpha=.095)
+        fluid=mat(colors[0],.14,.25,glow=.14,alpha=1,name='Water body')
     wall=cyl(p+'Glass',(x,0,height/2),.705,height,glass,n=96)
     import bmesh
     bm=bmesh.new()
@@ -59,7 +61,12 @@ def mill(p,x,h,colors,edited,refined,w):
     if h:
         block=box(p+'Cliff',(x,0,h/2),(w,1.12,h),cream,.008)
         thickness=min(.072,h*.26)
-        box(p+'Meadow',(x,0,h-thickness/2),(w,1.145,thickness),colors[1],.008)
+        grass=mat(colors[1],rough=.7,glow=.32) if refined else colors[1]
+        patch=box(p+'Meadow',(x,0,h-thickness/2),(w,1.145,thickness),grass,min(.008,thickness*.2))
+        if refined:
+            # Split the solid rather than stacking coincident faces.
+            block.scale.z=(h-thickness)/h
+            block.location.z=(h-thickness)/2
     white=mat('FFF9E9',rough=.36,glow=.12)
     cyl(p+'Tower',(x,0,h+.389),.049,.778,white,r2=.023)
     ball(p+'Hub',(x,-.07,h+.778),(.062,.115,.062),white)
@@ -127,6 +134,8 @@ def run(topic,arm,variant,res,samples,dest):
                 zs=[(obj.matrix_world@Vector(c)).z for c in obj.bound_box]
                 return [min(zs),max(zs)]
             lo,hi=bounds(carrier)
+            if topic=='wind' and carrier:
+                hi=bounds(bpy.data.objects[p+'Meadow'])[1]
             other=bpy.data.objects[p+{'water':'Foot','wind':'Tower','electricity':'Socket'}[topic]]
             obs=bounds(other)
             error=abs(obs[1]-lo) if topic=='water' else abs(obs[0]-hi)

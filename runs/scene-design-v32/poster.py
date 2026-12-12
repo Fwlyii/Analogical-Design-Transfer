@@ -150,6 +150,8 @@ def compose(folder,key,export=False):
             val=fmt(row['value'])
             if t=='water':
                 shadow(x,base+11,93,8,(3,34,26,203),7)
+                if improved:
+                    shadow(x,y-71,91,74,(243,255,255,209),22)
                 text(x,y-95,label,34,146,dark,'#F3FFFF')
                 text(x,y-46,val,39,148,dark,'#F3FFFF')
             elif t=='electricity':
