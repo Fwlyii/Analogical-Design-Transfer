@@ -38,7 +38,7 @@ def render(name):
     foot='Ember  /  Our World in Data     ·     '+data['context'] if name=='base' else '仅供验证编辑功能，数值为模拟数据'
     text(720,1403,foot,26,'#C8D6DA')
     svg.append('</svg>')
-    (D/(name+'-type.svg')).write_text('\n'.join(svg),'utf8')
+    (D/(name+'-type.svg')).write_text('\n'.join(svg),'utf8',newline='\n')
     path=D/(name+'-poster.png')
     im.save(path)
     a=np.asarray(Image.open(path),dtype=float)
@@ -54,7 +54,7 @@ def render(name):
         max_geometry_error_pp=max(abs(r['geometry_percent']-r['value']) for r in rows))
 if __name__=='__main__':
     report={k:render(k) for k in ('base','swap')}
-    (D/'checks.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n','utf8')
+    (D/'checks.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n','utf8',newline='\n')
     for k,v in report.items():
         print(k,v)
         assert max(v['plate_clip'])<get('feedback')['limit']

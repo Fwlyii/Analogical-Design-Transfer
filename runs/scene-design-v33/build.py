@@ -6,7 +6,7 @@ sys.path.insert(0,str(D.parent/'scene-design-v32'))
 import stage as s
 from stage import box,rod,cyl,mat,ball,bpy
 def load(f):return json.loads((D/f).read_text('utf8'))
-def save(f,x):(D/f).write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n','utf8')
+def save(f,x):(D/f).write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')
 def scene(name,size,samples):
     spec=load('input.json')
     q=load('layout.json')

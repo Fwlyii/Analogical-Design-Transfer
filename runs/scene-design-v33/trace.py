@@ -11,7 +11,7 @@ def track(p):
     files[p.relative_to(R).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
     return p
 def read(p):return json.loads(track(p).read_text('utf-8'))
-def save(p,x): (D/p).write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n','utf-8')
+def save(p,x): (D/p).write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n','utf-8',newline='\n')
 def shown(call):
     text=call['request']['prompt']
     return json.JSONDecoder().raw_decode(text[text.index('\n[')+1:])[0]

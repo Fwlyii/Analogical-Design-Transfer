@@ -16,4 +16,4 @@ if __name__=='__main__':
     values=measure('pilot')
     config=dict(plate_clip=values,gain=.42 if max(values)>.2 else 1.,limit=.2)
     print(config)
-    (D/'feedback.json').write_text(json.dumps(config,indent=2)+'\n','utf8')
+    (D/'feedback.json').write_text(json.dumps(config,indent=2)+'\n','utf8',newline='\n')
