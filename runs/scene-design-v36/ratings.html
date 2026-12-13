@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="zh"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双图偏好记录</title>
+<style>*{box-sizing:border-box}body{font:16px/1.5 system-ui;color:#193936;margin:auto;max-width:1470px;padding:14px 3%;background:#f4f3ed}h1{font: bold 24px serif;margin:0}header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}p{margin:8px 0}section{margin:9px auto;width:min(100%,133vh)}img{display:block;width:49.5%;border-radius:6px;margin:0}button{border-radius:6px;padding:8px 21px;background:white;color:inherit;font:inherit;border:1px solid #99ada6;cursor:pointer}button:hover{background:#dcebe3}button.on,#go{background:#18483f;color:white}#go:disabled{opacity:.4}main{max-width:900px;margin:auto}main div{display:flex;justify-content:space-between;align-items:center;margin:5px 0}b{min-width:34%}small{color:#4b6560}footer{margin-top:11px}@media(max-width:770px){button{padding:5px 9px;font-size:14px}b{font-size:14px}section{gap:5px}}</style>
+<header><h1>哪张图更适合展示？</h1><span id="progress"></span></header>
+<p>两张图表达同一组数据。请分别判断视觉吸引力和比较数值的难易程度。看不出区别时可以选「相近」。</p>
+<section><img id="left" alt="左图"><img id="right" alt="右图"></section><main></main>
+<footer><small>左右顺序随机，记录只保存在本地。刷新会重新开始。</small><button id="go">下一组</button></footer>
+<script>
+const $=s=>document.querySelector(s),tasks=[],results=[];
+const sources=/*DATA*/null;
+let i=0,answers={};
+for(let k in sources){
+ const r=sources[k];
+ for(let m of Object.keys(r))if(m!=='mix')tasks.push({k,methods:Math.random()<.5?['mix',m]:[m,'mix']})
+}
+for(let j=tasks.length-1;j>0;j--){let t=Math.floor(Math.random()*(j+1));[tasks[j],tasks[t]]=[tasks[t],tasks[j]]}
+function show(){
+ const {k,methods}=tasks[i];answers={};
+ $('#progress').textContent=(i+1)+' / '+tasks.length;
+ $('#left').src=sources[k][methods[0]];$('#right').src=sources[k][methods[1]];
+ $('main').replaceChildren();$('#go').disabled=true;$('#go').textContent=i===tasks.length-1?'下载结果':'下一组';
+ for(const [key,q] of [['appearance','哪张更美观？'],['clarity','哪张更便于比较数值？']]){
+  let row=document.createElement('div');row.innerHTML='<b>'+q+'</b>';
+  for(const [j,a] of ['左图','右图','相近'].entries()){
+   const b=document.createElement('button');b.textContent=a;b.onclick=()=>{
+    answers[key]=methods[j]||'tie';
+    for(let other of row.querySelectorAll('button'))other.classList.toggle('on',other===b);
+    $('#go').disabled=!answers.appearance||!answers.clarity
+   };row.appendChild(b)
+  }$('main').appendChild(row)
+ }
+}
+$('#go').onclick=()=>{
+ if(i<tasks.length){results.push({...tasks[i],...answers});i++}
+ if(i<tasks.length){show();return}
+ let a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(results,null,2));a.download='v36-preferences.json';a.click();
+ $('section').replaceChildren();$('main').textContent='选择已记录。可以再次下载同一份结果。';$('#go').textContent='再次下载'
+};
+show()
+</script></html>
