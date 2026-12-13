@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图表对比 · 24 组</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ec;color:#173531;font-family:"Microsoft YaHei",sans-serif}
+main{width:min(96vw,1260px);margin:12px auto;text-align:center}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:6px 0 12px;font-size:18px}#pair{display:flex;justify-content:center;gap:9px}
+img{min-width:0;width:min(47vw,calc(100vh - 238px),620px);cursor:zoom-in}img.zoom{position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:contain;background:#182627ec;cursor:zoom-out;z-index:2}
+.row{max-width:580px;margin:10px auto;justify-content:center}b{width:190px;text-align:left}
+button{cursor:pointer;color:inherit;border:1px solid #a7bdb3;background:white;border-radius:7px;padding:9px 20px;font:inherit}
+button[aria-pressed=true],#next{background:#174b40;color:white}button:disabled{opacity:.35;cursor:default}footer{border-top:1px solid #ddd5c7;padding-top:9px}
+small{font-size:13px}#end{margin-top:24vh}@media(max-width:680px){.row{flex-wrap:wrap}.row b{width:100%;text-align:center}button{padding:8px 12px}footer{flex-wrap:wrap}header{font-size:14px}small{font-size:12px}}
+</style>
+<main id="main"><header><strong>图表对比</strong><small>两张图使用相同数据。点击图片可放大或还原。</small><span id="num"></span></header>
+<div id="pair"><img alt="左图"><img alt="右图"></div><div id="questions"></div>
+<footer><button id="prev">上一组</button><small>匿名作答，选择仅保留在当前页面。完成后可自行下载。</small><button id="next">下一组</button></footer></main>
+<main id="end" hidden><h2>已完成全部对比</h2><p>结果保存在本地。是否分享文件由你决定。</p><button id="back">返回检查</button> <button id="download">下载匿名结果</button></main>
+<script>
+const db=@@DATA@@, $=x=>document.getElementById(x);
+const id=Array.from(crypto.getRandomValues(new Uint32Array(2))).join('-');
+function mix(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let rows=[],index=0;
+for(const other of ['B','C']){
+ const ks=mix(Object.keys(db));
+ ks.forEach((k,i)=>rows.push({k,left:i<6?'D':other,right:i<6?other:'D'}))
+}
+do{mix(rows)}while(rows.some((r,i)=>i&&rows[i-1].k===r.k))
+for(const img of document.images)img.onclick=()=>img.classList.toggle('zoom');
+document.onkeydown=e=>{if(e.key==='Escape')for(const img of document.images)img.classList.remove('zoom')};
+function show(){
+ $('main').hidden=false;$('end').hidden=true;let r=rows[index];
+ $('num').textContent=(index+1)+' / '+rows.length;
+ Array.from(document.images).forEach((im,j)=>im.src=db[r.k][j?r.right:r.left]);
+ $('questions').replaceChildren();
+ for(const [field,q] of [['beauty','哪张整体更美观？'],['clarity','哪张更容易比较数值？']]){
+  let el=document.createElement('div');el.className='row';el.innerHTML='<b>'+q+'</b>';
+  for(const [val,text] of [['left','左图'],['tie','相近'],['right','右图']]){
+   let b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',r[field]===val);
+   b.onclick=()=>{r[field]=val;show()};el.appendChild(b)
+  }
+  $('questions').appendChild(el)
+ }
+ $('prev').disabled=!index;$('next').disabled=!(r.beauty&&r.clarity);$('next').textContent=index===23?'完成':'下一组'
+}
+$('prev').onclick=()=>{index--;show()};
+$('next').onclick=()=>{if(index===23){$('main').hidden=true;$('end').hidden=false}else{index++;show()}};
+$('back').onclick=show;
+$('download').onclick=()=>{let a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({id,rows}));a.download='ratings-'+id+'.json';a.click()};
+show()
+</script></html>

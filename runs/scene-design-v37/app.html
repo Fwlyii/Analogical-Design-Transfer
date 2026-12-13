@@ -71,7 +71,9 @@ function display(){
    l.textContent=descriptions[m]+(m==='O'?'':sim?' · 模拟编辑':' · '+t.src);
    f.append(c,l);$('stage').appendChild(f)
  }
- $('error').textContent=bad.length?'检测到文字重叠，请缩短标签。':'';
+ const span=t.family==='radial'?257:t.family==='diameter'?(t.values.length===3?258:203):0;
+ const tiny=span&&t.values.some(v=>v>0&&v/t.max*span*1.28<5);
+ $('error').textContent=bad.length?'检测到文字重叠，请缩短标签。':tiny?'部分非零标记在 1280 像素图中不足 5 像素，请以数值标签为准。':'';
 }
 $('reset').onclick=()=>start(state.k);
 $('prev').onclick=()=>start(keys[(keys.indexOf(state.k)+keys.length-1)%keys.length]);
