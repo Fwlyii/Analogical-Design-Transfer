@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十二个数据场景 · v37</title>
+<style>
+@font-face{font-family:Info;src:url(@@FONT@@)}
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;margin:0;color:#1c3436;background:#efeee8}main{max-width:1460px;margin:auto;padding:20px 3vw}header,nav,.row,section,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.row{justify-content:space-between}header{padding:0 0 13px;border-bottom:1px solid #bdc6be}
+h1{font:28px Info,serif;margin:3px 0}p{margin:6px 0 13px}small,figcaption{color:#48605e;font-size:13px}button,select,input,.btn{border:1px solid #becac4;padding:8px 10px;background:#fffcf6;color:inherit;font:inherit;cursor:pointer;border-radius:7px}button:hover,.btn:hover{border-color:#1b5849}button.active,.primary{background:#14483d;border-color:#14483d;color:white}nav{margin:14px 0}nav button{font-size:13px}select{max-width:100%}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(315px,29%);gap:24px;align-items:start}aside{background:#fffef9;border:1px solid #d9ddd4;padding:18px;border-radius:12px}article{min-width:0}section{border-top:1px solid #ddd;padding-top:14px;margin-top:14px}section>*{flex:1;text-align:center;font-size:14px}section b{text-align:left}#title{width:100%;margin-top:7px}.slot{display:grid;grid-template-columns:1.13fr 1.5fr 75px;gap:6px;margin:6px 0}.slot input{padding:6px;width:100%;min-width:0;accent-color:#29584e}.slot input[type=range]{padding:0}input:not([type=range]){cursor:text}
+figure{margin:0}#stage{display:grid;gap:10px;max-width:min(81vh,920px);margin:auto}#stage.four{max-width:none;grid-template-columns:1fr 1fr}canvas{width:100%;display:block;box-shadow:0 6px 16px #192d2311;border-radius:5px}figcaption{margin:6px 1px 9px}.mark{font:12px monospace;letter-spacing:1.6px;color:#2a6452}details{font-size:13px;margin:10px 0}summary{cursor:pointer}#caption{font-size:13px;margin-top:7px}#error{color:#a23513}a{color:#1f5d53}label.btn{text-align:center}input[hidden]{display:none}
+@media(max-width:920px){.grid{grid-template-columns:1fr}main{padding:14px}aside{padding:15px}header{gap:8px}h1{font-size:24px}nav button{padding:7px}#stage.four{gap:6px}}@media(max-width:555px){#stage.four{grid-template-columns:1fr}}
+</style>
+<main><header><div><div class="mark">ANALOGICAL DESIGN TRANSFER　 /　 37</div><h1>十二个数据场景</h1></div><div class="tools"><button id="prev">←</button><select id="task" aria-label="切换场景"></select><button id="next">→</button></div></header>
+<nav id="modes"></nav><div class="grid"><article><div id="stage"></div><small>四组图共享同一份数据。三维部件由 Blender 预渲染，网页按当前参数实时合成。生图原稿只供对照。</small></article>
+<aside><div class="row"><b id="name"></b><button id="reset">重置</button></div><p id="caption"></p>
+<section><button class="primary" id="example">模拟换数</button><button id="change">替换部件</button></section>
+<p><small id="variant"></small></p><b>海报标题</b><input type="text" id="title" maxlength="16">
+<section><b>类别与数值</b><small id="range"></small></section><div id="slots"></div><div id="error" role="status"></div>
+<section><button class="primary" id="png">导出 PNG</button><button id="json">保存参数</button></section>
+<section><label class="btn">导入参数<input type="file" id="load" accept=".json" hidden></label><label class="btn">导入背景<input type="file" id="plate" accept="image/png,image/jpeg,image/webp" hidden></label></section>
+<details><summary>数据来源与参考规则</summary><p id="rule"></p><p id="source"></p><small>预设主体成对更换。外部背景需为正方形，参数文件不含自备图片。新背景的构图与可读性需要另行确认。</small></details>
+</aside></div></main>
+<script>
+const DB=@@DATA@@;
+@@LAYOUT@@
+@@DRAW@@
+const $=id=>document.getElementById(id),keys=Object.keys(DB.tasks), cache={}, state={},copy=x=>JSON.parse(JSON.stringify(x));
+const descriptions={A:'程序底色 + 二维符号',B:'程序底色 + 三维主体',C:'生图背景 + 二维符号',D:'生图背景 + 三维主体',O:'原始设计稿（数值与图形待核对）'};
+function loadImg(key){
+ if(!cache[key])cache[key]=new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=DB.images[key]});
+ return cache[key]
+}
+let ticket=0;
+async function start(k){
+ const id=++ticket,t=copy(DB.tasks[k]);let names=Object.keys(DB.images).filter(n=>n===k||n===k+'-ref'||t.asset.some(a=>n.startsWith(a)&&/^\d+$/.test(n.slice(a.length))));
+ const imgs=await Promise.all(names.map(loadImg));if(id!==ticket)return;
+ Object.assign(state,{t,k,mode:'D',alt:0,sim:false,images:Object.fromEntries(names.map((n,i)=>[n,imgs[i]]))});
+ state.images.plate=state.images[k];
+ $('task').value=k;$('name').textContent=({count:'分层计数',diameter:'直径比较',position:'位置读数',radial:'径向长度'})[t.family]+' · '+(t.split==='dev'?'开发题':'迁移题');
+ $('range').textContent='0 – '+t.max+' '+t.unit;$('caption').textContent=t.note;
+ $('rule').textContent=t.rule+'　'+Object.keys(t.cards).join('、');$('source').textContent=t.src+(t.source.startsWith('http')?'　'+t.source:'');
+ $('modes').replaceChildren();
+ for(let [m,text] of Object.entries({D:'分层成图',all:'四组并排',C:'二维符号',B:'纯色三维',A:'纯色二维',O:'原稿对照'})){
+  if(m==='O'&&!state.images[k+'-ref'])continue;
+  const b=document.createElement('button');b.textContent=text;b.dataset.mode=m;b.onclick=()=>{state.mode=m;display()};$('modes').appendChild(b)
+ }
+ form();display()
+}
+function form(){
+ const {t}=state;$('title').value=t.title;
+ $('slots').replaceChildren();
+ t.values.forEach((v,i)=>{
+  const div=document.createElement('div');div.className='slot';div.innerHTML='<input type=text maxlength=7><input type=range><input type=number>';const [name,r,n]=div.children;name.value=t.labels[i];name.setAttribute('aria-label','第'+(i+1)+'项名称');
+  name.oninput=()=>{t.labels[i]=name.value;state.sim=true;display()};
+  for(let e of [r,n]){
+   e.min=0;e.max=t.max;e.step=10**-t.dec;e.value=v;e.setAttribute('aria-label',t.labels[i]+(e===n?'数值':'滑杆'));
+   e.oninput=()=>{if(e.value==='')return;const x=+Math.min(t.max,Math.max(0,+e.value)).toFixed(t.dec);t.values[i]=x;(e===r?n:r).value=x;state.sim=true;display()};
+   e.onchange=()=>e.value=t.values[i]
+  }
+  $('slots').appendChild(div)
+ })
+}
+function display(){
+ const {t,mode,alt,images,sim}=state, list=mode==='all'?['A','B','C','D']:mode==='O'?['O','D']:[mode];
+ for(let b of $('modes').children)b.classList.toggle('active',b.dataset.mode===mode);
+ $('stage').className=list.length>1?'four':'';$('stage').replaceChildren();
+ $('variant').textContent='三维部件为'+t.variants[alt]+'，可切换到'+t.variants[1-alt]+'。';
+ let bad=[];
+ for(const m of list){
+   const f=document.createElement('figure'),c=document.createElement('canvas'),l=document.createElement('figcaption');
+   c.width=c.height=list.length===1?1440:810;
+   if(m==='O')c.getContext('2d').drawImage(images[state.k+'-ref'],0,0,c.width,c.height);
+   else {let z=draw(c,t,images,m,t.values,alt,sim);bad.push(...z.issues);state.last=z}
+   l.textContent=descriptions[m]+(m==='O'?'':sim?' · 模拟编辑':' · '+t.src);
+   f.append(c,l);$('stage').appendChild(f)
+ }
+ $('error').textContent=bad.length?'检测到文字重叠，请缩短标签。':'';
+}
+$('reset').onclick=()=>start(state.k);
+$('prev').onclick=()=>start(keys[(keys.indexOf(state.k)+keys.length-1)%keys.length]);
+$('next').onclick=()=>start(keys[(keys.indexOf(state.k)+1)%keys.length]);
+$('task').onchange=e=>start(e.target.value);
+$('title').oninput=e=>{state.t.title=e.target.value;display()};
+$('example').onclick=()=>{state.t.values=copy(state.t.demo);state.sim=true;form();display()};
+$('change').onclick=()=>{state.alt=1-state.alt;if('AC'.includes(state.mode))state.mode='D';display()};
+function save(name,url){const a=document.createElement('a');a.href=url;a.download='v37-'+state.k+name;a.click()}
+$('png').onclick=()=>{const c=document.createElement('canvas');c.width=c.height=1800;
+ let {t,images,mode,alt,sim}=state;draw(c,t,images,['A','B','C','D'].includes(mode)?mode:'D',t.values,alt,sim);save('.png',c.toDataURL())};
+$('json').onclick=()=>{let {k,t,alt,sim}=state;save('.json','data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({k,alt,sim,values:t.values,labels:t.labels,title:t.title},null,2)))};
+$('load').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text()), t=DB.tasks[o.k];
+ if(!t||!Array.isArray(o.labels)||o.labels.length!==t.labels.length||!o.labels.every(n=>typeof n==='string')||typeof o.title!=='string'||![0,1].includes(o.alt)||!Array.isArray(o.values))throw Error();
+ compile(t,o.values,o.alt);
+ await start(o.k);Object.assign(state.t,{values:o.values,labels:o.labels,title:o.title});state.alt=o.alt;state.sim=!!o.sim||JSON.stringify([t.values,t.labels])!==JSON.stringify([o.values,o.labels]);form();display()
+ }catch{$('error').textContent='参数不匹配，请选择本实验的参数文件。'}e.target.value=''};
+$('plate').onchange=async e=>{let u=URL.createObjectURL(e.target.files[0]);try{let pic=new Image();pic.src=u;await pic.decode();if(pic.width!==pic.height)throw Error();state.images.plate=pic;state.mode='D';display()}catch{$('error').textContent='请选择正方形图片'}finally{URL.revokeObjectURL(u);e.target.value=''}};
+keys.forEach((k,j)=>$('task').appendChild(new Option(('0'+(j+1)).slice(-2)+'　'+DB.tasks[k].title,k)));
+window.ready=document.fonts.load('28px Info').then(()=>start(keys[0]));
+</script></html>
