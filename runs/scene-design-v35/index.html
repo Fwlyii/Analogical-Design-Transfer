@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>v35 · 修改数据之后</title>
+<style>*{box-sizing:border-box}body{background:#f6f2ea;color:#192d38;max-width:1520px;margin:auto;padding:2.3vw;font:17px/1.6 system-ui}h1,h2{font-family:serif;margin:.5em 0}h1{font-size:clamp(30px,4vw,54px)}div{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw}img{width:100%;display:block}a{color:#06575a;text-underline-offset:5px;margin-right:1em}section{padding:1em 0;border-top:1px solid #a6b9b2}div a{margin:0;text-decoration:none}p{margin-top:.25em}@media(max-width:740px){body{padding:18px}div{grid-template-columns:1fr}}</style>
+<small>ANALOGICAL DESIGN TRANSFER　 /　 35</small>
+<h1>修改数据之后</h1>
+<p>三种场景，三组关系。点击图片查看原尺寸。第一列保留了生图模型的原始设计及其误差，第二列为三维重建，第三列使用模拟值。</p>
+<main></main><script>
+for (let [k,h,note] of [['eclipse','01　日偏食的三张脸','读太阳被遮住的面积。换数目标依次为 100%、0%、50%。'],['bridges','02　一跨有多远','比较两塔中心的间距。交换跨度后，主缆和吊杆一起更新。'],['ports','03　港口的箱量','每个模型箱代表一百万标准箱。看第一艘船顶层的空位，再看换数时的空甲板。']]){
+let s=document.createElement('section')
+s.innerHTML='<h2>'+h+'</h2><p>'+note+'</p><div>'+[['design.png','生图稿'],['base-poster.jpg','三维重建'],['edit-poster.jpg','模拟换数']].map(([f,t])=>'<a href="'+k+'/'+f+'">'+t+'<img src="'+k+'/'+f+'" alt="'+h+t+'"></a>').join('')+'</div><p>'+[['scene.blend','Blender 工程'],['input.json','输入数据'],['base-type.svg','文字层']].map(([f,t])=>'<a href="'+k+'/'+f+'">'+t+'</a>').join('')+'</p>'
+document.querySelector('main').appendChild(s)}
+</script></html>
