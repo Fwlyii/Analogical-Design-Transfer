@@ -1,0 +1,3068 @@
+{
+  "macaron": {
+    "split": "dev",
+    "family": "count",
+    "title": "春日甜点房",
+    "metric": "三种口味的订单量",
+    "unit": "枚",
+    "labels": [
+      "覆盆子",
+      "开心果",
+      "柠檬"
+    ],
+    "values": [
+      5,
+      8,
+      3
+    ],
+    "max": 9,
+    "dec": 0,
+    "ink": "#6a2d37",
+    "paper": "#fffbdf",
+    "accent": "#a94047",
+    "avoid": "pink macaron cakes",
+    "art": "Refined Paris patisserie at dawn, dreamy candy pink, pistachio and warm ivory palette, boutique French bakery window with sculpted rococo cornices and subtle gilded flourishes, an elegant long pale marble counter at y=76%, out of focus glass displays at far sides, morning light.",
+    "plan": "Three tidy, aligned stacks of macarons, raspberry pink, pistachio green and lemon yellow; 5,8,3 pieces respectively from left to right on one level counter.",
+    "source": "simulation",
+    "dir": -1,
+    "src": "模拟数据",
+    "id": "macaron",
+    "note": "从支撑面逐层计数，每件代表一个单位",
+    "design": "semantic-unit-array",
+    "rule": "将统计对象或与其有情感、语义联系的形象设为重复单位，以单元数量表达规模或比例，再把分类属性分配到单元的颜色、尺寸等级与局部部件上。",
+    "cards": {
+      "iib-7088": "用具有主题情感关联的具象单元逐一代表真实个体，将多个分类属性分别编码到单元的颜色、尺寸等级和局部部件，并通过群体陈列呈现总量、通过图例支持个体解读。",
+      "iib-3793": "将数据个体替换为与主题具有语义联系的具象符号，以符号数量和分组规模表现群体比例，以局部形态变化区分类别，并用单体放大标注解释编码。"
+    },
+    "asset": [
+      "mac",
+      "sandwich"
+    ],
+    "variants": [
+      "马卡龙",
+      "方形夹心糕"
+    ],
+    "height": 0.76,
+    "offset": [
+      0,
+      0
+    ],
+    "dependencies": {
+      "setting": {
+        "parents": [],
+        "changes": false,
+        "layer": "plate"
+      },
+      "fixedOrnament": {
+        "parents": [
+          "setting"
+        ],
+        "changes": false,
+        "layer": "plate"
+      },
+      "titleText": {
+        "parents": [
+          "title"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "scale": {
+        "parents": [
+          "range"
+        ],
+        "changes": false,
+        "layer": "geometry"
+      },
+      "metric": {
+        "parents": [
+          "values",
+          "scale"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "model": {
+        "parents": [
+          "carrier",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "anchor": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "caption": {
+        "parents": [
+          "category",
+          "values",
+          "anchor"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "connector": {
+        "parents": [
+          "anchor",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "support": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      }
+    },
+    "demo": [
+      3.0,
+      0,
+      5.0
+    ]
+  },
+  "citrus": {
+    "split": "dev",
+    "family": "diameter",
+    "title": "柑橘的横切面",
+    "metric": "三份样果的切面直径",
+    "unit": "毫米",
+    "labels": [
+      "青柠",
+      "甜橙",
+      "西柚"
+    ],
+    "values": [
+      48,
+      72,
+      106
+    ],
+    "max": 115,
+    "dec": 0,
+    "ink": "#1c533d",
+    "paper": "#ffffda",
+    "accent": "#bd4409",
+    "avoid": "citrus slices",
+    "art": "Overhead Sicilian grocery editorial still life, cream pale-yellow vintage plaster table, detailed lemon leaves, citrus blossoms, long slanting sun-shadows, blue hand-painted Italian maiolica tiles framing the four corners and bottom, full of Mediterranean light.",
+    "plan": "Flat lay of exactly three realistic cut citrus discs facing us, lime green, bright orange and pink grapefruit in one row from left to right. Circular slice DIAMETERS are in ratio 48:72:106.",
+    "source": "simulation",
+    "dir": -1,
+    "src": "模拟数据",
+    "id": "citrus",
+    "note": "按同一水平尺度比较外径",
+    "design": "familiar-scale-reference",
+    "rule": "将尺寸已知或可测的主体与参照对象置于统一尺度中，使实体自身的长度、外形或容纳关系承担尺度比较，把陌生量级转化为可想象的实体关系。",
+    "cards": {
+      "iib-197": "将主题相关实体的真实尺寸换算为固定视觉单位，使实体图形本身成为比例尺，再用统一尺度下的外围距离标记呈现空间关系。",
+      "iib-915": "让主题对象与熟悉参照物的具象剪影直接充当长度标记，按近似统一尺度上下对齐，并重复参照物、配合标尺与数值标签，把抽象尺寸转化为直观比较。"
+    },
+    "asset": [
+      "fruit",
+      "wedges"
+    ],
+    "variants": [
+      "柑橘切面",
+      "珐琅果片"
+    ],
+    "height": 2,
+    "offset": [
+      0,
+      0
+    ],
+    "dependencies": {
+      "setting": {
+        "parents": [],
+        "changes": false,
+        "layer": "plate"
+      },
+      "fixedOrnament": {
+        "parents": [
+          "setting"
+        ],
+        "changes": false,
+        "layer": "plate"
+      },
+      "titleText": {
+        "parents": [
+          "title"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "scale": {
+        "parents": [
+          "range"
+        ],
+        "changes": false,
+        "layer": "geometry"
+      },
+      "metric": {
+        "parents": [
+          "values",
+          "scale"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "model": {
+        "parents": [
+          "carrier",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "anchor": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "caption": {
+        "parents": [
+          "category",
+          "values",
+          "anchor"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "connector": {
+        "parents": [
+          "anchor",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      }
+    },
+    "demo": [
+      106.0,
+      72.0,
+      48.0
+    ]
+  },
+  "kite": {
+    "split": "dev",
+    "family": "position",
+    "title": "风筝飞多高",
+    "metric": "风筝中心距地面的高度",
+    "unit": "米",
+    "labels": [
+      "赤燕",
+      "青岚",
+      "金羽",
+      "春草"
+    ],
+    "values": [
+      38,
+      77,
+      50,
+      91
+    ],
+    "max": 100,
+    "dec": 0,
+    "ink": "#233e64",
+    "paper": "#fff0ce",
+    "accent": "#8a2f27",
+    "avoid": "kites",
+    "art": "Delicate Chinese hand-painted woodcut over Jiangnan village, warm luminous pale celadon spring sky, wisps of clouds and silken flowing ribbons of mist, elegant swallows at the very sides. Tiny rooftops, bridges, winding streams, willows and foreground flowering branches in the bottom fifth.",
+    "plan": "Exactly four colorful diamond kites in the sky with thin straight measuring lines to a common level ground. Left to right: red, blue, mustard yellow, green. Height of each kite center is the quantity.",
+    "source": "simulation",
+    "dir": -1,
+    "src": "模拟数据",
+    "id": "kite",
+    "note": "固定共同零线，量到主体的读数点",
+    "design": "entity-as-marker",
+    "rule": "以对象的可识别形象替代抽象点、气泡或关系节点，保留身份特征，用标记的位置、整体尺寸或连接关系承载数据。",
+    "cards": {
+      "iib-7411": "将各类别对应的可识别材质实体直接作为三维数据标记，用体量编码总量、表面纹理区分类别，并在实体表面标注数值。",
+      "iib-6232": "选择与测量维度直接相关的具象物件作为数据标记，用整体面积编码群体数量，用内部结构提示类别或区间，并以文字消除示意形态的歧义。"
+    },
+    "asset": [
+      "kite",
+      "bow"
+    ],
+    "variants": [
+      "菱形风筝",
+      "三角风筝"
+    ],
+    "height": 2,
+    "offset": [
+      -0.19,
+      -0.34
+    ],
+    "dependencies": {
+      "setting": {
+        "parents": [],
+        "changes": false,
+        "layer": "plate"
+      },
+      "fixedOrnament": {
+        "parents": [
+          "setting"
+        ],
+        "changes": false,
+        "layer": "plate"
+      },
+      "titleText": {
+        "parents": [
+          "title"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "scale": {
+        "parents": [
+          "range"
+        ],
+        "changes": false,
+        "layer": "geometry"
+      },
+      "metric": {
+        "parents": [
+          "values",
+          "scale"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "model": {
+        "parents": [
+          "carrier",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "anchor": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "caption": {
+        "parents": [
+          "category",
+          "values",
+          "anchor"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "connector": {
+        "parents": [
+          "anchor",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      }
+    },
+    "demo": [
+      91.0,
+      50.0,
+      77.0,
+      38.0
+    ]
+  },
+  "sun": {
+    "split": "dev",
+    "family": "radial",
+    "title": "札幌的日光",
+    "metric": "月日照时数常年值",
+    "unit": "小时",
+    "labels": [
+      "1月",
+      "2月",
+      "3月",
+      "4月",
+      "5月",
+      "6月",
+      "7月",
+      "8月",
+      "9月",
+      "10月",
+      "11月",
+      "12月"
+    ],
+    "values": [
+      90.4,
+      103.5,
+      144.7,
+      175.8,
+      200.4,
+      180,
+      168,
+      168.1,
+      159.3,
+      145.9,
+      99.1,
+      82.7
+    ],
+    "max": 225,
+    "dec": 1,
+    "ink": "#ffc869",
+    "paper": "#ffedc8",
+    "accent": "#ed9431",
+    "avoid": "sunflower sun rays",
+    "art": "Midnight indigo Japanese art nouveau celestial almanac, gold corners featuring ornamental wisps and small stars, northern mountains and a tiny Sapporo skyline in navy silhouette strictly along the lowest edge. Delicate gold engraved texture on deep midnight.",
+    "plan": "A single splendid golden sculptural sun with EXACTLY twelve individual gold long fluted petal rays, each length represents the hours for one month starting at 12 o clock clockwise. Numerals on the outside.",
+    "source": "https://www.data.jma.go.jp/stats/en/normal/normal.html",
+    "dir": -1,
+    "src": "日本气象厅　1991–2020",
+    "id": "sun",
+    "note": "从中央金边量至尖端，顺时针排列",
+    "design": "multipart-data-glyph",
+    "rule": "将可识别主体拆成多个重复或对称部件，每个部件对应一个指标、对象或时间段，使各部件的数据变化共同生成整体轮廓。",
+    "cards": {
+      "iib-550": "选择具有多个可伸展部件的主题相关主体，将各部件直接转化为数值标记，以伸展长度编码指标值、颜色区分类别，并保持统一方向与尺度以支持对象间比较。",
+      "iib-5733": "将具有生长或整体协同含义的具象主体拆分为多个部件，用部件的伸展长度编码各维度数值，以颜色区分类别，并在末端标注数值、在整体下方汇总总分。"
+    },
+    "asset": [
+      "ray",
+      "needle"
+    ],
+    "variants": [
+      "金色日芒",
+      "尖棱日芒"
+    ],
+    "height": 2,
+    "offset": [
+      0,
+      0
+    ],
+    "dependencies": {
+      "setting": {
+        "parents": [],
+        "changes": false,
+        "layer": "plate"
+      },
+      "fixedOrnament": {
+        "parents": [
+          "setting"
+        ],
+        "changes": false,
+        "layer": "plate"
+      },
+      "titleText": {
+        "parents": [
+          "title"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "scale": {
+        "parents": [
+          "range"
+        ],
+        "changes": false,
+        "layer": "geometry"
+      },
+      "metric": {
+        "parents": [
+          "values",
+          "scale"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "model": {
+        "parents": [
+          "carrier",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "anchor": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "caption": {
+        "parents": [
+          "category",
+          "values",
+          "anchor"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "connector": {
+        "parents": [
+          "anchor",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "leader": {
+        "parents": [
+          "anchor",
+          "caption"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      }
+    },
+    "profile": [
+      [
+        [
+          0.0,
+          0.0511
+        ],
+        [
+          0.016666666666666666,
+          0.08148
+        ],
+        [
+          0.03333333333333333,
+          0.10633
+        ],
+        [
+          0.05,
+          0.12843
+        ],
+        [
+          0.06666666666666667,
+          0.14776
+        ],
+        [
+          0.08333333333333333,
+          0.1671
+        ],
+        [
+          0.1,
+          0.18643
+        ],
+        [
+          0.11666666666666667,
+          0.20576
+        ],
+        [
+          0.13333333333333333,
+          0.22233
+        ],
+        [
+          0.15,
+          0.24167
+        ],
+        [
+          0.16666666666666666,
+          0.25824
+        ],
+        [
+          0.18333333333333332,
+          0.27481
+        ],
+        [
+          0.2,
+          0.29138
+        ],
+        [
+          0.21666666666666667,
+          0.30795
+        ],
+        [
+          0.23333333333333334,
+          0.32452
+        ],
+        [
+          0.25,
+          0.3411
+        ],
+        [
+          0.26666666666666666,
+          0.35767
+        ],
+        [
+          0.2833333333333333,
+          0.37148
+        ],
+        [
+          0.3,
+          0.38529
+        ],
+        [
+          0.31666666666666665,
+          0.40186
+        ],
+        [
+          0.3333333333333333,
+          0.41567
+        ],
+        [
+          0.35,
+          0.42948
+        ],
+        [
+          0.36666666666666664,
+          0.44052
+        ],
+        [
+          0.38333333333333336,
+          0.45157
+        ],
+        [
+          0.4,
+          0.46538
+        ],
+        [
+          0.4166666666666667,
+          0.47643
+        ],
+        [
+          0.43333333333333335,
+          0.48471
+        ],
+        [
+          0.45,
+          0.49576
+        ],
+        [
+          0.4666666666666667,
+          0.50405
+        ],
+        [
+          0.48333333333333334,
+          0.51233
+        ],
+        [
+          0.5,
+          0.52062
+        ],
+        [
+          0.5166666666666667,
+          0.52614
+        ],
+        [
+          0.5333333333333333,
+          0.53443
+        ],
+        [
+          0.55,
+          0.53995
+        ],
+        [
+          0.5666666666666667,
+          0.54271
+        ],
+        [
+          0.5833333333333334,
+          0.54548
+        ],
+        [
+          0.6,
+          0.54824
+        ],
+        [
+          0.6166666666666667,
+          0.551
+        ],
+        [
+          0.6333333333333333,
+          0.551
+        ],
+        [
+          0.65,
+          0.551
+        ],
+        [
+          0.6666666666666666,
+          0.54824
+        ],
+        [
+          0.6833333333333333,
+          0.54824
+        ],
+        [
+          0.7,
+          0.54271
+        ],
+        [
+          0.7166666666666667,
+          0.53719
+        ],
+        [
+          0.7333333333333333,
+          0.53167
+        ],
+        [
+          0.75,
+          0.52338
+        ],
+        [
+          0.7666666666666667,
+          0.5151
+        ],
+        [
+          0.7833333333333333,
+          0.50405
+        ],
+        [
+          0.8,
+          0.49024
+        ],
+        [
+          0.8166666666666667,
+          0.47643
+        ],
+        [
+          0.8333333333333334,
+          0.45986
+        ],
+        [
+          0.85,
+          0.44052
+        ],
+        [
+          0.8666666666666667,
+          0.42119
+        ],
+        [
+          0.8833333333333333,
+          0.39633
+        ],
+        [
+          0.9,
+          0.36871
+        ],
+        [
+          0.9166666666666666,
+          0.3411
+        ],
+        [
+          0.9333333333333333,
+          0.30243
+        ],
+        [
+          0.95,
+          0.261
+        ],
+        [
+          0.9666666666666667,
+          0.20852
+        ],
+        [
+          0.9833333333333333,
+          0.13119
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.02071
+        ],
+        [
+          0.016666666666666666,
+          0.03452
+        ],
+        [
+          0.03333333333333333,
+          0.04833
+        ],
+        [
+          0.05,
+          0.0649
+        ],
+        [
+          0.06666666666666667,
+          0.08148
+        ],
+        [
+          0.08333333333333333,
+          0.09805
+        ],
+        [
+          0.1,
+          0.11462
+        ],
+        [
+          0.11666666666666667,
+          0.13119
+        ],
+        [
+          0.13333333333333333,
+          0.14776
+        ],
+        [
+          0.15,
+          0.16433
+        ],
+        [
+          0.16666666666666666,
+          0.1809
+        ],
+        [
+          0.18333333333333332,
+          0.19748
+        ],
+        [
+          0.2,
+          0.21405
+        ],
+        [
+          0.21666666666666667,
+          0.23062
+        ],
+        [
+          0.23333333333333334,
+          0.24719
+        ],
+        [
+          0.25,
+          0.26652
+        ],
+        [
+          0.26666666666666666,
+          0.2831
+        ],
+        [
+          0.2833333333333333,
+          0.29967
+        ],
+        [
+          0.3,
+          0.31624
+        ],
+        [
+          0.31666666666666665,
+          0.33281
+        ],
+        [
+          0.3333333333333333,
+          0.34938
+        ],
+        [
+          0.35,
+          0.36595
+        ],
+        [
+          0.36666666666666664,
+          0.38252
+        ],
+        [
+          0.38333333333333336,
+          0.3991
+        ],
+        [
+          0.4,
+          0.41567
+        ],
+        [
+          0.4166666666666667,
+          0.43224
+        ],
+        [
+          0.43333333333333335,
+          0.44881
+        ],
+        [
+          0.45,
+          0.46538
+        ],
+        [
+          0.4666666666666667,
+          0.48195
+        ],
+        [
+          0.48333333333333334,
+          0.49852
+        ],
+        [
+          0.5,
+          0.49852
+        ],
+        [
+          0.5166666666666667,
+          0.48195
+        ],
+        [
+          0.5333333333333333,
+          0.46538
+        ],
+        [
+          0.55,
+          0.44881
+        ],
+        [
+          0.5666666666666667,
+          0.43224
+        ],
+        [
+          0.5833333333333334,
+          0.41567
+        ],
+        [
+          0.6,
+          0.3991
+        ],
+        [
+          0.6166666666666667,
+          0.38252
+        ],
+        [
+          0.6333333333333333,
+          0.36595
+        ],
+        [
+          0.65,
+          0.34938
+        ],
+        [
+          0.6666666666666666,
+          0.33281
+        ],
+        [
+          0.6833333333333333,
+          0.31624
+        ],
+        [
+          0.7,
+          0.29967
+        ],
+        [
+          0.7166666666666667,
+          0.2831
+        ],
+        [
+          0.7333333333333333,
+          0.26652
+        ],
+        [
+          0.75,
+          0.24719
+        ],
+        [
+          0.7666666666666667,
+          0.23062
+        ],
+        [
+          0.7833333333333333,
+          0.21405
+        ],
+        [
+          0.8,
+          0.19748
+        ],
+        [
+          0.8166666666666667,
+          0.1809
+        ],
+        [
+          0.8333333333333334,
+          0.16433
+        ],
+        [
+          0.85,
+          0.14776
+        ],
+        [
+          0.8666666666666667,
+          0.13119
+        ],
+        [
+          0.8833333333333333,
+          0.11462
+        ],
+        [
+          0.9,
+          0.09805
+        ],
+        [
+          0.9166666666666666,
+          0.08148
+        ],
+        [
+          0.9333333333333333,
+          0.0649
+        ],
+        [
+          0.95,
+          0.04833
+        ],
+        [
+          0.9666666666666667,
+          0.03452
+        ],
+        [
+          0.9833333333333333,
+          0.02071
+        ]
+      ]
+    ],
+    "demo": [
+      82.7,
+      99.1,
+      145.9,
+      159.3,
+      168.1,
+      168.0,
+      180.0,
+      200.4,
+      175.8,
+      144.7,
+      103.5,
+      90.4
+    ]
+  },
+  "books": {
+    "split": "transfer",
+    "family": "count",
+    "title": "书店的一天",
+    "metric": "分类售书量",
+    "unit": "册",
+    "labels": [
+      "文学",
+      "历史",
+      "艺术",
+      "科学"
+    ],
+    "values": [
+      7,
+      3,
+      8,
+      5
+    ],
+    "max": 9,
+    "dec": 0,
+    "ink": "#fff0c0",
+    "paper": "#ffecd5",
+    "accent": "#cc8e43",
+    "avoid": "stacks of books",
+    "art": "Old scholarly library at Oxford, rich dark walnut alcove lined with leather volumes at side edges and a long polished desktop shelf at 76%, antique lamps far left and far right, shafts of dust in amber afternoon window light, dark teal wall central negative space. Vintage academic oil painting.",
+    "plan": null,
+    "source": "simulation",
+    "dir": -1,
+    "src": "模拟数据",
+    "id": "books",
+    "note": "从支撑面逐层计数，每件代表一个单位",
+    "design": "semantic-unit-array",
+    "rule": "将统计对象或与其有情感、语义联系的形象设为重复单位，以单元数量表达规模或比例，再把分类属性分配到单元的颜色、尺寸等级与局部部件上。",
+    "cards": {
+      "iib-7088": "用具有主题情感关联的具象单元逐一代表真实个体，将多个分类属性分别编码到单元的颜色、尺寸等级和局部部件，并通过群体陈列呈现总量、通过图例支持个体解读。",
+      "iib-3793": "将数据个体替换为与主题具有语义联系的具象符号，以符号数量和分组规模表现群体比例，以局部形态变化区分类别，并用单体放大标注解释编码。"
+    },
+    "asset": [
+      "book",
+      "tome"
+    ],
+    "variants": [
+      "精装书",
+      "金边线装书"
+    ],
+    "height": 0.46,
+    "offset": [
+      0,
+      0
+    ],
+    "dependencies": {
+      "setting": {
+        "parents": [],
+        "changes": false,
+        "layer": "plate"
+      },
+      "fixedOrnament": {
+        "parents": [
+          "setting"
+        ],
+        "changes": false,
+        "layer": "plate"
+      },
+      "titleText": {
+        "parents": [
+          "title"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "scale": {
+        "parents": [
+          "range"
+        ],
+        "changes": false,
+        "layer": "geometry"
+      },
+      "metric": {
+        "parents": [
+          "values",
+          "scale"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "model": {
+        "parents": [
+          "carrier",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "anchor": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "caption": {
+        "parents": [
+          "category",
+          "values",
+          "anchor"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "connector": {
+        "parents": [
+          "anchor",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "support": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      }
+    },
+    "demo": [
+      5.0,
+      0,
+      3.0,
+      7.0
+    ]
+  },
+  "steam": {
+    "split": "transfer",
+    "family": "count",
+    "title": "早市开笼",
+    "metric": "早茶三种点心的出笼量",
+    "unit": "笼",
+    "labels": [
+      "虾饺",
+      "烧卖",
+      "叉烧包"
+    ],
+    "values": [
+      8,
+      6,
+      4
+    ],
+    "max": 9,
+    "dec": 0,
+    "ink": "#64251c",
+    "paper": "#fff2d1",
+    "accent": "#ad391b",
+    "avoid": "bamboo steamers and dumplings",
+    "art": "Authentic illustrated Cantonese teahouse, warm jade green, vermilion window lattice and porcelain accents, elegant pale creamy luminous backlight, thin white curling steam, aged wood dim sum serving counter across 76% height, 1940s travel poster gouache, festive small details at sides, soft quiet center.",
+    "plan": null,
+    "source": "simulation",
+    "dir": -1,
+    "src": "模拟数据",
+    "id": "steam",
+    "note": "从支撑面逐层计数，每件代表一个单位",
+    "design": "semantic-unit-array",
+    "rule": "将统计对象或与其有情感、语义联系的形象设为重复单位，以单元数量表达规模或比例，再把分类属性分配到单元的颜色、尺寸等级与局部部件上。",
+    "cards": {
+      "iib-7088": "用具有主题情感关联的具象单元逐一代表真实个体，将多个分类属性分别编码到单元的颜色、尺寸等级和局部部件，并通过群体陈列呈现总量、通过图例支持个体解读。",
+      "iib-3793": "将数据个体替换为与主题具有语义联系的具象符号，以符号数量和分组规模表现群体比例，以局部形态变化区分类别，并用单体放大标注解释编码。"
+    },
+    "asset": [
+      "bamboo",
+      "basket"
+    ],
+    "variants": [
+      "竹蒸笼",
+      "红木蒸笼"
+    ],
+    "height": 0.62,
+    "offset": [
+      0,
+      0
+    ],
+    "dependencies": {
+      "setting": {
+        "parents": [],
+        "changes": false,
+        "layer": "plate"
+      },
+      "fixedOrnament": {
+        "parents": [
+          "setting"
+        ],
+        "changes": false,
+        "layer": "plate"
+      },
+      "titleText": {
+        "parents": [
+          "title"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "scale": {
+        "parents": [
+          "range"
+        ],
+        "changes": false,
+        "layer": "geometry"
+      },
+      "metric": {
+        "parents": [
+          "values",
+          "scale"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "model": {
+        "parents": [
+          "carrier",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "anchor": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "caption": {
+        "parents": [
+          "category",
+          "values",
+          "anchor"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "connector": {
+        "parents": [
+          "anchor",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "support": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      }
+    },
+    "demo": [
+      4.0,
+      0,
+      8.0
+    ]
+  },
+  "coins": {
+    "split": "transfer",
+    "family": "diameter",
+    "title": "口袋里的尺度",
+    "metric": "四种美国硬币的直径",
+    "unit": "毫米",
+    "labels": [
+      "1 美分",
+      "5 美分",
+      "10 美分",
+      "50 美分"
+    ],
+    "values": [
+      19.05,
+      21.21,
+      17.91,
+      30.61
+    ],
+    "max": 33,
+    "dec": 2,
+    "ink": "#ffe4ac",
+    "paper": "#ffedc3",
+    "accent": "#d1924f",
+    "avoid": "coins and medallions",
+    "art": "Museum of numismatics, overhead view of a deep dark bottle green velvet collectors tray, exquisitely tooled embossed walnut and thin gilded brass rails around the far outer edge. Very subtle compass engravings, a magnifying lens edge in the extreme bottom right. Photographic studio illumination.",
+    "plan": null,
+    "source": "https://www.usmint.gov/uncirculated-coin-set-2026-26RJ.html",
+    "dir": -1,
+    "src": "U.S. Mint　尺寸示意",
+    "id": "coins",
+    "note": "按同一水平尺度比较外径",
+    "design": "familiar-scale-reference",
+    "rule": "将尺寸已知或可测的主体与参照对象置于统一尺度中，使实体自身的长度、外形或容纳关系承担尺度比较，把陌生量级转化为可想象的实体关系。",
+    "cards": {
+      "iib-197": "将主题相关实体的真实尺寸换算为固定视觉单位，使实体图形本身成为比例尺，再用统一尺度下的外围距离标记呈现空间关系。",
+      "iib-915": "让主题对象与熟悉参照物的具象剪影直接充当长度标记，按近似统一尺度上下对齐，并重复参照物、配合标尺与数值标签，把抽象尺寸转化为直观比较。"
+    },
+    "asset": [
+      "coin",
+      "ring"
+    ],
+    "variants": [
+      "浮雕币",
+      "穿孔币"
+    ],
+    "height": 2,
+    "offset": [
+      0,
+      0
+    ],
+    "dependencies": {
+      "setting": {
+        "parents": [],
+        "changes": false,
+        "layer": "plate"
+      },
+      "fixedOrnament": {
+        "parents": [
+          "setting"
+        ],
+        "changes": false,
+        "layer": "plate"
+      },
+      "titleText": {
+        "parents": [
+          "title"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "scale": {
+        "parents": [
+          "range"
+        ],
+        "changes": false,
+        "layer": "geometry"
+      },
+      "metric": {
+        "parents": [
+          "values",
+          "scale"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "model": {
+        "parents": [
+          "carrier",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "anchor": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "caption": {
+        "parents": [
+          "category",
+          "values",
+          "anchor"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "connector": {
+        "parents": [
+          "anchor",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      }
+    },
+    "demo": [
+      30.61,
+      17.91,
+      21.21,
+      19.05
+    ]
+  },
+  "vinyl": {
+    "split": "transfer",
+    "family": "diameter",
+    "title": "唱片的尺寸",
+    "metric": "标称英寸换算为毫米",
+    "unit": "毫米",
+    "labels": [
+      "7 英寸",
+      "10 英寸",
+      "12 英寸"
+    ],
+    "values": [
+      177.8,
+      254,
+      304.8
+    ],
+    "max": 325,
+    "dec": 1,
+    "ink": "#30142c",
+    "paper": "#ffeeb6",
+    "accent": "#ac2e31",
+    "avoid": "vinyl records",
+    "art": "Punchy 1970s Tokyo jazz cafe poster, overhead creamy mustard apricot paper ground, midcentury abstract sweeping burgundy, burnt orange and black graphics along borders, wood grain, hi-fi turntable silver tonearm at very far right and analog knobs in footer. Editorial screen printed design.",
+    "plan": null,
+    "source": "math",
+    "dir": -1,
+    "src": "标称尺寸换算　1 英寸 = 25.4 毫米",
+    "id": "vinyl",
+    "note": "按同一水平尺度比较外径",
+    "design": "familiar-scale-reference",
+    "rule": "将尺寸已知或可测的主体与参照对象置于统一尺度中，使实体自身的长度、外形或容纳关系承担尺度比较，把陌生量级转化为可想象的实体关系。",
+    "cards": {
+      "iib-197": "将主题相关实体的真实尺寸换算为固定视觉单位，使实体图形本身成为比例尺，再用统一尺度下的外围距离标记呈现空间关系。",
+      "iib-915": "让主题对象与熟悉参照物的具象剪影直接充当长度标记，按近似统一尺度上下对齐，并重复参照物、配合标尺与数值标签，把抽象尺寸转化为直观比较。"
+    },
+    "asset": [
+      "lp",
+      "disc"
+    ],
+    "variants": [
+      "黑胶唱片",
+      "彩胶唱片"
+    ],
+    "height": 2,
+    "offset": [
+      0,
+      0
+    ],
+    "dependencies": {
+      "setting": {
+        "parents": [],
+        "changes": false,
+        "layer": "plate"
+      },
+      "fixedOrnament": {
+        "parents": [
+          "setting"
+        ],
+        "changes": false,
+        "layer": "plate"
+      },
+      "titleText": {
+        "parents": [
+          "title"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "scale": {
+        "parents": [
+          "range"
+        ],
+        "changes": false,
+        "layer": "geometry"
+      },
+      "metric": {
+        "parents": [
+          "values",
+          "scale"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "model": {
+        "parents": [
+          "carrier",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "anchor": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "caption": {
+        "parents": [
+          "category",
+          "values",
+          "anchor"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "connector": {
+        "parents": [
+          "anchor",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      }
+    },
+    "demo": [
+      304.8,
+      254.0,
+      177.8
+    ]
+  },
+  "lift": {
+    "split": "transfer",
+    "family": "position",
+    "title": "此刻，电梯在哪",
+    "metric": "四台轿厢中心所在楼层",
+    "unit": "层",
+    "labels": [
+      "东梯",
+      "南梯",
+      "西梯",
+      "北梯"
+    ],
+    "values": [
+      14,
+      5,
+      18,
+      10
+    ],
+    "max": 20,
+    "dec": 0,
+    "ink": "#ffdb90",
+    "paper": "#fff1ce",
+    "accent": "#c29146",
+    "avoid": "elevator cabins",
+    "art": "An old luxurious art deco skyscraper atrium and elevator lobby. Very dark emerald central tall quiet wall with vertical ribbing, magnificent symmetrical thin brass geometry around edges and black marble floor at 78%, two glowing wall sconces at far edges. Frontal premium cinematic concept art.",
+    "plan": null,
+    "source": "simulation",
+    "dir": -1,
+    "src": "模拟数据",
+    "id": "lift",
+    "note": "固定共同零线，量到主体的读数点",
+    "design": "entity-as-marker",
+    "rule": "以对象的可识别形象替代抽象点、气泡或关系节点，保留身份特征，用标记的位置、整体尺寸或连接关系承载数据。",
+    "cards": {
+      "iib-7411": "将各类别对应的可识别材质实体直接作为三维数据标记，用体量编码总量、表面纹理区分类别，并在实体表面标注数值。",
+      "iib-6232": "选择与测量维度直接相关的具象物件作为数据标记，用整体面积编码群体数量，用内部结构提示类别或区间，并以文字消除示意形态的歧义。"
+    },
+    "asset": [
+      "lift",
+      "cage"
+    ],
+    "variants": [
+      "铜框轿厢",
+      "观景轿厢"
+    ],
+    "height": 2,
+    "offset": [
+      0.16,
+      0.28
+    ],
+    "dependencies": {
+      "setting": {
+        "parents": [],
+        "changes": false,
+        "layer": "plate"
+      },
+      "fixedOrnament": {
+        "parents": [
+          "setting"
+        ],
+        "changes": false,
+        "layer": "plate"
+      },
+      "titleText": {
+        "parents": [
+          "title"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "scale": {
+        "parents": [
+          "range"
+        ],
+        "changes": false,
+        "layer": "geometry"
+      },
+      "metric": {
+        "parents": [
+          "values",
+          "scale"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "model": {
+        "parents": [
+          "carrier",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "anchor": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "caption": {
+        "parents": [
+          "category",
+          "values",
+          "anchor"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "connector": {
+        "parents": [
+          "anchor",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      }
+    },
+    "demo": [
+      10.0,
+      18.0,
+      5.0,
+      14.0
+    ]
+  },
+  "reef": {
+    "split": "transfer",
+    "family": "position",
+    "title": "珊瑚礁探潜",
+    "metric": "探测器舷窗中心距水面",
+    "unit": "米",
+    "labels": [
+      "东礁",
+      "西湾",
+      "蓝洞",
+      "外海"
+    ],
+    "values": [
+      11,
+      28,
+      18,
+      35
+    ],
+    "max": 40,
+    "dec": 0,
+    "ink": "#132f4c",
+    "paper": "#fff3d9",
+    "accent": "#056688",
+    "avoid": "submarines, buoys and ropes",
+    "art": "Tropical turquoise lagoon, hand cut multilevel paper art. Frontal cross section. Top 23 percent sunny pale tropical sky with a tiny lush island at the extreme left. Clear straight sea surface precisely at 23 percent down, rest underwater sea blue, rays of light. Exotic coral reef red sea fans, anemones and small fish only at foot and very edges.",
+    "plan": null,
+    "source": "simulation",
+    "dir": 1,
+    "src": "模拟数据",
+    "id": "reef",
+    "note": "固定共同零线，量到主体的读数点",
+    "design": "entity-as-marker",
+    "rule": "以对象的可识别形象替代抽象点、气泡或关系节点，保留身份特征，用标记的位置、整体尺寸或连接关系承载数据。",
+    "cards": {
+      "iib-7411": "将各类别对应的可识别材质实体直接作为三维数据标记，用体量编码总量、表面纹理区分类别，并在实体表面标注数值。",
+      "iib-6232": "选择与测量维度直接相关的具象物件作为数据标记，用整体面积编码群体数量，用内部结构提示类别或区间，并以文字消除示意形态的歧义。"
+    },
+    "asset": [
+      "dive",
+      "rov"
+    ],
+    "variants": [
+      "潜水器",
+      "遥控探测器"
+    ],
+    "height": 2,
+    "offset": [
+      0,
+      0
+    ],
+    "dependencies": {
+      "setting": {
+        "parents": [],
+        "changes": false,
+        "layer": "plate"
+      },
+      "fixedOrnament": {
+        "parents": [
+          "setting"
+        ],
+        "changes": false,
+        "layer": "plate"
+      },
+      "titleText": {
+        "parents": [
+          "title"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "scale": {
+        "parents": [
+          "range"
+        ],
+        "changes": false,
+        "layer": "geometry"
+      },
+      "metric": {
+        "parents": [
+          "values",
+          "scale"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "model": {
+        "parents": [
+          "carrier",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "anchor": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "caption": {
+        "parents": [
+          "category",
+          "values",
+          "anchor"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "connector": {
+        "parents": [
+          "anchor",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      }
+    },
+    "demo": [
+      35.0,
+      18.0,
+      28.0,
+      11.0
+    ]
+  },
+  "island": {
+    "split": "transfer",
+    "family": "radial",
+    "title": "那霸的雨",
+    "metric": "月降水量常年值",
+    "unit": "毫米",
+    "labels": [
+      "1月",
+      "2月",
+      "3月",
+      "4月",
+      "5月",
+      "6月",
+      "7月",
+      "8月",
+      "9月",
+      "10月",
+      "11月",
+      "12月"
+    ],
+    "values": [
+      101.6,
+      114.5,
+      142.8,
+      161,
+      245.3,
+      284.4,
+      188.1,
+      240,
+      275.2,
+      179.2,
+      119.1,
+      110
+    ],
+    "max": 310,
+    "dec": 1,
+    "ink": "#093f49",
+    "paper": "#f6f5db",
+    "accent": "#297286",
+    "avoid": "central flowers and raindrop symbols",
+    "art": "Ryukyu marine botanical journal. A creamy pale aqua watercolor field with delicate Okinawa shoreline, emerald breaking waves along bottom edge only, tropical leaves and small coral-colored hibiscus flowers just at corners. Gentle surface refractions, fine subtle cotton paper grain.",
+    "plan": null,
+    "source": "https://www.data.jma.go.jp/stats/en/normal/normal.html",
+    "dir": -1,
+    "src": "日本气象厅　1991–2020",
+    "id": "island",
+    "note": "从中央金边量至尖端，顺时针排列",
+    "design": "multipart-data-glyph",
+    "rule": "将可识别主体拆成多个重复或对称部件，每个部件对应一个指标、对象或时间段，使各部件的数据变化共同生成整体轮廓。",
+    "cards": {
+      "iib-550": "选择具有多个可伸展部件的主题相关主体，将各部件直接转化为数值标记，以伸展长度编码指标值、颜色区分类别，并保持统一方向与尺度以支持对象间比较。",
+      "iib-5733": "将具有生长或整体协同含义的具象主体拆分为多个部件，用部件的伸展长度编码各维度数值，以颜色区分类别，并在末端标注数值、在整体下方汇总总分。"
+    },
+    "asset": [
+      "wave",
+      "pearl"
+    ],
+    "variants": [
+      "琉璃水滴",
+      "贝母水滴"
+    ],
+    "height": 2,
+    "offset": [
+      0,
+      0
+    ],
+    "dependencies": {
+      "setting": {
+        "parents": [],
+        "changes": false,
+        "layer": "plate"
+      },
+      "fixedOrnament": {
+        "parents": [
+          "setting"
+        ],
+        "changes": false,
+        "layer": "plate"
+      },
+      "titleText": {
+        "parents": [
+          "title"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "scale": {
+        "parents": [
+          "range"
+        ],
+        "changes": false,
+        "layer": "geometry"
+      },
+      "metric": {
+        "parents": [
+          "values",
+          "scale"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "model": {
+        "parents": [
+          "carrier",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "anchor": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "caption": {
+        "parents": [
+          "category",
+          "values",
+          "anchor"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "connector": {
+        "parents": [
+          "anchor",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "leader": {
+        "parents": [
+          "anchor",
+          "caption"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      }
+    },
+    "profile": [
+      [
+        [
+          0.0,
+          0.0511
+        ],
+        [
+          0.016666666666666666,
+          0.08148
+        ],
+        [
+          0.03333333333333333,
+          0.10633
+        ],
+        [
+          0.05,
+          0.12843
+        ],
+        [
+          0.06666666666666667,
+          0.14776
+        ],
+        [
+          0.08333333333333333,
+          0.1671
+        ],
+        [
+          0.1,
+          0.18643
+        ],
+        [
+          0.11666666666666667,
+          0.20576
+        ],
+        [
+          0.13333333333333333,
+          0.22233
+        ],
+        [
+          0.15,
+          0.24167
+        ],
+        [
+          0.16666666666666666,
+          0.25824
+        ],
+        [
+          0.18333333333333332,
+          0.27481
+        ],
+        [
+          0.2,
+          0.29138
+        ],
+        [
+          0.21666666666666667,
+          0.30795
+        ],
+        [
+          0.23333333333333334,
+          0.32452
+        ],
+        [
+          0.25,
+          0.3411
+        ],
+        [
+          0.26666666666666666,
+          0.35767
+        ],
+        [
+          0.2833333333333333,
+          0.37148
+        ],
+        [
+          0.3,
+          0.38529
+        ],
+        [
+          0.31666666666666665,
+          0.40186
+        ],
+        [
+          0.3333333333333333,
+          0.41567
+        ],
+        [
+          0.35,
+          0.42948
+        ],
+        [
+          0.36666666666666664,
+          0.44052
+        ],
+        [
+          0.38333333333333336,
+          0.45157
+        ],
+        [
+          0.4,
+          0.46538
+        ],
+        [
+          0.4166666666666667,
+          0.47643
+        ],
+        [
+          0.43333333333333335,
+          0.48471
+        ],
+        [
+          0.45,
+          0.49576
+        ],
+        [
+          0.4666666666666667,
+          0.50405
+        ],
+        [
+          0.48333333333333334,
+          0.51233
+        ],
+        [
+          0.5,
+          0.52062
+        ],
+        [
+          0.5166666666666667,
+          0.52614
+        ],
+        [
+          0.5333333333333333,
+          0.53443
+        ],
+        [
+          0.55,
+          0.53995
+        ],
+        [
+          0.5666666666666667,
+          0.54271
+        ],
+        [
+          0.5833333333333334,
+          0.54548
+        ],
+        [
+          0.6,
+          0.54824
+        ],
+        [
+          0.6166666666666667,
+          0.551
+        ],
+        [
+          0.6333333333333333,
+          0.551
+        ],
+        [
+          0.65,
+          0.551
+        ],
+        [
+          0.6666666666666666,
+          0.54824
+        ],
+        [
+          0.6833333333333333,
+          0.54824
+        ],
+        [
+          0.7,
+          0.54271
+        ],
+        [
+          0.7166666666666667,
+          0.53719
+        ],
+        [
+          0.7333333333333333,
+          0.53167
+        ],
+        [
+          0.75,
+          0.52338
+        ],
+        [
+          0.7666666666666667,
+          0.5151
+        ],
+        [
+          0.7833333333333333,
+          0.50405
+        ],
+        [
+          0.8,
+          0.49024
+        ],
+        [
+          0.8166666666666667,
+          0.47643
+        ],
+        [
+          0.8333333333333334,
+          0.45986
+        ],
+        [
+          0.85,
+          0.44052
+        ],
+        [
+          0.8666666666666667,
+          0.42119
+        ],
+        [
+          0.8833333333333333,
+          0.39633
+        ],
+        [
+          0.9,
+          0.36871
+        ],
+        [
+          0.9166666666666666,
+          0.3411
+        ],
+        [
+          0.9333333333333333,
+          0.30243
+        ],
+        [
+          0.95,
+          0.261
+        ],
+        [
+          0.9666666666666667,
+          0.20852
+        ],
+        [
+          0.9833333333333333,
+          0.13119
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0511
+        ],
+        [
+          0.016666666666666666,
+          0.08148
+        ],
+        [
+          0.03333333333333333,
+          0.10633
+        ],
+        [
+          0.05,
+          0.12843
+        ],
+        [
+          0.06666666666666667,
+          0.14776
+        ],
+        [
+          0.08333333333333333,
+          0.1671
+        ],
+        [
+          0.1,
+          0.18643
+        ],
+        [
+          0.11666666666666667,
+          0.20576
+        ],
+        [
+          0.13333333333333333,
+          0.22233
+        ],
+        [
+          0.15,
+          0.24167
+        ],
+        [
+          0.16666666666666666,
+          0.25824
+        ],
+        [
+          0.18333333333333332,
+          0.27481
+        ],
+        [
+          0.2,
+          0.29138
+        ],
+        [
+          0.21666666666666667,
+          0.30795
+        ],
+        [
+          0.23333333333333334,
+          0.32452
+        ],
+        [
+          0.25,
+          0.3411
+        ],
+        [
+          0.26666666666666666,
+          0.35767
+        ],
+        [
+          0.2833333333333333,
+          0.37148
+        ],
+        [
+          0.3,
+          0.38529
+        ],
+        [
+          0.31666666666666665,
+          0.40186
+        ],
+        [
+          0.3333333333333333,
+          0.41567
+        ],
+        [
+          0.35,
+          0.42948
+        ],
+        [
+          0.36666666666666664,
+          0.44052
+        ],
+        [
+          0.38333333333333336,
+          0.45157
+        ],
+        [
+          0.4,
+          0.46538
+        ],
+        [
+          0.4166666666666667,
+          0.47643
+        ],
+        [
+          0.43333333333333335,
+          0.48471
+        ],
+        [
+          0.45,
+          0.49576
+        ],
+        [
+          0.4666666666666667,
+          0.50405
+        ],
+        [
+          0.48333333333333334,
+          0.51233
+        ],
+        [
+          0.5,
+          0.52062
+        ],
+        [
+          0.5166666666666667,
+          0.52614
+        ],
+        [
+          0.5333333333333333,
+          0.53443
+        ],
+        [
+          0.55,
+          0.53995
+        ],
+        [
+          0.5666666666666667,
+          0.54271
+        ],
+        [
+          0.5833333333333334,
+          0.54548
+        ],
+        [
+          0.6,
+          0.54824
+        ],
+        [
+          0.6166666666666667,
+          0.551
+        ],
+        [
+          0.6333333333333333,
+          0.551
+        ],
+        [
+          0.65,
+          0.551
+        ],
+        [
+          0.6666666666666666,
+          0.54824
+        ],
+        [
+          0.6833333333333333,
+          0.54824
+        ],
+        [
+          0.7,
+          0.54271
+        ],
+        [
+          0.7166666666666667,
+          0.53719
+        ],
+        [
+          0.7333333333333333,
+          0.53167
+        ],
+        [
+          0.75,
+          0.52338
+        ],
+        [
+          0.7666666666666667,
+          0.5151
+        ],
+        [
+          0.7833333333333333,
+          0.50405
+        ],
+        [
+          0.8,
+          0.49024
+        ],
+        [
+          0.8166666666666667,
+          0.47643
+        ],
+        [
+          0.8333333333333334,
+          0.45986
+        ],
+        [
+          0.85,
+          0.44052
+        ],
+        [
+          0.8666666666666667,
+          0.42119
+        ],
+        [
+          0.8833333333333333,
+          0.39633
+        ],
+        [
+          0.9,
+          0.36871
+        ],
+        [
+          0.9166666666666666,
+          0.3411
+        ],
+        [
+          0.9333333333333333,
+          0.30243
+        ],
+        [
+          0.95,
+          0.261
+        ],
+        [
+          0.9666666666666667,
+          0.20852
+        ],
+        [
+          0.9833333333333333,
+          0.13119
+        ]
+      ]
+    ],
+    "demo": [
+      110.0,
+      119.1,
+      179.2,
+      275.2,
+      240.0,
+      188.1,
+      284.4,
+      245.3,
+      161.0,
+      142.8,
+      114.5,
+      101.6
+    ]
+  },
+  "wind": {
+    "split": "transfer",
+    "family": "radial",
+    "title": "风从哪里来",
+    "metric": "八个风向的观测次数",
+    "unit": "次",
+    "labels": [
+      "北",
+      "东北",
+      "东",
+      "东南",
+      "南",
+      "西南",
+      "西",
+      "西北"
+    ],
+    "values": [
+      26,
+      38,
+      16,
+      12,
+      44,
+      20,
+      9,
+      31
+    ],
+    "max": 50,
+    "dec": 0,
+    "ink": "#ffe6a9",
+    "paper": "#fff1cd",
+    "accent": "#63b6b0",
+    "avoid": "compass or arrows",
+    "art": "Antique captain’s celestial navigation atlas at sea, rich near-black navy leather, ornate miniature sailing ships, sea serpents, fine etched antique gold maritime flourishes and very subtle bathymetric contours restricted to the far corners. Dark empty nautical chart paper center.",
+    "plan": null,
+    "source": "simulation",
+    "dir": -1,
+    "src": "模拟数据",
+    "id": "wind",
+    "note": "从中央金边量至尖端，顺时针排列",
+    "design": "multipart-data-glyph",
+    "rule": "将可识别主体拆成多个重复或对称部件，每个部件对应一个指标、对象或时间段，使各部件的数据变化共同生成整体轮廓。",
+    "cards": {
+      "iib-550": "选择具有多个可伸展部件的主题相关主体，将各部件直接转化为数值标记，以伸展长度编码指标值、颜色区分类别，并保持统一方向与尺度以支持对象间比较。",
+      "iib-5733": "将具有生长或整体协同含义的具象主体拆分为多个部件，用部件的伸展长度编码各维度数值，以颜色区分类别，并在末端标注数值、在整体下方汇总总分。"
+    },
+    "asset": [
+      "arrow",
+      "plume"
+    ],
+    "variants": [
+      "罗盘箭头",
+      "羽形指针"
+    ],
+    "height": 2,
+    "offset": [
+      0,
+      0
+    ],
+    "dependencies": {
+      "setting": {
+        "parents": [],
+        "changes": false,
+        "layer": "plate"
+      },
+      "fixedOrnament": {
+        "parents": [
+          "setting"
+        ],
+        "changes": false,
+        "layer": "plate"
+      },
+      "titleText": {
+        "parents": [
+          "title"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "scale": {
+        "parents": [
+          "range"
+        ],
+        "changes": false,
+        "layer": "geometry"
+      },
+      "metric": {
+        "parents": [
+          "values",
+          "scale"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "model": {
+        "parents": [
+          "carrier",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "anchor": {
+        "parents": [
+          "model",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "caption": {
+        "parents": [
+          "category",
+          "values",
+          "anchor"
+        ],
+        "changes": true,
+        "layer": "type"
+      },
+      "connector": {
+        "parents": [
+          "anchor",
+          "metric"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      },
+      "leader": {
+        "parents": [
+          "anchor",
+          "caption"
+        ],
+        "changes": true,
+        "layer": "geometry"
+      }
+    },
+    "profile": [
+      [
+        [
+          0.0,
+          0.12014
+        ],
+        [
+          0.016666666666666666,
+          0.12014
+        ],
+        [
+          0.03333333333333333,
+          0.12014
+        ],
+        [
+          0.05,
+          0.12014
+        ],
+        [
+          0.06666666666666667,
+          0.12014
+        ],
+        [
+          0.08333333333333333,
+          0.12014
+        ],
+        [
+          0.1,
+          0.12014
+        ],
+        [
+          0.11666666666666667,
+          0.12014
+        ],
+        [
+          0.13333333333333333,
+          0.12014
+        ],
+        [
+          0.15,
+          0.12014
+        ],
+        [
+          0.16666666666666666,
+          0.12014
+        ],
+        [
+          0.18333333333333332,
+          0.12014
+        ],
+        [
+          0.2,
+          0.12014
+        ],
+        [
+          0.21666666666666667,
+          0.12014
+        ],
+        [
+          0.23333333333333334,
+          0.12014
+        ],
+        [
+          0.25,
+          0.12014
+        ],
+        [
+          0.26666666666666666,
+          0.12014
+        ],
+        [
+          0.2833333333333333,
+          0.12014
+        ],
+        [
+          0.3,
+          0.12014
+        ],
+        [
+          0.31666666666666665,
+          0.12014
+        ],
+        [
+          0.3333333333333333,
+          0.12014
+        ],
+        [
+          0.35,
+          0.12014
+        ],
+        [
+          0.36666666666666664,
+          0.12014
+        ],
+        [
+          0.38333333333333336,
+          0.12014
+        ],
+        [
+          0.4,
+          0.12014
+        ],
+        [
+          0.4166666666666667,
+          0.12014
+        ],
+        [
+          0.43333333333333335,
+          0.12014
+        ],
+        [
+          0.45,
+          0.12014
+        ],
+        [
+          0.4666666666666667,
+          0.12014
+        ],
+        [
+          0.48333333333333334,
+          0.12014
+        ],
+        [
+          0.5,
+          0.12014
+        ],
+        [
+          0.5166666666666667,
+          0.12014
+        ],
+        [
+          0.5333333333333333,
+          0.12014
+        ],
+        [
+          0.55,
+          0.12014
+        ],
+        [
+          0.5666666666666667,
+          0.12014
+        ],
+        [
+          0.5833333333333334,
+          0.12014
+        ],
+        [
+          0.6,
+          0.12014
+        ],
+        [
+          0.6166666666666667,
+          0.14776
+        ],
+        [
+          0.6333333333333333,
+          0.34662
+        ],
+        [
+          0.65,
+          0.48195
+        ],
+        [
+          0.6666666666666666,
+          0.4709
+        ],
+        [
+          0.6833333333333333,
+          0.44605
+        ],
+        [
+          0.7,
+          0.42395
+        ],
+        [
+          0.7166666666666667,
+          0.3991
+        ],
+        [
+          0.7333333333333333,
+          0.377
+        ],
+        [
+          0.75,
+          0.34938
+        ],
+        [
+          0.7666666666666667,
+          0.32452
+        ],
+        [
+          0.7833333333333333,
+          0.30243
+        ],
+        [
+          0.8,
+          0.28033
+        ],
+        [
+          0.8166666666666667,
+          0.25548
+        ],
+        [
+          0.8333333333333334,
+          0.23062
+        ],
+        [
+          0.85,
+          0.20852
+        ],
+        [
+          0.8666666666666667,
+          0.18643
+        ],
+        [
+          0.8833333333333333,
+          0.16157
+        ],
+        [
+          0.9,
+          0.13671
+        ],
+        [
+          0.9166666666666666,
+          0.11462
+        ],
+        [
+          0.9333333333333333,
+          0.09252
+        ],
+        [
+          0.95,
+          0.06767
+        ],
+        [
+          0.9666666666666667,
+          0.04557
+        ],
+        [
+          0.9833333333333333,
+          0.02624
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.03176
+        ],
+        [
+          0.016666666666666666,
+          0.0511
+        ],
+        [
+          0.03333333333333333,
+          0.07319
+        ],
+        [
+          0.05,
+          0.09252
+        ],
+        [
+          0.06666666666666667,
+          0.11186
+        ],
+        [
+          0.08333333333333333,
+          0.13119
+        ],
+        [
+          0.1,
+          0.15052
+        ],
+        [
+          0.11666666666666667,
+          0.16986
+        ],
+        [
+          0.13333333333333333,
+          0.18919
+        ],
+        [
+          0.15,
+          0.20852
+        ],
+        [
+          0.16666666666666666,
+          0.22786
+        ],
+        [
+          0.18333333333333332,
+          0.24443
+        ],
+        [
+          0.2,
+          0.26376
+        ],
+        [
+          0.21666666666666667,
+          0.2831
+        ],
+        [
+          0.23333333333333334,
+          0.29967
+        ],
+        [
+          0.25,
+          0.32176
+        ],
+        [
+          0.26666666666666666,
+          0.33833
+        ],
+        [
+          0.2833333333333333,
+          0.3549
+        ],
+        [
+          0.3,
+          0.37148
+        ],
+        [
+          0.31666666666666665,
+          0.38805
+        ],
+        [
+          0.3333333333333333,
+          0.40462
+        ],
+        [
+          0.35,
+          0.41843
+        ],
+        [
+          0.36666666666666664,
+          0.435
+        ],
+        [
+          0.38333333333333336,
+          0.44881
+        ],
+        [
+          0.4,
+          0.45986
+        ],
+        [
+          0.4166666666666667,
+          0.47367
+        ],
+        [
+          0.43333333333333335,
+          0.48471
+        ],
+        [
+          0.45,
+          0.49576
+        ],
+        [
+          0.4666666666666667,
+          0.50405
+        ],
+        [
+          0.48333333333333334,
+          0.51233
+        ],
+        [
+          0.5,
+          0.52062
+        ],
+        [
+          0.5166666666666667,
+          0.52614
+        ],
+        [
+          0.5333333333333333,
+          0.53167
+        ],
+        [
+          0.55,
+          0.53719
+        ],
+        [
+          0.5666666666666667,
+          0.53995
+        ],
+        [
+          0.5833333333333334,
+          0.53995
+        ],
+        [
+          0.6,
+          0.53995
+        ],
+        [
+          0.6166666666666667,
+          0.53995
+        ],
+        [
+          0.6333333333333333,
+          0.53995
+        ],
+        [
+          0.65,
+          0.53719
+        ],
+        [
+          0.6666666666666666,
+          0.53167
+        ],
+        [
+          0.6833333333333333,
+          0.52614
+        ],
+        [
+          0.7,
+          0.52062
+        ],
+        [
+          0.7166666666666667,
+          0.50957
+        ],
+        [
+          0.7333333333333333,
+          0.50129
+        ],
+        [
+          0.75,
+          0.48471
+        ],
+        [
+          0.7666666666666667,
+          0.4709
+        ],
+        [
+          0.7833333333333333,
+          0.4571
+        ],
+        [
+          0.8,
+          0.43776
+        ],
+        [
+          0.8166666666666667,
+          0.41843
+        ],
+        [
+          0.8333333333333334,
+          0.39633
+        ],
+        [
+          0.85,
+          0.37424
+        ],
+        [
+          0.8666666666666667,
+          0.34662
+        ],
+        [
+          0.8833333333333333,
+          0.319
+        ],
+        [
+          0.9,
+          0.28586
+        ],
+        [
+          0.9166666666666666,
+          0.25548
+        ],
+        [
+          0.9333333333333333,
+          0.21681
+        ],
+        [
+          0.95,
+          0.17814
+        ],
+        [
+          0.9666666666666667,
+          0.12843
+        ],
+        [
+          0.9833333333333333,
+          0.07871
+        ]
+      ]
+    ],
+    "demo": [
+      31.0,
+      9.0,
+      20.0,
+      44.0,
+      12.0,
+      16.0,
+      38.0,
+      26.0
+    ]
+  }
+}
